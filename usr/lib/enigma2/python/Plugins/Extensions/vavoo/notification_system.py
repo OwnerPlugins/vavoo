@@ -253,33 +253,6 @@ class HybridNotificationManager(object):
 
         reactor.callFromThread(self._showMessage, message, duration)
 
-    def show_download_status(self, title, status, file_size=0):
-        """Display a download status notification"""
-        icons = {
-            'completed': u'✅',
-            'error': u'❌',
-            'downloading': u'🚀',
-            'paused': u'⏸️',
-            'queued': u'📥'
-        }
-
-        icon = icons.get(status, u'ℹ️')
-
-        if status == 'completed' and file_size > 0:
-            size_mb = float(file_size) / (1024.0 * 1024.0)
-            message = u"{} {}\nCompleted - {:.1f}MB".format(
-                icon, title, size_mb)
-        elif status == 'downloading':
-            message = u"{} Downloading\n{}".format(icon, title)
-        elif status == 'error':
-            message = u"{} Download error\n{}".format(icon, title)
-        elif status == 'paused':
-            message = u"{} Download paused\n{}".format(icon, title)
-        else:
-            message = u"{} {}".format(icon, title)
-
-        self.showMessage(message, 5000)
-
     def show(self, message, seconds=3):
         """Simplified version with duration in seconds"""
         self.showMessage(message, seconds * 1000)
@@ -311,22 +284,6 @@ def init_notification_system(session):
     _notification_manager._processPendingMessages()
 
 
-def show_notification(message, duration=3000):
-    """
-    Show a notification message (thread-safe)
-
-    Args:
-        message (str): Text to display
-        duration (int): Display duration in milliseconds (default: 3000)
-    """
-    _notification_manager.showMessage(message, duration)
-
-
-def show_download_notification(title, status, file_size=0):
-    """Show download-specific notification"""
-    _notification_manager.show_download_status(title, status, file_size)
-
-
 def quick_notify(message, seconds=3):
     """
     Quick notification with duration in seconds
@@ -338,23 +295,12 @@ def quick_notify(message, seconds=3):
     _notification_manager.show(message, seconds)
 
 
-def hide_current_notification():
-    """Hide the current notification immediately"""
-    _notification_manager.hide()
-
-
-def cleanup_notifications():
-    """Clean up notifications when plugin closes"""
-    _notification_manager.hide()
-    print("Cleanup complete")
-
-
 # =============================================================================
 # USAGE EXAMPLES - How to use in your plugins
 # =============================================================================
 
 """
-from .notification_system import init_notification_system, quick_notify, show_notification
+from .notification_system import init_notification_system, quick_notify
 
 # 1. INITIALIZATION (in your main plugin class)
 class MyPlugin(Screen):
@@ -364,20 +310,11 @@ class MyPlugin(Screen):
         init_notification_system(session)
 
 # 2. BASIC USAGE
-# Show 3-second notification
-show_notification("Processing completed!")
-
-# Show 5-second notification
-show_notification("Download finished", 5000)
-
-# Simplified version (seconds instead of milliseconds)
+# Show a 3-second notification
 quick_notify("File saved successfully")
 
 # Longer notification
 quick_notify("Backup completed successfully", 5)
-
-# Hide manually if needed
-hide_current_notification()
 
 # 3. AFTER OPERATIONS
 def on_download_finished(self, success, filename):

@@ -216,6 +216,41 @@ check(p.prefetch("1001") and HITS["play"] == plays + 2,
 check(p.resolve_with_retry(by_id["1001"]["url"]) and
       HITS["play"] == plays + 2, "and taken from the cache when zapped to")
 
+print("== no token kept alive for a list that plays without one")
+check(p.token_required is False and
+      vp.status_of(p)["token_required"] is False,
+      "the index's list needs no token (/status too)")
+check(p.channel_needs_token("1000") is False and
+      p.channel_needs_token(group_id) is False,
+      "nor a recording of one of its channels, a group's either")
+p.addon_sig_data = {"sig": "old", "ts": 0}
+del SIGS[:]
+check(p._token_monitor_tick() is False and SIGS == [],
+      "an old token is not renewed for nothing: %r" % SIGS)
+status = plugin.proxy_status_text(dict(vp.status_of(p), ready=True))
+check(status == u"✓ Vavoo OK · 154 ch" or plugin.to_text(status) ==
+      u"✓ Vavoo OK · 154 ch",
+      "the status line: Vavoo, no token complaint: %r" % status)
+api = fresh()
+api._install_catalog(
+    [{"id": "v%d" % i, "name": "Canal %d" % i, "url": "http://vavoo/%d" % i,
+      "country": "Portugal", "logo": "", "group": "Portugal",
+      "epg_id": ""} for i in range(150)], "vavoo")
+api._stop_event.set()   # (its own monitor thread: the tick alone here)
+api.addon_sig_data = {"sig": "old", "ts": 0}
+del SIGS[:]
+check(api.token_required is True and api.channel_needs_token("v1"),
+      "the API's list plays through the token")
+check(api._token_monitor_tick() is True and SIGS == [1],
+      "its old token is renewed: %r" % SIGS)
+geil = fresh()
+geil._install_catalog(list(api.all_filtered_items), "geil")
+check(geil.token_required is False and not geil.channel_needs_token("v1"),
+      "Geil's list: no token")
+rec_source = harness.e2env.source_of("_Recordings")
+check("channel_needs_token" in rec_source,
+      "a recording keeps its own token alive only where it is needed")
+
 print("== a play address that answers itself, or not at all")
 reset(play=200)
 check(p.resolve_with_retry(by_id["1002"]["url"]) == by_id["1002"]["url"],

@@ -316,6 +316,17 @@ on `127.0.0.1:4323`. It:
   touches the shared resolve cache or the group state (the player
   keeps its address); geil needs no token. The ping itself is
   `_request_addon_sig()`, shared with `refresh_addon_sig_if_needed()`.
+- A token only where it is needed: `token_required` (set by
+  `_install_catalog()`: a Vavoo list with an address that is not one of
+  vavoo.to's channel index; an empty Vavoo list counts), read through
+  `needs_token()` (never on Geil), is what `/status` / `/health` say
+  and what the token monitor
+  (`_token_monitor_tick()`) renews for - not on Geil's list nor the
+  index, where it was pinged every few minutes for nothing. A
+  recording's keep-alive asks `channel_needs_token(channel_id)` (its
+  sources, `_channel_candidates()`) before `own_signature()`. The
+  status line names the source by `catalog_source`
+  (`SOURCE_NAMES`), never by `token_required`.
 - `/file?id=&offset=[&follow=1]` serves only ids registered with
   `vavoo_record.register_file()` - never a path (the proxy answers the
   LAN for bouquets). `offset` is rounded down to a 188-byte packet, a

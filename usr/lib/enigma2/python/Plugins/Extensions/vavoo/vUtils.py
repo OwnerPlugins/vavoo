@@ -466,19 +466,6 @@ _dns_info_thread.setDaemon(True)
 _dns_info_thread.start()
 
 
-def get_screen_width():
-    """Get current screen width"""
-    try:
-        from enigma import getDesktop
-        desktop = getDesktop(0)
-        width = desktop.size().width()
-        print("Screen width detected: %d" % width)
-        return width
-    except Exception as e:
-        print("Error getting screen width: %s" % str(e))
-        return 1920
-
-
 class AspectManager(object):
     """Manages aspect ratio settings for the plugin"""
 
@@ -1310,128 +1297,6 @@ def initialize_cache_with_local_flags():
     return copied
 
 
-def download_flag_online(
-        country_name,
-        cache_dir=FLAG_CACHE_DIR,
-        screen_width=None):
-    """
-    Download country flag from online service (TV Garden style)
-    Returns: (success, flag_path_or_error_message)
-    """
-    try:
-        # 1. Determine screen width if not provided
-        if screen_width is None:
-            screen_width = get_screen_width()  # must return int
-
-        print(
-            "Processing %s with screen_width=%d" %
-            (country_name, screen_width))
-
-        # 2. Get country code
-        country_code = get_country_code(country_name)
-        if not country_code:
-            return False, "No country code found for: %s" % country_name
-
-        country_code_lower = country_code.lower()
-        special_flags = ['bk', 'internat']
-
-        if country_code_lower in special_flags:
-            local_path = join(
-                PLUGIN_PATH,
-                'skin/cowntry',
-                '%s.png' %
-                country_code_lower)
-            if exists(local_path):
-                print(
-                    "Using special flag: %s -> %s" %
-                    (country_name, local_path))
-                return True, local_path
-
-        # 3. Create cache directory (Python 2 safe)
-        if not exists(cache_dir):
-            try:
-                makedirs(cache_dir)
-            except Exception as e:
-                debug(
-                    "Could not create flag cache dir {}: {}".format(
-                        cache_dir, e))
-
-        # 4. Cache file path
-        cache_file = join(cache_dir, "%s.png" % country_code_lower)
-
-        # 5. Check fresh cache (<7 days)
-        if exists(cache_file):
-            try:
-                file_age = time() - getmtime(cache_file)
-                if file_age < 604800:
-                    print("Cache HIT: %s" % country_name)
-                    return True, cache_file
-            except Exception as e:
-                debug("Flag cache freshness check failed for {}: {}".format(
-                    cache_file, e))
-
-        # 6. Set fixed flag dimensions
-        if screen_width >= 2560:      # WQHD
-            width, height = 80, 60
-        elif screen_width >= 1920:    # FHD
-            width, height = 60, 45
-        else:                         # HD
-            width, height = 40, 30
-
-        # 7. Build URL
-        url = "https://flagcdn.com/%dx%d/%s.png" % (
-            width, height, country_code_lower)
-        print("Downloading %s (%dx%d) from: %s" %
-              (country_name, width, height, url))
-
-        # 8. Download
-        req = Request(url, headers={'User-Agent': 'Vavoo-Stream/1.0'})
-        try:
-            if PY3:
-                response = urlopen(req, timeout=5, context=ssl_context)
-            else:
-                response = urlopen(req, timeout=5)
-        except Exception as e:
-            print("Network error for %s: %s" % (country_name, e))
-            return False, "Network error: %s" % e
-
-        # 9. Read data
-        if response.getcode() != 200:
-            return False, "Download failed (HTTP %d)" % response.getcode()
-        flag_data = response.read()
-        try:
-            response.close()
-        except Exception:
-            pass
-
-        # 10. Validate small file
-        if len(flag_data) < 100:
-            print(
-                "Warning: Flag file too small (%d bytes)" %
-                len(flag_data))
-
-        # 11. Validate PNG header in memory BEFORE writing (no double file
-        # open)
-        if flag_data[:8] != b'\x89PNG\r\n\x1a\n':
-            print("ERROR: Downloaded data is not a valid PNG file!")
-            return False, "Invalid PNG file downloaded"
-
-        # 12. Save to cache
-        try:
-            _write_file_atomic(cache_file, flag_data)
-            print("Flag %dx%d saved: %s (%d bytes)" %
-                  (width, height, cache_file, len(flag_data)))
-            return True, cache_file
-
-        except Exception as e:
-            print("Error saving to cache: %s" % e)
-            return False, "Save error: %s" % e
-
-    except Exception as e:
-        print("Flag download error: %s" % e)
-        return False, "Flag download error: %s" % e
-
-
 # ============================================================================
 # PICON DOWNLOAD FUNCTIONS
 # ============================================================================
@@ -1686,9 +1551,8 @@ def cpu_report(before, after, elapsed):
 def download_picon_online(logo_url, cache_dir=None):
     """Download and cache a channel picon from its catalog-provided
     logo URL (geil.to's own picons, or Vavoo's - see vavoo_proxy.py's
-    fix_logo_url()). Mirrors download_flag_online()'s mechanics
-    (timeout, cache-dir creation, PNG-header validation before
-    writing) for the same reasons - including graceful failure: if
+    fix_logo_url()): a timeout, the cache folder made when missing, the
+    PNG header checked before writing - and graceful failure: if
     the URL doesn't actually serve a valid PNG, this just reports
     failure and the caller keeps showing its default icon, same as
     before this existed.

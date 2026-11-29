@@ -144,13 +144,6 @@ def _init_log(msg, level="INFO"):
         pass
 
 
-def paypal():
-    conthelp = "If you like what I do you\n"
-    conthelp += "can contribute with a coffee\n"
-    conthelp += "scan the qr code and donate € 1.00"
-    return conthelp
-
-
 isDreamOS = False
 if os.path.exists("/usr/bin/apt-get"):
     isDreamOS = True

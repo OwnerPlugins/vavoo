@@ -514,7 +514,7 @@ The local proxy has no on/off switch: every channel list and stream goes through
   version.
   This can't recover a source
   that resolved fine but is slow/buffering - pick another one for that.
-- **Token Monitor**: Background thread that checks token age every 60 seconds
+- **Token Monitor**: Background thread that checks token age every 60 seconds, and renews it only while the list in use plays through Vavoo's token (not on Geil's list nor vavoo.to's channel index - `/status` says `token_required`); recordings keep a token of their own only where it is needed too
 - **Active Stream Tracking**: Notifies proxy when streams start/end for better resource management
 
 ### EPG Integration

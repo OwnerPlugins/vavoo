@@ -754,12 +754,11 @@ def status_of(p):
         "initialized": p.initialized,
         "channels_count": len(p.all_filtered_items),
         "catalog_source": p.catalog_source,
-        # geil.to needs no token at all, so addon_sig_valid is
-        # permanently false and addon_sig_age a huge nonsense number on
-        # that source - this flag tells a consumer not to treat either
-        # as a problem, same disambiguation /health's "status" field
-        # already makes internally.
-        "token_required": p.catalog_source != "geil",
+        # geil.to needs no token at all, nor vavoo.to's channel index,
+        # so addon_sig_valid / addon_sig_age mean nothing there - this
+        # flag tells a consumer not to treat either as a problem, same
+        # disambiguation /health's "status" field makes.
+        "token_required": p.needs_token(),
         "addon_sig_valid": addon_sig["sig"] is not None,
         "addon_sig_age": int(time.time() - addon_sig["ts"]),
         # why there is no list of the catalog source ("Vavoo: HTTP
@@ -1300,6 +1299,10 @@ class VavooProxy(object):
         self.geil_sites = list(GEIL_SITES)
         self.geil_site_index = 0
         self.catalog_source = "vavoo"
+        # whether the catalog in use plays through Vavoo's token (its
+        # API's list); not Geil's, nor vavoo.to's channel index - set by
+        # _install_catalog(), read by the token monitor and /status
+        self.token_required = True
         # vavoo.to's channel index, when its catalog API gives nothing
         # (load_vavoo_index())
         self.index_site = VAVOO_INDEX_SITE
@@ -1394,6 +1397,32 @@ class VavooProxy(object):
             print(" Error on " + str(url) + ": " + str(e))
             raise
 
+    def needs_token(self):
+        """Whether the catalog in use plays through Vavoo's token:
+        never Geil's, nor a list of vavoo.to's channel index
+        (token_required, set by _install_catalog())."""
+        return self.catalog_source != "geil" and self.token_required
+
+    def _token_monitor_tick(self):
+        """One check of the token monitor: a token older than
+        TOKEN_REFRESH_AGE is renewed - only while the catalog in use
+        plays through it (token_required: not on Geil's list nor
+        vavoo.to's channel index, where it would be pinged for nothing
+        every few minutes). True when it renewed."""
+        now = time.time()
+        renewed = False
+        token_age = (now - self.addon_sig_data["ts"]
+                     if self.addon_sig_data["sig"] else 0)
+        if self.needs_token() and self.addon_sig_data["sig"] and \
+                token_age > TOKEN_REFRESH_AGE:
+            print(
+                "[Token Monitor] Token old ({}s), refreshing...".format(
+                    int(token_age)))
+            self.refresh_addon_sig_if_needed(force=True)
+            renewed = True
+        self.last_heartbeat = now
+        return renewed
+
     def start_token_monitor(self):
         """Monitor token age with minimal background traffic"""
         def token_monitor_loop():
@@ -1401,15 +1430,7 @@ class VavooProxy(object):
             while not self._stop_event.is_set():
                 # Check FIRST, then sleep (first check is immediate at startup)
                 try:
-                    now = time.time()
-                    token_age = (now - self.addon_sig_data["ts"]
-                                 if self.addon_sig_data["sig"] else 0)
-                    if self.addon_sig_data["sig"] and token_age > TOKEN_REFRESH_AGE:
-                        print(
-                            "[Token Monitor] Token old ({}s), refreshing...".format(
-                                int(token_age)))
-                        self.refresh_addon_sig_if_needed(force=True)
-                    self.last_heartbeat = now
+                    self._token_monitor_tick()
                 except Exception as e:
                     print("[Token Monitor] Error: " + str(e))
 
@@ -1611,6 +1632,32 @@ class VavooProxy(object):
         with self._own_sig_lock:
             self._own_sigs.pop(slot, None)
 
+    def _channel_candidates(self, channel_id):
+        """The catalog entries a channel id plays from: a group's
+        sources in resolve_group_with_retry()'s order, else the one
+        channel; [] when unknown."""
+        if not channel_id:
+            return []
+        if channel_id.startswith(GROUP_ID_PREFIX):
+            country, key = parse_group_id(channel_id)
+            members = self._group_members(country, key) if key else []
+            return self._ordered_group_members(channel_id, members)
+        channel = self.channels_by_id.get(channel_id)
+        return [channel] if channel else []
+
+    def channel_needs_token(self, channel_id):
+        """Whether a recording of channel_id needs a token of its own
+        (resolve_own()): not on Geil's list, nor when all its sources
+        are vavoo.to's channel index addresses. An unknown channel:
+        whatever the catalog in use needs."""
+        if self.catalog_source == "geil":
+            return False
+        candidates = self._channel_candidates(channel_id)
+        if not candidates:
+            return self.needs_token()
+        return not all(_is_vavoo_index_url(c.get("url"))
+                       for c in candidates)
+
     def resolve_own(self, channel_id, slot, force=False):
         """channel_id's stream address with `slot`'s own token, for a
         recording - never through the shared resolve cache (the player
@@ -1618,15 +1665,7 @@ class VavooProxy(object):
         state (a grouped channel: the source the group plays from
         first, then the others, in resolve_group_with_retry()'s
         order). geil.to channels need no token at all."""
-        if not channel_id:
-            return None
-        if channel_id.startswith(GROUP_ID_PREFIX):
-            country, key = parse_group_id(channel_id)
-            members = self._group_members(country, key) if key else []
-            candidates = self._ordered_group_members(channel_id, members)
-        else:
-            channel = self.channels_by_id.get(channel_id)
-            candidates = [channel] if channel else []
+        candidates = self._channel_candidates(channel_id)
         if not candidates:
             return None
         if self.catalog_source == "geil":
@@ -1800,15 +1839,20 @@ class VavooProxy(object):
         which the indexes' users rely on (country_counts() even goes by
         the identity of channels_by_country). fallback: the source the
         setting is pinned to, when this is another source's list lent
-        meanwhile (_lend_catalog())."""
+        meanwhile (_lend_catalog()). token_required: a Vavoo list with
+        an address that is not one of vavoo.to's channel index."""
         by_id = {}
         by_country = {}
         groups = {}
         countries = set()
+        needs_token = False
         # (a background thread: it gives way while a stream plays)
         breather = _Breather()
         for channel in channels:
             breather.tick()
+            if not needs_token and source != "geil" and \
+                    not _is_vavoo_index_url(channel.get("url")):
+                needs_token = True
             channel_id = channel.get("id")
             if channel_id:
                 by_id[channel_id] = channel
@@ -1823,6 +1867,9 @@ class VavooProxy(object):
             if country and country != "default":
                 countries.add(country)
         self.catalog_source = source
+        # (an empty Vavoo list: its API's, as before - a token is asked)
+        self.token_required = source != "geil" and (
+            needs_token or not channels)
         self.catalog_fallback = fallback
         self.all_filtered_items = channels
         self.channels_by_id = by_id
@@ -3431,11 +3478,11 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
                     channels_count = len(
                         p.all_filtered_items) if initialized else 0
 
-                    # When geil.to is the active catalog source, no
-                    # token is ever fetched (it needs none) - requiring
-                    # token_valid here too would always report
-                    # "unhealthy" even though everything is working.
-                    token_required = p.catalog_source != "geil"
+                    # When geil.to (or vavoo.to's channel index) is the
+                    # catalog in use, no token is needed - requiring
+                    # token_valid here too would report "unhealthy"
+                    # even though everything is working.
+                    token_required = p.needs_token()
                     proxy_status = {
                         "status": "healthy" if initialized and (
                             token_valid or not token_required) else "unhealthy",

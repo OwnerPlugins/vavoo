@@ -584,11 +584,6 @@ def file_entry(file_id):
         return _files.get(file_id)
 
 
-def unregister_file(file_id):
-    with _files_lock:
-        _files.pop(file_id, None)
-
-
 def unregister_path(path):
     path = _native(path)
     with _files_lock:
