@@ -954,6 +954,27 @@ def fix_geil_name(name):
     return stripped[:m.start()].rstrip() + " ." + tag
 
 
+# vavoo.to's own channel index: every channel with its group, a guide id
+# (tvg_id), a logo and a play address, no token. Vavoo's catalog API
+# (/mediahubmx-catalog.json) answered HTTP 500 "Internal error" on both
+# sites, to every token and request (2026-11), while this list answered
+# (10 000+ entries, 17 countries) - load_catalog() falls back to it.
+# Names carry geil.to's "(N)" source numbers (fix_geil_name()). A play
+# address (/live2/play3/<n>.m3u8) answers a 302 to a stream server, a
+# different address each time: _resolve_vavoo_index() takes it once and
+# keeps it like any resolved address. kool.to has no such list.
+VAVOO_INDEX_SITE = BASE_SITES[0]
+VAVOO_INDEX_PATH = "/live2/index?countries=all&output=json"
+VAVOO_INDEX_AGENT = "VAVOO/2.6"
+_VAVOO_INDEX_PLAY_RE = re.compile(r'/live2/play\d*/([^/?#]+?)(?:\.m3u8)?$')
+
+
+def _is_vavoo_index_url(url):
+    """A play address of vavoo.to's channel index (needs no token)."""
+    return bool(url) and "/live2/play" in url and bool(
+        _VAVOO_INDEX_PLAY_RE.search(url.split("?", 1)[0]))
+
+
 # Channel grouping (like the companion Android app's "group sources"
 # option): several catalog entries are really the same channel from
 # different sources, distinguished only by a trailing Vavoo-style
@@ -1279,6 +1300,10 @@ class VavooProxy(object):
         self.geil_sites = list(GEIL_SITES)
         self.geil_site_index = 0
         self.catalog_source = "vavoo"
+        # vavoo.to's channel index, when its catalog API gives nothing
+        # (load_vavoo_index())
+        self.index_site = VAVOO_INDEX_SITE
+        self._index_error = ""
 
         # Per grouped (multi-source) channel, guarded by group_lock:
         # group_id -> {"member": id of the source it is playing from,
@@ -1607,6 +1632,14 @@ class VavooProxy(object):
         if self.catalog_source == "geil":
             for member in candidates:
                 stream_url = self._resolve_geil_channel(
+                    member.get("url"), 2, cache=False)
+                if stream_url:
+                    return stream_url
+            return None
+        if all(_is_vavoo_index_url(m.get("url")) for m in candidates):
+            # (vavoo.to's channel index: no token)
+            for member in candidates:
+                stream_url = self._resolve_vavoo_index(
                     member.get("url"), 2, cache=False)
                 if stream_url:
                     return stream_url
@@ -2029,7 +2062,10 @@ class VavooProxy(object):
         before, only an HTTP 451 did, and an HTTP 500 from vavoo.to
         ended there with no list. Each site's failure is kept in
         self._vavoo_error ("vavoo.to HTTP 500, kool.to HTTP 500") for
-        catalog_errors. [] when no site gave a list."""
+        catalog_errors. When no site gives it, vavoo.to's channel index
+        (load_vavoo_index(): no token, its own play addresses); its
+        failure is only logged - the status line keeps saying why the
+        catalog failed. [] when neither gave a list."""
         errors = []
         tries = max(1, len(self.base_sites))
         for attempt in range(tries):
@@ -2044,8 +2080,65 @@ class VavooProxy(object):
             errors.append("%s %s" % (site, failed))
             if attempt < tries - 1:
                 self._switch_to_next_base("(catalog: %s)" % failed)
+        channels = self.load_vavoo_index()
+        if channels:
+            print("[Vavoo] catalog API: %s - using %s's channel index: "
+                  "%d channels" % (", ".join(errors),
+                                   site_name(self.index_site),
+                                   len(channels)))
+            self._vavoo_error = ""
+            return channels
         self._vavoo_error = ", ".join(errors)
         return []
+
+    def load_vavoo_index(self):
+        """vavoo.to's channel index (VAVOO_INDEX_PATH, no token) as
+        channels in the catalog loaders' shape: the id from the play
+        address, the name with its source number as a tag
+        (fix_geil_name(): "ARTE (7)" -> "ARTE .s", so sources group and
+        show like the others), the guide id (tvg_id) as epg_id. None
+        when it gives no list (why in self._index_error, and the log)."""
+        url = self.index_site.rstrip('/') + VAVOO_INDEX_PATH
+        try:
+            r = self.session.get(
+                url, headers={"user-agent": VAVOO_INDEX_AGENT,
+                              "accept": "application/json"},
+                timeout=60, stream=False)
+            r.raise_for_status()
+            data = decode_response(r)
+            if not isinstance(data, list):
+                raise ValueError("no channel list")
+            channels = []
+            # (a background thread: it gives way while a stream plays)
+            breather = _Breather()
+            for item in data:
+                breather.tick()
+                try:
+                    play = item.get("url")
+                    m = _VAVOO_INDEX_PLAY_RE.search(
+                        (play or "").split("?", 1)[0])
+                    if not m or not item.get("name"):
+                        continue
+                    group = item.get("group") or ""
+                    channels.append({
+                        "country": _base_country_from_group(group),
+                        "id": str(m.group(1)),
+                        "name": fix_geil_name(item.get("name")),
+                        "url": play,
+                        "logo": fix_logo_url(item.get("logo") or ""),
+                        "group": group,
+                        "epg_id": item.get("tvg_id") or ""})
+                except Exception as e:
+                    print("[Vavoo] Skipping malformed index item: {0}".format(e))
+            if len(channels) < 100:
+                raise IOError("only %d channels" % len(channels))
+            self._index_error = ""
+            return channels
+        except Exception as e:
+            self._index_error = "%s index %s" % (
+                site_name(self.index_site), short_error(e))
+            print("[Vavoo] No channel index from %s: %s" % (url, e))
+            return None
 
     def _load_catalog_site(self, sig):
         """The complete catalog from the current site, with improved
@@ -2428,8 +2521,9 @@ class VavooProxy(object):
         no group state (a group's source is the one it would try first,
         read with _ordered_group_members(), which only reads). Unused,
         the address is forgotten after RESOLVE_IDLE_TTL. One at a time.
-        True when an address is ready."""
-        if self.catalog_source != "geil" or not channel_id:
+        Also on vavoo.to's channel index (its play addresses need no
+        token either). True when an address is ready."""
+        if not channel_id:
             return False
         if not self._prefetch_lock.acquire(False):
             return False
@@ -2443,6 +2537,9 @@ class VavooProxy(object):
                 channel = self.channels_by_id.get(channel_id)
             url = channel.get("url") if channel else None
             if not url:
+                return False
+            if self.catalog_source != "geil" and \
+                    not _is_vavoo_index_url(url):
                 return False
             if self._get_cached_url(url):
                 return True
@@ -2805,6 +2902,48 @@ class VavooProxy(object):
                             if now - v["ts"] >= self.resolve_cache_ttl]:
                     self.resolve_cache.pop(key, None)
 
+    def _resolve_vavoo_index(self, channel_url, max_retries, cache=True):
+        """A play address of vavoo.to's channel index -> the stream
+        server's address it redirects to, no token. Each request there
+        gives a different address, so it is asked once and kept like any
+        resolved address (cache; a recording's is not cached). A 200
+        (no redirect) plays the address itself."""
+        last_exception = None
+        for attempt in range(max(1, max_retries)):
+            try:
+                r = self.session.get(
+                    channel_url,
+                    headers={"user-agent": VAVOO_INDEX_AGENT,
+                             "accept": "*/*"},
+                    timeout=15, allow_redirects=False)
+                try:
+                    code = r.status_code
+                    location = r.headers.get("location") or ""
+                finally:
+                    r.close()
+                stream_url = None
+                if code in (301, 302, 303, 307, 308) and \
+                        location.startswith(("http://", "https://")):
+                    stream_url = location
+                elif code == 200:
+                    stream_url = channel_url
+                if stream_url:
+                    if cache:
+                        self._cache_resolved_url(channel_url, stream_url)
+                    return stream_url
+                print("[Vavoo] Index play address answered HTTP %s "
+                      "(attempt %d/%d)" % (code, attempt + 1, max_retries))
+            except Exception as e:
+                last_exception = e
+                print("[Vavoo] Index play address failed (attempt %d/%d): %s"
+                      % (attempt + 1, max_retries, e))
+            if attempt < max_retries - 1:
+                select.select([], [], [], 1)
+        if last_exception:
+            print("[Vavoo] Failed to resolve {0}: {1}".format(
+                channel_url, last_exception))
+        return None
+
     def _resolve_geil_channel(self, channel_url, max_retries, cache=True):
         """Resolve a geil.to channel's stream address - GET
         {base}/live/resolve?url=<its play address>, no token at all.
@@ -2858,6 +2997,9 @@ class VavooProxy(object):
         resolve_with_retry() for the in-flight dedup wrapping this.
         slot: with that slot's own token (resolve_own()), the answer
         not cached."""
+        if _is_vavoo_index_url(channel_url):
+            return self._resolve_vavoo_index(
+                channel_url, max_retries, cache=slot is None)
         if self.catalog_source == "geil" and slot is None:
             return self._resolve_geil_channel(channel_url, max_retries)
         for attempt in range(max_retries):
