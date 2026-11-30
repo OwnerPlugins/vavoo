@@ -1,5 +1,9 @@
 [
   {
+    "name": "FRANCE 24 (EN)",
+    "best_score": 0.692
+  },
+  {
     "name": "SKY SPORT MOTO GP",
     "best_score": 0.692
   },
@@ -76,6 +80,10 @@
     "best_score": 0.0
   },
   {
+    "name": "51 RADIO TV",
+    "best_score": 0.0
+  },
+  {
     "name": "7 GOLD",
     "best_score": 0.0
   },
@@ -84,11 +92,23 @@
     "best_score": 0.0
   },
   {
+    "name": "A2ITV",
+    "best_score": 0.0
+  },
+  {
     "name": "A3",
     "best_score": 0.0
   },
   {
+    "name": "AB",
+    "best_score": 0.0
+  },
+  {
     "name": "ALICE",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALMA TV",
     "best_score": 0.0
   },
   {
@@ -101,6 +121,10 @@
   },
   {
     "name": "ANTENNA 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "ANTENNA SUD",
     "best_score": 0.0
   },
   {
@@ -117,10 +141,6 @@
   },
   {
     "name": "AURORA ARTE",
-    "best_score": 0.0
-  },
-  {
-    "name": "AVENGERS GRIMM CHANNEL",
     "best_score": 0.0
   },
   {
@@ -141,10 +161,6 @@
   },
   {
     "name": "BELLLA & MONELLA TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "BIANCONERA JUVENTUS TV",
     "best_score": 0.0
   },
   {
@@ -196,6 +212,10 @@
     "best_score": 0.0
   },
   {
+    "name": "CANALE 88 MADEINBO",
+    "best_score": 0.0
+  },
+  {
     "name": "CANALE DIECI",
     "best_score": 0.0
   },
@@ -204,11 +224,11 @@
     "best_score": 0.0
   },
   {
-    "name": "CG GRANDI FILM",
+    "name": "CG ENTERTAINMENT",
     "best_score": 0.0
   },
   {
-    "name": "CG TV",
+    "name": "CG GRANDI FILM",
     "best_score": 0.0
   },
   {
@@ -248,14 +268,6 @@
     "best_score": 0.0
   },
   {
-    "name": "DISCOVERY SCIENCE",
-    "best_score": 0.0
-  },
-  {
-    "name": "DISNEY+ FILM",
-    "best_score": 0.0
-  },
-  {
     "name": "ELIVE TV BRESCIA",
     "best_score": 0.0
   },
@@ -284,10 +296,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ETV MARCHE",
-    "best_score": 0.0
-  },
-  {
     "name": "ÈTV RETE 7",
     "best_score": 0.0
   },
@@ -300,11 +308,11 @@
     "best_score": 0.0
   },
   {
-    "name": "EUROSPORT 6 TIMVISION",
+    "name": "EUROSPORT 4 TIMVISION",
     "best_score": 0.0
   },
   {
-    "name": "EXTRA TV",
+    "name": "EUROSPORT 6 TIMVISION",
     "best_score": 0.0
   },
   {
@@ -328,10 +336,6 @@
     "best_score": 0.0
   },
   {
-    "name": "GIOVANNI PAOLO",
-    "best_score": 0.0
-  },
-  {
     "name": "GLOBUS TELEVISION",
     "best_score": 0.0
   },
@@ -345,10 +349,6 @@
   },
   {
     "name": "ICARO TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "IMAS TV",
     "best_score": 0.0
   },
   {
@@ -396,15 +396,15 @@
     "best_score": 0.0
   },
   {
+    "name": "LAC NEWS 24",
+    "best_score": 0.0
+  },
+  {
     "name": "LAZIO STYLE CHANNEL",
     "best_score": 0.0
   },
   {
     "name": "LAZIO TV 13",
-    "best_score": 0.0
-  },
-  {
-    "name": "LE CRONACHE TV",
     "best_score": 0.0
   },
   {
@@ -416,7 +416,15 @@
     "best_score": 0.0
   },
   {
+    "name": "M2O TV",
+    "best_score": 0.0
+  },
+  {
     "name": "MARIA+VISION",
+    "best_score": 0.0
+  },
+  {
+    "name": "MAVTV EUROPE",
     "best_score": 0.0
   },
   {
@@ -456,6 +464,10 @@
     "best_score": 0.0
   },
   {
+    "name": "NET TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ONDA NOVARA TV",
     "best_score": 0.0
   },
@@ -492,6 +504,10 @@
     "best_score": 0.0
   },
   {
+    "name": "PRIMA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "PRIMO CANALE",
     "best_score": 0.0
   },
@@ -508,11 +524,35 @@
     "best_score": 0.0
   },
   {
+    "name": "RADIO 101",
+    "best_score": 0.0
+  },
+  {
+    "name": "RADIO 24",
+    "best_score": 0.0
+  },
+  {
     "name": "RADIO 51",
     "best_score": 0.0
   },
   {
+    "name": "RADIO BIRIKINA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "RADIO CAPITAL",
+    "best_score": 0.0
+  },
+  {
+    "name": "RADIO FRECCIA",
+    "best_score": 0.0
+  },
+  {
+    "name": "RADIO IBIZA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "RADIO IGLESIAS SARDEGNA",
     "best_score": 0.0
   },
   {
@@ -524,6 +564,10 @@
     "best_score": 0.0
   },
   {
+    "name": "RADIO STUDIO DELTA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "RAI ITALIA",
     "best_score": 0.0
   },
@@ -532,19 +576,19 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV ACTION MOVIES ITALY",
+    "name": "RAKUTEN ACTION MOVIES",
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV DRAMA MOVIES ITALY",
+    "name": "RAKUTEN TV ASIAN CINEMA ITALY",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV COMEDY MOVIES ITALY",
     "best_score": 0.0
   },
   {
     "name": "RAKUTEN TV ROMANCE MOVIES ITALY",
-    "best_score": 0.0
-  },
-  {
-    "name": "RAKUTEN TV TOP MOVIES ITALY",
     "best_score": 0.0
   },
   {
@@ -557,6 +601,10 @@
   },
   {
     "name": "REGGIO TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "REI TV",
     "best_score": 0.0
   },
   {
@@ -576,7 +624,7 @@
     "best_score": 0.0
   },
   {
-    "name": "RETE VENETA",
+    "name": "RETE VENETA (VENETO)",
     "best_score": 0.0
   },
   {
@@ -624,10 +672,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY PRIMAFILA 1",
-    "best_score": 0.0
-  },
-  {
     "name": "SKY PRIMAFILA 10",
     "best_score": 0.0
   },
@@ -637,6 +681,10 @@
   },
   {
     "name": "SKY PRIMAFILA 12",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY PRIMAFILA 14",
     "best_score": 0.0
   },
   {
@@ -684,6 +732,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SKY PRIMAFILA PREMIERE 01",
+    "best_score": 0.0
+  },
+  {
     "name": "SKY PRIMAFILA PREMIERE 02",
     "best_score": 0.0
   },
@@ -697,10 +749,6 @@
   },
   {
     "name": "SPORT ITALIA",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY]",
     "best_score": 0.0
   },
   {
@@ -732,7 +780,27 @@
     "best_score": 0.0
   },
   {
+    "name": "TELE LIGURIA SUD",
+    "best_score": 0.0
+  },
+  {
+    "name": "TELE MANTOVA",
+    "best_score": 0.0
+  },
+  {
+    "name": "TELE MIA",
+    "best_score": 0.0
+  },
+  {
+    "name": "TELE PAVIA",
+    "best_score": 0.0
+  },
+  {
     "name": "TELE TRICOLORE",
+    "best_score": 0.0
+  },
+  {
+    "name": "TELE TUBBIES",
     "best_score": 0.0
   },
   {
@@ -784,6 +852,10 @@
     "best_score": 0.0
   },
   {
+    "name": "TELEMOLISE",
+    "best_score": 0.0
+  },
+  {
     "name": "TELENORD",
     "best_score": 0.0
   },
@@ -808,10 +880,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TELEQUATTRO",
-    "best_score": 0.0
-  },
-  {
     "name": "TELERAMA",
     "best_score": 0.0
   },
@@ -832,15 +900,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TG COM 24",
-    "best_score": 0.0
-  },
-  {
     "name": "TOP CALCIO 24",
-    "best_score": 0.0
-  },
-  {
-    "name": "TRG MEDIA",
     "best_score": 0.0
   },
   {
@@ -856,15 +916,11 @@
     "best_score": 0.0
   },
   {
-    "name": "TV QUI (MODENA)",
+    "name": "TV QUI",
     "best_score": 0.0
   },
   {
     "name": "TV2000",
-    "best_score": 0.0
-  },
-  {
-    "name": "TV7 NEWS",
     "best_score": 0.0
   },
   {
@@ -888,6 +944,10 @@
     "best_score": 0.0
   },
   {
+    "name": "UNIRE SAT",
+    "best_score": 0.0
+  },
+  {
     "name": "UNIRESAT",
     "best_score": 0.0
   },
@@ -897,10 +957,6 @@
   },
   {
     "name": "VIDEO NOVARA",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIDEOTOLENTINO",
     "best_score": 0.0
   },
   {

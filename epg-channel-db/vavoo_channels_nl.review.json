@@ -116,7 +116,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CRIME &INVESTIGATION",
+    "name": "CRIME+ INVESTIGATION",
     "best_score": 0.0
   },
   {
@@ -125,6 +125,14 @@
   },
   {
     "name": "DANCE TRIPPIN",
+    "best_score": 0.0
+  },
+  {
+    "name": "DEN HAAG FM",
+    "best_score": 0.0
+  },
+  {
+    "name": "DISNEY XD",
     "best_score": 0.0
   },
   {
@@ -212,10 +220,6 @@
     "best_score": 0.0
   },
   {
-    "name": "NICK MUSIC",
-    "best_score": 0.0
-  },
-  {
     "name": "NICK TOONS",
     "best_score": 0.0
   },
@@ -241,10 +245,6 @@
   },
   {
     "name": "OMROEP FRYSLAN",
-    "best_score": 0.0
-  },
-  {
-    "name": "OMROEP HULST TV",
     "best_score": 0.0
   },
   {
@@ -293,10 +293,6 @@
   },
   {
     "name": "RTV ARNHEM",
-    "best_score": 0.0
-  },
-  {
-    "name": "RTV CONNECT TV",
     "best_score": 0.0
   },
   {
@@ -428,7 +424,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ZIGGO SPORT TENNIS (ZIGGO SPORT 4)",
+    "name": "ZIGGO SPORT TENNIS",
     "best_score": 0.0
   },
   {

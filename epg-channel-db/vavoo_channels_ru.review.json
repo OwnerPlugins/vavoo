@@ -8,6 +8,10 @@
     "best_score": 0.0
   },
   {
+    "name": ".SCI‑FI",
+    "best_score": 0.0
+  },
+  {
     "name": "24 TECHNO",
     "best_score": 0.0
   },
@@ -17,10 +21,6 @@
   },
   {
     "name": "360 НОВОСТИ",
-    "best_score": 0.0
-  },
-  {
-    "name": "365 DAYS",
     "best_score": 0.0
   },
   {
@@ -45,10 +45,6 @@
   },
   {
     "name": "A2",
-    "best_score": 0.0
-  },
-  {
-    "name": "ABTO 24",
     "best_score": 0.0
   },
   {
@@ -137,10 +133,6 @@
   },
   {
     "name": "CGTN РУССКИЙ",
-    "best_score": 0.0
-  },
-  {
-    "name": "CGTN‑РУССКИЙ",
     "best_score": 0.0
   },
   {
@@ -416,6 +408,10 @@
     "best_score": 0.0
   },
   {
+    "name": "KINO TV",
+    "best_score": 0.0
+  },
+  {
     "name": "KINOKOMEDIA",
     "best_score": 0.0
   },
@@ -468,6 +464,14 @@
     "best_score": 0.0
   },
   {
+    "name": "MAMA",
+    "best_score": 0.0
+  },
+  {
+    "name": "MATCH (MAT4)",
+    "best_score": 0.0
+  },
+  {
     "name": "MATCH ARENA",
     "best_score": 0.0
   },
@@ -501,6 +505,10 @@
   },
   {
     "name": "MATCH PREMIERE",
+    "best_score": 0.0
+  },
+  {
+    "name": "MATCH SPORTS [LIVE DURING EVENTS ONLY]",
     "best_score": 0.0
   },
   {
@@ -624,15 +632,15 @@
     "best_score": 0.0
   },
   {
+    "name": "PARAMOUNT COMEDY",
+    "best_score": 0.0
+  },
+  {
     "name": "PEH TB",
     "best_score": 0.0
   },
   {
     "name": "PERVIY",
-    "best_score": 0.0
-  },
-  {
-    "name": "PERVIY KANAL",
     "best_score": 0.0
   },
   {
@@ -780,10 +788,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TBA LIFE",
-    "best_score": 0.0
-  },
-  {
     "name": "TBC",
     "best_score": 0.0
   },
@@ -797,6 +801,10 @@
   },
   {
     "name": "THT 4",
+    "best_score": 0.0
+  },
+  {
+    "name": "THT MUSIC",
     "best_score": 0.0
   },
   {
@@ -892,6 +900,10 @@
     "best_score": 0.0
   },
   {
+    "name": "VIASAT 1000 ACTION",
+    "best_score": 0.0
+  },
+  {
     "name": "VIASAT EXPLORE HD",
     "best_score": 0.0
   },
@@ -901,6 +913,10 @@
   },
   {
     "name": "VIASAT NATURE",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIASAT NATURE/VIASAT HISTORY HD",
     "best_score": 0.0
   },
   {
@@ -1417,10 +1433,6 @@
   },
   {
     "name": "ТНВ‑ПЛАНЕТА",
-    "best_score": 0.0
-  },
-  {
-    "name": "ТНТ",
     "best_score": 0.0
   },
   {
