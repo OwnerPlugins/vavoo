@@ -4,17 +4,14 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.92'
-changelog="- Exported bouquets: every source of a channel (.b, .c, .d) as its own
-  channel; every Vavoo bouquet named Vavoo, a star and the country, as
-  the favourites one
-- Favourites by country: a title per country in the Favourites list
-  (MENU - Move this country), and the favourites as one bouquet with a
-  title per country, kept the same as the list
-- The scheduled bouquet update no longer hangs until a reboot
-- Smoother playback: the plugin's background work gives way while a
-  channel plays
-- Python 2 fixes (bouquets, EPG files with accents)"
+version='1.93'
+changelog="- Vavoo/Kool only has channels again: Vavoo's catalog answers an error
+  to everyone, so the plugin takes vavoo.to's own channel list (about
+  10 000 channels, 17 countries) - played with no token at all
+- No token asked for nothing: only while the list in use needs one
+- The EPG channel database is updated every week again and read from
+  this plugin's own repository (more channels with a guide)
+- Old code nothing used removed"
 
 LOGFILE=/tmp/vavoo_install.log
 
