@@ -2176,7 +2176,8 @@ class VavooProxy(object):
                         "group": group,
                         "epg_id": item.get("tvg_id") or ""})
                 except Exception as e:
-                    print("[Vavoo] Skipping malformed index item: {0}".format(e))
+                    print(
+                        "[Vavoo] Skipping malformed index item: {0}".format(e))
             if len(channels) < 100:
                 raise IOError("only %d channels" % len(channels))
             self._index_error = ""
