@@ -316,6 +316,17 @@ on `127.0.0.1:4323`. It:
   touches the shared resolve cache or the group state (the player
   keeps its address); geil needs no token. The ping itself is
   `_request_addon_sig()`, shared with `refresh_addon_sig_if_needed()`.
+- A token only where it is needed: `token_required` (set by
+  `_install_catalog()`: a Vavoo list with an address that is not one of
+  vavoo.to's channel index; an empty Vavoo list counts), read through
+  `needs_token()` (never on Geil), is what `/status` / `/health` say
+  and what the token monitor
+  (`_token_monitor_tick()`) renews for - not on Geil's list nor the
+  index, where it was pinged every few minutes for nothing. A
+  recording's keep-alive asks `channel_needs_token(channel_id)` (its
+  sources, `_channel_candidates()`) before `own_signature()`. The
+  status line names the source by `catalog_source`
+  (`SOURCE_NAMES`), never by `token_required`.
 - `/file?id=&offset=[&follow=1]` serves only ids registered with
   `vavoo_record.register_file()` - never a path (the proxy answers the
   LAN for bouquets). `offset` is rounded down to a 188-byte packet, a
@@ -387,14 +398,30 @@ on `127.0.0.1:4323`. It:
 - `prefetch(channel_id)`: the player (`Playstream2._schedule_prefetch()`,
   3 s after `zap_to()`, the next channel in the zap's direction - CH+
   +1, CH- -1, the rest +1) has the address resolved ahead, into the
-  resolve cache. Geil only (Vavoo plays one stream per token: no
-  resolve on the shared one); a group's first source by
+  resolve cache. Geil and vavoo.to's channel index only (Vavoo's API
+  plays one stream per token: no resolve on the shared one); a group's
+  first source by
   `_ordered_group_members()` (read-only: no `_group_state`); no stream
   count; one at a time (`_prefetch_lock`).
 - Falls back from `vavoo.to` to `kool.to` on HTTP 451, and (`load_catalog()`
   over `_load_catalog_site()`) for the catalog on any first-page
   failure: an HTTP 5xx (asked once more first), no connection, a broken
   answer.
+- When no site gives Vavoo's catalog API (`/mediahubmx-catalog.json`
+  answered HTTP 500 "Internal error" on both, to every token and
+  request, 2026-11), `load_catalog()` takes vavoo.to's channel index
+  (`load_vavoo_index()`: `VAVOO_INDEX_PATH` `/live2/index?...&output=
+  json` on `index_site`, user-agent `VAVOO/2.6`, no token; kool.to has
+  none). Its entries become catalog channels: the id from the play
+  address, `fix_geil_name()` on the name ("(1)/(6)/(7)" -> ".b/.c/.s",
+  so sources group as Geil's), `tvg_id` as `epg_id`, at least 100. Its
+  failure is only logged (`_index_error`): the status line keeps the
+  API's error. Its play addresses (`_is_vavoo_index_url()`,
+  `/live2/play3/<n>.m3u8`) answer a 302 to a stream server, a new
+  address each time: `_resolve_vavoo_index()` asks once (no redirect
+  followed) and caches the `Location` like any resolve - no token for
+  the player, a recording (`resolve_own()`) or `prefetch()`
+  (`tests/test_vavoo_index.py`).
 - It listens on every address (bouquets and `/playlist.m3u` serve other
   devices), but its controls (`LOCAL_ONLY_PATHS`: `/shutdown`,
   `/refresh_token`) answer only the box itself (`is_loopback()`, 403

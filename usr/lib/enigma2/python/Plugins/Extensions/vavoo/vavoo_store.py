@@ -1174,10 +1174,6 @@ def tile_hue(name):
     return (hue_for(name) + step // 2) // step * step % 360
 
 
-def color_for(name):
-    return hsv_to_rgb(hue_for(name), 0.55, 0.62)
-
-
 # ------------------------------------------------------------------ search
 
 _SEARCH_SEPARATORS = re.compile(u"[\\W_]+", re.U)

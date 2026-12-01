@@ -51,7 +51,8 @@ PYTHON2 = (
     "test_settings_welcome",
     "test_speedups",
     "test_store",
-    "test_two_copies")
+    "test_two_copies",
+    "test_vavoo_index")
 TIMEOUT = 600
 
 

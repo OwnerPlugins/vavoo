@@ -101,6 +101,8 @@ def fresh(geil=None):
     p.base_sites = list(SITES)
     p.base_site_index = 0
     p._update_endpoints()
+    # (vavoo.to's channel index on the fake site too: it answers no GET)
+    p.index_site = SITES[0]
 
     def fake_geil():
         if geil:

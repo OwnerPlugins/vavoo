@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Belfagor2005/vavoo">
-    <img src="https://img.shields.io/badge/Version-1.92-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.93-blue.svg" alt="Version">
   </a>
 
   <a href="https://www.enigma2.net">
@@ -447,6 +447,14 @@ The local proxy has no on/off switch: every channel list and stream goes through
   minutes; its own list replaces the lent one as soon as it answers.
   A server error (HTTP 5xx) or a lost connection on vavoo.to tries
   kool.to too (before, only an HTTP 451 did).
+- **Vavoo's catalog down**: when neither vavoo.to nor kool.to gives
+  Vavoo's catalog (both answered HTTP 500 "Internal error" to every
+  request in November 2026), the proxy loads vavoo.to's own channel
+  index instead (`/live2/index`, about 10 000 channels in 17
+  countries, no token). Its channels play straight from vavoo.to, with
+  no token at all - recordings and the zap ahead too. vavoo.log says
+  "[Vavoo] catalog API: vavoo.to HTTP 500, kool.to HTTP 500 - using
+  vavoo.to's channel index: n channels".
 - **One proxy per box**: `/status` says which copy of the plugin serves
   (`instance`, `pid`, `module`, `version`). If the plugin's modules are
   loaded twice in one Enigma2 (seen on a box: the second copy held the
@@ -506,7 +514,7 @@ The local proxy has no on/off switch: every channel list and stream goes through
   version.
   This can't recover a source
   that resolved fine but is slow/buffering - pick another one for that.
-- **Token Monitor**: Background thread that checks token age every 60 seconds
+- **Token Monitor**: Background thread that checks token age every 60 seconds, and renews it only while the list in use plays through Vavoo's token (not on Geil's list nor vavoo.to's channel index - `/status` says `token_required`); recordings keep a token of their own only where it is needed too
 - **Active Stream Tracking**: Notifies proxy when streams start/end for better resource management
 
 ### EPG Integration

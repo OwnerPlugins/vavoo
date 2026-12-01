@@ -62,7 +62,6 @@ from .bouquet_manager import (
 from .vUtils import (
     debug,
     make_print,
-    update_epg_sources,
     ensure_vavoo_epg_sources_enabled,
     decodeHtml,
     ensure_str,
@@ -1142,12 +1141,6 @@ class vavoo_config(Screen, ConfigListScreen):
             print("[M3U Export] Countries error: %s" % str(e))
 
         return []
-
-    def manage_epg_source(self):
-        # Just call the static function from vUtils
-        # This will generate EPG from all existing bouquets
-        # return generate_epg_files()
-        return update_epg_sources()
 
     def setInfo(self):
         try:

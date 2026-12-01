@@ -560,9 +560,13 @@ def proxy_status_text(state, channel_total=None):
             return _("✗ No channels") + " - " + to_string(why)
         return _("✗ No channels")
     # Geil (the default catalog source) needs no addonSig token at all,
-    # so addon_sig_valid is always False on it - not a problem there.
+    # nor vavoo.to's channel index - addon_sig_valid / its age mean
+    # nothing there. The source's name comes from catalog_source (the
+    # index is Vavoo's, with no token).
     token_required = state.get("token_required", True)
-    source = "Vavoo" if token_required else "Geil"
+    source = vavoo_proxy.SOURCE_NAMES.get(
+        state.get("catalog_source"),
+        "Vavoo" if token_required else "Geil")
     channels = channel_total or state.get("channels_count", 0)
     if token_required and not state.get("addon_sig_valid", False):
         return _("✗ Proxy Error")
@@ -4394,7 +4398,6 @@ class VavooSearch(Screen):
         self.numericalInput = NumericalTextInput(
             nextFunc=self.searchWithString)
         self.input_active = False
-        self.upper_case = False
         self.last_key = None
         self.search_text = ""
         self.last_key_time = 0
@@ -4477,24 +4480,6 @@ class VavooSearch(Screen):
             self.search_text = result
             self["search_text"].setText(self.search_text)
             self.updateFilteredList()
-
-    def toggleCase(self):
-        """Toggle between uppercase and lowercase"""
-        self.upper_case = not self.upper_case
-        case_text = _("UPPERCASE") if self.upper_case else _("lowercase")
-        self["status"].setText(_("Case: {}").format(case_text))
-
-    def updateStatusText(self):
-        """Update status text"""
-        if self.search_text:
-            # Separa in parti senza virgolette
-            part1 = _("Search:")
-            part2 = _('Found: {} channels').format(len(self.filteredList))
-            message = '{0} "{1}" - {2}'.format(part1, self.search_text, part2)
-            self["status"].setText(message)
-        else:
-            self["status"].setText(
-                _("Showing all channels: {}").format(len(self.filteredList)))
 
     def updateFilteredList(self):
         """The app's search (vavoo_store.search_matches()): every word

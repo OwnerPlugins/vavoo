@@ -535,7 +535,12 @@ class _Recordings(object):
             return vavoo_proxy.proxy.resolve_own(channel_id, slot, force)
 
         def keep_alive():
-            vavoo_proxy.proxy.own_signature(slot)
+            # (a token of its own only where it plays through one: not
+            # Geil's list, nor vavoo.to's channel index)
+            p = vavoo_proxy.proxy
+            needs = getattr(p, "channel_needs_token", None)
+            if needs is None or needs(channel_id):
+                p.own_signature(slot)
 
         recorder = vavoo_record.Recorder(
             address, path, stop_at=stop_at, max_seconds=max_seconds,

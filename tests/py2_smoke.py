@@ -162,7 +162,7 @@ check(True, "every broken file read without an error")
 
 print("== initials, colours, search, drawn pictures")
 check(run("initials", lambda: store.initials(U)) == u"RS", "initials of %r" % U)
-run("colour", lambda: store.color_for(B))
+run("colour", lambda: store.hue_for(B))
 items = [U, u"TF1 Séries", "Canale 5"]
 found = run("search", lambda: store.search(items, u"sudtirol"))
 check(found == [U], "search without the accent finds it: %r" % (found,))

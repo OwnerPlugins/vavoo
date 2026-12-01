@@ -1021,27 +1021,6 @@ def _build_bouquet_filename(name_for_path, export_type):
     return "userbouquet.vavoo_%s_%s.tv" % (country_safe, category_safe)
 
 
-def _bouquet_country_prefix(name_for_path):
-    """The sanitized country-name prefix _build_bouquet_filename() would
-    use for a category sub-bouquet's filename (e.g. "italy" out of
-    "Italy -> Sport"), or None if name_for_path isn't a "country <sep>
-    category" name at all.
-
-    Used by remove_bouquets_by_name() to tell whether a sibling category
-    bouquet for the same country still exists on disk before deleting
-    that country's shared EPG channels.xml file.
-    """
-    for sep in group_separators(name_for_path):
-        if sep in name_for_path:
-            parts = name_for_path.split(sep)
-            country_part = parts[0].strip()
-            category_part = parts[1].strip()
-            if country_part and category_part:
-                return country_part.lower().replace(' ', '_')
-            break
-    return None
-
-
 def create_fallback_bouquet_sync(
         servicetype,
         name,

@@ -35,10 +35,6 @@ for label, name in (("unicode", U), ("str", B)):
         "_build_bouquet_filename(%s)" %
         label)
     check(
-        bm._bouquet_country_prefix(name) == "italy",
-        "_bouquet_country_prefix(%s)" %
-        label)
-    check(
         bm.is_bouquet_exported(name) in (
             True,
             False),
