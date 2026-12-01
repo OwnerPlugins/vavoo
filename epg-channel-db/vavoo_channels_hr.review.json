@@ -36,10 +36,6 @@
     "best_score": 0.0
   },
   {
-    "name": "CBS REALITY",
-    "best_score": 0.0
-  },
-  {
     "name": "CINESTAR FANTASY",
     "best_score": 0.0
   },
@@ -148,6 +144,10 @@
     "best_score": 0.0
   },
   {
+    "name": "MINIMAX",
+    "best_score": 0.0
+  },
+  {
     "name": "MREZA ZAGREB",
     "best_score": 0.0
   },
@@ -184,6 +184,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORT KLUB 10",
+    "best_score": 0.0
+  },
+  {
     "name": "SPORT KLUB 2",
     "best_score": 0.0
   },
@@ -204,6 +208,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORT KLUB 7",
+    "best_score": 0.0
+  },
+  {
     "name": "SPORT KLUB 8",
     "best_score": 0.0
   },
@@ -217,6 +225,10 @@
   },
   {
     "name": "TV BANOVINA",
+    "best_score": 0.0
+  },
+  {
+    "name": "TV TREND KARLOVAC",
     "best_score": 0.0
   },
   {

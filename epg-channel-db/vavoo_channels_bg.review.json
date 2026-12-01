@@ -8,6 +8,10 @@
     "best_score": 0.6
   },
   {
+    "name": "BTV LADY",
+    "best_score": 0.545
+  },
+  {
     "name": "TLC",
     "best_score": 0.429
   },
@@ -17,6 +21,10 @@
   },
   {
     "name": "AGRO TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALFA TV",
     "best_score": 0.0
   },
   {
@@ -53,10 +61,6 @@
   },
   {
     "name": "BG MUSIC CHANNEL",
-    "best_score": 0.0
-  },
-  {
-    "name": "BNT 2",
     "best_score": 0.0
   },
   {
@@ -192,11 +196,11 @@
     "best_score": 0.0
   },
   {
-    "name": "ON AIR",
+    "name": "PLOVDIVSKA PRAVOSLAVNA TV",
     "best_score": 0.0
   },
   {
-    "name": "PLOVDIVSKA PRAVOSLAVNA TV",
+    "name": "RETRO MUSIC",
     "best_score": 0.0
   },
   {

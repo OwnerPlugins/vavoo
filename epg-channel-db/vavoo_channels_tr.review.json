@@ -72,10 +72,6 @@
     "best_score": 0.522
   },
   {
-    "name": "FILMBOX KADIR INANIR",
-    "best_score": 0.519
-  },
-  {
     "name": "A2 RAW",
     "best_score": 0.5
   },
@@ -108,16 +104,16 @@
     "best_score": 0.414
   },
   {
+    "name": "S-SPORT PLUS 2 MACZAMANI",
+    "best_score": 0.414
+  },
+  {
     "name": "S-SPORT PLUS 3 MACZAMANI",
     "best_score": 0.414
   },
   {
     "name": "TV 8 INTERNATIONAL",
     "best_score": 0.286
-  },
-  {
-    "name": "⚜ ⚜ NETFLIX MOVIES ⚜ ⚜",
-    "best_score": 0.0
   },
   {
     "name": "24 HABER HD+ SD",
@@ -216,6 +212,10 @@
     "best_score": 0.0
   },
   {
+    "name": "4K TR: ENGLISH CLUB TV",
+    "best_score": 0.0
+  },
+  {
     "name": "4K TR: EPIC DRAMA",
     "best_score": 0.0
   },
@@ -225,6 +225,10 @@
   },
   {
     "name": "4K TR: EUROSPORT 2 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "4K TR: EXXEN TV",
     "best_score": 0.0
   },
   {
@@ -245,10 +249,6 @@
   },
   {
     "name": "4K TR: HABERT RK HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "4K TR: HALK TV",
     "best_score": 0.0
   },
   {
@@ -324,7 +324,7 @@
     "best_score": 0.0
   },
   {
-    "name": "4K TR: POWER TV HD",
+    "name": "4K TR: POWER TURK HD",
     "best_score": 0.0
   },
   {
@@ -389,6 +389,10 @@
   },
   {
     "name": "4K TR: SPOR SMART",
+    "best_score": 0.0
+  },
+  {
+    "name": "4K TR: SPORTS TV HD",
     "best_score": 0.0
   },
   {
@@ -500,6 +504,10 @@
     "best_score": 0.0
   },
   {
+    "name": "AFYON T RK TV",
+    "best_score": 0.0
+  },
+  {
     "name": "AFYON TURK",
     "best_score": 0.0
   },
@@ -528,6 +536,10 @@
     "best_score": 0.0
   },
   {
+    "name": "AKSU TV",
+    "best_score": 0.0
+  },
+  {
     "name": "AKSU TV K MARAS",
     "best_score": 0.0
   },
@@ -544,7 +556,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ALEM RADYO",
+    "name": "ALTAS TV",
     "best_score": 0.0
   },
   {
@@ -561,6 +573,10 @@
   },
   {
     "name": "ANADOLU TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "ANAKKALE BOĞAZ TV",
     "best_score": 0.0
   },
   {
@@ -608,15 +624,19 @@
     "best_score": 0.0
   },
   {
+    "name": "ASHABI KEHF",
+    "best_score": 0.0
+  },
+  {
+    "name": "AV TV",
+    "best_score": 0.0
+  },
+  {
     "name": "BABA RADYO ARABESK",
     "best_score": 0.0
   },
   {
     "name": "BARBIE ANIMATION 2 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BARIS MANCO",
     "best_score": 0.0
   },
   {
@@ -668,10 +688,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN MOVIES FAMILY",
-    "best_score": 0.0
-  },
-  {
     "name": "BEIN MOVIES PREMIERE",
     "best_score": 0.0
   },
@@ -685,10 +701,6 @@
   },
   {
     "name": "BEIN MOVIES TURK",
-    "best_score": 0.0
-  },
-  {
-    "name": "BEIN SERIES 1",
     "best_score": 0.0
   },
   {
@@ -760,15 +772,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BIR TV",
-    "best_score": 0.0
-  },
-  {
     "name": "BLOOMBERGHT RAW",
-    "best_score": 0.0
-  },
-  {
-    "name": "BONUS MASAL DIYARI",
     "best_score": 0.0
   },
   {
@@ -785,10 +789,6 @@
   },
   {
     "name": "BRTV",
-    "best_score": 0.0
-  },
-  {
-    "name": "CAILLOU",
     "best_score": 0.0
   },
   {
@@ -809,10 +809,6 @@
   },
   {
     "name": "CBEEBIES HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "CEM TV",
     "best_score": 0.0
   },
   {
@@ -864,7 +860,11 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMAXIMUM ANIMASYON ʜᴅ",
+    "name": "CINEMAXIMUM 9 ʜᴅ",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEMAXIMUM AKSIYON ʜᴅ",
     "best_score": 0.0
   },
   {
@@ -876,11 +876,11 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMAXIMUM FANTASTIK ʜᴅ",
+    "name": "CINEMAXIMUM DRAM ʜᴅ",
     "best_score": 0.0
   },
   {
-    "name": "CINEMAXIMUM GERILIM ʜᴅ",
+    "name": "CINEMAXIMUM FANTASTIK ʜᴅ",
     "best_score": 0.0
   },
   {
@@ -888,7 +888,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMAXIMUM KOMEDI ʜᴅ",
+    "name": "CINEMAXIMUM KORKU ʜᴅ",
     "best_score": 0.0
   },
   {
@@ -901,6 +901,10 @@
   },
   {
     "name": "CINEMAXIMUM SU ʜᴅ",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEMAXIMUM YERLI 1 ʜᴅ",
     "best_score": 0.0
   },
   {
@@ -920,19 +924,19 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE AKS YON 5",
-    "best_score": 0.0
-  },
-  {
     "name": "CINEVERSE AKS YON 6",
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE AKS YON 7",
+    "name": "CINEVERSE B L MKURGU 1",
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE B L MKURGU 1",
+    "name": "CINEVERSE B L MKURGU 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEVERSE B L MKURGU 3",
     "best_score": 0.0
   },
   {
@@ -944,10 +948,6 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE B L MKURGU 6",
-    "best_score": 0.0
-  },
-  {
     "name": "CINEVERSE FANTASY 1",
     "best_score": 0.0
   },
@@ -956,23 +956,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE FANTASY 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEVERSE FANTASY 4",
-    "best_score": 0.0
-  },
-  {
     "name": "CINEVERSE FANTASY 5",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEVERSE FANTASY 6",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEVERSE FANTASY 7",
     "best_score": 0.0
   },
   {
@@ -981,10 +965,6 @@
   },
   {
     "name": "CINEVERSE KORKU 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEVERSE KORKU 2",
     "best_score": 0.0
   },
   {
@@ -1004,11 +984,11 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE KORKU 7",
+    "name": "CINEVERSE KORKU 8",
     "best_score": 0.0
   },
   {
-    "name": "CINEVERSE KORKU 8",
+    "name": "CINEVERSE MARVEL 1",
     "best_score": 0.0
   },
   {
@@ -1029,10 +1009,6 @@
   },
   {
     "name": "CINEVERSE V ZYON 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEVERSE V ZYON 2",
     "best_score": 0.0
   },
   {
@@ -1096,10 +1072,6 @@
     "best_score": 0.0
   },
   {
-    "name": "DIM TV",
-    "best_score": 0.0
-  },
-  {
     "name": "DISCOVERY CHANNEL",
     "best_score": 0.0
   },
@@ -1148,10 +1120,6 @@
     "best_score": 0.0
   },
   {
-    "name": "DIZISMART PREMIUM",
-    "best_score": 0.0
-  },
-  {
     "name": "DOCU SCREEN",
     "best_score": 0.0
   },
@@ -1181,6 +1149,10 @@
   },
   {
     "name": "EBA TV ORTAOKUL",
+    "best_score": 0.0
+  },
+  {
+    "name": "EDESSA TV",
     "best_score": 0.0
   },
   {
@@ -1249,6 +1221,10 @@
   },
   {
     "name": "ENO VIZYON 15",
+    "best_score": 0.0
+  },
+  {
+    "name": "ENO VIZYON 3",
     "best_score": 0.0
   },
   {
@@ -1344,6 +1320,10 @@
     "best_score": 0.0
   },
   {
+    "name": "EXXEN TV SPOR 1 720P",
+    "best_score": 0.0
+  },
+  {
     "name": "EXXEN TV SPOR 1 FEED",
     "best_score": 0.0
   },
@@ -1389,6 +1369,10 @@
   },
   {
     "name": "FERDI TAYFUR",
+    "best_score": 0.0
+  },
+  {
+    "name": "FINEST TV",
     "best_score": 0.0
   },
   {
@@ -1445,6 +1429,10 @@
   },
   {
     "name": "FORTUNA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "GALATASARAY TV",
     "best_score": 0.0
   },
   {
@@ -1592,7 +1580,15 @@
     "best_score": 0.0
   },
   {
+    "name": "HZ MERYEM",
+    "best_score": 0.0
+  },
+  {
     "name": "HZ OMER",
+    "best_score": 0.0
+  },
+  {
+    "name": "HZ YUSUF",
     "best_score": 0.0
   },
   {
@@ -1633,10 +1629,6 @@
   },
   {
     "name": "KADIRGA",
-    "best_score": 0.0
-  },
-  {
-    "name": "KADIRGA TV",
     "best_score": 0.0
   },
   {
@@ -1724,10 +1716,6 @@
     "best_score": 0.0
   },
   {
-    "name": "KARDELEN TV",
-    "best_score": 0.0
-  },
-  {
     "name": "KAY TV",
     "best_score": 0.0
   },
@@ -1772,10 +1760,6 @@
     "best_score": 0.0
   },
   {
-    "name": "KOCAELI TV",
-    "best_score": 0.0
-  },
-  {
     "name": "KONYA KON TV",
     "best_score": 0.0
   },
@@ -1796,7 +1780,19 @@
     "best_score": 0.0
   },
   {
+    "name": "KRAL FM",
+    "best_score": 0.0
+  },
+  {
+    "name": "KRAL FM ARABESK",
+    "best_score": 0.0
+  },
+  {
     "name": "KRAL POP",
+    "best_score": 0.0
+  },
+  {
+    "name": "KRAL POP HD+",
     "best_score": 0.0
   },
   {
@@ -1932,11 +1928,27 @@
     "best_score": 0.0
   },
   {
+    "name": "MAX PREMIER",
+    "best_score": 0.0
+  },
+  {
     "name": "MAX STAR WARS",
     "best_score": 0.0
   },
   {
+    "name": "MAX TURK",
+    "best_score": 0.0
+  },
+  {
     "name": "MAX VIZYON",
+    "best_score": 0.0
+  },
+  {
+    "name": "MAX VIZYON 1",
+    "best_score": 0.0
+  },
+  {
+    "name": "MAX VIZYON 2",
     "best_score": 0.0
   },
   {
@@ -1981,6 +1993,10 @@
   },
   {
     "name": "MESAJ TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "MGC",
     "best_score": 0.0
   },
   {
@@ -2044,10 +2060,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MUSLUM GURSES",
-    "best_score": 0.0
-  },
-  {
     "name": "NAT GEO WILD",
     "best_score": 0.0
   },
@@ -2073,10 +2085,6 @@
   },
   {
     "name": "NILOYA HD+",
-    "best_score": 0.0
-  },
-  {
-    "name": "NILOYA TV",
     "best_score": 0.0
   },
   {
@@ -2121,6 +2129,10 @@
   },
   {
     "name": "NUMBER 1 TURK",
+    "best_score": 0.0
+  },
+  {
+    "name": "NUMBER ONE FM YABANCI M ZIK BURDA",
     "best_score": 0.0
   },
   {
@@ -2169,10 +2181,6 @@
   },
   {
     "name": "PISI",
-    "best_score": 0.0
-  },
-  {
-    "name": "PISI TV",
     "best_score": 0.0
   },
   {
@@ -2248,6 +2256,10 @@
     "best_score": 0.0
   },
   {
+    "name": "PROTURK MACERA",
+    "best_score": 0.0
+  },
+  {
     "name": "PROTURK ORJINAL",
     "best_score": 0.0
   },
@@ -2256,15 +2268,7 @@
     "best_score": 0.0
   },
   {
-    "name": "PROTURK VIZYON",
-    "best_score": 0.0
-  },
-  {
     "name": "PROTURK WESTERN",
-    "best_score": 0.0
-  },
-  {
-    "name": "PROTURK YERLI",
     "best_score": 0.0
   },
   {
@@ -2277,10 +2281,6 @@
   },
   {
     "name": "REAL BOX ACTION",
-    "best_score": 0.0
-  },
-  {
-    "name": "REDBOX ARABESK TV",
     "best_score": 0.0
   },
   {
@@ -2329,10 +2329,6 @@
   },
   {
     "name": "S SPORT+4 MAC SAATI",
-    "best_score": 0.0
-  },
-  {
-    "name": "S SPORT+5 MAC SAATI",
     "best_score": 0.0
   },
   {
@@ -2385,6 +2381,10 @@
   },
   {
     "name": "SAT7 TURK",
+    "best_score": 0.0
+  },
+  {
+    "name": "SATRANÇ TV",
     "best_score": 0.0
   },
   {
@@ -2464,6 +2464,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SINEMA AKSIYON 2",
+    "best_score": 0.0
+  },
+  {
     "name": "SINEMA KOMEDI",
     "best_score": 0.0
   },
@@ -2484,11 +2488,23 @@
     "best_score": 0.0
   },
   {
+    "name": "SINEVIZYON 1",
+    "best_score": 0.0
+  },
+  {
     "name": "SINEVIZYON 5",
     "best_score": 0.0
   },
   {
+    "name": "SINEVIZYON TURK 2",
+    "best_score": 0.0
+  },
+  {
     "name": "SINEVIZYON TURK 5",
+    "best_score": 0.0
+  },
+  {
+    "name": "SINEVIZYON TURK 6",
     "best_score": 0.0
   },
   {
@@ -2516,6 +2532,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SLOW KARADENIZ",
+    "best_score": 0.0
+  },
+  {
     "name": "SMART BOX ACTION",
     "best_score": 0.0
   },
@@ -2536,7 +2556,15 @@
     "best_score": 0.0
   },
   {
+    "name": "SPOR SMART 1",
+    "best_score": 0.0
+  },
+  {
     "name": "SPOR SMART 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "STANBUL FM T RK E POP",
     "best_score": 0.0
   },
   {
@@ -2552,7 +2580,19 @@
     "best_score": 0.0
   },
   {
+    "name": "SÜNGER BOB",
+    "best_score": 0.0
+  },
+  {
+    "name": "SURELER VE T RKCE MEALI",
+    "best_score": 0.0
+  },
+  {
     "name": "SZC",
+    "best_score": 0.0
+  },
+  {
+    "name": "T RK E POP",
     "best_score": 0.0
   },
   {
@@ -2584,7 +2624,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TABII SPOR 5 HD",
+    "name": "TABII SPOR 5",
     "best_score": 0.0
   },
   {
@@ -2609,6 +2649,10 @@
   },
   {
     "name": "TBMM TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "TEK RUMEL TV",
     "best_score": 0.0
   },
   {
@@ -2693,6 +2737,10 @@
   },
   {
     "name": "TON TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "TRABZON HABER 61 TV HD",
     "best_score": 0.0
   },
   {
@@ -2828,11 +2876,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TV NET",
-    "best_score": 0.0
-  },
-  {
-    "name": "TVO TV",
+    "name": "TVDEN TV",
     "best_score": 0.0
   },
   {
@@ -2912,15 +2956,15 @@
     "best_score": 0.0
   },
   {
-    "name": "YESILCAM 1",
-    "best_score": 0.0
-  },
-  {
     "name": "YESILCAM 2",
     "best_score": 0.0
   },
   {
     "name": "YESILCAM 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "YILDIZ EN TV",
     "best_score": 0.0
   },
   {

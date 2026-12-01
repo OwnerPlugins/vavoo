@@ -28,15 +28,11 @@
     "best_score": 0.0
   },
   {
-    "name": "2020 FILM",
-    "best_score": 0.0
-  },
-  {
-    "name": "6 TV",
-    "best_score": 0.0
-  },
-  {
     "name": "A 7 TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "A7 TV",
     "best_score": 0.0
   },
   {
@@ -45,6 +41,10 @@
   },
   {
     "name": "ARCADIA WORLD",
+    "best_score": 0.0
+  },
+  {
+    "name": "ARDEAL TV",
     "best_score": 0.0
   },
   {
@@ -61,10 +61,6 @@
   },
   {
     "name": "AUTO MOTOR SPORT",
-    "best_score": 0.0
-  },
-  {
-    "name": "BOLLYWOOD CLASSIC",
     "best_score": 0.0
   },
   {
@@ -108,10 +104,6 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMA CRIME",
-    "best_score": 0.0
-  },
-  {
     "name": "CINEMA DRAMA",
     "best_score": 0.0
   },
@@ -120,7 +112,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMA KIDS-DUBLAT",
+    "name": "CINEMA THIRLLER",
     "best_score": 0.0
   },
   {
@@ -140,10 +132,6 @@
     "best_score": 0.0
   },
   {
-    "name": "DISCOVERY HD SHOWCASE",
-    "best_score": 0.0
-  },
-  {
     "name": "DISCOVERY INVESTIGATION",
     "best_score": 0.0
   },
@@ -156,11 +144,7 @@
     "best_score": 0.0
   },
   {
-    "name": "DTX",
-    "best_score": 0.0
-  },
-  {
-    "name": "DTX HD RO",
+    "name": "DOI DEGEABA",
     "best_score": 0.0
   },
   {
@@ -196,10 +180,6 @@
     "best_score": 0.0
   },
   {
-    "name": "HELLO TASTE",
-    "best_score": 0.0
-  },
-  {
     "name": "HIT",
     "best_score": 0.0
   },
@@ -228,6 +208,10 @@
     "best_score": 0.0
   },
   {
+    "name": "I.UMOR-S09",
+    "best_score": 0.0
+  },
+  {
     "name": "ICONCERT",
     "best_score": 0.0
   },
@@ -252,23 +236,7 @@
     "best_score": 0.0
   },
   {
-    "name": "L.UMOR-S11",
-    "best_score": 0.0
-  },
-  {
-    "name": "LAS FIERBINTI SERIA 18",
-    "best_score": 0.0
-  },
-  {
-    "name": "LAS FIERBINTI SERIA 19",
-    "best_score": 0.0
-  },
-  {
     "name": "LAS FIERBINTI SERIA 20",
-    "best_score": 0.0
-  },
-  {
-    "name": "LAS FIERBINTI SERIA 21",
     "best_score": 0.0
   },
   {
@@ -280,15 +248,7 @@
     "best_score": 0.0
   },
   {
-    "name": "M9TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "MEDIA SUD",
-    "best_score": 0.0
-  },
-  {
-    "name": "MEDICOOL TV",
+    "name": "MASHA",
     "best_score": 0.0
   },
   {
@@ -308,11 +268,7 @@
     "best_score": 0.0
   },
   {
-    "name": "MUSCEL TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "NAT GEO WILD HD",
+    "name": "N 24",
     "best_score": 0.0
   },
   {
@@ -320,19 +276,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NET",
-    "best_score": 0.0
-  },
-  {
     "name": "NET COMEDY",
-    "best_score": 0.0
-  },
-  {
-    "name": "NET PREMIERE",
-    "best_score": 0.0
-  },
-  {
-    "name": "NETRO",
     "best_score": 0.0
   },
   {
@@ -353,6 +297,10 @@
   },
   {
     "name": "PAPRIKA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "PARAMOUNT CHANNEL",
     "best_score": 0.0
   },
   {
@@ -400,10 +348,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ROMANIA TV",
-    "best_score": 0.0
-  },
-  {
     "name": "ROTV VALENCIA",
     "best_score": 0.0
   },
@@ -413,14 +357,6 @@
   },
   {
     "name": "SAPTAMANII 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "SAPTAMANII 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "SCI-FI",
     "best_score": 0.0
   },
   {
@@ -484,6 +420,10 @@
     "best_score": 0.0
   },
   {
+    "name": "TEZAUR TV",
+    "best_score": 0.0
+  },
+  {
     "name": "THE HUNGRY GAMES - TRILOGY",
     "best_score": 0.0
   },
@@ -525,6 +465,10 @@
   },
   {
     "name": "VH1",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIASAT EXPLORER",
     "best_score": 0.0
   },
   {

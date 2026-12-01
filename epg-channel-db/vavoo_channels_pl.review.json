@@ -1,5 +1,9 @@
 [
   {
+    "name": "NAT GEO",
+    "best_score": 0.667
+  },
+  {
     "name": "TVP 3 LODZ",
     "best_score": 0.667
   },
@@ -108,6 +112,10 @@
     "best_score": 0.583
   },
   {
+    "name": "CINEMAX POLAND 18 FHD",
+    "best_score": 0.583
+  },
+  {
     "name": "CINEMAX POLAND 19 FHD",
     "best_score": 0.583
   },
@@ -156,10 +164,6 @@
     "best_score": 0.375
   },
   {
-    "name": "TVT ZGORZELEC",
-    "best_score": 0.375
-  },
-  {
     "name": "TV TORUN",
     "best_score": 0.364
   },
@@ -197,6 +201,10 @@
   },
   {
     "name": "4FUN TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "AL MADINA",
     "best_score": 0.0
   },
   {
@@ -260,6 +268,14 @@
     "best_score": 0.0
   },
   {
+    "name": "EUROSPORT 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "EUROSPORT 4",
+    "best_score": 0.0
+  },
+  {
     "name": "EXTREME SPORTS",
     "best_score": 0.0
   },
@@ -293,10 +309,6 @@
   },
   {
     "name": "KINO PLAY",
-    "best_score": 0.0
-  },
-  {
-    "name": "KUCHNIA HD",
     "best_score": 0.0
   },
   {
@@ -413,10 +425,6 @@
   },
   {
     "name": "TVR",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY KSW TV (MATCH TIME)",
     "best_score": 0.0
   },
   {

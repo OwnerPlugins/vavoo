@@ -4,6 +4,10 @@
     "best_score": 0.667
   },
   {
+    "name": "CANAL SUR ANDALUCIA",
+    "best_score": 0.643
+  },
+  {
     "name": "VAMOS BAR 1 HD",
     "best_score": 0.625
   },
@@ -56,6 +60,10 @@
     "best_score": 0.4
   },
   {
+    "name": "TVG CULTURAL",
+    "best_score": 0.4
+  },
+  {
     "name": "TVG INFANTIL",
     "best_score": 0.4
   },
@@ -72,7 +80,7 @@
     "best_score": 0.375
   },
   {
-    "name": "101 TV",
+    "name": "13 REALITIES",
     "best_score": 0.0
   },
   {
@@ -104,11 +112,11 @@
     "best_score": 0.0
   },
   {
-    "name": "A3 SERIES HD",
+    "name": "ACTIVA TV",
     "best_score": 0.0
   },
   {
-    "name": "ACTIVA TV",
+    "name": "ADORAM TV",
     "best_score": 0.0
   },
   {
@@ -144,11 +152,15 @@
     "best_score": 0.0
   },
   {
-    "name": "BARCA TV",
+    "name": "BARCA TV (BACKUP)",
     "best_score": 0.0
   },
   {
     "name": "BEIN SPORTS LA LIGA",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN SPORTS N",
     "best_score": 0.0
   },
   {
@@ -173,10 +185,6 @@
   },
   {
     "name": "CANAL 3 BIAR",
-    "best_score": 0.0
-  },
-  {
-    "name": "CANAL 33 MADRID",
     "best_score": 0.0
   },
   {
@@ -236,6 +244,10 @@
     "best_score": 0.0
   },
   {
+    "name": "CANAL TELEFAMILIA",
+    "best_score": 0.0
+  },
+  {
     "name": "CLASSICA",
     "best_score": 0.0
   },
@@ -260,15 +272,15 @@
     "best_score": 0.0
   },
   {
-    "name": "CULTURA 24 TV",
-    "best_score": 0.0
-  },
-  {
     "name": "D KISS",
     "best_score": 0.0
   },
   {
     "name": "DIEZ TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "DISCOVERY WORLD",
     "best_score": 0.0
   },
   {
@@ -300,6 +312,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ESPN 3",
+    "best_score": 0.0
+  },
+  {
     "name": "ESPN DEPORTES",
     "best_score": 0.0
   },
@@ -317,10 +333,6 @@
   },
   {
     "name": "GOIENA EUS",
-    "best_score": 0.0
-  },
-  {
-    "name": "GOL TV",
     "best_score": 0.0
   },
   {
@@ -376,11 +388,19 @@
     "best_score": 0.0
   },
   {
+    "name": "LIGA TV BAR 3 HD",
+    "best_score": 0.0
+  },
+  {
     "name": "LOGOS TV",
     "best_score": 0.0
   },
   {
     "name": "LOGOS TV KIDS",
+    "best_score": 0.0
+  },
+  {
+    "name": "LOGOS TV SALUD",
     "best_score": 0.0
   },
   {
@@ -468,6 +488,10 @@
     "best_score": 0.0
   },
   {
+    "name": "MOVISTAR SERIES HD",
+    "best_score": 0.0
+  },
+  {
     "name": "MOVISTAR SERIESMANIA HD",
     "best_score": 0.0
   },
@@ -477,10 +501,6 @@
   },
   {
     "name": "NAT GEO",
-    "best_score": 0.0
-  },
-  {
-    "name": "NAT GEO WILD HD",
     "best_score": 0.0
   },
   {
@@ -548,10 +568,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV DRAMA MOVIES SPAIN",
-    "best_score": 0.0
-  },
-  {
     "name": "RAKUTEN TV FAMILY MOVIES SPAIN",
     "best_score": 0.0
   },
@@ -613,6 +629,10 @@
   },
   {
     "name": "SOPHIA TV ESPAÑOL",
+    "best_score": 0.0
+  },
+  {
+    "name": "STAR CHANNEL",
     "best_score": 0.0
   },
   {
