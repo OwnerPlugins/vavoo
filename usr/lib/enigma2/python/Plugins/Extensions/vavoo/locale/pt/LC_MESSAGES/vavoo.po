@@ -24,7 +24,7 @@ msgid "(current)"
 msgstr "(atual)"
 
 msgid "(token expiring)"
-msgstr ""
+msgstr "(token expirando)"
 
 msgid "(you have v{})"
 msgstr "(você tem v{})"
@@ -100,51 +100,51 @@ msgid "- {} entries updated"
 msgstr "- {} entradas atualizadas"
 
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
-msgstr ""
+msgstr "0-9: o PIN · ◄ excluir · SAIR cancelar"
 
 msgid "10 seconds back / on"
-msgstr ""
+msgstr "10 segundos atrás/ligado"
 
 msgid "10 seconds back / on (paused)"
-msgstr ""
+msgstr "10 segundos atrás/ligado (pausado)"
 
 msgid "12 hours"
-msgstr ""
+msgstr "12 horas"
 
 msgid "24 hours"
-msgstr ""
+msgstr "24 horas"
 
 msgid "30 seconds back / on"
-msgstr ""
+msgstr "30 segundos atrás/ligado"
 
 msgid "30 seconds back / on (paused)"
-msgstr ""
+msgstr "30 segundos atrás/ligado (pausado)"
 
 msgid "? Proxy Unknown"
 msgstr "? Proxy desconhecido"
 
 msgid "A 4-digit PIN for adult channels, chosen countries and (optionally) the settings. Once entered, all is open for 15 minutes or until the plugin is left."
-msgstr ""
+msgstr "Um PIN de 4 dígitos para canais adultos, países escolhidos e (opcionalmente) configurações. Uma vez inserido, tudo fica aberto por 15 minutos ou até que o plugin seja encerrado."
 
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
-msgstr ""
+msgstr "Um país cujos canais estão divididos em categorias (Esporte, Notícias...) lista-os primeiro: Todos os canais, as categorias, Geral."
 
 msgid "A programme to come: remind / record / watch"
-msgstr ""
+msgstr "Um programa que está por vir: lembrar/gravar/assistir"
 
 #, fuzzy
 msgid "A space"
 msgstr "Espaço"
 
 msgid "About"
-msgstr ""
+msgstr "Sobre"
 
 #, fuzzy
 msgid "Add / remove favourite"
 msgstr "Adicionado aos favoritos: {}"
 
 msgid "Add Fav"
-msgstr ""
+msgstr "Adicionar favorito"
 
 #, fuzzy
 msgid "Add to favourites"
@@ -165,7 +165,7 @@ msgid "All countries (%d)"
 msgstr "Todos os países (%d)"
 
 msgid "All settings ({} more)"
-msgstr ""
+msgstr "Todas as configurações ({} mais)"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "Uma exportação para outro país já está em andamento. Por favor, aguarde."
@@ -174,23 +174,23 @@ msgid "An export is in progress. Please wait before fixing the cache."
 msgstr "Uma exportação está em andamento. Aguarde antes de corrigir o cache."
 
 msgid "An hour back / on"
-msgstr ""
+msgstr "Uma hora atrás / ligado"
 
 msgid "Anonymous startup/heartbeat ping only (session id, version, timestamp - no personal data). Disable to opt out."
 msgstr "Somente ping de inicialização/pulsação anônimo (ID da sessão, versão, carimbo de data/hora - sem dados pessoais). Desative para cancelar."
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "Proporção de aspecto"
 
 #, fuzzy
 msgid "At an interval hours or fixed time"
 msgstr "Em um intervalo de horas ou em um horário fixo"
 
 msgid "Audio track"
-msgstr ""
+msgstr "Faixa de áudio"
 
 msgid "Audio track / subtitles"
-msgstr ""
+msgstr "Faixa de áudio/legendas"
 
 msgid "Author:"
 msgstr "Autor:"
@@ -199,22 +199,22 @@ msgid "Auto"
 msgstr ""
 
 msgid "BLUE"
-msgstr ""
+msgstr "AZUL"
 
 msgid "BLUE / PLAY"
-msgstr ""
+msgstr "AZUL / JOGAR"
 
 msgid "Back"
 msgstr "Voltar"
 
 msgid "Back (paused: to live first)"
-msgstr ""
+msgstr "Voltar (pausado: viver primeiro)"
 
 msgid "Back (without saving)"
-msgstr ""
+msgstr "Voltar (sem salvar)"
 
 msgid "Back to the settings most people change."
-msgstr ""
+msgstr "De volta às configurações que a maioria das pessoas altera."
 
 #, fuzzy
 msgid "Background"
@@ -224,7 +224,7 @@ msgid "Backspace"
 msgstr "Retrocesso"
 
 msgid "Backup Settings & Favourites"
-msgstr ""
+msgstr "Configurações de backup e favoritos"
 
 msgid "Bottom"
 msgstr "Fundo"
@@ -255,10 +255,10 @@ msgid "Cache is already in correct format. No changes needed."
 msgstr "O cache já está no formato correto. Não são necessárias alterações."
 
 msgid "Can't record (not enough free space?)"
-msgstr ""
+msgstr "Não é possível gravar (não há espaço livre suficiente?)"
 
 msgid "Can't record: no disk (HDD / USB) found"
-msgstr ""
+msgstr "Não é possível gravar: nenhum disco (HDD/USB) encontrado"
 
 msgid "Cancel"
 msgstr "Cancelar"
@@ -278,9 +278,6 @@ msgstr "Cancelar execução?"
 msgid "Cancelled"
 msgstr "Cancelar"
 
-msgid "Case: {}"
-msgstr "Caso: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "Fonte de catálogo/stream"
 
@@ -289,10 +286,10 @@ msgid "Change it"
 msgstr "Canais"
 
 msgid "Change the PIN"
-msgstr ""
+msgstr "Alterar o PIN"
 
 msgid "Change the setting / lock the country"
-msgstr ""
+msgstr "Alterar a configuração/bloquear o país"
 
 #, fuzzy
 msgid "Changelog:"
@@ -302,7 +299,7 @@ msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Log de alterações: ({}/{}, use para cima/para baixo)"
 
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
-msgstr ""
+msgstr "Alterações não salvas: VERDE salva, pressione novamente para sair sem salvar"
 
 #, fuzzy
 msgid "Channel"
@@ -313,32 +310,32 @@ msgid "Channel Logos"
 msgstr "Canais"
 
 msgid "Channel list updated: {} channels"
-msgstr ""
+msgstr "Lista de canais atualizada: {} canais"
 
 msgid "Channels: %d"
 msgstr "Canais: %d"
 
 msgid "Check it"
-msgstr ""
+msgstr "Verifique"
 
 msgid "Checking proxy..."
 msgstr "Verificando proxy..."
 
 msgid "Choose a backup: its settings and favourites replace the ones here."
-msgstr ""
+msgstr "Escolha um backup: suas configurações e favoritos substituem os aqui."
 
 #, fuzzy
 msgid "Choose countries"
 msgstr "Países"
 
 msgid "Classic"
-msgstr ""
+msgstr "Clássico"
 
 msgid "Classic - the original look"
-msgstr ""
+msgstr "Clássico - o visual original"
 
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
-msgstr ""
+msgstr "Antecedentes do clássico (Oktus ou Kiddac). Entra em vigor quando o plugin é aberto novamente."
 
 #, fuzzy
 msgid "Clear"
@@ -352,19 +349,19 @@ msgid "Clear Favourites"
 msgstr "Favoritos"
 
 msgid "Clear recently watched"
-msgstr ""
+msgstr "Limpar assistidos recentemente"
 
 msgid "Clock Format"
-msgstr ""
+msgstr "Formato do relógio"
 
 msgid "Clock in the top-right corner and programme times. Not used by Classic's own clock."
-msgstr ""
+msgstr "Relógio no canto superior direito e horários dos programas. Não usado pelo próprio relógio do Classic."
 
 msgid "Close"
 msgstr "Fechar"
 
 msgid "Close the player"
-msgstr ""
+msgstr "Feche o player"
 
 msgid "Configuration saved successfully!"
 msgstr "Configuração salva com sucesso!"
@@ -410,19 +407,19 @@ msgid "Debug logging"
 msgstr "Registro de depuração"
 
 msgid "Delete"
-msgstr ""
+msgstr "Excluir"
 
 msgid "Delete (press twice)"
-msgstr ""
+msgstr "Excluir (pressione duas vezes)"
 
 msgid "Delete a digit"
-msgstr ""
+msgstr "Excluir um dígito"
 
 msgid "Delete a letter"
-msgstr ""
+msgstr "Excluir uma carta"
 
 msgid "Deleted"
-msgstr ""
+msgstr "Excluído"
 
 msgid "Do you want to export this bouquet?"
 msgstr "Quer exportar este buquê?"
@@ -431,7 +428,7 @@ msgid "Do you want to fix the cache format?"
 msgstr "Deseja corrigir o formato do cache?"
 
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #, fuzzy
 msgid "EPG import already running"
@@ -457,13 +454,13 @@ msgid "EPGImport plugin not found: {}"
 msgstr "Plug-in EPGImport não encontrado: {}"
 
 msgid "EXIT"
-msgstr ""
+msgstr "SAÍDA"
 
 msgid "EXIT / BACK"
-msgstr ""
+msgstr "SAIR/VOLTAR"
 
 msgid "Earlier"
-msgstr ""
+msgstr "Mais cedo"
 
 msgid "Enable Vavoo EPG"
 msgstr "Ativar Vavoo EPG"
@@ -472,7 +469,7 @@ msgid "Enter text to search..."
 msgstr "Digite o texto para pesquisar..."
 
 msgid "Enter the PIN"
-msgstr ""
+msgstr "Digite o PIN"
 
 msgid "Error"
 msgstr "Erro"
@@ -490,6 +487,9 @@ msgstr "Erro ao iniciar o canal"
 
 msgid "Error: %s"
 msgstr "Erro: %s"
+
+msgid "Execution progress"
+msgstr "Progresso da execução"
 
 msgid "Exit"
 msgstr "Saír"
@@ -516,16 +516,22 @@ msgid "Export this country as a bouquet"
 msgstr "- Buquês campestres"
 
 msgid "Factory reset"
-msgstr ""
+msgstr "Redefinição de fábrica"
 
 msgid "Factory reset done"
-msgstr ""
+msgstr "Redefinição de fábrica concluída"
 
 msgid "Factory reset done - starting again"
-msgstr ""
+msgstr "Redefinição de fábrica concluída - começando novamente"
 
 msgid "Factory reset..."
-msgstr ""
+msgstr "Redefinição de fábrica..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "Redefinição de fábrica: exclua os favoritos, assistidos recentemente, temporizadores, Controle dos Pais e seu PIN, todas as configurações, os buquês Vavoo, os arquivos EPG e os caches, e comece novamente a partir do menu de boas-vindas?\n\nSuas gravações e backups permanecem."
 
 msgid "Failed to refresh proxy token"
 msgstr "Falha ao atualizar o token de proxy"
@@ -537,7 +543,7 @@ msgid "Failed: %(failed)d"
 msgstr "Falha: %(falha)d"
 
 msgid "Fav"
-msgstr ""
+msgstr "Favorito"
 
 msgid "Favourites"
 msgstr "Favoritos"
@@ -559,7 +565,7 @@ msgid "Favourites cleared"
 msgstr "Favoritos"
 
 msgid "Fewer settings"
-msgstr ""
+msgstr "Menos configurações"
 
 #, fuzzy
 msgid "Fix EPG cache"
@@ -569,49 +575,46 @@ msgid "Fixing cache format..."
 msgstr "Corrigindo formato de cache..."
 
 msgid "Folder"
-msgstr ""
+msgstr "Pasta"
 
 msgid "Folder for {}"
-msgstr ""
+msgstr "Pasta para {}"
 
 msgid "Folder name (e.g. Sport)"
-msgstr ""
+msgstr "Nome da pasta (por exemplo, Esporte)"
 
 msgid "Folder renamed to {}"
-msgstr ""
+msgstr "Pasta renomeada para {}"
 
 msgid "Folder {} removed - its channels stay in the favourites"
-msgstr ""
+msgstr "Pasta {} removida - seus canais permanecem nos favoritos"
 
 msgid "Force proxy refresh?"
 msgstr "Forçar atualização do proxy?"
 
-msgid "Found: {} channels"
-msgstr "Encontrado: {} canais"
-
 msgid "Full Screen"
-msgstr ""
+msgstr "Tela cheia"
 
 msgid "Full screen"
-msgstr ""
+msgstr "Tela cheia"
 
 msgid "GREEN"
-msgstr ""
+msgstr "VERDE"
 
 msgid "GREEN / FAV"
-msgstr ""
+msgstr "VERDE / FAV"
 
 msgid "GREEN / PLAY"
-msgstr ""
+msgstr "VERDE / JOGO"
 
 msgid "GREEN / TEXT"
-msgstr ""
+msgstr "VERDE / TEXTO"
 
 msgid "Geil only"
 msgstr "Somente Geil"
 
 msgid "General"
-msgstr ""
+msgstr "Em geral"
 
 msgid "Generate .m3u file for:"
 msgstr "Gere arquivo .m3u para:"
@@ -633,34 +636,34 @@ msgid "Go to that channel"
 msgstr "Erro ao iniciar o canal"
 
 msgid "Go to that row"
-msgstr ""
+msgstr "Vá para aquela linha"
 
 msgid "Group Sources"
-msgstr ""
+msgstr "Fontes de grupo"
 
 msgid "Guide"
-msgstr ""
+msgstr "Guia"
 
 msgid "Halo - frosted glass"
-msgstr ""
+msgstr "Halo - vidro fosco"
 
 msgid "Hide all"
-msgstr ""
+msgstr "Ocultar tudo"
 
 msgid "Hide the countries you never watch from the main list and from search."
-msgstr ""
+msgstr "Oculte os países que você nunca assiste na lista principal e na pesquisa."
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "Com que frequência re-combinar o EPG e atualizar os buquês, contando a partir de agora."
 
 msgid "IMDb / TMDB"
-msgstr ""
+msgstr "IMDb/TMDB"
 
 msgid "If set, the live playlist at /playlist.m3u requires ?key=<this value> - leave empty for no key. URL: http://%s:%d/playlist.m3u"
 msgstr "Se definido, a lista de reprodução ao vivo em /playlist.m3u requer ?key=<este valor> - deixe em branco para nenhuma chave. URL: http://%s:%d/playlist.m3u"
 
 msgid "Import EPG now"
-msgstr ""
+msgstr "Importe EPG agora"
 
 msgid "Important Notes:"
 msgstr "Notas importantes:"
@@ -669,40 +672,40 @@ msgid "Increase if proxy takes long due to VPN or slow connection."
 msgstr "Aumente se o proxy demorar devido a VPN ou conexão lenta."
 
 msgid "Keep at least one country"
-msgstr ""
+msgstr "Mantenha pelo menos um país"
 
 msgid "Keyboard"
 msgstr "Teclado"
 
 msgid "Keys"
-msgstr ""
+msgstr "Chaves"
 
 msgid "LEFT"
-msgstr ""
+msgstr "ESQUERDA"
 
 msgid "LEFT / RIGHT"
-msgstr ""
+msgstr "ESQUERDA/DIREITA"
 
 msgid "LEFT / RIGHT 10 s · YELLOW / BLUE 30 s · EXIT: close"
-msgstr ""
+msgstr "ESQUERDA/DIREITA 10 s · AMARELO/AZUL 30 s · SAÍDA: fechar"
 
 msgid "LEFT / RIGHT 10 s · YELLOW / BLUE 30 s · OK pause · MENU options · EXIT close"
-msgstr ""
+msgstr "ESQUERDA / DIREITA 10 s · AMARELO / AZUL 30 s · OK pausa · Opções de MENU · SAIR fechar"
 
 msgid "LEFT / RIGHT move · EXIT: live"
-msgstr ""
+msgstr "Movimento ESQUERDA/DIREITA · SAÍDA: ao vivo"
 
 msgid "Large"
-msgstr ""
+msgstr "Grande"
 
 msgid "Large: bigger lists, names and programme lines, easier to read from the sofa. Normal: smaller, more rows. Not used by Classic."
-msgstr ""
+msgstr "Grande: listas, nomes e linhas de programas maiores, mais fáceis de ler no sofá. Normal: menor, mais linhas. Não usado pelo Classic."
 
 msgid "Last channel update: %s"
 msgstr "Última atualização dos canais: %s"
 
 msgid "Later"
-msgstr ""
+msgstr "Mais tarde"
 
 #, fuzzy
 msgid "Licences"
@@ -718,10 +721,10 @@ msgid "Link in Main Menu"
 msgstr "Link no menu principal"
 
 msgid "List"
-msgstr ""
+msgstr "Lista"
 
 msgid "Live"
-msgstr ""
+msgstr "Ao vivo"
 
 #, fuzzy
 msgid "Loading EPG..."
@@ -732,14 +735,14 @@ msgid "Loading channels..."
 msgstr "Atualizando EPG..."
 
 msgid "Loading programme guide..."
-msgstr ""
+msgstr "Carregando guia de programação..."
 
 #, fuzzy
 msgid "Loading..."
 msgstr "Atualizando EPG..."
 
 msgid "Loading…"
-msgstr ""
+msgstr "Carregando…"
 
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "Apenas local (127.0.0.1) - apenas este dispositivo"
@@ -748,11 +751,16 @@ msgstr "Apenas local (127.0.0.1) - apenas este dispositivo"
 msgid "Lock adult channels"
 msgstr "(%d canais)?"
 
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "Bloquear os canais adultos com um PIN?\n(Configurações → Controle dos Pais pode alterá-lo mais tarde.)"
+
 msgid "Lock the settings"
-msgstr ""
+msgstr "Bloqueie as configurações"
 
 msgid "Locked"
-msgstr ""
+msgstr "Bloqueado"
 
 msgid "M3U file generated successfully!"
 msgstr "Arquivo M3U gerado com sucesso!"
@@ -767,10 +775,10 @@ msgid "Menu"
 msgstr ""
 
 msgid "Move"
-msgstr ""
+msgstr "Mover"
 
 msgid "Move it to that place"
-msgstr ""
+msgstr "Mova-o para aquele lugar"
 
 #, fuzzy
 msgid "Move the channel"
@@ -788,35 +796,35 @@ msgid "Movie Services Reference"
 msgstr "Referência de serviços de filmes"
 
 msgid "Movie folder ({})"
-msgstr ""
+msgstr "Pasta de filmes ({})"
 
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
-msgstr ""
+msgstr "Movendo {}: ▲▼, ◄► uma página, um número; OK para terminar"
 
 msgid "Moving {}: ▲▼; OK to finish"
-msgstr ""
+msgstr "Movendo {}: ▲▼; OK para terminar"
 
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Rede (%s) – outros dispositivos na LAN"
 
 msgid "New PIN (4 digits)"
-msgstr ""
+msgstr "Novo PIN (4 dígitos)"
 
 msgid "New folder…"
-msgstr ""
+msgstr "Nova pasta…"
 
 #, fuzzy
 msgid "New version available: v{}"
 msgstr "Nenhum item disponível"
 
 msgid "Next"
-msgstr ""
+msgstr "Próximo"
 
 msgid "Next / previous channel"
-msgstr ""
+msgstr "Canal seguinte/anterior"
 
 msgid "No"
-msgstr ""
+msgstr "Não"
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Nenhum plugin IMDb/TMDB encontrado"
@@ -825,7 +833,7 @@ msgid "No Internet connection detected. Please check your network."
 msgstr "Nenhuma conexão com a Internet detectada. Por favor, verifique sua rede."
 
 msgid "No PIN yet: nothing is locked until one is set."
-msgstr ""
+msgstr "Ainda sem PIN: nada está bloqueado até que um seja definido."
 
 #, fuzzy
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
@@ -866,10 +874,10 @@ msgid "No favourites yet"
 msgstr "Ainda não há favoritos"
 
 msgid "No favourites yet. Open a country and press GREEN on a channel."
-msgstr ""
+msgstr "Ainda não há favoritos. Abra um país e pressione VERDE em um canal."
 
 msgid "No folder"
-msgstr ""
+msgstr "Nenhuma pasta"
 
 msgid "No items available"
 msgstr "Nenhum item disponível"
@@ -882,7 +890,7 @@ msgid "No programme information"
 msgstr "Nenhuma informação do programa disponível"
 
 msgid "No programme to record here"
-msgstr ""
+msgstr "Nenhum programa para gravar aqui"
 
 msgid "No selection"
 msgstr "Nenhuma seleção"
@@ -891,19 +899,19 @@ msgid "No valid channels for: %s"
 msgstr "Nenhum canal válido para: %s"
 
 msgid "Non-commercial use only, with attribution; changes shared under the same licence."
-msgstr ""
+msgstr "Apenas para uso não comercial, com atribuição; alterações compartilhadas sob a mesma licença."
 
 msgid "Normal"
 msgstr ""
 
 msgid "Not available on this receiver"
-msgstr ""
+msgstr "Não disponível neste receptor"
 
 msgid "Not now: a recording is running"
-msgstr ""
+msgstr "Agora não: uma gravação está sendo executada"
 
 msgid "Nothing is playing in the window"
-msgstr ""
+msgstr "Nada está tocando na janela"
 
 #, fuzzy
 msgid "Nothing to remove"
@@ -913,17 +921,17 @@ msgid "Nothing to remove for: {}"
 msgstr "Nada para remover: {}"
 
 msgid "Nothing watched yet"
-msgstr ""
+msgstr "Nada assistido ainda"
 
 msgid "Nothing yet: record from the player's options, or set a recording in the guide."
-msgstr ""
+msgstr "Nada ainda: grave nas opções do player ou defina uma gravação no guia."
 
 #, fuzzy
 msgid "Now"
 msgstr "Agora %s"
 
 msgid "Now, the programme's actions"
-msgstr ""
+msgstr "Agora, as ações do programa"
 
 #, fuzzy
 msgid "Now/Next in channel list"
@@ -933,22 +941,22 @@ msgid "OK"
 msgstr ""
 
 msgid "OK / GREEN / PAUSE / PLAY"
-msgstr ""
+msgstr "OK / VERDE / PAUSAR / REPRODUZIR"
 
 msgid "OK / LEFT / RIGHT"
-msgstr ""
+msgstr "OK / ESQUERDA / DIREITA"
 
 msgid "OK / RED / EXIT"
-msgstr ""
+msgstr "OK / VERMELHO / SAIR"
 
 msgid "OK / YELLOW"
-msgstr ""
+msgstr "OK / AMARELO"
 
 msgid "OK bar · CH± zap · GREEN fav · YELLOW source · BLUE list · EPG guide · MENU options · HELP keys"
-msgstr ""
+msgstr "Barra OK · CH± zap · FAV VERDE · Fonte AMARELA · Lista AZUL · Guia EPG · Opções de MENU · Teclas de AJUDA"
 
 msgid "OK plays the channel in the small window beside the list; OK again on it opens full screen (BLUE goes straight to full screen). Off: OK opens full screen at once."
-msgstr ""
+msgstr "OK reproduz o canal na pequena janela ao lado da lista; OK novamente, abre tela inteira (AZUL vai direto para tela cheia). Desligado: OK abre a tela inteira de uma só vez."
 
 #, fuzzy
 msgid "OK: Reload List"
@@ -959,13 +967,13 @@ msgid "OK: Settings (Catalog/Stream Source: Auto)"
 msgstr "Fonte de catálogo/stream"
 
 msgid "Off"
-msgstr ""
+msgstr "Desligado"
 
 msgid "On the last row: all settings / fewer"
-msgstr ""
+msgstr "Na última linha: todas as configurações/menos"
 
 msgid "On {} - watch it?"
-msgstr ""
+msgstr "Em {} - assistir?"
 
 msgid "Only one source available for this channel"
 msgstr "Apenas uma fonte disponível para este canal"
@@ -974,87 +982,87 @@ msgid "Only one specific country"
 msgstr "Apenas um país específico"
 
 msgid "Open (a row that opens a list or does something)"
-msgstr ""
+msgstr "Abrir (uma linha que abre uma lista ou faz alguma coisa)"
 
 msgid "Open the category"
-msgstr ""
+msgstr "Abra a categoria"
 
 msgid "Open the country / list"
-msgstr ""
+msgstr "Abra o país/lista"
 
 msgid "Open the folder"
-msgstr ""
+msgstr "Abra a pasta"
 
 msgid "Open the last watched channel when the plugin starts."
-msgstr ""
+msgstr "Abra o último canal assistido quando o plugin for iniciado."
 
 msgid "Options"
-msgstr ""
+msgstr "Opções"
 
 msgid "Orbit - teal cockpit"
-msgstr ""
+msgstr "Órbita - cabine azul-petróleo"
 
 msgid "Other"
-msgstr ""
+msgstr "Outro"
 
 msgid "PIN removed"
-msgstr ""
+msgstr "PIN removido"
 
 msgid "PIN saved"
-msgstr ""
+msgstr "PIN salvo"
 
 msgid "PIN set · {} countries locked"
-msgstr ""
+msgstr "PIN definido · {} países bloqueados"
 
 msgid "PIN set: adult channels are locked"
-msgstr ""
+msgstr "Conjunto de PIN: canais adultos estão bloqueados"
 
 msgid "PVR / FILE"
-msgstr ""
+msgstr "PVR/ARQUIVO"
 
 msgid "Page up / down"
-msgstr ""
+msgstr "Página para cima/para baixo"
 
 #, fuzzy
 msgid "Parental Control"
 msgstr "PIN de controle parental"
 
 msgid "Pause"
-msgstr ""
+msgstr "Pausa"
 
 msgid "Pause / play on"
-msgstr ""
+msgstr "Pausar/reproduzir"
 
 msgid "Pause Live TV"
-msgstr ""
+msgstr "Pausar TV ao vivo"
 
 msgid "Pause live / play on"
-msgstr ""
+msgstr "Pausar ao vivo/reproduzir"
 
 msgid "Paused"
-msgstr ""
+msgstr "Pausado"
 
 msgid "Periodically re-match EPG and refresh bouquets for your favorited countries in the background."
 msgstr "Combine novamente o EPG periodicamente e atualize os buquês dos seus países favoritos em segundo plano."
 
 msgid "Picture: not known yet"
-msgstr ""
+msgstr "Foto: ainda não conhecida"
 
 msgid "Play"
-msgstr ""
+msgstr "Jogar"
 
 msgid "Play in the window (again: full screen)"
-msgstr ""
+msgstr "Jogue na janela (novamente: tela inteira)"
 
 #, fuzzy
 msgid "Play the channel"
 msgstr "Por favor, tente outro canal."
 
 msgid "Play the recording"
-msgstr ""
+msgstr "Reproduza a gravação"
 
 msgid "Play the recording / cancel the timer"
-msgstr ""
+msgstr "Reproduzir a gravação / cancelar o cronômetro"
 
 msgid "Playlist Access Key (optional)"
 msgstr "Chave de acesso à lista de reprodução (opcional)"
@@ -1067,25 +1075,25 @@ msgid "Press GREEN to type, YELLOW to delete"
 msgstr "Pressione o botão TEXT para digitar, BACKSPACE para excluir"
 
 msgid "Press again to confirm"
-msgstr ""
+msgstr "Pressione novamente para confirmar"
 
 msgid "Press again to delete"
-msgstr ""
+msgstr "Pressione novamente para excluir"
 
 msgid "Preview Window"
-msgstr ""
+msgstr "Janela de visualização"
 
 msgid "Prism - Vavoo's violet"
-msgstr ""
+msgstr "Prisma - violeta de Vavoo"
 
 msgid "Prism: Vavoo's violet. Halo: frosted glass over a blue aurora. Orbit: a teal cockpit display. Classic: the plugin's original skin, with its backgrounds. Takes effect when the plugin is opened again."
-msgstr ""
+msgstr "Prisma: Violeta de Vavoo. Halo: vidro fosco sobre uma aurora azul. Órbita: uma tela azul-petróleo na cabine. Clássico: o skin original do plugin, com seus planos de fundo. Entra em vigor quando o plugin é aberto novamente."
 
 msgid "Programme"
-msgstr ""
+msgstr "Programa"
 
 msgid "Programme guide"
-msgstr ""
+msgstr "Guia do programa"
 
 #, fuzzy
 msgid "Programme guide of the favourites"
@@ -1107,73 +1115,73 @@ msgid "Proxy token refreshed successfully"
 msgstr "Token proxy atualizado com sucesso"
 
 msgid "RED"
-msgstr ""
+msgstr "VERMELHO"
 
 msgid "RED / EXIT"
-msgstr ""
+msgstr "VERMELHO / SAÍDA"
 
 msgid "RED / EXIT / BACK"
-msgstr ""
+msgstr "VERMELHO / SAIR / VOLTAR"
 
 msgid "RED / REC"
-msgstr ""
+msgstr "VERMELHO / REC"
 
 msgid "RED / STOP / EXIT / BACK"
-msgstr ""
+msgstr "VERMELHO / PARAR / SAIR / VOLTAR"
 
 msgid "Really close without saving settings?"
 msgstr "Saír sem guardar as configurações?"
 
 msgid "Recently watched"
-msgstr ""
+msgstr "Assistidos recentemente"
 
 msgid "Record"
-msgstr ""
+msgstr "Registro"
 
 msgid "Record (again: stop)"
-msgstr ""
+msgstr "Gravar (novamente: parar)"
 
 msgid "Record the highlighted channel (again: stop)"
-msgstr ""
+msgstr "Grave o canal destacado (novamente: pare)"
 
 msgid "Record the programme (again: cancel / stop)"
-msgstr ""
+msgstr "Grave o programa (novamente: cancelar/parar)"
 
 msgid "Recording needs ffmpeg"
-msgstr ""
+msgstr "A gravação precisa do ffmpeg"
 
 msgid "Recording set: {}"
-msgstr ""
+msgstr "Conjunto de gravação: {}"
 
 msgid "Recording stopped"
-msgstr ""
+msgstr "Gravação interrompida"
 
 msgid "Recording stopped early: {}"
-msgstr ""
+msgstr "A gravação foi interrompida mais cedo: {}"
 
 msgid "Recording stopped: the disk could not be written (removed?)"
-msgstr ""
+msgstr "A gravação foi interrompida: o disco não pôde ser gravado (removido?)"
 
 msgid "Recording stopped: the disk is nearly full"
-msgstr ""
+msgstr "Gravação interrompida: o disco está quase cheio"
 
 msgid "Recording stopped: the disk's 4 GB file limit (FAT32)"
-msgstr ""
+msgstr "Gravação interrompida: limite de arquivo de 4 GB do disco (FAT32)"
 
 msgid "Recording: {}"
-msgstr ""
+msgstr "Gravação: {}"
 
 msgid "Recordings"
-msgstr ""
+msgstr "Gravações"
 
 msgid "Recordings folder"
-msgstr ""
+msgstr "Pasta de gravações"
 
 msgid "Recordings folder: {}"
-msgstr ""
+msgstr "Pasta de gravações: {}"
 
 msgid "Refresh token"
-msgstr ""
+msgstr "Atualizar token"
 
 #, fuzzy
 msgid "Reload List"
@@ -1199,17 +1207,17 @@ msgid "Reloading channel list..."
 msgstr "Voltando à lista de canais."
 
 msgid "Remind me"
-msgstr ""
+msgstr "Lembre-me"
 
 #, fuzzy
 msgid "Reminder set: {}"
 msgstr "Falha na exportação: {}"
 
 msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr ""
+msgstr "Lembretes e gravações (●) definidas no guia e as gravações no disco. OK: reproduzir (ou cancelar um cronômetro) - VERDE: excluir."
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr ""
+msgstr "Lembretes e gravações definidas no guia e gravações no disco. OK: reproduzir (ou cancelar um cronômetro) - VERDE: excluir."
 
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "Remover TODOS os buquês Vavoo?"
@@ -1223,7 +1231,7 @@ msgid "Remove all Vavoo bouquets"
 msgstr "Remover TODOS os buquês Vavoo?"
 
 msgid "Remove all favourite channels (asks to confirm)."
-msgstr ""
+msgstr "Remover todos os canais favoritos (pede para confirmar)."
 
 #, fuzzy
 msgid "Remove all favourite channels?"
@@ -1250,7 +1258,7 @@ msgid "Remove from the list"
 msgstr "Falha na exportação: {}"
 
 msgid "Remove the PIN (unlock everything)"
-msgstr ""
+msgstr "Remova o PIN (desbloqueie tudo)"
 
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "Remover o buquê exportado para este país/categoria?"
@@ -1279,19 +1287,19 @@ msgid "Removed from favourites: {}"
 msgstr "Falha na exportação: {}"
 
 msgid "Rename / delete the folder"
-msgstr ""
+msgstr "Renomeie/exclua a pasta"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "Renomear pasta"
 
 msgid "Restore from Backup"
-msgstr ""
+msgstr "Restaurar do backup"
 
 msgid "Restored - the theme and text size change when the plugin is opened again"
-msgstr ""
+msgstr "Restaurado - o tema e o tamanho do texto mudam quando o plugin é aberto novamente"
 
 msgid "Result"
-msgstr ""
+msgstr "Resultado"
 
 msgid "Returning to channel list."
 msgstr "Voltando à lista de canais."
@@ -1313,7 +1321,7 @@ msgid "Saved: {}"
 msgstr "Caso: {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
-msgstr ""
+msgstr "Salva as configurações, os favoritos (com pastas e ordem), assistidos recentemente, as fontes escolhidas e os países em /media/hdd, /media/usb ou /media/mmc (caso contrário %s) - sem controle parental."
 
 msgid "Schedule type:"
 msgstr "Tipo de cronograma:"
@@ -1323,10 +1331,10 @@ msgid "Scheduled EPG/Bouquet Update:"
 msgstr "Tipo de cronograma:"
 
 msgid "Scheduled recording not started: {}"
-msgstr ""
+msgstr "Gravação programada não iniciada: {}"
 
 msgid "Scroll"
-msgstr ""
+msgstr "Rolar"
 
 msgid "Search"
 msgstr "Pesquisar"
@@ -1346,10 +1354,6 @@ msgstr "Pesquisar"
 msgid "Search..."
 msgstr "Pesquisar"
 
-#, fuzzy
-msgid "Search:"
-msgstr "Pesquisar"
-
 msgid "Select M3U export mode:"
 msgstr "Selecione o modo de exportação M3U:"
 
@@ -1363,68 +1367,65 @@ msgid "Send Anonymous Statistics"
 msgstr "Enviar estatísticas anônimas"
 
 msgid "Set a PIN"
-msgstr ""
+msgstr "Definir um PIN"
 
 #, fuzzy
 msgid "Setting"
 msgstr "Reiniciando..."
 
 msgid "Settings"
-msgstr ""
+msgstr "Configurações"
 
 msgid "Settings and tools"
-msgstr ""
+msgstr "Configurações e ferramentas"
 
 msgid "Show / hide the bar"
-msgstr ""
+msgstr "Mostrar/ocultar a barra"
 
 msgid "Show / hide the country"
-msgstr ""
+msgstr "Mostrar/ocultar o país"
 
 msgid "Show Counts"
-msgstr ""
+msgstr "Mostrar contagens"
 
 msgid "Show Log"
-msgstr ""
+msgstr "Mostrar registro"
 
 msgid "Show Log (Ok to view)"
 msgstr "Mostrar registro (ok para visualizar)"
 
 msgid "Show all"
-msgstr ""
+msgstr "Mostrar tudo"
 
 msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr ""
+msgstr "Mostrar todas as configurações: as fontes do canal, o proxy, a importação de EPG, buquês, listas de reprodução, o log..."
 
 msgid "Show how many channels each country has, and how many favourites, in the main list."
-msgstr ""
+msgstr "Mostre quantos canais cada país possui e quantos favoritos na lista principal."
 
 msgid "Show the channels' logos in the lists and the player. Off: each channel's initials on a tile of its own colour (Classic: the Vavoo icon), and no logo is downloaded."
-msgstr ""
+msgstr "Mostrar os logotipos dos canais nas listas e no player. Desativado: as iniciais de cada canal em um bloco de sua própria cor (Clássico: o ícone Vavoo) e nenhum logotipo é baixado."
 
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
-msgstr ""
+msgstr "Mostra o programa atual e o próximo ao lado da lista de canais. O guia de programação do país é baixado quando você abre um país."
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Mostrar mensagens detalhadas no nível DEBUG em vavoo.log (ciclo de vida da UI, detalhes por solicitação). Entra em vigor imediatamente - deixe de fora, a menos que seja solucionada a solução."
 
-msgid "Showing all channels: {}"
-msgstr "Mostrando todos os canais: {}"
-
 msgid "Sleep timer"
-msgstr ""
+msgstr "Temporizador"
 
 msgid "Sleep timer off"
-msgstr ""
+msgstr "Temporizador desligado"
 
 msgid "Sleep timer: standby in 1 minute"
-msgstr ""
+msgstr "Temporizador: espera em 1 minuto"
 
 msgid "Sleep timer: {} min"
-msgstr ""
+msgstr "Temporizador: {} min"
 
 msgid "Source"
-msgstr ""
+msgstr "Fonte"
 
 #, fuzzy
 msgid "Source: {}"
@@ -1441,47 +1442,47 @@ msgid "Start with last channel"
 msgstr "Buquê pronto com {} canais"
 
 msgid "Starting now: {}"
-msgstr ""
+msgstr "Começando agora: {}"
 
 #, fuzzy
 msgid "Starting the proxy..."
 msgstr "Aguardando procuração..."
 
 msgid "Stop a recording that is running"
-msgstr ""
+msgstr "Pare uma gravação que está em execução"
 
 msgid "Stop recording"
-msgstr ""
+msgstr "Pare de gravar"
 
 msgid "Stop the window"
-msgstr ""
+msgstr "Pare a janela"
 
 msgid "Stream Info"
-msgstr ""
+msgstr "Informações da transmissão"
 
 msgid "Stream ended. Too many connection issues."
 msgstr "A transmissão terminou. Muitos problemas de conexão."
 
 msgid "Sub-categories"
-msgstr ""
+msgstr "Subcategorias"
 
 msgid "Subtitles"
-msgstr ""
+msgstr "Legendas"
 
 msgid "Technical Features:"
 msgstr "Características técnicas:"
 
 msgid "Text Size"
-msgstr ""
+msgstr "Tamanho do texto"
 
 msgid "That file is not a Vavoo Stream backup"
-msgstr ""
+msgstr "Esse arquivo não é um backup do Vavoo Stream"
 
 msgid "The PIN"
-msgstr ""
+msgstr "O PIN"
 
 msgid "The backup could not be saved"
-msgstr ""
+msgstr "O backup não pôde ser salvo"
 
 #, fuzzy
 msgid "The channel before"
@@ -1492,7 +1493,7 @@ msgid "The channel list"
 msgstr "Voltando à lista de canais."
 
 msgid "The channel list is still loading..."
-msgstr ""
+msgstr "A lista de canais ainda está carregando..."
 
 #, fuzzy
 msgid "The channel watched last"
@@ -1503,41 +1504,41 @@ msgid "The favourites"
 msgstr "Favoritos"
 
 msgid "The favourites bouquet could not be written"
-msgstr ""
+msgstr "O buquê favorito não pôde ser escrito"
 
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
-msgstr ""
+msgstr "Os favoritos sob um título por país, como no buquê de favoritos. Desativado: uma lista em seu pedido."
 
 #, fuzzy
 msgid "The keyboard"
 msgstr "Teclado"
 
 msgid "The plugin's licence and the fonts' (SIL OFL)."
-msgstr ""
+msgstr "A licença do plugin e as fontes (SIL OFL)."
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
-msgstr ""
+msgstr "O proxy reinicia e baixa a lista novamente. A reprodução de um canal é interrompida por um momento."
 
 msgid "The same PIN again"
-msgstr ""
+msgstr "O mesmo PIN novamente"
 
 msgid "The sources of one channel (.b, .c, .s) in one row; MENU → Source in the player picks one. Off: every source in its own row."
-msgstr ""
+msgstr "As fontes de um canal (.b, .c, .s) em uma linha; MENU → Fonte no player escolhe uma. Desativado: cada fonte em sua própria linha."
 
 msgid "The two PINs differ - not changed"
-msgstr ""
+msgstr "Os dois PINs são diferentes – não alterados"
 
 msgid "The window's channel: full screen / stop / record"
-msgstr ""
+msgstr "O canal da janela: tela cheia/parar/gravar"
 
 msgid "Theme"
-msgstr ""
+msgstr "Tema"
 
 msgid "This channel cannot be played"
 msgstr "Este canal não pode ser reproduzido"
 
 msgid "This recording is not running"
-msgstr ""
+msgstr "Esta gravação não está sendo executada"
 
 msgid "This will refresh the authentication token."
 msgstr "Isso atualizará o token de autenticação."
@@ -1553,7 +1554,7 @@ msgid "Time to start EPG/bouquet update:"
 msgstr "Hora de começar a atualização:"
 
 msgid "Too many wrong PINs - try again in {} s"
-msgstr ""
+msgstr "Muitos PINs errados. Tente novamente em {} s"
 
 msgid "Top"
 msgstr "Principal"
@@ -1562,16 +1563,13 @@ msgid "Total channels: %(total_channels)d"
 msgstr "Total de canais: %(total_channels)d"
 
 msgid "Type (as on a phone)"
-msgstr ""
+msgstr "Digite (como em um telefone)"
 
 msgid "UP / DOWN"
-msgstr ""
+msgstr "PARA CIMA / PARA BAIXO"
 
 msgid "UP / DOWN, CH+ / CH-"
-msgstr ""
-
-msgid "UPPERCASE"
-msgstr "MAIÚSCULAS"
+msgstr "PARA CIMA / PARA BAIXO, CH+ / CH-"
 
 #, fuzzy
 msgid "Update Available"
@@ -1602,7 +1600,7 @@ msgid "Vavoo Stream Live"
 msgstr "Vavoo Stream Live"
 
 msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr ""
+msgstr "Vavoo Stream Live %s por Lululla & Qu4k3 - Licença CC BY-NC-SA 4.0."
 
 msgid "Vavoo Stream Live - Information"
 msgstr "Vavoo Stream Live - Informações"
@@ -1634,7 +1632,7 @@ msgid "View the last 200 lines of %s."
 msgstr "Veja as últimas 200 linhas de %s."
 
 msgid "Watch"
-msgstr ""
+msgstr "Assistir"
 
 #, fuzzy
 msgid "Watch the channel"
@@ -1644,38 +1642,38 @@ msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "Bem-vindo ao Vavoo Proxy com suporte EPG"
 
 msgid "Welcome! Choose a look"
-msgstr ""
+msgstr "Bem-vindo! Escolha um visual"
 
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
-msgstr ""
+msgstr "Bem-vindo! Escolha os países para a lista principal (OK mostra ou oculta um) e VERDE salva. Configurações → Escolher países altera mais tarde."
 
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
-msgstr ""
+msgstr "Para onde vão as gravações: pasta de filmes do Enigma2 ou outro disco. Eles também aparecem na própria lista de filmes da caixa."
 
 #, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
 msgstr "De qual serviço carregar canais e streams. Auto tenta Geil primeiro e volta para Vavoo se ele não estiver disponível; as outras duas opções fixam exatamente essa fonte. Entra em vigor ao salvar (reinicia o proxy se estiver em execução)."
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
-msgstr ""
+msgstr "Enquanto um canal está em pausa, ele é gravado no disco: a reprodução continua a partir de onde você pausou, ESQUERDA/DIREITA se move para frente e para trás, EXIT retorna ao vivo (até 2 horas)."
 
 msgid "Wrong PIN - try again"
-msgstr ""
+msgstr "PIN errado. Tente novamente"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "AMARELO"
 
 msgid "YELLOW / BLUE"
-msgstr ""
+msgstr "AMARELO / AZUL"
 
 msgid "YELLOW / BLUE, << / >>"
-msgstr ""
+msgstr "AMARELO/AZUL, << / >>"
 
 msgid "YELLOW / TEXT"
-msgstr ""
+msgstr "AMARELO / TEXTO"
 
 msgid "Yes"
-msgstr ""
+msgstr "Sim"
 
 #, fuzzy
 msgid "Yes, update now"
@@ -1694,26 +1692,23 @@ msgstr "Horário fixo"
 msgid "interval"
 msgstr "Intervalo"
 
-msgid "lowercase"
-msgstr "minúscula"
-
 msgid "not recorded (no disk) - PLAY returns to live"
-msgstr ""
+msgstr "não gravado (sem disco) - PLAY retorna ao vivo"
 
 msgid "not recorded (no ffmpeg) - PLAY returns to live"
-msgstr ""
+msgstr "não gravado (sem ffmpeg) - PLAY retorna ao vivo"
 
 msgid "not recorded (the stream could not be recorded) - PLAY returns to live"
-msgstr ""
+msgstr "não gravado (a transmissão não pôde ser gravada) - PLAY retorna ao vivo"
 
 msgid "not recorded - PLAY returns to live"
-msgstr ""
+msgstr "não gravado - PLAY volta ao vivo"
 
 msgid "press play to go on"
-msgstr ""
+msgstr "aperte o play para continuar"
 
 msgid "recording - press play to go on"
-msgstr ""
+msgstr "gravação - pressione play para continuar"
 
 msgid "v{} -> v{}"
 msgstr ""
@@ -1727,10 +1722,10 @@ msgid "{} countries"
 msgstr "Todos os países (%d)"
 
 msgid "{} found"
-msgstr ""
+msgstr "{} encontrado"
 
 msgid "{} free"
-msgstr ""
+msgstr "{} livre"
 
 #, fuzzy
 msgid "{} left out (Parental Control)"
@@ -1740,19 +1735,19 @@ msgid "{} min"
 msgstr ""
 
 msgid "{} min left"
-msgstr ""
+msgstr "Faltam {} minutos"
 
 msgid "{} not answering"
-msgstr ""
+msgstr "{} não está respondendo"
 
 msgid "{} of {} countries shown"
-msgstr ""
+msgstr "{} de {} países mostrados"
 
 msgid "{} recordings · {} timers · {} free"
-msgstr ""
+msgstr "{} gravações · {} temporizadores · {} grátis"
 
 msgid "{} sources"
-msgstr ""
+msgstr "{} fontes"
 
 msgid "● REC · {} min"
 msgstr ""
@@ -1779,6 +1774,25 @@ msgstr "✗Proxy off-line"
 
 msgid "✗ Restart Failed"
 msgstr "✗ Falha na reinicialização"
+
+#~ msgid "Case: {}"
+#~ msgstr "Caso: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "Encontrado: {} canais"
+
+#, fuzzy
+#~ msgid "Search:"
+#~ msgstr "Pesquisar"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "Mostrando todos os canais: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "MAIÚSCULAS"
+
+#~ msgid "lowercase"
+#~ msgstr "minúscula"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "Carro (incrível, substituto Vavoo)"

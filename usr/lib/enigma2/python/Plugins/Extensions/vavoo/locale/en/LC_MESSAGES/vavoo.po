@@ -275,9 +275,6 @@ msgstr "Cancel execution?"
 msgid "Cancelled"
 msgstr "Cancel"
 
-msgid "Case: {}"
-msgstr "Case: {}"
-
 msgid "Catalog/Stream Source"
 msgstr ""
 
@@ -487,6 +484,9 @@ msgstr "Error starting channel"
 msgid "Error: %s"
 msgstr "Error: %s"
 
+msgid "Execution progress"
+msgstr ""
+
 msgid "Exit"
 msgstr "Exit"
 
@@ -520,6 +520,12 @@ msgid "Factory reset done - starting again"
 msgstr ""
 
 msgid "Factory reset..."
+msgstr ""
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
 msgstr ""
 
 msgid "Failed to refresh proxy token"
@@ -577,9 +583,6 @@ msgstr ""
 
 msgid "Force proxy refresh?"
 msgstr ""
-
-msgid "Found: {} channels"
-msgstr "Found: {} channels"
 
 msgid "Full Screen"
 msgstr ""
@@ -738,6 +741,11 @@ msgstr ""
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%(count)d channels)"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr ""
 
 msgid "Lock the settings"
 msgstr ""
@@ -1317,9 +1325,6 @@ msgstr "Search"
 msgid "Search..."
 msgstr "Search..."
 
-msgid "Search:"
-msgstr "Search:"
-
 msgid "Select M3U export mode:"
 msgstr "Select M3U export mode:"
 
@@ -1377,9 +1382,6 @@ msgstr ""
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr ""
-
-msgid "Showing all channels: {}"
-msgstr "Showing all channels: {}"
 
 msgid "Sleep timer"
 msgstr ""
@@ -1539,9 +1541,6 @@ msgstr ""
 msgid "UP / DOWN, CH+ / CH-"
 msgstr ""
 
-msgid "UPPERCASE"
-msgstr "UPPERCASE"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "Update Aborted!"
@@ -1659,9 +1658,6 @@ msgstr "fixed time"
 msgid "interval"
 msgstr "interval"
 
-msgid "lowercase"
-msgstr "lowercase"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr ""
 
@@ -1742,6 +1738,24 @@ msgstr ""
 
 msgid "✗ Restart Failed"
 msgstr ""
+
+#~ msgid "Case: {}"
+#~ msgstr "Case: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "Found: {} channels"
+
+#~ msgid "Search:"
+#~ msgstr "Search:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "Showing all channels: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "UPPERCASE"
+
+#~ msgid "lowercase"
+#~ msgstr "lowercase"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "Car (Awesome, fallback Vavoo)"

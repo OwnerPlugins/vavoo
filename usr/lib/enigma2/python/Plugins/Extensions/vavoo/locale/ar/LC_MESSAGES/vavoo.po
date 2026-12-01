@@ -273,9 +273,6 @@ msgstr "إلغاء التنفيذ؟"
 msgid "Cancelled"
 msgstr "إلغاء"
 
-msgid "Case: {}"
-msgstr "حالة الأحرف: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "الكتالوج/مصدر الدفق"
 
@@ -484,6 +481,9 @@ msgstr "خطأ في بدء تشغيل القناة"
 msgid "Error: %s"
 msgstr "خطأ: %s"
 
+msgid "Execution progress"
+msgstr "تقدم التنفيذ"
+
 msgid "Exit"
 msgstr "مخرج"
 
@@ -519,6 +519,12 @@ msgstr "تمت إعادة ضبط المصنع - البدء من جديد"
 
 msgid "Factory reset..."
 msgstr "إعادة ضبط المصنع..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "إعادة ضبط المصنع: حذف المفضلة، التي تمت مشاهدتها مؤخرًا، والمؤقتات، والرقابة الأبوية ورمز PIN الخاص بها، وكل إعداد، وباقات Vavoo، وملفات EPG وذاكرة التخزين المؤقت، والبدء من جديد من الترحيب؟\n\nتبقى التسجيلات والنسخ الاحتياطية الخاصة بك."
 
 msgid "Failed to refresh proxy token"
 msgstr "فشل تحديث رمز الوكيل"
@@ -578,9 +584,6 @@ msgstr "تمت إزالة المجلد {} - وتبقى قنواته في الم�
 
 msgid "Force proxy refresh?"
 msgstr "فرض تحديث الوكيل؟"
-
-msgid "Found: {} channels"
-msgstr "تم العثور: {} قناة"
 
 msgid "Full Screen"
 msgstr "شاشة كاملة"
@@ -740,6 +743,11 @@ msgstr "محلي فقط (127.0.0.1) - هذا الجهاز فقط"
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%d قناة)؟"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "قفل قنوات الكبار بالرقم السري؟\n(الإعدادات → يمكن تغيير الرقابة الأبوية لاحقًا.)"
 
 msgid "Lock the settings"
 msgstr "قفل الإعدادات"
@@ -1338,9 +1346,6 @@ msgstr "بحث"
 msgid "Search..."
 msgstr "بحث..."
 
-msgid "Search:"
-msgstr "بحث:"
-
 msgid "Select M3U export mode:"
 msgstr "اختر وضع تصدير M3U:"
 
@@ -1398,9 +1403,6 @@ msgstr "إظهار البرنامج الحالي والتالي بجانب قا�
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "عرض رسائل مطولة على مستوى DEBUG في vavoo.log (دورة حياة واجهة المستخدم، تفاصيل لكل طلب). يسري مفعوله على الفور - اتركه ما لم يتم استكشاف الأخطاء وإصلاحها."
-
-msgid "Showing all channels: {}"
-msgstr "عرض جميع القنوات: {}"
 
 msgid "Sleep timer"
 msgstr "توقيت النوم"
@@ -1561,9 +1563,6 @@ msgstr "أعلى / أسفل"
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "أعلى / أسفل، CH+ / CH-"
 
-msgid "UPPERCASE"
-msgstr "أحرف كبيرة"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "لا توجد عناصر متاحة"
@@ -1684,9 +1683,6 @@ msgstr "وقت محدد"
 msgid "interval"
 msgstr "فاصل زمني"
 
-msgid "lowercase"
-msgstr "أحرف صغيرة"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "لم يتم تسجيله (بدون قرص) - يعود PLAY إلى البث المباشر"
 
@@ -1769,6 +1765,24 @@ msgstr "✗ الوكيل غير متصل"
 
 msgid "✗ Restart Failed"
 msgstr "✗ فشلت عملية إعادة التشغيل"
+
+#~ msgid "Case: {}"
+#~ msgstr "حالة الأحرف: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "تم العثور: {} قناة"
+
+#~ msgid "Search:"
+#~ msgstr "بحث:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "عرض جميع القنوات: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "أحرف كبيرة"
+
+#~ msgid "lowercase"
+#~ msgstr "أحرف صغيرة"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "سيارة (رائعة، فافو الاحتياطية)"

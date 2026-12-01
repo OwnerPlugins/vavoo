@@ -273,9 +273,6 @@ msgstr "لغو اجرا؟"
 msgid "Cancelled"
 msgstr "لغو کنید"
 
-msgid "Case: {}"
-msgstr "مورد: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "کاتالوگ/منبع جریان"
 
@@ -484,6 +481,9 @@ msgstr "خطا در شروع کانال"
 msgid "Error: %s"
 msgstr "خطا: %s"
 
+msgid "Execution progress"
+msgstr "پیشرفت اجرا"
+
 msgid "Exit"
 msgstr "خارج شوید"
 
@@ -519,6 +519,12 @@ msgstr "بازنشانی کارخانه انجام شد - دوباره شروع 
 
 msgid "Factory reset..."
 msgstr "تنظیم مجدد کارخانه ..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "بازنشانی کارخانه: موارد دلخواه، اخیرا تماشا شده، تایمرها، کنترل والدین و پین آن، هر تنظیمات، دسته‌های Vavoo، فایل‌های EPG و حافظه‌های پنهان را حذف کنید و دوباره از حالت استقبال شروع کنید؟\n\nضبط ها و نسخه های پشتیبان شما باقی می مانند."
 
 msgid "Failed to refresh proxy token"
 msgstr "بازخوانی نشانه پروکسی انجام نشد"
@@ -578,9 +584,6 @@ msgstr "پوشه {} حذف شد - کانال های آن در موارد دلخ�
 
 msgid "Force proxy refresh?"
 msgstr "اجباری به‌روزرسانی پراکسی؟"
-
-msgid "Found: {} channels"
-msgstr "پیدا شد: {} کانال"
 
 msgid "Full Screen"
 msgstr "تمام صفحه"
@@ -740,6 +743,11 @@ msgstr "فقط محلی (127.0.0.1) - فقط این دستگاه"
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%d کانال)؟"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "کانال های بزرگسالان را با پین قفل کنید؟\n(تنظیمات → کنترل والدین می تواند بعداً آن را تغییر دهد.)"
 
 msgid "Lock the settings"
 msgstr "تنظیمات را قفل کنید"
@@ -1338,9 +1346,6 @@ msgstr "جستجو کنید"
 msgid "Search..."
 msgstr "جستجو..."
 
-msgid "Search:"
-msgstr "جستجو:"
-
 msgid "Select M3U export mode:"
 msgstr "حالت صادرات M3U را انتخاب کنید:"
 
@@ -1398,9 +1403,6 @@ msgstr "برنامه فعلی و بعدی را در کنار لیست کانال
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "نمایش پیام‌های پرمخاطب در سطح DEBUG در vavoo.log (چرخه عمر UI، جزئیات هر درخواست). فوراً اعمال می شود - آن را متوقف کنید مگر اینکه عیب یابی شود."
-
-msgid "Showing all channels: {}"
-msgstr "نمایش همه کانال ها: {}"
 
 msgid "Sleep timer"
 msgstr "تایمر خواب"
@@ -1561,9 +1563,6 @@ msgstr "بالا / پایین"
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "بالا / پایین، CH+ / CH-"
 
-msgid "UPPERCASE"
-msgstr "حروف بزرگ"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "هیچ موردی در دسترس نیست"
@@ -1684,9 +1683,6 @@ msgstr "زمان ثابت"
 msgid "interval"
 msgstr "فاصله"
 
-msgid "lowercase"
-msgstr "حروف کوچک"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "ضبط نشده (بدون دیسک) - PLAY به زندگی بازمی گردد"
 
@@ -1769,6 +1765,24 @@ msgstr "✗ پروکسی آفلاین"
 
 msgid "✗ Restart Failed"
 msgstr "✗ راه اندازی مجدد انجام نشد"
+
+#~ msgid "Case: {}"
+#~ msgstr "مورد: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "پیدا شد: {} کانال"
+
+#~ msgid "Search:"
+#~ msgstr "جستجو:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "نمایش همه کانال ها: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "حروف بزرگ"
+
+#~ msgid "lowercase"
+#~ msgstr "حروف کوچک"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "ماشین (عالی، واوو)"

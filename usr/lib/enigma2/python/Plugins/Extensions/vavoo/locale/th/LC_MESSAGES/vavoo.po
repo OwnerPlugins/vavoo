@@ -21,7 +21,7 @@ msgid "(current)"
 msgstr "(ปัจจุบัน)"
 
 msgid "(token expiring)"
-msgstr ""
+msgstr "(โทเค็นหมดอายุ)"
 
 msgid "(you have v{})"
 msgstr "(คุณมี วี{})"
@@ -96,51 +96,51 @@ msgid "- {} entries updated"
 msgstr "- อัปเดตรายการแล้ว {} รายการ"
 
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
-msgstr ""
+msgstr "0-9: PIN · ◄ ลบ · EXIT ยกเลิก"
 
 msgid "10 seconds back / on"
-msgstr ""
+msgstr "ย้อนกลับ/เปิด 10 วินาที"
 
 msgid "10 seconds back / on (paused)"
-msgstr ""
+msgstr "ย้อนกลับ / เปิด 10 วินาที (หยุดชั่วคราว)"
 
 msgid "12 hours"
-msgstr ""
+msgstr "12 ชม"
 
 msgid "24 hours"
-msgstr ""
+msgstr "24 ชม"
 
 msgid "30 seconds back / on"
-msgstr ""
+msgstr "ย้อนกลับ/เปิด 30 วินาที"
 
 msgid "30 seconds back / on (paused)"
-msgstr ""
+msgstr "ย้อนกลับ / เปิด 30 วินาที (หยุดชั่วคราว)"
 
 msgid "? Proxy Unknown"
 msgstr "? ไม่ทราบพร็อกซี"
 
 msgid "A 4-digit PIN for adult channels, chosen countries and (optionally) the settings. Once entered, all is open for 15 minutes or until the plugin is left."
-msgstr ""
+msgstr "PIN 4 หลักสำหรับช่องสำหรับผู้ใหญ่ ประเทศที่เลือก และการตั้งค่า (ไม่บังคับ) เมื่อป้อนแล้ว ทุกอย่างจะเปิดเป็นเวลา 15 นาทีหรือจนกว่าปลั๊กอินจะเหลือ"
 
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
-msgstr ""
+msgstr "ประเทศที่ช่องอยู่ในหมวดหมู่ (กีฬา ข่าว...) แสดงรายการไว้ก่อน: ทุกช่อง หมวดหมู่ ทั่วไป"
 
 msgid "A programme to come: remind / record / watch"
-msgstr ""
+msgstr "โปรแกรมที่กำลังมา: เตือน/บันทึก/ดู"
 
 #, fuzzy
 msgid "A space"
 msgstr "ช่องว่าง"
 
 msgid "About"
-msgstr ""
+msgstr "เกี่ยวกับ"
 
 #, fuzzy
 msgid "Add / remove favourite"
 msgstr "เพิ่มในรายการโปรด: {}"
 
 msgid "Add Fav"
-msgstr ""
+msgstr "เพิ่มสิ่งที่ชอบ"
 
 #, fuzzy
 msgid "Add to favourites"
@@ -161,7 +161,7 @@ msgid "All countries (%d)"
 msgstr "ทุกประเทศ (%d)"
 
 msgid "All settings ({} more)"
-msgstr ""
+msgstr "การตั้งค่าทั้งหมด (อีก {} รายการ)"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "กำลังดำเนินการส่งออกไปยังประเทศอื่นอยู่แล้ว โปรดรอ."
@@ -170,46 +170,46 @@ msgid "An export is in progress. Please wait before fixing the cache."
 msgstr "กำลังดำเนินการส่งออก โปรดรอก่อนที่จะแก้ไขแคช"
 
 msgid "An hour back / on"
-msgstr ""
+msgstr "หนึ่งชั่วโมงย้อนกลับ / เปิด"
 
 msgid "Anonymous startup/heartbeat ping only (session id, version, timestamp - no personal data). Disable to opt out."
 msgstr "การเริ่มต้นโดยไม่เปิดเผยตัวตน/heartbeat ping เท่านั้น (รหัสเซสชัน เวอร์ชัน การประทับเวลา - ไม่มีข้อมูลส่วนบุคคล) ปิดใช้งานเพื่อเลือกไม่รับ"
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "อัตราส่วนภาพ"
 
 msgid "At an interval hours or fixed time"
 msgstr "ตามช่วงเวลาหรือเวลาที่กำหนด"
 
 msgid "Audio track"
-msgstr ""
+msgstr "แทร็กเสียง"
 
 msgid "Audio track / subtitles"
-msgstr ""
+msgstr "แทร็กเสียง / คำบรรยาย"
 
 msgid "Author:"
 msgstr "ผู้เขียน:"
 
 msgid "Auto"
-msgstr ""
+msgstr "อัตโนมัติ"
 
 msgid "BLUE"
-msgstr ""
+msgstr "สีฟ้า"
 
 msgid "BLUE / PLAY"
-msgstr ""
+msgstr "สีฟ้า / เล่น"
 
 msgid "Back"
 msgstr "กลับ"
 
 msgid "Back (paused: to live first)"
-msgstr ""
+msgstr "ย้อนกลับ (หยุดชั่วคราว: มีชีวิตอยู่ก่อน)"
 
 msgid "Back (without saving)"
-msgstr ""
+msgstr "ย้อนกลับ (ไม่บันทึก)"
 
 msgid "Back to the settings most people change."
-msgstr ""
+msgstr "กลับไปที่การตั้งค่าที่คนส่วนใหญ่เปลี่ยนแปลง"
 
 #, fuzzy
 msgid "Background"
@@ -219,7 +219,7 @@ msgid "Backspace"
 msgstr "แบ็คสเปซ"
 
 msgid "Backup Settings & Favourites"
-msgstr ""
+msgstr "การตั้งค่าการสำรองข้อมูลและรายการโปรด"
 
 msgid "Bottom"
 msgstr "ด้านล่าง"
@@ -250,10 +250,10 @@ msgid "Cache is already in correct format. No changes needed."
 msgstr "แคชอยู่ในรูปแบบที่ถูกต้องแล้ว ไม่จำเป็นต้องเปลี่ยนแปลง"
 
 msgid "Can't record (not enough free space?)"
-msgstr ""
+msgstr "ไม่สามารถบันทึกได้ (พื้นที่ว่างไม่เพียงพอ?)"
 
 msgid "Can't record: no disk (HDD / USB) found"
-msgstr ""
+msgstr "ไม่สามารถบันทึก: ไม่พบดิสก์ (HDD / USB)"
 
 msgid "Cancel"
 msgstr "ยกเลิก"
@@ -273,9 +273,6 @@ msgstr "ยกเลิกการดำเนินการใช่ไหม
 msgid "Cancelled"
 msgstr "ยกเลิก"
 
-msgid "Case: {}"
-msgstr "กรณี: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "แค็ตตาล็อก/แหล่งที่มาของสตรีม"
 
@@ -284,10 +281,10 @@ msgid "Change it"
 msgstr "ช่อง"
 
 msgid "Change the PIN"
-msgstr ""
+msgstr "เปลี่ยนรหัส PIN"
 
 msgid "Change the setting / lock the country"
-msgstr ""
+msgstr "เปลี่ยนการตั้งค่า/ล็อคประเทศ"
 
 #, fuzzy
 msgid "Changelog:"
@@ -297,7 +294,7 @@ msgid "Changelog: ({}/{}, use up/down)"
 msgstr "บันทึกการเปลี่ยนแปลง: ({}/{} ใช้ขึ้น/ลง)"
 
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
-msgstr ""
+msgstr "ไม่ได้บันทึกการเปลี่ยนแปลง: สีเขียวจะบันทึก กดอีกครั้งเพื่อออกโดยไม่บันทึก"
 
 #, fuzzy
 msgid "Channel"
@@ -308,32 +305,32 @@ msgid "Channel Logos"
 msgstr "ช่อง"
 
 msgid "Channel list updated: {} channels"
-msgstr ""
+msgstr "อัปเดตรายการช่องแล้ว: {} ช่อง"
 
 msgid "Channels: %d"
 msgstr "ช่อง: %d"
 
 msgid "Check it"
-msgstr ""
+msgstr "ตรวจสอบมัน"
 
 msgid "Checking proxy..."
 msgstr "กำลังตรวจสอบพร็อกซี..."
 
 msgid "Choose a backup: its settings and favourites replace the ones here."
-msgstr ""
+msgstr "เลือกข้อมูลสำรอง: การตั้งค่าและรายการโปรดจะแทนที่การตั้งค่าที่นี่"
 
 #, fuzzy
 msgid "Choose countries"
 msgstr "ประเทศ"
 
 msgid "Classic"
-msgstr ""
+msgstr "คลาสสิค"
 
 msgid "Classic - the original look"
-msgstr ""
+msgstr "คลาสสิก - รูปลักษณ์ดั้งเดิม"
 
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
-msgstr ""
+msgstr "พื้นหลังของคลาสสิก (Oktus หรือ Kiddac) จะมีผลเมื่อเปิดปลั๊กอินอีกครั้ง"
 
 #, fuzzy
 msgid "Clear"
@@ -347,19 +344,19 @@ msgid "Clear Favourites"
 msgstr "รายการโปรด"
 
 msgid "Clear recently watched"
-msgstr ""
+msgstr "เคลียร์ที่เพิ่งดู"
 
 msgid "Clock Format"
-msgstr ""
+msgstr "รูปแบบนาฬิกา"
 
 msgid "Clock in the top-right corner and programme times. Not used by Classic's own clock."
-msgstr ""
+msgstr "นาฬิกาที่มุมขวาบนและเวลาของโปรแกรม ไม่ได้ใช้โดยนาฬิกาของ Classic"
 
 msgid "Close"
 msgstr "ปิด"
 
 msgid "Close the player"
-msgstr ""
+msgstr "ปิดเครื่องเล่น"
 
 msgid "Configuration saved successfully!"
 msgstr "บันทึกการกำหนดค่าสำเร็จแล้ว!"
@@ -405,19 +402,19 @@ msgid "Debug logging"
 msgstr "การบันทึกการแก้ไขข้อบกพร่อง"
 
 msgid "Delete"
-msgstr ""
+msgstr "ลบ"
 
 msgid "Delete (press twice)"
-msgstr ""
+msgstr "ลบ (กดสองครั้ง)"
 
 msgid "Delete a digit"
-msgstr ""
+msgstr "ลบตัวเลข"
 
 msgid "Delete a letter"
-msgstr ""
+msgstr "ลบจดหมาย"
 
 msgid "Deleted"
-msgstr ""
+msgstr "ลบแล้ว"
 
 msgid "Do you want to export this bouquet?"
 msgstr "คุณต้องการส่งออกช่อดอกไม้นี้หรือไม่?"
@@ -426,7 +423,7 @@ msgid "Do you want to fix the cache format?"
 msgstr "คุณต้องการแก้ไขรูปแบบแคชหรือไม่"
 
 msgid "Done"
-msgstr ""
+msgstr "เสร็จแล้ว"
 
 #, fuzzy
 msgid "EPG import already running"
@@ -452,13 +449,13 @@ msgid "EPGImport plugin not found: {}"
 msgstr "ไม่พบปลั๊กอิน EPGImport: {}"
 
 msgid "EXIT"
-msgstr ""
+msgstr "ออก"
 
 msgid "EXIT / BACK"
-msgstr ""
+msgstr "ออก / กลับ"
 
 msgid "Earlier"
-msgstr ""
+msgstr "ก่อนหน้านี้"
 
 msgid "Enable Vavoo EPG"
 msgstr "เปิดใช้งาน Vavoo EPG"
@@ -467,7 +464,7 @@ msgid "Enter text to search..."
 msgstr "ป้อนข้อความเพื่อค้นหา..."
 
 msgid "Enter the PIN"
-msgstr ""
+msgstr "ป้อนรหัส PIN"
 
 msgid "Error"
 msgstr "ข้อผิดพลาด"
@@ -483,6 +480,9 @@ msgstr "เกิดข้อผิดพลาดในการเริ่ม
 
 msgid "Error: %s"
 msgstr "ข้อผิดพลาด: %s"
+
+msgid "Execution progress"
+msgstr "ความคืบหน้าการดำเนินการ"
 
 msgid "Exit"
 msgstr "ออก"
@@ -509,16 +509,22 @@ msgid "Export this country as a bouquet"
 msgstr "- ช่อดอกไม้ประเทศ"
 
 msgid "Factory reset"
-msgstr ""
+msgstr "รีเซ็ตเป็นค่าจากโรงงาน"
 
 msgid "Factory reset done"
-msgstr ""
+msgstr "รีเซ็ตเป็นค่าเริ่มต้นจากโรงงานแล้ว"
 
 msgid "Factory reset done - starting again"
-msgstr ""
+msgstr "รีเซ็ตเป็นค่าเริ่มต้นจากโรงงาน - เริ่มต้นใหม่อีกครั้ง"
 
 msgid "Factory reset..."
-msgstr ""
+msgstr "รีเซ็ตเป็นค่าเริ่มต้นจากโรงงาน..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "รีเซ็ตเป็นค่าจากโรงงาน: ลบรายการโปรด, ที่ดูล่าสุด, ตัวจับเวลา, การควบคุมโดยผู้ปกครองและ PIN, ทุกการตั้งค่า, ช่อดอกไม้ Vavoo, ไฟล์ EPG และแคช และเริ่มต้นใหม่อีกครั้งจากการต้อนรับหรือไม่\n\nการบันทึกและการสำรองข้อมูลของคุณยังคงอยู่"
 
 msgid "Failed to refresh proxy token"
 msgstr "รีเฟรชโทเค็นพร็อกซีไม่สำเร็จ"
@@ -530,7 +536,7 @@ msgid "Failed: %(failed)d"
 msgstr "ล้มเหลว: %(ล้มเหลว)d"
 
 msgid "Fav"
-msgstr ""
+msgstr "ชอบ"
 
 msgid "Favourites"
 msgstr "รายการโปรด"
@@ -552,7 +558,7 @@ msgid "Favourites cleared"
 msgstr "รายการโปรด"
 
 msgid "Fewer settings"
-msgstr ""
+msgstr "การตั้งค่าน้อยลง"
 
 #, fuzzy
 msgid "Fix EPG cache"
@@ -562,49 +568,46 @@ msgid "Fixing cache format..."
 msgstr "กำลังแก้ไขรูปแบบแคช..."
 
 msgid "Folder"
-msgstr ""
+msgstr "โฟลเดอร์"
 
 msgid "Folder for {}"
-msgstr ""
+msgstr "โฟลเดอร์สำหรับ {}"
 
 msgid "Folder name (e.g. Sport)"
-msgstr ""
+msgstr "ชื่อโฟลเดอร์ (เช่น กีฬา)"
 
 msgid "Folder renamed to {}"
-msgstr ""
+msgstr "โฟลเดอร์เปลี่ยนชื่อเป็น {}"
 
 msgid "Folder {} removed - its channels stay in the favourites"
-msgstr ""
+msgstr "โฟลเดอร์ {} ถูกลบออก - ช่องยังคงอยู่ในรายการโปรด"
 
 msgid "Force proxy refresh?"
 msgstr "บังคับให้รีเฟรชพร็อกซีใช่ไหม"
 
-msgid "Found: {} channels"
-msgstr "พบ: {} ช่อง"
-
 msgid "Full Screen"
-msgstr ""
+msgstr "เต็มจอ"
 
 msgid "Full screen"
-msgstr ""
+msgstr "เต็มจอ"
 
 msgid "GREEN"
-msgstr ""
+msgstr "สีเขียว"
 
 msgid "GREEN / FAV"
-msgstr ""
+msgstr "เขียว / ที่ชอบ"
 
 msgid "GREEN / PLAY"
-msgstr ""
+msgstr "เขียว / เล่น"
 
 msgid "GREEN / TEXT"
-msgstr ""
+msgstr "สีเขียว / ข้อความ"
 
 msgid "Geil only"
 msgstr "เกิ้ลเท่านั้น"
 
 msgid "General"
-msgstr ""
+msgstr "ทั่วไป"
 
 msgid "Generate .m3u file for:"
 msgstr "สร้างไฟล์ .m3u สำหรับ:"
@@ -626,34 +629,34 @@ msgid "Go to that channel"
 msgstr "เกิดข้อผิดพลาดในการเริ่มช่อง"
 
 msgid "Go to that row"
-msgstr ""
+msgstr "ไปที่แถวนั้น"
 
 msgid "Group Sources"
-msgstr ""
+msgstr "แหล่งที่มาของกลุ่ม"
 
 msgid "Guide"
-msgstr ""
+msgstr "แนะนำ"
 
 msgid "Halo - frosted glass"
-msgstr ""
+msgstr "รัศมี - กระจกฝ้า"
 
 msgid "Hide all"
-msgstr ""
+msgstr "ซ่อนทั้งหมด"
 
 msgid "Hide the countries you never watch from the main list and from search."
-msgstr ""
+msgstr "ซ่อนประเทศที่คุณไม่เคยดูจากรายการหลักและจากการค้นหา"
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "บ่อยแค่ไหนที่จะจับคู่ EPG และรีเฟรชช่อดอกไม้นับแต่นี้เป็นต้นไป"
 
 msgid "IMDb / TMDB"
-msgstr ""
+msgstr "ไอเอ็มดีบี/TMDB"
 
 msgid "If set, the live playlist at /playlist.m3u requires ?key=<this value> - leave empty for no key. URL: http://%s:%d/playlist.m3u"
 msgstr "หากตั้งค่าไว้ เพลย์ลิสต์สดที่ /playlist.m3u ต้องใช้ ?key=<this value> - เว้นว่างไว้หากไม่มีคีย์ URL: http://%s:%d/playlist.m3u"
 
 msgid "Import EPG now"
-msgstr ""
+msgstr "นำเข้า EPG ทันที"
 
 msgid "Important Notes:"
 msgstr "หมายเหตุสำคัญ:"
@@ -662,40 +665,40 @@ msgid "Increase if proxy takes long due to VPN or slow connection."
 msgstr "เพิ่มขึ้นหากพร็อกซีใช้เวลานานเนื่องจาก VPN หรือการเชื่อมต่อช้า"
 
 msgid "Keep at least one country"
-msgstr ""
+msgstr "เก็บไว้อย่างน้อยหนึ่งประเทศ"
 
 msgid "Keyboard"
 msgstr "คีย์บอร์ด"
 
 msgid "Keys"
-msgstr ""
+msgstr "กุญแจ"
 
 msgid "LEFT"
-msgstr ""
+msgstr "ซ้าย"
 
 msgid "LEFT / RIGHT"
-msgstr ""
+msgstr "ซ้าย / ขวา"
 
 msgid "LEFT / RIGHT 10 s · YELLOW / BLUE 30 s · EXIT: close"
-msgstr ""
+msgstr "ซ้าย / ขวา 10 วินาที · สีเหลือง / สีฟ้า 30 วินาที · EXIT: ปิด"
 
 msgid "LEFT / RIGHT 10 s · YELLOW / BLUE 30 s · OK pause · MENU options · EXIT close"
-msgstr ""
+msgstr "ซ้าย / ขวา 10 วินาที · สีเหลือง / สีฟ้า 30 วินาที · ตกลงหยุดชั่วคราว · ตัวเลือกเมนู · ปิดทางออก"
 
 msgid "LEFT / RIGHT move · EXIT: live"
-msgstr ""
+msgstr "ย้ายซ้าย / ขวา·ทางออก: ถ่ายทอดสด"
 
 msgid "Large"
-msgstr ""
+msgstr "ใหญ่"
 
 msgid "Large: bigger lists, names and programme lines, easier to read from the sofa. Normal: smaller, more rows. Not used by Classic."
-msgstr ""
+msgstr "ใหญ่: รายการใหญ่ขึ้น ชื่อ และรายการโปรแกรม อ่านจากโซฟาได้ง่ายขึ้น ปกติ: เล็กลง, แถวมากขึ้น ไม่ได้ใช้โดยคลาสสิก"
 
 msgid "Last channel update: %s"
 msgstr "อัปเดตช่องล่าสุด: %s"
 
 msgid "Later"
-msgstr ""
+msgstr "ภายหลัง"
 
 #, fuzzy
 msgid "Licences"
@@ -711,10 +714,10 @@ msgid "Link in Main Menu"
 msgstr "ลิงค์ในเมนูหลัก"
 
 msgid "List"
-msgstr ""
+msgstr "รายการ"
 
 msgid "Live"
-msgstr ""
+msgstr "สด"
 
 #, fuzzy
 msgid "Loading EPG..."
@@ -725,14 +728,14 @@ msgid "Loading channels..."
 msgstr "กำลังอัปเดต EPG..."
 
 msgid "Loading programme guide..."
-msgstr ""
+msgstr "กำลังโหลดคู่มือโปรแกรม..."
 
 #, fuzzy
 msgid "Loading..."
 msgstr "กำลังอัปเดต EPG..."
 
 msgid "Loading…"
-msgstr ""
+msgstr "กำลังโหลด..."
 
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "ท้องถิ่นเท่านั้น (127.0.0.1) - อุปกรณ์นี้เท่านั้น"
@@ -741,11 +744,16 @@ msgstr "ท้องถิ่นเท่านั้น (127.0.0.1) - อุป
 msgid "Lock adult channels"
 msgstr "(%d ช่อง)?"
 
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "ล็อคช่องสำหรับผู้ใหญ่ด้วย PIN หรือไม่?\n(การตั้งค่า → การควบคุมโดยผู้ปกครองสามารถเปลี่ยนได้ในภายหลัง)"
+
 msgid "Lock the settings"
-msgstr ""
+msgstr "ล็อคการตั้งค่า"
 
 msgid "Locked"
-msgstr ""
+msgstr "ล็อคแล้ว"
 
 msgid "M3U file generated successfully!"
 msgstr "สร้างไฟล์ M3U สำเร็จแล้ว!"
@@ -757,13 +765,13 @@ msgid "M3U generation error: %s"
 msgstr "ข้อผิดพลาดในการสร้าง M3U: %s"
 
 msgid "Menu"
-msgstr ""
+msgstr "เมนู"
 
 msgid "Move"
-msgstr ""
+msgstr "เคลื่อนไหว"
 
 msgid "Move it to that place"
-msgstr ""
+msgstr "ย้ายมันไปไว้ที่นั้น"
 
 #, fuzzy
 msgid "Move the channel"
@@ -781,10 +789,10 @@ msgid "Movie Services Reference"
 msgstr "การอ้างอิงบริการภาพยนตร์"
 
 msgid "Movie folder ({})"
-msgstr ""
+msgstr "โฟลเดอร์ภาพยนตร์ ({})"
 
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
-msgstr ""
+msgstr "การย้าย {}: ▲▼, ◄► หน้า, ตัวเลข; ตกลงเพื่อเสร็จสิ้น"
 
 msgid "Moving {}: ▲▼; OK to finish"
 msgstr ""
@@ -1024,29 +1032,29 @@ msgid "Pause live / play on"
 msgstr ""
 
 msgid "Paused"
-msgstr ""
+msgstr "หยุดชั่วคราว"
 
 msgid "Periodically re-match EPG and refresh bouquets for your favorited countries in the background."
 msgstr "จับคู่ EPG อีกครั้งและรีเฟรชช่อดอกไม้สำหรับประเทศที่คุณชื่นชอบในเบื้องหลัง"
 
 msgid "Picture: not known yet"
-msgstr ""
+msgstr "ภาพ : ยังไม่ทราบ"
 
 msgid "Play"
-msgstr ""
+msgstr "เล่น"
 
 msgid "Play in the window (again: full screen)"
-msgstr ""
+msgstr "เล่นในหน้าต่าง (อีกครั้ง: เต็มหน้าจอ)"
 
 #, fuzzy
 msgid "Play the channel"
 msgstr "โปรดลองช่องอื่น"
 
 msgid "Play the recording"
-msgstr ""
+msgstr "เล่นการบันทึก"
 
 msgid "Play the recording / cancel the timer"
-msgstr ""
+msgstr "เล่นการบันทึก / ยกเลิกการจับเวลา"
 
 msgid "Playlist Access Key (optional)"
 msgstr "คีย์การเข้าถึงเพลย์ลิสต์ (ไม่บังคับ)"
@@ -1059,25 +1067,25 @@ msgid "Press GREEN to type, YELLOW to delete"
 msgstr "กดปุ่ม TEXT เพื่อพิมพ์ BACKSPACE เพื่อลบ"
 
 msgid "Press again to confirm"
-msgstr ""
+msgstr "กดอีกครั้งเพื่อยืนยัน"
 
 msgid "Press again to delete"
-msgstr ""
+msgstr "กดอีกครั้งเพื่อลบ"
 
 msgid "Preview Window"
-msgstr ""
+msgstr "หน้าต่างแสดงตัวอย่าง"
 
 msgid "Prism - Vavoo's violet"
-msgstr ""
+msgstr "ปริซึม - สีม่วงของ Vavoo"
 
 msgid "Prism: Vavoo's violet. Halo: frosted glass over a blue aurora. Orbit: a teal cockpit display. Classic: the plugin's original skin, with its backgrounds. Takes effect when the plugin is opened again."
-msgstr ""
+msgstr "ปริซึม: สีม่วงของ Vavoo รัศมี: กระจกฝ้าเหนือแสงออโรร่าสีน้ำเงิน วงโคจร: จอแสดงผลห้องนักบินนกเป็ดน้ำ คลาสสิก: สกินดั้งเดิมของปลั๊กอินพร้อมพื้นหลัง จะมีผลเมื่อเปิดปลั๊กอินอีกครั้ง"
 
 msgid "Programme"
-msgstr ""
+msgstr "โปรแกรม"
 
 msgid "Programme guide"
-msgstr ""
+msgstr "คู่มือโปรแกรม"
 
 #, fuzzy
 msgid "Programme guide of the favourites"
@@ -1099,73 +1107,73 @@ msgid "Proxy token refreshed successfully"
 msgstr "รีเฟรชโทเค็นพร็อกซีสำเร็จแล้ว"
 
 msgid "RED"
-msgstr ""
+msgstr "สีแดง"
 
 msgid "RED / EXIT"
-msgstr ""
+msgstr "สีแดง / ออก"
 
 msgid "RED / EXIT / BACK"
-msgstr ""
+msgstr "สีแดง / ออก / กลับ"
 
 msgid "RED / REC"
-msgstr ""
+msgstr "แดง / บันทึก"
 
 msgid "RED / STOP / EXIT / BACK"
-msgstr ""
+msgstr "สีแดง / หยุด / ออก / กลับ"
 
 msgid "Really close without saving settings?"
 msgstr "ปิดโดยไม่บันทึกการตั้งค่าจริงหรือ"
 
 msgid "Recently watched"
-msgstr ""
+msgstr "เพิ่งดู"
 
 msgid "Record"
-msgstr ""
+msgstr "บันทึก"
 
 msgid "Record (again: stop)"
-msgstr ""
+msgstr "บันทึก (อีกครั้ง: หยุด)"
 
 msgid "Record the highlighted channel (again: stop)"
-msgstr ""
+msgstr "บันทึกช่องที่ไฮไลท์ไว้ (อีกครั้ง: หยุด)"
 
 msgid "Record the programme (again: cancel / stop)"
-msgstr ""
+msgstr "บันทึกโปรแกรม (อีกครั้ง: ยกเลิก / หยุด)"
 
 msgid "Recording needs ffmpeg"
-msgstr ""
+msgstr "การบันทึกต้องใช้ ffmpeg"
 
 msgid "Recording set: {}"
-msgstr ""
+msgstr "ชุดการบันทึก: {}"
 
 msgid "Recording stopped"
-msgstr ""
+msgstr "หยุดการบันทึกแล้ว"
 
 msgid "Recording stopped early: {}"
-msgstr ""
+msgstr "การบันทึกหยุดก่อนเวลา: {}"
 
 msgid "Recording stopped: the disk could not be written (removed?)"
-msgstr ""
+msgstr "หยุดการบันทึก: ไม่สามารถเขียนดิสก์ได้ (ลบออกหรือไม่)"
 
 msgid "Recording stopped: the disk is nearly full"
-msgstr ""
+msgstr "การบันทึกหยุดลง: ดิสก์ใกล้เต็ม"
 
 msgid "Recording stopped: the disk's 4 GB file limit (FAT32)"
-msgstr ""
+msgstr "การบันทึกหยุดลง: ขีดจำกัดไฟล์ 4 GB ของดิสก์ (FAT32)"
 
 msgid "Recording: {}"
-msgstr ""
+msgstr "การบันทึก: {}"
 
 msgid "Recordings"
-msgstr ""
+msgstr "การบันทึก"
 
 msgid "Recordings folder"
-msgstr ""
+msgstr "โฟลเดอร์บันทึก"
 
 msgid "Recordings folder: {}"
-msgstr ""
+msgstr "โฟลเดอร์การบันทึก: {}"
 
 msgid "Refresh token"
-msgstr ""
+msgstr "รีเฟรชโทเค็น"
 
 #, fuzzy
 msgid "Reload List"
@@ -1191,17 +1199,17 @@ msgid "Reloading channel list..."
 msgstr "กลับสู่รายการช่อง"
 
 msgid "Remind me"
-msgstr ""
+msgstr "เตือนฉัน"
 
 #, fuzzy
 msgid "Reminder set: {}"
 msgstr "การส่งออกล้มเหลว: {}"
 
 msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr ""
+msgstr "การแจ้งเตือนและการบันทึก (●) ที่กำหนดไว้ในคำแนะนำ และการบันทึกบนดิสก์ ตกลง: เล่น (หรือยกเลิกตัวจับเวลา) - สีเขียว: ลบ"
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr ""
+msgstr "เตือนความจำและการบันทึกที่ตั้งค่าไว้ในคำแนะนำ และการบันทึกบนดิสก์ ตกลง: เล่น (หรือยกเลิกตัวจับเวลา) - สีเขียว: ลบ"
 
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "ลบช่อดอกไม้ Vavoo ทั้งหมดหรือไม่"
@@ -1215,7 +1223,7 @@ msgid "Remove all Vavoo bouquets"
 msgstr "ลบช่อดอกไม้ Vavoo ทั้งหมดหรือไม่"
 
 msgid "Remove all favourite channels (asks to confirm)."
-msgstr ""
+msgstr "ลบช่องโปรดทั้งหมด (ขอให้ยืนยัน)"
 
 #, fuzzy
 msgid "Remove all favourite channels?"
@@ -1242,7 +1250,7 @@ msgid "Remove from the list"
 msgstr "การส่งออกล้มเหลว: {}"
 
 msgid "Remove the PIN (unlock everything)"
-msgstr ""
+msgstr "ลบ PIN (ปลดล็อคทุกอย่าง)"
 
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "ลบช่อดอกไม้ที่ส่งออกสำหรับประเทศ/หมวดหมู่นี้ใช่ไหม"
@@ -1271,19 +1279,19 @@ msgid "Removed from favourites: {}"
 msgstr "การส่งออกล้มเหลว: {}"
 
 msgid "Rename / delete the folder"
-msgstr ""
+msgstr "เปลี่ยนชื่อ / ลบโฟลเดอร์"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "เปลี่ยนชื่อโฟลเดอร์"
 
 msgid "Restore from Backup"
-msgstr ""
+msgstr "กู้คืนจากข้อมูลสำรอง"
 
 msgid "Restored - the theme and text size change when the plugin is opened again"
-msgstr ""
+msgstr "คืนค่า - ธีมและขนาดข้อความเปลี่ยนไปเมื่อเปิดปลั๊กอินอีกครั้ง"
 
 msgid "Result"
-msgstr ""
+msgstr "ผลลัพธ์"
 
 msgid "Returning to channel list."
 msgstr "กลับสู่รายการช่อง"
@@ -1305,7 +1313,7 @@ msgid "Saved: {}"
 msgstr "กรณี: {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
-msgstr ""
+msgstr "บันทึกการตั้งค่า รายการโปรด (พร้อมโฟลเดอร์และลำดับ) ที่ดูล่าสุด แหล่งที่มาและประเทศที่เลือกใน /media/hdd, /media/usb หรือ /media/mmc (มิฉะนั้น %s) - ไม่ใช่การควบคุมโดยผู้ปกครอง"
 
 msgid "Schedule type:"
 msgstr "ประเภทกำหนดการ:"
@@ -1315,10 +1323,10 @@ msgid "Scheduled EPG/Bouquet Update:"
 msgstr "ประเภทกำหนดการ:"
 
 msgid "Scheduled recording not started: {}"
-msgstr ""
+msgstr "การบันทึกตามกำหนดเวลาไม่ได้เริ่ม: {}"
 
 msgid "Scroll"
-msgstr ""
+msgstr "เลื่อน"
 
 msgid "Search"
 msgstr "ค้นหา"
@@ -1337,9 +1345,6 @@ msgstr "ค้นหา"
 msgid "Search..."
 msgstr "ค้นหา..."
 
-msgid "Search:"
-msgstr "ค้นหา:"
-
 msgid "Select M3U export mode:"
 msgstr "เลือกโหมดการส่งออก M3U:"
 
@@ -1353,68 +1358,65 @@ msgid "Send Anonymous Statistics"
 msgstr "ส่งสถิติที่ไม่ระบุชื่อ"
 
 msgid "Set a PIN"
-msgstr ""
+msgstr "ตั้งค่า PIN"
 
 #, fuzzy
 msgid "Setting"
 msgstr "กำลังรีสตาร์ท..."
 
 msgid "Settings"
-msgstr ""
+msgstr "การตั้งค่า"
 
 msgid "Settings and tools"
-msgstr ""
+msgstr "การตั้งค่าและเครื่องมือ"
 
 msgid "Show / hide the bar"
-msgstr ""
+msgstr "แสดง/ซ่อนแถบ"
 
 msgid "Show / hide the country"
-msgstr ""
+msgstr "แสดง/ซ่อนประเทศ"
 
 msgid "Show Counts"
-msgstr ""
+msgstr "แสดงจำนวน"
 
 msgid "Show Log"
-msgstr ""
+msgstr "แสดงบันทึก"
 
 msgid "Show Log (Ok to view)"
 msgstr "แสดงบันทึก (ตกลงเพื่อดู)"
 
 msgid "Show all"
-msgstr ""
+msgstr "แสดงทั้งหมด"
 
 msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr ""
+msgstr "แสดงทุกการตั้งค่า: แหล่งที่มาของช่อง, พร็อกซี, การนำเข้า EPG, ช่อดอกไม้, เพลย์ลิสต์, บันทึก..."
 
 msgid "Show how many channels each country has, and how many favourites, in the main list."
-msgstr ""
+msgstr "แสดงจำนวนช่องที่แต่ละประเทศมี และจำนวนรายการโปรดในรายการหลัก"
 
 msgid "Show the channels' logos in the lists and the player. Off: each channel's initials on a tile of its own colour (Classic: the Vavoo icon), and no logo is downloaded."
-msgstr ""
+msgstr "แสดงโลโก้ของช่องในรายการและเครื่องเล่น ปิด: ชื่อย่อของแต่ละช่องบนช่องที่มีสีของตัวเอง (คลาสสิก: ไอคอน Vavoo) และไม่มีการดาวน์โหลดโลโก้"
 
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
-msgstr ""
+msgstr "แสดงรายการปัจจุบันและรายการถัดไปข้างรายการช่อง คู่มือโปรแกรมของประเทศจะถูกดาวน์โหลดเมื่อคุณเปิดประเทศ"
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "แสดงข้อความระดับ DEBUG แบบละเอียดใน vavoo.log (วงจรการใช้งาน UI รายละเอียดตามคำขอ) มีผลทันที - งดเว้นเว้นแต่จะแก้ไขปัญหาได้"
 
-msgid "Showing all channels: {}"
-msgstr "แสดงทุกช่อง: {}"
-
 msgid "Sleep timer"
-msgstr ""
+msgstr "ตั้งเวลาปิดเครื่อง"
 
 msgid "Sleep timer off"
-msgstr ""
+msgstr "ปิดตัวตั้งเวลาปิดเครื่อง"
 
 msgid "Sleep timer: standby in 1 minute"
-msgstr ""
+msgstr "ตั้งเวลาปิดเครื่อง: สแตนด์บายใน 1 นาที"
 
 msgid "Sleep timer: {} min"
-msgstr ""
+msgstr "ตั้งเวลาปิดเครื่อง: {} นาที"
 
 msgid "Source"
-msgstr ""
+msgstr "แหล่งที่มา"
 
 #, fuzzy
 msgid "Source: {}"
@@ -1431,47 +1433,47 @@ msgid "Start with last channel"
 msgstr "ช่อดอกไม้พร้อม {} ช่อง"
 
 msgid "Starting now: {}"
-msgstr ""
+msgstr "เริ่มตั้งแต่ตอนนี้: {}"
 
 #, fuzzy
 msgid "Starting the proxy..."
 msgstr "กำลังรอพร็อกซี..."
 
 msgid "Stop a recording that is running"
-msgstr ""
+msgstr "หยุดการบันทึกที่กำลังดำเนินอยู่"
 
 msgid "Stop recording"
-msgstr ""
+msgstr "หยุดการบันทึก"
 
 msgid "Stop the window"
-msgstr ""
+msgstr "หยุดหน้าต่าง"
 
 msgid "Stream Info"
-msgstr ""
+msgstr "ข้อมูลสตรีม"
 
 msgid "Stream ended. Too many connection issues."
 msgstr "สตรีมสิ้นสุดแล้ว ปัญหาการเชื่อมต่อมากเกินไป"
 
 msgid "Sub-categories"
-msgstr ""
+msgstr "หมวดหมู่ย่อย"
 
 msgid "Subtitles"
-msgstr ""
+msgstr "คำบรรยาย"
 
 msgid "Technical Features:"
 msgstr "คุณสมบัติทางเทคนิค:"
 
 msgid "Text Size"
-msgstr ""
+msgstr "ขนาดข้อความ"
 
 msgid "That file is not a Vavoo Stream backup"
-msgstr ""
+msgstr "ไฟล์นั้นไม่ใช่ข้อมูลสำรองของ Vavoo Stream"
 
 msgid "The PIN"
-msgstr ""
+msgstr "รหัส PIN"
 
 msgid "The backup could not be saved"
-msgstr ""
+msgstr "ไม่สามารถบันทึกข้อมูลสำรองได้"
 
 #, fuzzy
 msgid "The channel before"
@@ -1482,7 +1484,7 @@ msgid "The channel list"
 msgstr "กลับสู่รายการช่อง"
 
 msgid "The channel list is still loading..."
-msgstr ""
+msgstr "รายการช่องยังโหลดอยู่..."
 
 #, fuzzy
 msgid "The channel watched last"
@@ -1493,41 +1495,41 @@ msgid "The favourites"
 msgstr "รายการโปรด"
 
 msgid "The favourites bouquet could not be written"
-msgstr ""
+msgstr "ไม่สามารถเขียนช่อดอกไม้รายการโปรดได้"
 
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
-msgstr ""
+msgstr "รายการโปรดภายใต้ชื่อต่อประเทศ เช่นเดียวกับในช่อดอกไม้รายการโปรด ปิด: หนึ่งรายการในคำสั่งซื้อของคุณ"
 
 #, fuzzy
 msgid "The keyboard"
 msgstr "คีย์บอร์ด"
 
 msgid "The plugin's licence and the fonts' (SIL OFL)."
-msgstr ""
+msgstr "ใบอนุญาตของปลั๊กอินและแบบอักษร (SIL OFL)"
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
-msgstr ""
+msgstr "พร็อกซีจะรีสตาร์ทและดาวน์โหลดรายการอีกครั้ง ช่องที่เล่นอยู่ในขณะนี้หยุดชั่วขณะหนึ่ง"
 
 msgid "The same PIN again"
-msgstr ""
+msgstr "PIN เดิมอีกครั้ง"
 
 msgid "The sources of one channel (.b, .c, .s) in one row; MENU → Source in the player picks one. Off: every source in its own row."
-msgstr ""
+msgstr "แหล่งที่มาของหนึ่งช่องสัญญาณ (.b, .c, .s) ในหนึ่งแถว เมนู → แหล่งที่มาในเครื่องเล่นเลือกอย่างใดอย่างหนึ่ง ปิด: ทุกแหล่งในแถวของตัวเอง"
 
 msgid "The two PINs differ - not changed"
-msgstr ""
+msgstr "PIN ทั้งสองแตกต่างกัน - ไม่มีการเปลี่ยนแปลง"
 
 msgid "The window's channel: full screen / stop / record"
-msgstr ""
+msgstr "ช่องของหน้าต่าง: เต็มหน้าจอ/หยุด/บันทึก"
 
 msgid "Theme"
-msgstr ""
+msgstr "ธีม"
 
 msgid "This channel cannot be played"
 msgstr "ช่องนี้ไม่สามารถเล่นได้"
 
 msgid "This recording is not running"
-msgstr ""
+msgstr "การบันทึกนี้ไม่ได้ทำงานอยู่"
 
 msgid "This will refresh the authentication token."
 msgstr "การดำเนินการนี้จะรีเฟรชโทเค็นการตรวจสอบสิทธิ์"
@@ -1543,7 +1545,7 @@ msgid "Time to start EPG/bouquet update:"
 msgstr "เวลาที่จะเริ่มอัปเดต:"
 
 msgid "Too many wrong PINs - try again in {} s"
-msgstr ""
+msgstr "PIN ผิดมากเกินไป โปรดลองอีกครั้งใน {} วินาที"
 
 msgid "Top"
 msgstr "สูงสุด"
@@ -1552,16 +1554,13 @@ msgid "Total channels: %(total_channels)d"
 msgstr "ช่องทั้งหมด: %(total_channels)d"
 
 msgid "Type (as on a phone)"
-msgstr ""
+msgstr "พิมพ์ (เหมือนในโทรศัพท์)"
 
 msgid "UP / DOWN"
-msgstr ""
+msgstr "ขึ้น / ลง"
 
 msgid "UP / DOWN, CH+ / CH-"
-msgstr ""
-
-msgid "UPPERCASE"
-msgstr "ตัวพิมพ์ใหญ่"
+msgstr "ขึ้น / ลง, CH+ / CH-"
 
 #, fuzzy
 msgid "Update Available"
@@ -1592,7 +1591,7 @@ msgid "Vavoo Stream Live"
 msgstr "Vavoo สตรีมสด"
 
 msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr ""
+msgstr "Vavoo สตรีมสด %s โดย Lululla & Qu4k3 - ใบอนุญาต CC BY-NC-SA 4.0"
 
 msgid "Vavoo Stream Live - Information"
 msgstr "Vavoo สตรีมสด - ข้อมูล"
@@ -1623,7 +1622,7 @@ msgid "View the last 200 lines of %s."
 msgstr "ดู 200 บรรทัดสุดท้ายของ %s"
 
 msgid "Watch"
-msgstr ""
+msgstr "ดู"
 
 #, fuzzy
 msgid "Watch the channel"
@@ -1633,38 +1632,38 @@ msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "ยินดีต้อนรับสู่ Vavoo Proxy พร้อมการสนับสนุน EPG"
 
 msgid "Welcome! Choose a look"
-msgstr ""
+msgstr "ยินดีต้อนรับ! เลือกรูปลักษณ์"
 
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
-msgstr ""
+msgstr "ยินดีต้อนรับ! เลือกประเทศสำหรับรายการหลัก (ตกลงแสดงหรือซ่อน) จากนั้นสีเขียวจะบันทึก การตั้งค่า → เลือกประเทศ เปลี่ยนแปลงในภายหลัง"
 
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
-msgstr ""
+msgstr "การบันทึกไปที่ใด: โฟลเดอร์ภาพยนตร์ของ Enigma2 หรือดิสก์อื่น พวกเขายังแสดงในรายการภาพยนตร์ของกล่องด้วย"
 
 #, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
 msgstr "บริการใดที่จะโหลดช่องและสตรีม Auto ลองใช้ Geil ก่อนแล้วจึงกลับไปหา Vavoo หากไม่พร้อมใช้งาน อีกสองตัวเลือกปักหมุดไว้กับแหล่งเดียว มีผลเมื่อบันทึก (รีสตาร์ทพร็อกซีหากทำงานอยู่)"
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
-msgstr ""
+msgstr "ในขณะที่ช่องหยุดชั่วคราว ช่องจะถูกบันทึกลงในดิสก์: เล่นต่อจากจุดที่คุณหยุดชั่วคราว, ซ้าย / ขวา เลื่อนไปมา, EXIT กลับสู่การถ่ายทอดสด (สูงสุด 2 ชั่วโมง)"
 
 msgid "Wrong PIN - try again"
-msgstr ""
+msgstr "PIN ไม่ถูกต้อง - ลองอีกครั้ง"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "สีเหลือง"
 
 msgid "YELLOW / BLUE"
-msgstr ""
+msgstr "เหลือง / น้ำเงิน"
 
 msgid "YELLOW / BLUE, << / >>"
-msgstr ""
+msgstr "สีเหลือง / สีฟ้า, << / >>"
 
 msgid "YELLOW / TEXT"
-msgstr ""
+msgstr "สีเหลือง / ข้อความ"
 
 msgid "Yes"
-msgstr ""
+msgstr "ใช่"
 
 #, fuzzy
 msgid "Yes, update now"
@@ -1683,26 +1682,23 @@ msgstr "เวลาคงที่"
 msgid "interval"
 msgstr "ช่วงเวลา"
 
-msgid "lowercase"
-msgstr "ตัวพิมพ์เล็ก"
-
 msgid "not recorded (no disk) - PLAY returns to live"
-msgstr ""
+msgstr "ไม่ได้บันทึก (ไม่มีดิสก์) - PLAY กลับมาถ่ายทอดสดอีกครั้ง"
 
 msgid "not recorded (no ffmpeg) - PLAY returns to live"
-msgstr ""
+msgstr "ไม่ได้บันทึก (ไม่มี ffmpeg) - PLAY กลับมาถ่ายทอดสดอีกครั้ง"
 
 msgid "not recorded (the stream could not be recorded) - PLAY returns to live"
-msgstr ""
+msgstr "ไม่ได้บันทึก (ไม่สามารถบันทึกสตรีมได้) - PLAY กลับมาถ่ายทอดสดอีกครั้ง"
 
 msgid "not recorded - PLAY returns to live"
-msgstr ""
+msgstr "ไม่ได้บันทึก - PLAY กลับมาถ่ายทอดสดอีกครั้ง"
 
 msgid "press play to go on"
-msgstr ""
+msgstr "กดเล่นเพื่อดำเนินการต่อ"
 
 msgid "recording - press play to go on"
-msgstr ""
+msgstr "การบันทึก - กดเล่นเพื่อดำเนินการต่อ"
 
 msgid "v{} -> v{}"
 msgstr "วี{} -> วี{}"
@@ -1716,35 +1712,35 @@ msgid "{} countries"
 msgstr "ทุกประเทศ (%d)"
 
 msgid "{} found"
-msgstr ""
+msgstr "{} พบ"
 
 msgid "{} free"
-msgstr ""
+msgstr "{} ฟรี"
 
 #, fuzzy
 msgid "{} left out (Parental Control)"
 msgstr "PIN การควบคุมโดยผู้ปกครอง"
 
 msgid "{} min"
-msgstr ""
+msgstr "{} นาที"
 
 msgid "{} min left"
-msgstr ""
+msgstr "เหลืออีก {} นาที"
 
 msgid "{} not answering"
-msgstr ""
+msgstr "{} ไม่ตอบ"
 
 msgid "{} of {} countries shown"
-msgstr ""
+msgstr "แสดง {} จาก {} ประเทศ"
 
 msgid "{} recordings · {} timers · {} free"
-msgstr ""
+msgstr "การบันทึก {} รายการ · {} ตัวจับเวลา · {} ฟรี"
 
 msgid "{} sources"
-msgstr ""
+msgstr "{} แหล่งที่มา"
 
 msgid "● REC · {} min"
-msgstr ""
+msgstr "● บันทึก · {} นาที"
 
 #, fuzzy
 msgid "★ Favourites"
@@ -1768,6 +1764,24 @@ msgstr "✗ พร็อกซีออฟไลน์"
 
 msgid "✗ Restart Failed"
 msgstr "✗ การรีสตาร์ทล้มเหลว"
+
+#~ msgid "Case: {}"
+#~ msgstr "กรณี: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "พบ: {} ช่อง"
+
+#~ msgid "Search:"
+#~ msgstr "ค้นหา:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "แสดงทุกช่อง: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "ตัวพิมพ์ใหญ่"
+
+#~ msgid "lowercase"
+#~ msgstr "ตัวพิมพ์เล็ก"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "รถยนต์ (เจ๋งมาก ทางเลือกสำรอง Vavoo)"

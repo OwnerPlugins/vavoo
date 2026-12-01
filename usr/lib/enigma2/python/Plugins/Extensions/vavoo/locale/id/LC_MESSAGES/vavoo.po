@@ -273,9 +273,6 @@ msgstr "Batalkan eksekusi?"
 msgid "Cancelled"
 msgstr "Membatalkan"
 
-msgid "Case: {}"
-msgstr "Kasus: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "Katalog/Sumber Aliran"
 
@@ -484,6 +481,9 @@ msgstr "Kesalahan memulai saluran"
 msgid "Error: %s"
 msgstr "Kesalahan: %s"
 
+msgid "Execution progress"
+msgstr "Kemajuan eksekusi"
+
 msgid "Exit"
 msgstr "KELUAR"
 
@@ -519,6 +519,12 @@ msgstr "Reset pabrik selesai - mulai lagi"
 
 msgid "Factory reset..."
 msgstr "Reset pabrik..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "Reset pabrik: hapus favorit, yang baru-baru ini ditonton, pengatur waktu, Kontrol Orang Tua dan PIN-nya, setiap pengaturan, karangan bunga Vavoo, file EPG dan cache, dan mulai lagi dari selamat datang?\n\nRekaman dan cadangan Anda tetap ada."
 
 msgid "Failed to refresh proxy token"
 msgstr "Gagal menyegarkan token proksi"
@@ -578,9 +584,6 @@ msgstr "Folder {} dihapus - salurannya tetap menjadi favorit"
 
 msgid "Force proxy refresh?"
 msgstr "Paksa penyegaran proxy?"
-
-msgid "Found: {} channels"
-msgstr "Ditemukan: {} saluran"
 
 msgid "Full Screen"
 msgstr "Layar Penuh"
@@ -740,6 +743,11 @@ msgstr "Hanya lokal (127.0.0.1) - hanya perangkat ini"
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%d saluran)?"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "Kunci saluran dewasa dengan PIN?\n(Pengaturan → Kontrol Orang Tua dapat mengubahnya nanti.)"
 
 msgid "Lock the settings"
 msgstr "Kunci pengaturannya"
@@ -1337,9 +1345,6 @@ msgstr "Mencari"
 msgid "Search..."
 msgstr "Mencari..."
 
-msgid "Search:"
-msgstr "Mencari:"
-
 msgid "Select M3U export mode:"
 msgstr "Pilih mode ekspor M3U:"
 
@@ -1397,9 +1402,6 @@ msgstr "Tampilkan program saat ini dan berikutnya di samping daftar saluran. Pan
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Tampilkan pesan tingkat DEBUG verbose di vavoo.log (siklus hidup UI, detail per permintaan). Berlaku segera - hentikan kecuali ada pemecahan masalah."
-
-msgid "Showing all channels: {}"
-msgstr "Menampilkan semua saluran: {}"
 
 msgid "Sleep timer"
 msgstr "Pengatur waktu tidur"
@@ -1560,9 +1562,6 @@ msgstr "ATAS / BAWAH"
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "ATAS / BAWAH, CH+ / CH-"
 
-msgid "UPPERCASE"
-msgstr "HURUF BESAR"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "Tidak ada item yang tersedia"
@@ -1683,9 +1682,6 @@ msgstr "waktu tetap"
 msgid "interval"
 msgstr "selang"
 
-msgid "lowercase"
-msgstr "huruf kecil"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "tidak direkam (tidak ada disk) - PLAY kembali ditayangkan"
 
@@ -1768,6 +1764,24 @@ msgstr "✗ Proksi Offline"
 
 msgid "✗ Restart Failed"
 msgstr "✗ Mulai Ulang Gagal"
+
+#~ msgid "Case: {}"
+#~ msgstr "Kasus: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "Ditemukan: {} saluran"
+
+#~ msgid "Search:"
+#~ msgstr "Mencari:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "Menampilkan semua saluran: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "HURUF BESAR"
+
+#~ msgid "lowercase"
+#~ msgstr "huruf kecil"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "Mobil (Luar Biasa, Vavoo mundur)"

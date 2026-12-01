@@ -273,9 +273,6 @@ msgstr "মৃত্যুদণ্ড বাতিল করবেন?"
 msgid "Cancelled"
 msgstr "বাতিল করুন"
 
-msgid "Case: {}"
-msgstr "কেস: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "ক্যাটালগ/স্ট্রিম সোর্স"
 
@@ -484,6 +481,9 @@ msgstr "চ্যানেল শুরু করতে ত্রুটি৷"
 msgid "Error: %s"
 msgstr "ত্রুটি: %s"
 
+msgid "Execution progress"
+msgstr "সম্পাদনের অগ্রগতি"
+
 msgid "Exit"
 msgstr "প্রস্থান করুন"
 
@@ -519,6 +519,12 @@ msgstr "ফ্যাক্টরি রিসেট হয়ে গেছে - 
 
 msgid "Factory reset..."
 msgstr "ফ্যাক্টরি রিসেট..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "ফ্যাক্টরি রিসেট: ফেভারিট, সম্প্রতি দেখা, টাইমার, প্যারেন্টাল কন্ট্রোল এবং এর পিন, প্রতিটি সেটিং, ভাভু তোড়া, ইপিজি ফাইল এবং ক্যাশে মুছে ফেলুন এবং স্বাগতম থেকে আবার শুরু করবেন?\n\nআপনার রেকর্ডিং এবং ব্যাকআপ থাকে."
 
 msgid "Failed to refresh proxy token"
 msgstr "প্রক্সি টোকেন রিফ্রেশ করতে ব্যর্থ হয়েছে৷"
@@ -578,9 +584,6 @@ msgstr "ফোল্ডার {} সরানো হয়েছে - এর চ
 
 msgid "Force proxy refresh?"
 msgstr "জোর করে প্রক্সি রিফ্রেশ করবেন?"
-
-msgid "Found: {} channels"
-msgstr "পাওয়া গেছে: {} চ্যানেল"
 
 msgid "Full Screen"
 msgstr "পূর্ণ পর্দা"
@@ -740,6 +743,11 @@ msgstr "শুধুমাত্র স্থানীয় (127.0.0.1) - শ�
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%d চ্যানেল)?"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "একটি পিন দিয়ে প্রাপ্তবয়স্কদের চ্যানেল লক করবেন?\n(সেটিংস → অভিভাবকীয় নিয়ন্ত্রণ পরে এটি পরিবর্তন করতে পারে।)"
 
 msgid "Lock the settings"
 msgstr "সেটিংস লক করুন"
@@ -1338,9 +1346,6 @@ msgstr "অনুসন্ধান করুন"
 msgid "Search..."
 msgstr "অনুসন্ধান করুন..."
 
-msgid "Search:"
-msgstr "অনুসন্ধান:"
-
 msgid "Select M3U export mode:"
 msgstr "M3U এক্সপোর্ট মোড নির্বাচন করুন:"
 
@@ -1398,9 +1403,6 @@ msgstr "চ্যানেল তালিকার পাশে বর্তম
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "vavoo.log-এ ভার্বোস ডিবাগ-স্তরের বার্তাগুলি দেখান (UI জীবনচক্র, প্রতি-অনুরোধের বিবরণ)। অবিলম্বে কার্যকর হয় - সমস্যা সমাধান না করা পর্যন্ত ছেড়ে দিন।"
-
-msgid "Showing all channels: {}"
-msgstr "সমস্ত চ্যানেল দেখানো হচ্ছে: {}"
 
 msgid "Sleep timer"
 msgstr "ঘুমের টাইমার"
@@ -1561,9 +1563,6 @@ msgstr "UP/DOWN"
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "UP/DOWN, CH+ / CH-"
 
-msgid "UPPERCASE"
-msgstr "বড় হাতের অক্ষর"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "কোন আইটেম উপলব্ধ"
@@ -1684,9 +1683,6 @@ msgstr "নির্দিষ্ট সময়"
 msgid "interval"
 msgstr "ব্যবধান"
 
-msgid "lowercase"
-msgstr "ছোট হাতের অক্ষর"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "রেকর্ড করা হয়নি (কোনও ডিস্ক নেই) - PLAY লাইভে ফিরে আসে"
 
@@ -1769,6 +1765,24 @@ msgstr "✗ প্রক্সি অফলাইন"
 
 msgid "✗ Restart Failed"
 msgstr "✗ পুনঃসূচনা ব্যর্থ হয়েছে৷"
+
+#~ msgid "Case: {}"
+#~ msgstr "কেস: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "পাওয়া গেছে: {} চ্যানেল"
+
+#~ msgid "Search:"
+#~ msgstr "অনুসন্ধান:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "সমস্ত চ্যানেল দেখানো হচ্ছে: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "বড় হাতের অক্ষর"
+
+#~ msgid "lowercase"
+#~ msgstr "ছোট হাতের অক্ষর"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "গাড়ি (অসাধারণ, ফলব্যাক ভাভু)"

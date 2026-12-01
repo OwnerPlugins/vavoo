@@ -1,4 +1,12 @@
-#, fuzzy
+# vavoo translations
+# Copyright (C) 2025 Lululla Team
+# This file is distributed under the same license as the package.
+msgid ""
+msgstr ""
+"Project-Id-Version: vavoo\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 
 msgid "(%d channels)?"
 msgstr ""
@@ -252,9 +260,6 @@ msgstr ""
 msgid "Cancelled"
 msgstr ""
 
-msgid "Case: {}"
-msgstr ""
-
 msgid "Catalog/Stream Source"
 msgstr ""
 
@@ -453,6 +458,9 @@ msgstr ""
 msgid "Error: %s"
 msgstr ""
 
+msgid "Execution progress"
+msgstr ""
+
 msgid "Exit"
 msgstr ""
 
@@ -484,6 +492,9 @@ msgid "Factory reset done - starting again"
 msgstr ""
 
 msgid "Factory reset..."
+msgstr ""
+
+msgid "Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n\nYour recordings and backups stay."
 msgstr ""
 
 msgid "Failed to refresh proxy token"
@@ -538,9 +549,6 @@ msgid "Folder {} removed - its channels stay in the favourites"
 msgstr ""
 
 msgid "Force proxy refresh?"
-msgstr ""
-
-msgid "Found: {} channels"
 msgstr ""
 
 msgid "Full Screen"
@@ -694,6 +702,9 @@ msgid "Local only (127.0.0.1) - this device only"
 msgstr ""
 
 msgid "Lock adult channels"
+msgstr ""
+
+msgid "Lock the adult channels with a PIN?\n(Settings → Parental Control can change it later.)"
 msgstr ""
 
 msgid "Lock the settings"
@@ -1248,9 +1259,6 @@ msgstr ""
 msgid "Search..."
 msgstr ""
 
-msgid "Search:"
-msgstr ""
-
 msgid "Select M3U export mode:"
 msgstr ""
 
@@ -1306,9 +1314,6 @@ msgid "Show the current and the next programme beside the channel list. The coun
 msgstr ""
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
-msgstr ""
-
-msgid "Showing all channels: {}"
 msgstr ""
 
 msgid "Sleep timer"
@@ -1461,9 +1466,6 @@ msgstr ""
 msgid "UP / DOWN, CH+ / CH-"
 msgstr ""
 
-msgid "UPPERCASE"
-msgstr ""
-
 msgid "Update Available"
 msgstr ""
 
@@ -1575,9 +1577,6 @@ msgstr ""
 msgid "interval"
 msgstr ""
 
-msgid "lowercase"
-msgstr ""
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr ""
 
@@ -1655,3 +1654,4 @@ msgstr ""
 
 msgid "✗ Restart Failed"
 msgstr ""
+

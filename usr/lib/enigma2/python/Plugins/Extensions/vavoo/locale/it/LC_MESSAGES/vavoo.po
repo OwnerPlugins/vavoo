@@ -276,9 +276,6 @@ msgstr "Annullare l'esecuzione?"
 msgid "Cancelled"
 msgstr "Annulla"
 
-msgid "Case: {}"
-msgstr "Caso: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "Sorgente catalogo/flusso"
 
@@ -487,6 +484,9 @@ msgstr "Errore durante l'avvio del canale"
 msgid "Error: %s"
 msgstr "Errore: %s"
 
+msgid "Execution progress"
+msgstr "Avanzamento dell'esecuzione"
+
 msgid "Exit"
 msgstr "Esci"
 
@@ -522,6 +522,12 @@ msgstr "Ripristino delle impostazioni di fabbrica eseguito: ricomincio da capo"
 
 msgid "Factory reset..."
 msgstr "Ripristino delle impostazioni di fabbrica..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "Ripristino delle impostazioni di fabbrica: elimina i preferiti, guardati di recente, i timer, il Parental Control e il relativo PIN, ogni impostazione, i bouquet Vavoo, i file EPG e le cache, e ricominciare dal benvenuto?\n\nLe tue registrazioni e i tuoi backup rimangono."
 
 msgid "Failed to refresh proxy token"
 msgstr "Impossibile aggiornare il token proxy"
@@ -581,9 +587,6 @@ msgstr "Cartella {} rimossa: i suoi canali rimangono nei preferiti"
 
 msgid "Force proxy refresh?"
 msgstr "Forzare l'aggiornamento del proxy?"
-
-msgid "Found: {} channels"
-msgstr "Trovati: {} canali"
 
 msgid "Full Screen"
 msgstr "A schermo intero"
@@ -743,6 +746,11 @@ msgstr "Solo locale (127.0.0.1): solo questo dispositivo"
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%(count)d canali)"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "Bloccare i canali per adulti con un PIN?\n(Impostazioni → Controllo genitori può modificarlo in seguito.)"
 
 msgid "Lock the settings"
 msgstr "Blocca le impostazioni"
@@ -1341,9 +1349,6 @@ msgstr "Cerca"
 msgid "Search..."
 msgstr "Cerca..."
 
-msgid "Search:"
-msgstr "Cerca:"
-
 msgid "Select M3U export mode:"
 msgstr "Seleziona la modalità di esportazione M3U:"
 
@@ -1401,9 +1406,6 @@ msgstr "Mostra il programma corrente e quello successivo accanto all'elenco dei 
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Mostra messaggi dettagliati a livello di DEBUG in vavoo.log (ciclo di vita dell'interfaccia utente, dettagli per richiesta). Ha effetto immediato: lasciarlo disattivato a meno che non si risolva il problema."
-
-msgid "Showing all channels: {}"
-msgstr "Visualizzazione di tutti i canali: {}"
 
 msgid "Sleep timer"
 msgstr "Temporizzatore di sonno"
@@ -1559,13 +1561,10 @@ msgid "Type (as on a phone)"
 msgstr "Digita (come su un telefono)"
 
 msgid "UP / DOWN"
-msgstr ""
+msgstr "SU/GIÙ"
 
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "SU/GIÙ, CH+/CH-"
-
-msgid "UPPERCASE"
-msgstr "MAIUSCOLO"
 
 #, fuzzy
 msgid "Update Available"
@@ -1627,7 +1626,7 @@ msgid "View the last 200 lines of %s."
 msgstr "Visualizza le ultime 200 righe di %s."
 
 msgid "Watch"
-msgstr ""
+msgstr "Orologio"
 
 #, fuzzy
 msgid "Watch the channel"
@@ -1637,10 +1636,10 @@ msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "Benvenuti su Vavoo Proxy con supporto EPG"
 
 msgid "Welcome! Choose a look"
-msgstr ""
+msgstr "Benvenuto! Scegli un aspetto"
 
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
-msgstr ""
+msgstr "Benvenuto! Scegli i paesi per l'elenco principale (OK ne mostra o nasconde uno), quindi VERDE salva. Impostazioni → Scegli i paesi lo modificherà in seguito."
 
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
 msgstr "Dove vanno le registrazioni: la cartella dei film di Enigma2 o un altro disco. Vengono visualizzati anche nell'elenco dei film della confezione."
@@ -1656,16 +1655,16 @@ msgid "Wrong PIN - try again"
 msgstr "PIN sbagliato: riprova"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "GIALLO"
 
 msgid "YELLOW / BLUE"
-msgstr ""
+msgstr "GIALLO/BLU"
 
 msgid "YELLOW / BLUE, << / >>"
-msgstr ""
+msgstr "GIALLO/BLU, <</>>"
 
 msgid "YELLOW / TEXT"
-msgstr ""
+msgstr "GIALLO / TESTO"
 
 msgid "Yes"
 msgstr "SÌ"
@@ -1687,26 +1686,23 @@ msgstr "orario predefinito"
 msgid "interval"
 msgstr "intervallo"
 
-msgid "lowercase"
-msgstr "minuscola"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "non registrato (nessun disco) - PLAY ritorna in diretta"
 
 msgid "not recorded (no ffmpeg) - PLAY returns to live"
-msgstr ""
+msgstr "non registrato (nessun ffmpeg) - PLAY ritorna in diretta"
 
 msgid "not recorded (the stream could not be recorded) - PLAY returns to live"
 msgstr "non registrato (non è stato possibile registrare lo streaming) - PLAY ritorna in diretta"
 
 msgid "not recorded - PLAY returns to live"
-msgstr ""
+msgstr "non registrato - PLAY ritorna in diretta"
 
 msgid "press play to go on"
-msgstr ""
+msgstr "premi play per continuare"
 
 msgid "recording - press play to go on"
-msgstr ""
+msgstr "registrazione: premi play per continuare"
 
 msgid "v{} -> v{}"
 msgstr ""
@@ -1720,10 +1716,10 @@ msgid "{} countries"
 msgstr "Tutti i paesi (%d)"
 
 msgid "{} found"
-msgstr ""
+msgstr "{} trovato"
 
 msgid "{} free"
-msgstr ""
+msgstr "{} gratuito"
 
 #, fuzzy
 msgid "{} left out (Parental Control)"
@@ -1733,19 +1729,19 @@ msgid "{} min"
 msgstr ""
 
 msgid "{} min left"
-msgstr ""
+msgstr "{} minuti rimasti"
 
 msgid "{} not answering"
-msgstr ""
+msgstr "{} non risponde"
 
 msgid "{} of {} countries shown"
-msgstr ""
+msgstr "{} di {} paesi mostrati"
 
 msgid "{} recordings · {} timers · {} free"
-msgstr ""
+msgstr "{} registrazioni · {} timer · {} gratuiti"
 
 msgid "{} sources"
-msgstr ""
+msgstr "{} fonti"
 
 msgid "● REC · {} min"
 msgstr ""
@@ -1772,6 +1768,24 @@ msgstr "✗ Proxy Offline"
 
 msgid "✗ Restart Failed"
 msgstr "✗ Riavvio non riuscito"
+
+#~ msgid "Case: {}"
+#~ msgstr "Caso: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "Trovati: {} canali"
+
+#~ msgid "Search:"
+#~ msgstr "Cerca:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "Visualizzazione di tutti i canali: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "MAIUSCOLO"
+
+#~ msgid "lowercase"
+#~ msgstr "minuscola"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "Macchina (fantastica, Vavoo di riserva)"

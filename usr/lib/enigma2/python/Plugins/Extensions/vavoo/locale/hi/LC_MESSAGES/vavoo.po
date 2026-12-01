@@ -273,9 +273,6 @@ msgstr "निष्पादन रद्द करें?"
 msgid "Cancelled"
 msgstr "रद्द करना"
 
-msgid "Case: {}"
-msgstr "मामला: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "कैटलॉग/स्ट्रीम स्रोत"
 
@@ -484,6 +481,9 @@ msgstr "चैनल प्रारंभ करने में त्रु�
 msgid "Error: %s"
 msgstr "त्रुटि: %s"
 
+msgid "Execution progress"
+msgstr "निष्पादन की प्रगति"
+
 msgid "Exit"
 msgstr "बाहर निकलना"
 
@@ -519,6 +519,12 @@ msgstr "फ़ैक्टरी रीसेट हो गया - फिर �
 
 msgid "Factory reset..."
 msgstr "नए यंत्र जैसी सेटिंग..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "फ़ैक्टरी रीसेट: पसंदीदा, हाल ही में देखे गए, टाइमर, पैरेंटल कंट्रोल और उसका पिन, हर सेटिंग, वावू बुके, ईपीजी फ़ाइलें और कैश हटाएं, और स्वागत से फिर से शुरू करें?\n\nआपकी रिकॉर्डिंग और बैकअप रहते हैं।"
 
 msgid "Failed to refresh proxy token"
 msgstr "प्रॉक्सी टोकन रीफ़्रेश करने में विफल"
@@ -578,9 +584,6 @@ msgstr "फ़ोल्डर {} हटा दिया गया - इसके
 
 msgid "Force proxy refresh?"
 msgstr "बलपूर्वक प्रॉक्सी रीफ्रेश करें?"
-
-msgid "Found: {} channels"
-msgstr "मिला: {} चैनल"
 
 msgid "Full Screen"
 msgstr "पूर्ण स्क्रीन"
@@ -740,6 +743,11 @@ msgstr "केवल स्थानीय (127.0.0.1) - केवल यह उ
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%d चैनल)?"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "वयस्क चैनलों को पिन से लॉक करें?\n(सेटिंग्स → पैरेंटल कंट्रोल इसे बाद में बदल सकता है।)"
 
 msgid "Lock the settings"
 msgstr "सेटिंग्स लॉक करें"
@@ -1337,9 +1345,6 @@ msgstr "खोज"
 msgid "Search..."
 msgstr "खोज..."
 
-msgid "Search:"
-msgstr "खोज:"
-
 msgid "Select M3U export mode:"
 msgstr "M3U निर्यात मोड चुनें:"
 
@@ -1397,9 +1402,6 @@ msgstr "चैनल सूची के बगल में वर्तमा�
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Vavoo.log (यूआई जीवनचक्र, प्रति-अनुरोध विवरण) में वर्बोज़ डिबग-स्तरीय संदेश दिखाएं। तुरंत प्रभाव डालता है - समस्या निवारण न होने तक छोड़ दें।"
-
-msgid "Showing all channels: {}"
-msgstr "सभी चैनल दिखाए जा रहे हैं: {}"
 
 msgid "Sleep timer"
 msgstr "सोने का टाइमर"
@@ -1560,9 +1562,6 @@ msgstr "ऊपर/नीचे"
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "ऊपर/नीचे, सीएच+/सीएच-"
 
-msgid "UPPERCASE"
-msgstr "अपरकेस"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "कोई आइटम उपलब्ध नहीं है"
@@ -1683,9 +1682,6 @@ msgstr "निश्चित समय"
 msgid "interval"
 msgstr "अंतराल"
 
-msgid "lowercase"
-msgstr "छोटे"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "रिकॉर्ड नहीं किया गया (कोई डिस्क नहीं) - PLAY लाइव पर लौटता है"
 
@@ -1768,6 +1764,24 @@ msgstr "✗ प्रॉक्सी ऑफ़लाइन"
 
 msgid "✗ Restart Failed"
 msgstr "✗ पुनः प्रारंभ विफल"
+
+#~ msgid "Case: {}"
+#~ msgstr "मामला: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "मिला: {} चैनल"
+
+#~ msgid "Search:"
+#~ msgstr "खोज:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "सभी चैनल दिखाए जा रहे हैं: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "अपरकेस"
+
+#~ msgid "lowercase"
+#~ msgstr "छोटे"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "कार (बहुत बढ़िया, फ़ॉलबैक वावू)"

@@ -278,9 +278,6 @@ msgstr "Ausführung abbrechen?"
 msgid "Cancelled"
 msgstr "Abbrechen"
 
-msgid "Case: {}"
-msgstr "Groß-/Kleinschreibung: {}"
-
 msgid "Catalog/Stream Source"
 msgstr "Katalog/Stream-Quelle"
 
@@ -489,6 +486,9 @@ msgstr "Fehler beim Starten des Kanals"
 msgid "Error: %s"
 msgstr "Fehler: %s"
 
+msgid "Execution progress"
+msgstr "Ausführungsfortschritt"
+
 msgid "Exit"
 msgstr "Ausgang"
 
@@ -524,6 +524,12 @@ msgstr "Zurücksetzen auf Werkseinstellungen durchgeführt - Neustart"
 
 msgid "Factory reset..."
 msgstr "Werksreset..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "Zurücksetzen auf Werkseinstellungen: Löschen Sie die Favoriten, die zuletzt angesehenen Timer, die Kindersicherung und deren PIN, alle Einstellungen, die Vavoo-Bouquets, die EPG-Dateien und die Caches und beginnen Sie erneut mit der Begrüßung?\n\nIhre Aufnahmen und Backups bleiben erhalten."
 
 msgid "Failed to refresh proxy token"
 msgstr "Aktualisierung des Proxy-Tokens fehlgeschlagen"
@@ -583,9 +589,6 @@ msgstr "Ordner {} entfernt – seine Kanäle bleiben in den Favoriten"
 
 msgid "Force proxy refresh?"
 msgstr "Proxy-Aktualisierung erzwingen?"
-
-msgid "Found: {} channels"
-msgstr "Gefunden: {} Kanäle"
 
 msgid "Full Screen"
 msgstr "Vollbild"
@@ -745,6 +748,11 @@ msgstr "Nur lokal (127.0.0.1) – nur dieses Gerät"
 #, fuzzy
 msgid "Lock adult channels"
 msgstr "(%d Kanäle)?"
+
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "Die Erwachsenenkanäle mit einer PIN sperren?\n(Einstellungen → Kindersicherung können später geändert werden.)"
 
 msgid "Lock the settings"
 msgstr "Sperren Sie die Einstellungen"
@@ -1343,9 +1351,6 @@ msgstr "Suche"
 msgid "Search..."
 msgstr "Suchen ..."
 
-msgid "Search:"
-msgstr "Suche:"
-
 msgid "Select M3U export mode:"
 msgstr "M3U-Exportmodus auswählen:"
 
@@ -1403,9 +1408,6 @@ msgstr "Zeigt neben der Senderliste das aktuelle und das nächste Programm an. D
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Ausführliche Nachrichten auf DEBUG-Ebene in vavoo.log anzeigen (UI-Lebenszyklus, Details pro Anfrage). Tritt sofort in Kraft – unterlassen Sie die Anwendung, es sei denn, es handelt sich um eine Fehlerbehebung."
-
-msgid "Showing all channels: {}"
-msgstr "Zeige alle Kanäle: {}"
 
 msgid "Sleep timer"
 msgstr "Sleep-Timer"
@@ -1566,9 +1568,6 @@ msgstr "AUF/AB"
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "AUF/AB, CH+/CH-"
 
-msgid "UPPERCASE"
-msgstr "GROSSBUCHSTABEN"
-
 #, fuzzy
 msgid "Update Available"
 msgstr "Keine Elemente verfügbar"
@@ -1689,9 +1688,6 @@ msgstr "feste Zeit"
 msgid "interval"
 msgstr "Intervall"
 
-msgid "lowercase"
-msgstr "Kleinbuchstaben"
-
 msgid "not recorded (no disk) - PLAY returns to live"
 msgstr "nicht aufgezeichnet (keine Festplatte) – PLAY kehrt zum Live-Modus zurück"
 
@@ -1774,6 +1770,24 @@ msgstr "✗ Proxy offline"
 
 msgid "✗ Restart Failed"
 msgstr "✗ Neustart fehlgeschlagen"
+
+#~ msgid "Case: {}"
+#~ msgstr "Groß-/Kleinschreibung: {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "Gefunden: {} Kanäle"
+
+#~ msgid "Search:"
+#~ msgstr "Suche:"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "Zeige alle Kanäle: {}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "GROSSBUCHSTABEN"
+
+#~ msgid "lowercase"
+#~ msgstr "Kleinbuchstaben"
 
 #, fuzzy
 #~ msgid "CH±=Change | OK=Toggle | INFO=IMDb | YELLOW=Source | STOP=Exit"

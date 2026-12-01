@@ -25,7 +25,7 @@ msgid "(current)"
 msgstr "（当前的）"
 
 msgid "(token expiring)"
-msgstr ""
+msgstr "（令牌过期）"
 
 msgid "(you have v{})"
 msgstr "（你有 v{}）"
@@ -101,51 +101,51 @@ msgid "- {} entries updated"
 msgstr "- 更新了 {} 个条目"
 
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
-msgstr ""
+msgstr "0-9：PIN·◄删除·EXIT取消"
 
 msgid "10 seconds back / on"
-msgstr ""
+msgstr "后退/开启 10 秒"
 
 msgid "10 seconds back / on (paused)"
-msgstr ""
+msgstr "10 秒后退/开启（暂停）"
 
 msgid "12 hours"
-msgstr ""
+msgstr "12小时"
 
 msgid "24 hours"
-msgstr ""
+msgstr "24小时"
 
 msgid "30 seconds back / on"
-msgstr ""
+msgstr "后退/开启 30 秒"
 
 msgid "30 seconds back / on (paused)"
-msgstr ""
+msgstr "倒退/开启（暂停）30 秒"
 
 msgid "? Proxy Unknown"
 msgstr "？代理未知"
 
 msgid "A 4-digit PIN for adult channels, chosen countries and (optionally) the settings. Once entered, all is open for 15 minutes or until the plugin is left."
-msgstr ""
+msgstr "用于成人频道、所选国家/地区和（可选）设置的 4 位数 PIN。输入后，所有内容都会开放 15 分钟或直到插件离开为止。"
 
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
-msgstr ""
+msgstr "频道分为类别（体育、新闻...）的国家/地区首先列出它们：所有频道、类别、常规。"
 
 msgid "A programme to come: remind / record / watch"
-msgstr ""
+msgstr "即将播出的节目：提醒/录制/观看"
 
 #, fuzzy
 msgid "A space"
 msgstr "空间"
 
 msgid "About"
-msgstr ""
+msgstr "关于"
 
 #, fuzzy
 msgid "Add / remove favourite"
 msgstr "添加到收藏夹：{}"
 
 msgid "Add Fav"
-msgstr ""
+msgstr "添加收藏夹"
 
 #, fuzzy
 msgid "Add to favourites"
@@ -166,7 +166,7 @@ msgid "All countries (%d)"
 msgstr "所有国家（%d）"
 
 msgid "All settings ({} more)"
-msgstr ""
+msgstr "所有设置（另外 {} 个）"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "向另一个国家的出口已经在进行中。请稍等。"
@@ -175,47 +175,47 @@ msgid "An export is in progress. Please wait before fixing the cache."
 msgstr "导出正在进行中。请等待，然后再修复缓存。"
 
 msgid "An hour back / on"
-msgstr ""
+msgstr "一小时前/上"
 
 msgid "Anonymous startup/heartbeat ping only (session id, version, timestamp - no personal data). Disable to opt out."
 msgstr "仅匿名启动/心跳 ping（会话 ID、版本、时间戳 - 无个人数据）。禁用选择退出。"
 
 msgid "Aspect ratio"
-msgstr ""
+msgstr "纵横比"
 
 #, fuzzy
 msgid "At an interval hours or fixed time"
 msgstr "每隔几个小时或固定时间"
 
 msgid "Audio track"
-msgstr ""
+msgstr "音轨"
 
 msgid "Audio track / subtitles"
-msgstr ""
+msgstr "音轨/字幕"
 
 msgid "Author:"
 msgstr "作者："
 
 msgid "Auto"
-msgstr ""
+msgstr "汽车"
 
 msgid "BLUE"
-msgstr ""
+msgstr "蓝色的"
 
 msgid "BLUE / PLAY"
-msgstr ""
+msgstr "蓝色/玩耍"
 
 msgid "Back"
 msgstr "返回"
 
 msgid "Back (paused: to live first)"
-msgstr ""
+msgstr "返回（暂停：先活下去）"
 
 msgid "Back (without saving)"
-msgstr ""
+msgstr "返回（不保存）"
 
 msgid "Back to the settings most people change."
-msgstr ""
+msgstr "回到大多数人更改的设置。"
 
 #, fuzzy
 msgid "Background"
@@ -226,7 +226,7 @@ msgid "Backspace"
 msgstr "返回"
 
 msgid "Backup Settings & Favourites"
-msgstr ""
+msgstr "备份设置和收藏夹"
 
 msgid "Bottom"
 msgstr "底部"
@@ -257,10 +257,10 @@ msgid "Cache is already in correct format. No changes needed."
 msgstr "缓存的格式已经正确。无需更改。"
 
 msgid "Can't record (not enough free space?)"
-msgstr ""
+msgstr "无法录制（可用空间不足？）"
 
 msgid "Can't record: no disk (HDD / USB) found"
-msgstr ""
+msgstr "无法录制：未找到磁盘（HDD/USB）"
 
 msgid "Cancel"
 msgstr "取消"
@@ -280,9 +280,6 @@ msgstr "取消执行？"
 msgid "Cancelled"
 msgstr "取消"
 
-msgid "Case: {}"
-msgstr "案件： {}"
-
 msgid "Catalog/Stream Source"
 msgstr "目录/流源"
 
@@ -291,10 +288,10 @@ msgid "Change it"
 msgstr "渠道"
 
 msgid "Change the PIN"
-msgstr ""
+msgstr "更改 PIN 码"
 
 msgid "Change the setting / lock the country"
-msgstr ""
+msgstr "更改设置/锁定国家/地区"
 
 #, fuzzy
 msgid "Changelog:"
@@ -304,7 +301,7 @@ msgid "Changelog: ({}/{}, use up/down)"
 msgstr "变更日志：（{}/{}，使用向上/向下）"
 
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
-msgstr ""
+msgstr "更改未保存：绿色保存，再次按即可离开而不保存"
 
 #, fuzzy
 msgid "Channel"
@@ -315,32 +312,32 @@ msgid "Channel Logos"
 msgstr "渠道"
 
 msgid "Channel list updated: {} channels"
-msgstr ""
+msgstr "频道列表已更新：{} 个频道"
 
 msgid "Channels: %d"
 msgstr "频道：%d"
 
 msgid "Check it"
-msgstr ""
+msgstr "检查一下"
 
 msgid "Checking proxy..."
 msgstr "正在检查代理..."
 
 msgid "Choose a backup: its settings and favourites replace the ones here."
-msgstr ""
+msgstr "选择一个备份：其设置和收藏夹将替换此处的设置和收藏夹。"
 
 #, fuzzy
 msgid "Choose countries"
 msgstr "国家"
 
 msgid "Classic"
-msgstr ""
+msgstr "经典的"
 
 msgid "Classic - the original look"
-msgstr ""
+msgstr "经典 - 原始外观"
 
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
-msgstr ""
+msgstr "经典的背景（Oktus 或 Kiddac）。再次打开插件时生效。"
 
 #, fuzzy
 msgid "Clear"
@@ -354,19 +351,19 @@ msgid "Clear Favourites"
 msgstr "收藏夹"
 
 msgid "Clear recently watched"
-msgstr ""
+msgstr "清除最近观看的内容"
 
 msgid "Clock Format"
-msgstr ""
+msgstr "时钟格式"
 
 msgid "Clock in the top-right corner and programme times. Not used by Classic's own clock."
-msgstr ""
+msgstr "右上角的时钟和节目时间。 Classic 自己的时钟不使用。"
 
 msgid "Close"
 msgstr "关闭"
 
 msgid "Close the player"
-msgstr ""
+msgstr "关闭播放器"
 
 msgid "Configuration saved successfully!"
 msgstr "配置保存成功！"
@@ -412,19 +409,19 @@ msgid "Debug logging"
 msgstr "调试日志记录"
 
 msgid "Delete"
-msgstr ""
+msgstr "删除"
 
 msgid "Delete (press twice)"
-msgstr ""
+msgstr "删除（按两次）"
 
 msgid "Delete a digit"
-msgstr ""
+msgstr "删除一个数字"
 
 msgid "Delete a letter"
-msgstr ""
+msgstr "删除一封信"
 
 msgid "Deleted"
-msgstr ""
+msgstr "已删除"
 
 msgid "Do you want to export this bouquet?"
 msgstr "您想出口这束花吗？"
@@ -433,7 +430,7 @@ msgid "Do you want to fix the cache format?"
 msgstr "您想修复缓存格式吗？"
 
 msgid "Done"
-msgstr ""
+msgstr "完毕"
 
 #, fuzzy
 msgid "EPG import already running"
@@ -459,13 +456,13 @@ msgid "EPGImport plugin not found: {}"
 msgstr "未找到 EPGImport 插件：{}"
 
 msgid "EXIT"
-msgstr ""
+msgstr "出口"
 
 msgid "EXIT / BACK"
-msgstr ""
+msgstr "退出/返回"
 
 msgid "Earlier"
-msgstr ""
+msgstr "早些时候"
 
 msgid "Enable Vavoo EPG"
 msgstr "启用 Vavoo EPG"
@@ -474,7 +471,7 @@ msgid "Enter text to search..."
 msgstr "输入文字进行搜索..."
 
 msgid "Enter the PIN"
-msgstr ""
+msgstr "输入 PIN 码"
 
 msgid "Error"
 msgstr "错误"
@@ -492,6 +489,9 @@ msgstr "启动频道时出错"
 
 msgid "Error: %s"
 msgstr "错误：%s"
+
+msgid "Execution progress"
+msgstr "执行进度"
 
 msgid "Exit"
 msgstr "退出"
@@ -518,16 +518,22 @@ msgid "Export this country as a bouquet"
 msgstr "- 乡村花束"
 
 msgid "Factory reset"
-msgstr ""
+msgstr "恢复出厂设置"
 
 msgid "Factory reset done"
-msgstr ""
+msgstr "恢复出厂设置完成"
 
 msgid "Factory reset done - starting again"
-msgstr ""
+msgstr "恢复出厂设置完成 - 重新开始"
 
 msgid "Factory reset..."
-msgstr ""
+msgstr "恢复出厂设置..."
+
+msgid ""
+"Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
+"\n"
+"Your recordings and backups stay."
+msgstr "恢复出厂设置：删除收藏夹、最近观看的内容、计时器、家长控制及其 PIN、所有设置、Vavoo 花束、EPG 文件和缓存，然后从欢迎重新开始？\n\n您的录音和备份会保留。"
 
 msgid "Failed to refresh proxy token"
 msgstr "刷新代理令牌失败"
@@ -539,7 +545,7 @@ msgid "Failed: %(failed)d"
 msgstr "失败：%（失败）d"
 
 msgid "Fav"
-msgstr ""
+msgstr "最爱"
 
 msgid "Favourites"
 msgstr "收藏夹"
@@ -561,7 +567,7 @@ msgid "Favourites cleared"
 msgstr "收藏夹"
 
 msgid "Fewer settings"
-msgstr ""
+msgstr "更少的设置"
 
 #, fuzzy
 msgid "Fix EPG cache"
@@ -571,49 +577,46 @@ msgid "Fixing cache format..."
 msgstr "修复缓存格式..."
 
 msgid "Folder"
-msgstr ""
+msgstr "文件夹"
 
 msgid "Folder for {}"
-msgstr ""
+msgstr "{} 的文件夹"
 
 msgid "Folder name (e.g. Sport)"
-msgstr ""
+msgstr "文件夹名称（例如运动）"
 
 msgid "Folder renamed to {}"
-msgstr ""
+msgstr "文件夹重命名为 {}"
 
 msgid "Folder {} removed - its channels stay in the favourites"
-msgstr ""
+msgstr "文件夹 {} 已删除 - 其频道保留在收藏夹中"
 
 msgid "Force proxy refresh?"
 msgstr "强制刷新代理？"
 
-msgid "Found: {} channels"
-msgstr "找到：{} 个频道"
-
 msgid "Full Screen"
-msgstr ""
+msgstr "全屏"
 
 msgid "Full screen"
-msgstr ""
+msgstr "全屏"
 
 msgid "GREEN"
-msgstr ""
+msgstr "绿色的"
 
 msgid "GREEN / FAV"
-msgstr ""
+msgstr "绿色/最喜欢"
 
 msgid "GREEN / PLAY"
-msgstr ""
+msgstr "绿色/玩耍"
 
 msgid "GREEN / TEXT"
-msgstr ""
+msgstr "绿色/文字"
 
 msgid "Geil only"
 msgstr "仅盖尔"
 
 msgid "General"
-msgstr ""
+msgstr "一般的"
 
 msgid "Generate .m3u file for:"
 msgstr "生成 .m3u 文件："
@@ -635,22 +638,22 @@ msgid "Go to that channel"
 msgstr "启动频道时出错"
 
 msgid "Go to that row"
-msgstr ""
+msgstr "转到那一行"
 
 msgid "Group Sources"
-msgstr ""
+msgstr "集团来源"
 
 msgid "Guide"
-msgstr ""
+msgstr "指导"
 
 msgid "Halo - frosted glass"
-msgstr ""
+msgstr "Halo-磨砂玻璃"
 
 msgid "Hide all"
-msgstr ""
+msgstr "全部隐藏"
 
 msgid "Hide the countries you never watch from the main list and from search."
-msgstr ""
+msgstr "从主列表和搜索中隐藏您从不观看的国家/地区。"
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "从现在开始计算重新匹配 EPG 和刷新花束的频率。"
@@ -662,7 +665,7 @@ msgid "If set, the live playlist at /playlist.m3u requires ?key=<this value> - l
 msgstr "如果设置，/playlist.m3u 处的实时播放列表需要 ?key=<此值> - 留空表示没有键。网址：http://%s:%d/playlist.m3u"
 
 msgid "Import EPG now"
-msgstr ""
+msgstr "立即导入EPG"
 
 msgid "Important Notes:"
 msgstr "重要提示："
@@ -671,40 +674,40 @@ msgid "Increase if proxy takes long due to VPN or slow connection."
 msgstr "如果代理由于 VPN 或连接速度慢而需要很长时间，则增加。"
 
 msgid "Keep at least one country"
-msgstr ""
+msgstr "至少保留一个国家"
 
 msgid "Keyboard"
 msgstr "键盘"
 
 msgid "Keys"
-msgstr ""
+msgstr "按键"
 
 msgid "LEFT"
-msgstr ""
+msgstr "左边"
 
 msgid "LEFT / RIGHT"
-msgstr ""
+msgstr "左/右"
 
 msgid "LEFT / RIGHT 10 s · YELLOW / BLUE 30 s · EXIT: close"
-msgstr ""
+msgstr "左/右 10 秒 · 黄/蓝 30 秒 · 退出：关闭"
 
 msgid "LEFT / RIGHT 10 s · YELLOW / BLUE 30 s · OK pause · MENU options · EXIT close"
-msgstr ""
+msgstr "左/右 10 秒 · 黄/蓝 30 秒 · OK 暂停 · 菜单选项 · 退出关闭"
 
 msgid "LEFT / RIGHT move · EXIT: live"
-msgstr ""
+msgstr "向左/向右移动 · 退出：现场"
 
 msgid "Large"
-msgstr ""
+msgstr "大的"
 
 msgid "Large: bigger lists, names and programme lines, easier to read from the sofa. Normal: smaller, more rows. Not used by Classic."
-msgstr ""
+msgstr "大：更大的列表、名称和程序行，更容易坐在沙发上阅读。正常：更小，更多行。经典未使用。"
 
 msgid "Last channel update: %s"
 msgstr "频道更新选项: %s"
 
 msgid "Later"
-msgstr ""
+msgstr "之后"
 
 #, fuzzy
 msgid "Licences"
@@ -720,10 +723,10 @@ msgid "Link in Main Menu"
 msgstr "主菜单中显示插件"
 
 msgid "List"
-msgstr ""
+msgstr "列表"
 
 msgid "Live"
-msgstr ""
+msgstr "居住"
 
 #, fuzzy
 msgid "Loading EPG..."
@@ -734,14 +737,14 @@ msgid "Loading channels..."
 msgstr "正在更新电子节目指南..."
 
 msgid "Loading programme guide..."
-msgstr ""
+msgstr "正在加载节目指南..."
 
 #, fuzzy
 msgid "Loading..."
 msgstr "正在更新电子节目指南..."
 
 msgid "Loading…"
-msgstr ""
+msgstr "加载中…"
 
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "仅本地 (127.0.0.1) - 仅此设备"
@@ -750,11 +753,16 @@ msgstr "仅本地 (127.0.0.1) - 仅此设备"
 msgid "Lock adult channels"
 msgstr "（%d 个频道）？"
 
+msgid ""
+"Lock the adult channels with a PIN?\n"
+"(Settings → Parental Control can change it later.)"
+msgstr "使用 PIN 码锁定成人频道？\n（设置→家长控制可以稍后更改。）"
+
 msgid "Lock the settings"
-msgstr ""
+msgstr "锁定设置"
 
 msgid "Locked"
-msgstr ""
+msgstr "锁定"
 
 msgid "M3U file generated successfully!"
 msgstr "M3U文件生成成功！"
@@ -766,13 +774,13 @@ msgid "M3U generation error: %s"
 msgstr "M3U 生成错误：%s"
 
 msgid "Menu"
-msgstr ""
+msgstr "菜单"
 
 msgid "Move"
-msgstr ""
+msgstr "移动"
 
 msgid "Move it to that place"
-msgstr ""
+msgstr "移动到那个地方"
 
 #, fuzzy
 msgid "Move the channel"
@@ -790,35 +798,35 @@ msgid "Movie Services Reference"
 msgstr "电影服务参考"
 
 msgid "Movie folder ({})"
-msgstr ""
+msgstr "影片文件夹 ({})"
 
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
-msgstr ""
+msgstr "移动{}：▲▼、◄►一页、一个数字；确定完成"
 
 msgid "Moving {}: ▲▼; OK to finish"
-msgstr ""
+msgstr "移动{}：▲▼；确定完成"
 
 msgid "Network (%s) - other devices on the LAN"
 msgstr "网络 (%s) - LAN 上的其他设备"
 
 msgid "New PIN (4 digits)"
-msgstr ""
+msgstr "新 PIN（4 位数字）"
 
 msgid "New folder…"
-msgstr ""
+msgstr "新文件夹..."
 
 #, fuzzy
 msgid "New version available: v{}"
 msgstr "没有可用的项目"
 
 msgid "Next"
-msgstr ""
+msgstr "下一个"
 
 msgid "Next / previous channel"
-msgstr ""
+msgstr "下一个/上一个频道"
 
 msgid "No"
-msgstr ""
+msgstr "不"
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "找不到 IMDb/TMDB 插件"
@@ -827,7 +835,7 @@ msgid "No Internet connection detected. Please check your network."
 msgstr "未检测到互联网连接。请检查您的网络。"
 
 msgid "No PIN yet: nothing is locked until one is set."
-msgstr ""
+msgstr "尚无 PIN 码：在设置 PIN 码之前，任何内容都不会被锁定。"
 
 #, fuzzy
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
@@ -869,10 +877,10 @@ msgid "No favourites yet"
 msgstr "还没有收藏夹"
 
 msgid "No favourites yet. Open a country and press GREEN on a channel."
-msgstr ""
+msgstr "还没有收藏夹。打开一个国家并在频道上按绿色。"
 
 msgid "No folder"
-msgstr ""
+msgstr "无文件夹"
 
 msgid "No items available"
 msgstr "没有可用的项目"
@@ -885,7 +893,7 @@ msgid "No programme information"
 msgstr "没有可用的节目信息"
 
 msgid "No programme to record here"
-msgstr ""
+msgstr "这里没有可录制的节目"
 
 msgid "No selection"
 msgstr "没有选择"
@@ -894,19 +902,19 @@ msgid "No valid channels for: %s"
 msgstr "没有有效的频道：%s"
 
 msgid "Non-commercial use only, with attribution; changes shared under the same licence."
-msgstr ""
+msgstr "仅限非商业用途，并注明出处；在同一许可证下共享的更改。"
 
 msgid "Normal"
-msgstr ""
+msgstr "普通的"
 
 msgid "Not available on this receiver"
-msgstr ""
+msgstr "在此接收器上不可用"
 
 msgid "Not now: a recording is running"
-msgstr ""
+msgstr "现在不行：录音正在运行"
 
 msgid "Nothing is playing in the window"
-msgstr ""
+msgstr "窗口中没有播放任何内容"
 
 #, fuzzy
 msgid "Nothing to remove"
@@ -916,17 +924,17 @@ msgid "Nothing to remove for: {}"
 msgstr "没有要删除的内容：{}"
 
 msgid "Nothing watched yet"
-msgstr ""
+msgstr "还没看过什么"
 
 msgid "Nothing yet: record from the player's options, or set a recording in the guide."
-msgstr ""
+msgstr "还没有：从播放器的选项中录制，或在指南中设置录制。"
 
 #, fuzzy
 msgid "Now"
 msgstr "现在%s"
 
 msgid "Now, the programme's actions"
-msgstr ""
+msgstr "现在，该计划的行动"
 
 #, fuzzy
 msgid "Now/Next in channel list"
@@ -936,22 +944,22 @@ msgid "OK"
 msgstr "好的"
 
 msgid "OK / GREEN / PAUSE / PLAY"
-msgstr ""
+msgstr "确定/绿色/暂停/播放"
 
 msgid "OK / LEFT / RIGHT"
-msgstr ""
+msgstr "确定/左/右"
 
 msgid "OK / RED / EXIT"
-msgstr ""
+msgstr "确定/红色/退出"
 
 msgid "OK / YELLOW"
-msgstr ""
+msgstr "正常/黄色"
 
 msgid "OK bar · CH± zap · GREEN fav · YELLOW source · BLUE list · EPG guide · MENU options · HELP keys"
-msgstr ""
+msgstr "OK 栏 · CH± zap · 绿色收藏夹 · 黄色源 · 蓝色列表 · EPG 指南 · 菜单选项 · 帮助键"
 
 msgid "OK plays the channel in the small window beside the list; OK again on it opens full screen (BLUE goes straight to full screen). Off: OK opens full screen at once."
-msgstr ""
+msgstr "OK 播放列表旁边小窗口中的频道；再次确定，它会打开全屏（蓝色直接进入全屏）。关闭：确定立即打开全屏。"
 
 #, fuzzy
 msgid "OK: Reload List"
@@ -962,13 +970,13 @@ msgid "OK: Settings (Catalog/Stream Source: Auto)"
 msgstr "目录/流源"
 
 msgid "Off"
-msgstr ""
+msgstr "离开"
 
 msgid "On the last row: all settings / fewer"
-msgstr ""
+msgstr "最后一行：所有设置/更少"
 
 msgid "On {} - watch it?"
-msgstr ""
+msgstr "在 {} 上 - 观看吗？"
 
 msgid "Only one source available for this channel"
 msgstr "该频道只有一个来源"
@@ -977,87 +985,87 @@ msgid "Only one specific country"
 msgstr "只有一个特定国家"
 
 msgid "Open (a row that opens a list or does something)"
-msgstr ""
+msgstr "打开（打开列表或执行某些操作的行）"
 
 msgid "Open the category"
-msgstr ""
+msgstr "打开类别"
 
 msgid "Open the country / list"
-msgstr ""
+msgstr "打开国家/列表"
 
 msgid "Open the folder"
-msgstr ""
+msgstr "打开文件夹"
 
 msgid "Open the last watched channel when the plugin starts."
-msgstr ""
+msgstr "插件启动时打开上次观看的频道。"
 
 msgid "Options"
-msgstr ""
+msgstr "选项"
 
 msgid "Orbit - teal cockpit"
-msgstr ""
+msgstr "Orbit - 青色驾驶舱"
 
 msgid "Other"
-msgstr ""
+msgstr "其他"
 
 msgid "PIN removed"
-msgstr ""
+msgstr "PIN 码已删除"
 
 msgid "PIN saved"
-msgstr ""
+msgstr "PIN 码已保存"
 
 msgid "PIN set · {} countries locked"
-msgstr ""
+msgstr "PIN 码已设置 · {} 个国家/地区已锁定"
 
 msgid "PIN set: adult channels are locked"
-msgstr ""
+msgstr "PIN 设置：成人频道已锁定"
 
 msgid "PVR / FILE"
-msgstr ""
+msgstr "个人录像/文件"
 
 msgid "Page up / down"
-msgstr ""
+msgstr "向上/向下翻页"
 
 #, fuzzy
 msgid "Parental Control"
 msgstr "家长控制 PIN 码"
 
 msgid "Pause"
-msgstr ""
+msgstr "暂停"
 
 msgid "Pause / play on"
-msgstr ""
+msgstr "暂停/继续播放"
 
 msgid "Pause Live TV"
-msgstr ""
+msgstr "暂停电视直播"
 
 msgid "Pause live / play on"
-msgstr ""
+msgstr "暂停直播/继续播放"
 
 msgid "Paused"
-msgstr ""
+msgstr "已暂停"
 
 msgid "Periodically re-match EPG and refresh bouquets for your favorited countries in the background."
 msgstr "定期重新匹配 EPG 并在后台刷新您喜爱的国家/地区的花束。"
 
 msgid "Picture: not known yet"
-msgstr ""
+msgstr "图片：暂不清楚"
 
 msgid "Play"
-msgstr ""
+msgstr "玩"
 
 msgid "Play in the window (again: full screen)"
-msgstr ""
+msgstr "在窗口中播放（同样：全屏）"
 
 #, fuzzy
 msgid "Play the channel"
 msgstr "请尝试其他频道。"
 
 msgid "Play the recording"
-msgstr ""
+msgstr "播放录音"
 
 msgid "Play the recording / cancel the timer"
-msgstr ""
+msgstr "播放录音/取消定时器"
 
 msgid "Playlist Access Key (optional)"
 msgstr "播放列表访问键（可选）"
@@ -1070,25 +1078,25 @@ msgid "Press GREEN to type, YELLOW to delete"
 msgstr "按 T​​EXT 按钮输入，按 BACKSPACE 删除"
 
 msgid "Press again to confirm"
-msgstr ""
+msgstr "再按一次确认"
 
 msgid "Press again to delete"
-msgstr ""
+msgstr "再按一次即可删除"
 
 msgid "Preview Window"
-msgstr ""
+msgstr "预览窗口"
 
 msgid "Prism - Vavoo's violet"
-msgstr ""
+msgstr "棱镜 - Vavoo 紫罗兰"
 
 msgid "Prism: Vavoo's violet. Halo: frosted glass over a blue aurora. Orbit: a teal cockpit display. Classic: the plugin's original skin, with its backgrounds. Takes effect when the plugin is opened again."
-msgstr ""
+msgstr "棱镜：Vavoo 的紫罗兰色。光环：蓝色极光上的磨砂玻璃。 Orbit：青色驾驶舱显示屏。经典：插件的原始皮肤及其背景。再次打开插件时生效。"
 
 msgid "Programme"
-msgstr ""
+msgstr "程序"
 
 msgid "Programme guide"
-msgstr ""
+msgstr "节目指南"
 
 #, fuzzy
 msgid "Programme guide of the favourites"
@@ -1110,73 +1118,73 @@ msgid "Proxy token refreshed successfully"
 msgstr "代理令牌刷新成功"
 
 msgid "RED"
-msgstr ""
+msgstr "红色的"
 
 msgid "RED / EXIT"
-msgstr ""
+msgstr "红色/退出"
 
 msgid "RED / EXIT / BACK"
-msgstr ""
+msgstr "红色/退出/返回"
 
 msgid "RED / REC"
-msgstr ""
+msgstr "红色/录制"
 
 msgid "RED / STOP / EXIT / BACK"
-msgstr ""
+msgstr "红色/停止/退出/返回"
 
 msgid "Really close without saving settings?"
 msgstr "是否关闭而不保存设置？"
 
 msgid "Recently watched"
-msgstr ""
+msgstr "最近观看"
 
 msgid "Record"
-msgstr ""
+msgstr "记录"
 
 msgid "Record (again: stop)"
-msgstr ""
+msgstr "记录（再次：停止）"
 
 msgid "Record the highlighted channel (again: stop)"
-msgstr ""
+msgstr "录制突出显示的频道（再次：停止）"
 
 msgid "Record the programme (again: cancel / stop)"
-msgstr ""
+msgstr "录制节目（再次：取消/停止）"
 
 msgid "Recording needs ffmpeg"
-msgstr ""
+msgstr "录音需要ffmpeg"
 
 msgid "Recording set: {}"
-msgstr ""
+msgstr "记录集：{}"
 
 msgid "Recording stopped"
-msgstr ""
+msgstr "录音停止"
 
 msgid "Recording stopped early: {}"
-msgstr ""
+msgstr "录制提前停止：{}"
 
 msgid "Recording stopped: the disk could not be written (removed?)"
-msgstr ""
+msgstr "录制停止：磁盘无法写入（移除？）"
 
 msgid "Recording stopped: the disk is nearly full"
-msgstr ""
+msgstr "录制停止：磁盘即将满"
 
 msgid "Recording stopped: the disk's 4 GB file limit (FAT32)"
-msgstr ""
+msgstr "录制停止：磁盘的 4 GB 文件限制（FAT32）"
 
 msgid "Recording: {}"
-msgstr ""
+msgstr "记录： {}"
 
 msgid "Recordings"
-msgstr ""
+msgstr "录音"
 
 msgid "Recordings folder"
-msgstr ""
+msgstr "录音文件夹"
 
 msgid "Recordings folder: {}"
-msgstr ""
+msgstr "录音文件夹：{}"
 
 msgid "Refresh token"
-msgstr ""
+msgstr "刷新令牌"
 
 #, fuzzy
 msgid "Reload List"
@@ -1202,17 +1210,17 @@ msgid "Reloading channel list..."
 msgstr "返回频道列表。"
 
 msgid "Remind me"
-msgstr ""
+msgstr "提醒我"
 
 #, fuzzy
 msgid "Reminder set: {}"
 msgstr "导出失败：{}"
 
 msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr ""
+msgstr "指南中设置的提醒和录音(●)，以及磁盘上的录音。确定：播放（或取消计时器） - 绿色：删除。"
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr ""
+msgstr "指南中设置的提醒和录音，以及磁盘上的录音。确定：播放（或取消计时器） - 绿色：删除。"
 
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "移除所有 Vavoo 花束？"
@@ -1226,7 +1234,7 @@ msgid "Remove all Vavoo bouquets"
 msgstr "移除所有 Vavoo 花束？"
 
 msgid "Remove all favourite channels (asks to confirm)."
-msgstr ""
+msgstr "删除所有喜爱的频道（要求确认）。"
 
 #, fuzzy
 msgid "Remove all favourite channels?"
@@ -1253,7 +1261,7 @@ msgid "Remove from the list"
 msgstr "导出失败：{}"
 
 msgid "Remove the PIN (unlock everything)"
-msgstr ""
+msgstr "删除 PIN（解锁所有内容）"
 
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "删除该国家/类别的导出花束？"
@@ -1282,19 +1290,19 @@ msgid "Removed from favourites: {}"
 msgstr "导出失败：{}"
 
 msgid "Rename / delete the folder"
-msgstr ""
+msgstr "重命名/删除文件夹"
 
 msgid "Rename folder"
-msgstr ""
+msgstr "重命名文件夹"
 
 msgid "Restore from Backup"
-msgstr ""
+msgstr "从备份恢复"
 
 msgid "Restored - the theme and text size change when the plugin is opened again"
-msgstr ""
+msgstr "已恢复 - 再次打开插件时主题和文本大小发生变化"
 
 msgid "Result"
-msgstr ""
+msgstr "结果"
 
 msgid "Returning to channel list."
 msgstr "返回频道列表。"
@@ -1316,7 +1324,7 @@ msgid "Saved: {}"
 msgstr "案件： {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
-msgstr ""
+msgstr "将设置、收藏夹（包含文件夹和顺序）、最近观看的内容、所选来源和国家/地区保存在 /media/hdd、/media/usb 或 /media/mmc（其他 %s）中 - 不是家长控制。"
 
 msgid "Schedule type:"
 msgstr "计划类型:"
@@ -1326,10 +1334,10 @@ msgid "Scheduled EPG/Bouquet Update:"
 msgstr "计划类型:"
 
 msgid "Scheduled recording not started: {}"
-msgstr ""
+msgstr "预定录制未开始：{}"
 
 msgid "Scroll"
-msgstr ""
+msgstr "滚动"
 
 msgid "Search"
 msgstr "搜索"
@@ -1349,10 +1357,6 @@ msgstr "搜索"
 msgid "Search..."
 msgstr "搜索"
 
-#, fuzzy
-msgid "Search:"
-msgstr "搜索"
-
 msgid "Select M3U export mode:"
 msgstr "选择M3U导出模式："
 
@@ -1366,68 +1370,65 @@ msgid "Send Anonymous Statistics"
 msgstr "发送匿名统计数据"
 
 msgid "Set a PIN"
-msgstr ""
+msgstr "设置 PIN 码"
 
 #, fuzzy
 msgid "Setting"
 msgstr "正在重新启动..."
 
 msgid "Settings"
-msgstr ""
+msgstr "设置"
 
 msgid "Settings and tools"
-msgstr ""
+msgstr "设置和工具"
 
 msgid "Show / hide the bar"
-msgstr ""
+msgstr "显示/隐藏栏"
 
 msgid "Show / hide the country"
-msgstr ""
+msgstr "显示/隐藏国家/地区"
 
 msgid "Show Counts"
-msgstr ""
+msgstr "显示计数"
 
 msgid "Show Log"
-msgstr ""
+msgstr "显示日志"
 
 msgid "Show Log (Ok to view)"
 msgstr "显示日志（可以查看）"
 
 msgid "Show all"
-msgstr ""
+msgstr "显示全部"
 
 msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr ""
+msgstr "显示每个设置：频道源、代理、EPG 导入、花束、播放列表、日志..."
 
 msgid "Show how many channels each country has, and how many favourites, in the main list."
-msgstr ""
+msgstr "在主列表中显示每个国家/地区有多少个频道以及有多少个收藏频道。"
 
 msgid "Show the channels' logos in the lists and the player. Off: each channel's initials on a tile of its own colour (Classic: the Vavoo icon), and no logo is downloaded."
-msgstr ""
+msgstr "在列表和播放器中显示频道的徽标。关闭：每个频道的首字母缩写在其自己颜色的图块上（经典：Vavoo 图标），并且不下载任何徽标。"
 
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
-msgstr ""
+msgstr "在频道列表旁边显示当前节目和下一个节目。当您打开一个国家/地区时，会下载该国家/地区的节目指南。"
 
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "在 vavoo.log 中显示详细的调试级别消息（UI 生命周期、每个请求的详细信息）。立即生效 - 除非出现故障，否则请不要使用。"
 
-msgid "Showing all channels: {}"
-msgstr "显示所有频道：{}"
-
 msgid "Sleep timer"
-msgstr ""
+msgstr "睡眠定时器"
 
 msgid "Sleep timer off"
-msgstr ""
+msgstr "睡眠定时器关闭"
 
 msgid "Sleep timer: standby in 1 minute"
-msgstr ""
+msgstr "睡眠定时器：1分钟待机"
 
 msgid "Sleep timer: {} min"
-msgstr ""
+msgstr "睡眠计时器：{} 分钟"
 
 msgid "Source"
-msgstr ""
+msgstr "来源"
 
 #, fuzzy
 msgid "Source: {}"
@@ -1444,47 +1445,47 @@ msgid "Start with last channel"
 msgstr "花束已准备好，有 {} 个频道"
 
 msgid "Starting now: {}"
-msgstr ""
+msgstr "现在开始：{}"
 
 #, fuzzy
 msgid "Starting the proxy..."
 msgstr "等待代理..."
 
 msgid "Stop a recording that is running"
-msgstr ""
+msgstr "停止正在运行的录音"
 
 msgid "Stop recording"
-msgstr ""
+msgstr "停止录音"
 
 msgid "Stop the window"
-msgstr ""
+msgstr "停止窗户"
 
 msgid "Stream Info"
-msgstr ""
+msgstr "串流信息"
 
 msgid "Stream ended. Too many connection issues."
 msgstr "直播结束。连接问题太多。"
 
 msgid "Sub-categories"
-msgstr ""
+msgstr "子类别"
 
 msgid "Subtitles"
-msgstr ""
+msgstr "字幕"
 
 msgid "Technical Features:"
 msgstr "技术特点："
 
 msgid "Text Size"
-msgstr ""
+msgstr "文字大小"
 
 msgid "That file is not a Vavoo Stream backup"
-msgstr ""
+msgstr "该文件不是 Vavoo Stream 备份"
 
 msgid "The PIN"
-msgstr ""
+msgstr "密码"
 
 msgid "The backup could not be saved"
-msgstr ""
+msgstr "无法保存备份"
 
 #, fuzzy
 msgid "The channel before"
@@ -1495,7 +1496,7 @@ msgid "The channel list"
 msgstr "返回频道列表。"
 
 msgid "The channel list is still loading..."
-msgstr ""
+msgstr "频道列表仍在加载中..."
 
 #, fuzzy
 msgid "The channel watched last"
@@ -1506,41 +1507,41 @@ msgid "The favourites"
 msgstr "收藏夹"
 
 msgid "The favourites bouquet could not be written"
-msgstr ""
+msgstr "最爱的花束无法写入"
 
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
-msgstr ""
+msgstr "每个国家/地区的标题下的最爱，如最爱花束中。关闭：订单中的一份清单。"
 
 #, fuzzy
 msgid "The keyboard"
 msgstr "键盘"
 
 msgid "The plugin's licence and the fonts' (SIL OFL)."
-msgstr ""
+msgstr "插件的许可证和字体（SIL OFL）。"
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
-msgstr ""
+msgstr "代理重新启动并再次下载列表。正在播放的频道暂时停止。"
 
 msgid "The same PIN again"
-msgstr ""
+msgstr "再次输入相同的 PIN 码"
 
 msgid "The sources of one channel (.b, .c, .s) in one row; MENU → Source in the player picks one. Off: every source in its own row."
-msgstr ""
+msgstr "一个通道的源（.b、.c、.s）排成一排； MENU → 播放器中的来源选择一个。关闭：每个源都在其自己的行中。"
 
 msgid "The two PINs differ - not changed"
-msgstr ""
+msgstr "两个 PIN 不同 - 未更改"
 
 msgid "The window's channel: full screen / stop / record"
-msgstr ""
+msgstr "窗口通道：全屏/停止/录像"
 
 msgid "Theme"
-msgstr ""
+msgstr "主题"
 
 msgid "This channel cannot be played"
 msgstr "该频道无法播放"
 
 msgid "This recording is not running"
-msgstr ""
+msgstr "该录音未运行"
 
 msgid "This will refresh the authentication token."
 msgstr "这将刷新身份验证令牌。"
@@ -1556,7 +1557,7 @@ msgid "Time to start EPG/bouquet update:"
 msgstr "开始更新的时间："
 
 msgid "Too many wrong PINs - try again in {} s"
-msgstr ""
+msgstr "PIN 错误次数过多 - 请在 {} 秒内重试"
 
 msgid "Top"
 msgstr "顶部"
@@ -1565,16 +1566,13 @@ msgid "Total channels: %(total_channels)d"
 msgstr "频道总数：%(total_channels)d"
 
 msgid "Type (as on a phone)"
-msgstr ""
+msgstr "输入（如在电话上）"
 
 msgid "UP / DOWN"
-msgstr ""
+msgstr "上/下"
 
 msgid "UP / DOWN, CH+ / CH-"
-msgstr ""
-
-msgid "UPPERCASE"
-msgstr "大写"
+msgstr "上/下，CH+/CH-"
 
 #, fuzzy
 msgid "Update Available"
@@ -1605,7 +1603,7 @@ msgid "Vavoo Stream Live"
 msgstr "Vavoo直播"
 
 msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr ""
+msgstr "Vavoo Stream Live %s 由 Lululla 和 Qu4k3 提供 - 许可证 CC BY-NC-SA 4.0。"
 
 #, fuzzy
 msgid "Vavoo Stream Live - Information"
@@ -1638,7 +1636,7 @@ msgid "View the last 200 lines of %s."
 msgstr "查看 %s 的最后 200 行。"
 
 msgid "Watch"
-msgstr ""
+msgstr "手表"
 
 #, fuzzy
 msgid "Watch the channel"
@@ -1648,38 +1646,38 @@ msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "欢迎使用带有 EPG 支持的 Vavoo Proxy"
 
 msgid "Welcome! Choose a look"
-msgstr ""
+msgstr "欢迎！选择外观"
 
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
-msgstr ""
+msgstr "欢迎！选择主列表中的国家/地区（“确定”显示或隐藏其中一个），然后单击“绿色”保存。设置 → 选择国家/地区稍后更改。"
 
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
-msgstr ""
+msgstr "录音所在位置：Enigma2 的电影文件夹或其他磁盘。它们还显示在盒子自己的电影列表中。"
 
 #, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
 msgstr "从哪个服务加载通道和流。 Auto 首先尝试 Geil，如果不可用则回退到 Vavoo；另外两个选项将其固定到该来源。保存后生效（如果代理正在运行，则重新启动代理）。"
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
-msgstr ""
+msgstr "当频道暂停时，它会记录在磁盘上：从暂停处继续播放，左/右来回移动，退出返回直播（最多 2 小时）。"
 
 msgid "Wrong PIN - try again"
-msgstr ""
+msgstr "PIN 码错误 - 请重试"
 
 msgid "YELLOW"
-msgstr ""
+msgstr "黄色的"
 
 msgid "YELLOW / BLUE"
-msgstr ""
+msgstr "黄/蓝"
 
 msgid "YELLOW / BLUE, << / >>"
-msgstr ""
+msgstr "黄色/蓝色，<< / >>"
 
 msgid "YELLOW / TEXT"
-msgstr ""
+msgstr "黄色/文字"
 
 msgid "Yes"
-msgstr ""
+msgstr "是的"
 
 #, fuzzy
 msgid "Yes, update now"
@@ -1698,26 +1696,23 @@ msgstr "预定时间"
 msgid "interval"
 msgstr "间隔"
 
-msgid "lowercase"
-msgstr "小写"
-
 msgid "not recorded (no disk) - PLAY returns to live"
-msgstr ""
+msgstr "未录制（无磁盘）- PLAY 返回直播"
 
 msgid "not recorded (no ffmpeg) - PLAY returns to live"
-msgstr ""
+msgstr "未录制（无 ffmpeg）- PLAY 返回直播"
 
 msgid "not recorded (the stream could not be recorded) - PLAY returns to live"
-msgstr ""
+msgstr "未录制（无法录制流）- PLAY 返回直播"
 
 msgid "not recorded - PLAY returns to live"
-msgstr ""
+msgstr "未录制 - PLAY 返回直播"
 
 msgid "press play to go on"
-msgstr ""
+msgstr "按播放继续"
 
 msgid "recording - press play to go on"
-msgstr ""
+msgstr "录音 - 按播放继续"
 
 msgid "v{} -> v{}"
 msgstr ""
@@ -1731,35 +1726,35 @@ msgid "{} countries"
 msgstr "所有国家（%d）"
 
 msgid "{} found"
-msgstr ""
+msgstr "{} 成立"
 
 msgid "{} free"
-msgstr ""
+msgstr "{} 自由的"
 
 #, fuzzy
 msgid "{} left out (Parental Control)"
 msgstr "家长控制 PIN 码"
 
 msgid "{} min"
-msgstr ""
+msgstr "{} 分钟"
 
 msgid "{} min left"
-msgstr ""
+msgstr "还剩 {} 分钟"
 
 msgid "{} not answering"
-msgstr ""
+msgstr "{} 未应答"
 
 msgid "{} of {} countries shown"
-msgstr ""
+msgstr "显示了 {} 个国家/地区（共 {} 个）"
 
 msgid "{} recordings · {} timers · {} free"
-msgstr ""
+msgstr "{} 个录音 · {} 个计时器 · {} 免费"
 
 msgid "{} sources"
-msgstr ""
+msgstr "{} 来源"
 
 msgid "● REC · {} min"
-msgstr ""
+msgstr "● 录制·{} 分钟"
 
 #, fuzzy
 msgid "★ Favourites"
@@ -1783,6 +1778,25 @@ msgstr "✗ 代理离线"
 
 msgid "✗ Restart Failed"
 msgstr "✗ 重启失败"
+
+#~ msgid "Case: {}"
+#~ msgstr "案件： {}"
+
+#~ msgid "Found: {} channels"
+#~ msgstr "找到：{} 个频道"
+
+#, fuzzy
+#~ msgid "Search:"
+#~ msgstr "搜索"
+
+#~ msgid "Showing all channels: {}"
+#~ msgstr "显示所有频道：{}"
+
+#~ msgid "UPPERCASE"
+#~ msgstr "大写"
+
+#~ msgid "lowercase"
+#~ msgstr "小写"
 
 #~ msgid "Auto (Geil, fallback Vavoo)"
 #~ msgstr "汽车（太棒了，后备Vavoo）"
