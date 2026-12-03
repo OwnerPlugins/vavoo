@@ -16,9 +16,9 @@ inherit allarch gitpkgv python3-compileall
 # CONTROL/control's Version:, and installer.sh's version= - none of
 # these are auto-synced (see CLAUDE.md), and this file previously
 # stayed at the placeholder "1.0" indefinitely.
-PV = "1.93+git${SRCPV}"
-PKGV = "1.93+git${GITPKGV}"
-VER = "1.93"
+PV = "1.94+git${SRCPV}"
+PKGV = "1.94+git${GITPKGV}"
+VER = "1.94"
 PR = "r0"
 
 SRC_URI = "git://github.com/OwnerPlugins/vavoo.git;protocol=https;branch=main"

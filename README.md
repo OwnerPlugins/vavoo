@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Belfagor2005/vavoo">
-    <img src="https://img.shields.io/badge/Version-1.93-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.94-blue.svg" alt="Version">
   </a>
 
   <a href="https://www.enigma2.net">
@@ -738,7 +738,7 @@ The plugin also keeps an eye on the box's memory, whether it is open or not. Eve
 | "Can't record (not enough free space?)" | Under 400 MB free where recordings go: check Settings → Recordings folder |
 | "Recording stopped: the disk could not be written (removed?)" | The disk went away or became read-only during a recording (a USB disk pulled out, a file system error): what was recorded until then is kept. Check the disk and that it is mounted |
 | "Recording needs ffmpeg" | Install it: `opkg install ffmpeg` (DreamOS: `apt-get install ffmpeg`) - the package only recommends it, and some images leave it out |
-| DreamOS: Settings (in a theme), Choose countries, Parental Control or Recordings close Enigma2 - crash log "'eListbox' object has no attribute 'setFont'" | Fixed after 1.93: those screens' lists no longer carry a font on DreamOS. Until then: Settings works with the Classic look |
+| DreamOS: Settings (in a theme), Choose countries, Parental Control or Recordings close Enigma2 - crash log "'eListbox' object has no attribute 'setFont'" | Fixed in 1.94: those screens' lists no longer carry a font on DreamOS. Update the plugin |
 | A recording stops early | `/tmp/vavoo.log` says why ("no stream address", "the stream keeps failing", the disk nearly full) and `/tmp/vavoo_record.log` what ffmpeg said |
 | PAUSE only pauses ("not recorded (...) - PLAY returns to live") | There is no disk with 400 MB free (HDD or USB, mounted under `/media`), or no `ffmpeg`; without that message, Settings → Pause Live TV is off |
 
