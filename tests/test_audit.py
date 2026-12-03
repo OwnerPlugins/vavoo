@@ -162,6 +162,68 @@ runs = [line for line in open(PREINST).read().splitlines() if not line.strip(
 check(subprocess.call(["sh", "-n", PREINST]) == 0 and not runs,
       "preinst: valid, no opkg run inside opkg")
 
+print("== the package recommends, it does not depend (DreamOS: dpkg)")
+CONTROL = open(os.path.join(harness.REPO, "CONTROL", "control")).read()
+recommends = [line for line in CONTROL.splitlines()
+              if line.startswith("Recommends:")]
+check(not [line for line in CONTROL.splitlines()
+           if line.startswith(("Depends:", "Pre-Depends:"))],
+      "no Depends: (those names do not exist on DreamOS)")
+check(recommends and "python3-requests" in recommends[0] and
+      "python3-six" in recommends[0] and "ffmpeg" in recommends[0],
+      "Recommends: requests, six, ffmpeg...")
+POSTINST = os.path.join(harness.REPO, "CONTROL", "postinst")
+import re                                       # noqa: E402
+RUNS_INSTALL = re.compile(
+    r'^\s*(\S+\s+)?((opkg|apt-get|apt|dpkg)\s+(-\S+\s+)*'
+    r'(install|update|-i)\b|"?\$INSTALL"?\s)')
+code = [line for line in open(POSTINST).read().splitlines()
+        if not line.strip().startswith(("#", "echo"))]
+check(subprocess.call(["sh", "-n", POSTINST]) == 0 and not [
+    line for line in code if RUNS_INSTALL.search(line)],
+    "postinst: valid, never installs (only says how): %r" % [
+        line for line in code if RUNS_INSTALL.search(line)])
+
+
+def run_postinst(tools):
+    """The postinst with a PATH of its own: fake tools, the shell's."""
+    path = tempfile.mkdtemp(dir=TMP)
+    for name in ("sh", "find", "chmod", "grep"):
+        found = [os.path.join(d, name) for d in ("/bin", "/usr/bin")
+                 if os.path.exists(os.path.join(d, name))]
+        if found:
+            os.symlink(found[0], os.path.join(path, name))
+    for name, body in tools.items():
+        tool = os.path.join(path, name)
+        with open(tool, "w") as f:
+            f.write("#!/bin/sh\n" + body + "\n")
+        os.chmod(tool, 0o755)
+    proc = subprocess.Popen(["sh", POSTINST], env={"PATH": path},
+                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    out = proc.communicate()[0].decode("utf-8", "replace")
+    return proc.returncode, out
+
+
+NO_MODULES = 'case "$2" in import*) exit 1;; esac; echo "Python 3.12"'
+rc, out = run_postinst({"python3": NO_MODULES, "opkg": "exit 0"})
+check(rc == 0 and "python3-requests python3-six" in out and
+      "opkg install python3-requests python3-six" in out,
+      "no requests / six: said, with opkg (exit %d)" % rc)
+check("Optional: ffmpeg" in out and "opkg install ffmpeg" in out,
+      "no ffmpeg: an optional one, the command too")
+rc, out = run_postinst({"python3": NO_MODULES, "apt-get": "exit 0"})
+check(rc == 0 and "apt-get install python3-requests" in out,
+      "DreamOS (apt-get): the apt-get command")
+rc, out = run_postinst({"python": 'case "$1" in --version) echo '
+                        '"Python 2.7.18";; *) exit 1;; esac',
+                        "opkg": "exit 0"})
+check(rc == 0 and "opkg install python-requests python-six" in out,
+      "Python 2: python- names")
+rc, out = run_postinst({"python3": "exit 0", "ffmpeg": "exit 0",
+                        "opkg": "exit 0"})
+check(rc == 0 and "Required" not in out and "Optional: ffmpeg" not in out,
+      "everything there: no warning")
+
 print("== the background copied without a shell")
 src = harness.plugin_source()
 check(

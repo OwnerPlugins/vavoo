@@ -1098,9 +1098,19 @@ stayed at a placeholder `1.0` for a long time before this was noticed.
 
 Three independent ways this plugin reaches a box — keep them consistent
 when changing paths, dependencies, or version:
-1. **ipkg/opkg package** — `CONTROL/control` (declares
-   `python3-requests`, `python3-six` deps) + `CONTROL/postinst` /
-   `preinst` / `postrm` shell scripts.
+1. **ipkg/opkg package** — `CONTROL/control` + `CONTROL/postinst` /
+   `preinst` / `postrm` shell scripts (built and published by
+   `publish-ipk.yml` through `OwnerPlugins/upload`). No `Depends:`: the
+   package is installed on DreamOS too (dpkg), where those names do not
+   exist and the install failed (a user repacked it every version) -
+   `Recommends:` lists them (`python3-requests`, `python3-six`,
+   `ffmpeg`, `gstplayer`, `exteplayer3`, serviceapp: opkg installs them
+   when the feed has them and only notes the ones it has not, dpkg
+   ignores the line), and the postinst's `check_requirements` says
+   what is missing (requests / six by import, ffmpeg, the players) with
+   the command for the image (`opkg install` / `apt-get install`,
+   `python-` names on Python 2). Neither script ever runs opkg / apt
+   (their lock is held then; `test_audit.py` checks).
 2. **Yocto/OpenEmbedded recipe** — `enigma2-plugin-extensions-vavoo.bb`,
    pulls from `git://github.com/OwnerPlugins/vavoo.git` branch `main`,
    depends on `ffmpeg gstplayer exteplayer3
