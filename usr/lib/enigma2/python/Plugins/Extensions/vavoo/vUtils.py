@@ -8,8 +8,9 @@ import io
 try:
     import six
 except ImportError:
-    # six is a hard runtime dependency (python3-six, declared in
-    # CONTROL/control) used throughout this module for Py2/3 text
+    # six is a hard runtime dependency (python3-six, recommended by
+    # CONTROL/control - its postinst says when it is missing; a Depends
+    # made the install fail on DreamOS) used throughout this module for Py2/3 text
     # helpers - there is no functional fallback without it, but a clear
     # message here beats a bare traceback on images missing the package.
     print("[VUTILS] FATAL: 'six' package not found - install python3-six")

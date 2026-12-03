@@ -4,14 +4,13 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.93'
-changelog="- Vavoo/Kool only has channels again: Vavoo's catalog answers an error
-  to everyone, so the plugin takes vavoo.to's own channel list (about
-  10 000 channels, 17 countries) - played with no token at all
-- No token asked for nothing: only while the list in use needs one
-- The EPG channel database is updated every week again and read from
-  this plugin's own repository (more channels with a guide)
-- Old code nothing used removed"
+version='1.94'
+changelog="- DreamOS: Settings no longer closes Enigma2 in the Prism, Halo and
+  Orbit looks; Choose countries, Parental Control and Recordings no
+  longer crash in the Classic look
+- The package installs on DreamOS too: its requirements are recommended,
+  not required, and after the install it says what is missing with the
+  command for your image"
 
 LOGFILE=/tmp/vavoo_install.log
 

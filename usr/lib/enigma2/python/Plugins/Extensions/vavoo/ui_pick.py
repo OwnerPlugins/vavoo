@@ -76,7 +76,8 @@ class VavooPickScreen(Screen):
         used = tuple(name for name, label in
                      zip(("red", "green", "yellow", "blue"), keys) if label)
         self.skin, self._themed = load_screen_skin(
-            "pick", 'vavoo_pick.xml', clock_24=clock_24(), keys=used)
+            "pick", 'vavoo_pick.xml', cvs=True, clock_24=clock_24(),
+            keys=used)
         self['menulist'] = m2list([], kind="big", themed=self._themed)
         self['description'] = Label(description)
         self['statusbar'] = Label("")

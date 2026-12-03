@@ -973,6 +973,17 @@ screen crash or a lookup fail there, never on Python 3):
   change a screen's layout/widgets in `plugin.py` / `ui_*.py`, check whether the
   corresponding skin XML(s) need matching updates across all three
   resolutions.
+- DreamOS: an `eListbox` (ConfigList, MenuList / `m2list`, the guide's
+  lists) has no `setFont`, so a `font=` on a list widget makes the
+  screen crash as it opens ("'eListbox' object has no attribute
+  'setFont'" - Settings in a theme on a DM920 / Gemini 4.2). The
+  Classic files that put a font on a list have a `_cvs` twin without
+  it (`defaultListScreen`, `vavoo_config`, `vavoo_search`,
+  `vavoo_pick`), loaded with `load_screen_skin(..., cvs=True)`, which
+  on `IS_DREAMOS` also builds the theme with `cvs=True` where the
+  builder takes it (`vavoo_theme.CVS_KINDS`: `config_screen()` then
+  leaves the font out). `test_screens_open.py` checks every screen's
+  lists on DreamOS.
 - `defaultListScreen.xml` (and its `_cvs` DreamOS twin) is one skin
   shared by three screens: `MainVavoo`, `vavoo` and `VavooFavourites`.
   A `<widget name="...">` added to it must be created by all three,
@@ -1098,9 +1109,19 @@ stayed at a placeholder `1.0` for a long time before this was noticed.
 
 Three independent ways this plugin reaches a box — keep them consistent
 when changing paths, dependencies, or version:
-1. **ipkg/opkg package** — `CONTROL/control` (declares
-   `python3-requests`, `python3-six` deps) + `CONTROL/postinst` /
-   `preinst` / `postrm` shell scripts.
+1. **ipkg/opkg package** — `CONTROL/control` + `CONTROL/postinst` /
+   `preinst` / `postrm` shell scripts (built and published by
+   `publish-ipk.yml` through `OwnerPlugins/upload`). No `Depends:`: the
+   package is installed on DreamOS too (dpkg), where those names do not
+   exist and the install failed (a user repacked it every version) -
+   `Recommends:` lists them (`python3-requests`, `python3-six`,
+   `ffmpeg`, `gstplayer`, `exteplayer3`, serviceapp: opkg installs them
+   when the feed has them and only notes the ones it has not, dpkg
+   ignores the line), and the postinst's `check_requirements` says
+   what is missing (requests / six by import, ffmpeg, the players) with
+   the command for the image (`opkg install` / `apt-get install`,
+   `python-` names on Python 2). Neither script ever runs opkg / apt
+   (their lock is held then; `test_audit.py` checks).
 2. **Yocto/OpenEmbedded recipe** — `enigma2-plugin-extensions-vavoo.bb`,
    pulls from `git://github.com/OwnerPlugins/vavoo.git` branch `main`,
    depends on `ffmpeg gstplayer exteplayer3

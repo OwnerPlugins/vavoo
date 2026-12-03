@@ -52,7 +52,64 @@ print_footer() {
     echo "############################################################"
 }
 
+# What the plugin needs is recommended, not a Depends of the package: on
+# DreamOS (dpkg) those package names do not exist and a Depends made the
+# install fail. So say here what is missing, with the command for this
+# image - never install it from here (opkg / dpkg hold their lock while
+# this runs).
+check_requirements() {
+    PY=""
+    PREFIX="python3-"
+    if command -v python3 >/dev/null 2>&1; then
+        PY=python3
+    elif command -v python >/dev/null 2>&1; then
+        PY=python
+        if ! python --version 2>&1 | grep -q 'Python 3'; then
+            PREFIX="python-"
+        fi
+    fi
+    if command -v opkg >/dev/null 2>&1; then
+        INSTALL="opkg install"
+    elif command -v apt-get >/dev/null 2>&1; then
+        INSTALL="apt-get install"
+    else
+        INSTALL="install"
+    fi
+    MISSING=""
+    if [ -n "$PY" ]; then
+        for MOD in requests six; do
+            if ! "$PY" -c "import $MOD" >/dev/null 2>&1; then
+                MISSING="$MISSING ${PREFIX}$MOD"
+            fi
+        done
+    fi
+    if [ -n "$MISSING" ]; then
+        echo ""
+        echo "⚠ Required, missing:$MISSING"
+        echo "  Install it:  $INSTALL$MISSING"
+        echo "  then restart Enigma2"
+    fi
+    OPTIONAL=""
+    if ! command -v ffmpeg >/dev/null 2>&1; then
+        OPTIONAL="$OPTIONAL ffmpeg"
+        echo ""
+        echo "Optional: ffmpeg (recordings, Pause Live TV)"
+    fi
+    if [ ! -x /usr/bin/gstplayer ] || [ ! -x /usr/bin/exteplayer3 ]; then
+        echo ""
+        echo "Optional: gstplayer / exteplayer3 (players 5001 / 5002)"
+        [ -x /usr/bin/gstplayer ] || OPTIONAL="$OPTIONAL gstplayer"
+        [ -x /usr/bin/exteplayer3 ] || OPTIONAL="$OPTIONAL exteplayer3"
+    fi
+    if [ -n "$OPTIONAL" ]; then
+        echo "  Install it:  $INSTALL$OPTIONAL"
+    fi
+    return 0
+}
+
 print_header
+echo ""
+check_requirements
 echo ""
 print_features
 echo ""

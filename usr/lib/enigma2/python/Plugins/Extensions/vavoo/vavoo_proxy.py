@@ -8,8 +8,9 @@ import hashlib
 try:
     import requests
 except ImportError:
-    # requests is a hard runtime dependency (python3-requests, declared
-    # in CONTROL/control) - VavooProxy is built directly on
+    # requests is a hard runtime dependency (python3-requests,
+    # recommended by CONTROL/control - its postinst says when it is
+    # missing) - VavooProxy is built directly on
     # requests.Session() and cannot function without it, but a clear
     # message here beats a bare traceback on images missing the package.
     print("[PROXY] FATAL: 'requests' package not found - install python3-requests")
