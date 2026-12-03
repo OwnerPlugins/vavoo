@@ -1609,10 +1609,10 @@ def licences_text():
     parts = [
         u"Vavoo Stream Live V.{} - {}".format(to_text(__version__),
                                               to_text(__author__)),
-        u"License: CC BY-NC-SA 4.0 - "
-        u"https://creativecommons.org/licenses/by-nc-sa/4.0/",
-        to_text(_("Non-commercial use only, with attribution; changes "
-                  "shared under the same licence.")),
+        u"License: GPL-2.0-only - "
+        u"https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
+        to_text(_("Free software under the GNU General Public License "
+                  "version 2 or later.")),
         u""]
     fonts_dir = join(PLUGIN_PATH, "fonts")
     try:

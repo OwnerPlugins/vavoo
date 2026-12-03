@@ -1,21 +1,18 @@
 SUMMARY = "Vavoo Stream Live"
 MAINTAINER = "Lululla"
 SECTION = "base"
-PRIORITY = "required"
-# Matches the project's real license (CC BY-NC-SA 4.0, see CLAUDE.md,
-# README, and every CONTROL/post*/preinst header) - this was previously
-# "proprietary" together with an unrelated GPLv2 license require, which
-# directly contradicted both the actual license and each other.
-LICENSE = "CC-BY-NC-SA-4.0"
+PRIORITY = "optional"
+
+# GPL-2.0-only (compatibile con OpenPLi / enigma2).
+LICENSE = "GPL-2.0-only"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=570a9b3749dd0463a1778803b12a6dce"
 
 RDEPENDS:${PN} = "ffmpeg gstplayer exteplayer3 enigma2-plugin-systemplugins-serviceapp python3-requests python3-six"
 
 inherit allarch gitpkgv python3-compileall
 
 # Keep in sync with __version__ in usr/lib/.../vavoo/__init__.py,
-# CONTROL/control's Version:, and installer.sh's version= - none of
-# these are auto-synced (see CLAUDE.md), and this file previously
-# stayed at the placeholder "1.0" indefinitely.
+# CONTROL/control's Version:, and installer.sh's version=.
 PV = "1.94+git${SRCPV}"
 PKGV = "1.94+git${GITPKGV}"
 VER = "1.94"
@@ -25,9 +22,18 @@ SRC_URI = "git://github.com/OwnerPlugins/vavoo.git;protocol=https;branch=main"
 
 S = "${WORKDIR}/git"
 
-FILES:${PN} = "/usr/*"
-FILES:${PN}-src = "${libdir}/enigma2/python/Plugins/Extensions/vavoo/*.py ${libdir}/enigma2/python/Plugins/Extensions/vavoo/*/*.py"
+PLUGIN_DIR = "${libdir}/enigma2/python/Plugins/Extensions/vavoo"
+
+do_configure[noexec] = "1"
+do_compile[noexec] = "1"
 
 do_install() {
-    cp -af --no-preserve=ownership ${S}/usr* ${D}/
+    install -d ${D}${PLUGIN_DIR}
+    cp -a --no-preserve=ownership \
+        ${S}/usr/lib/enigma2/python/Plugins/Extensions/vavoo/. \
+        ${D}${PLUGIN_DIR}/
+
+    find ${D}${PLUGIN_DIR} -name '*.sh' -exec chmod 0755 {} +
 }
+
+FILES:${PN} = "${PLUGIN_DIR}"

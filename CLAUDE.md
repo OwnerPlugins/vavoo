@@ -16,7 +16,7 @@ Current version: see `__version__` in
 `usr/lib/enigma2/python/Plugins/Extensions/vavoo/__init__.py` (also mirrored
 in `CONTROL/control` and `installer.sh`).
 
-License: CC BY-NC-SA 4.0 — non-commercial, attribution required.
+License: GPL-2.0-only (GNU General Public License v2 or later).
 
 ## Repository layout
 
