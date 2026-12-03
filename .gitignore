@@ -3,3 +3,5 @@ usr/lib/enigma2/python/Plugins/Extensions/vavoo/plugin~.py
 __pycache__/
 *.pyc
 tests/epgdl/
+usr/lib/enigma2/python/Plugins/Extensions/vavoo/locale/translation_cache.json
+usr/lib/enigma2/python/Plugins/Extensions/vavoo/translation_cache.json
