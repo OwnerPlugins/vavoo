@@ -698,7 +698,13 @@ def theme_active():
 def load_screen_skin(kind, classic_file, cvs=False, background=True,
                      **kwargs):
     """(skin text, themed) for a screen: the theme's, or the Classic
-    file when there is no theme (themed = False)."""
+    file when there is no theme (themed = False). cvs: on DreamOS the
+    Classic file's "_cvs" twin, and the theme built with cvs where its
+    builder takes it - a list widget there must carry no font (DreamOS'
+    eListbox has no setFont: Settings in a theme crashed as it
+    opened)."""
+    if cvs and IS_DREAMOS and kind in vavoo_theme.CVS_KINDS:
+        kwargs = dict(kwargs, cvs=True)
     text = build_theme_skin(kind, **kwargs)
     if text:
         return text, True

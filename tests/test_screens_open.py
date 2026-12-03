@@ -138,7 +138,7 @@ SCREENS = [
 NO_OWN_SKIN_CLASSIC = ("player", "recording player", "menu", "player menu")
 
 
-def skin_widgets(text):
+def skin_widgets(text, fonts=None):
     # (cElementTree on Python 2, as Enigma2 there: it takes no unicode
     # with non-ASCII characters - the splash screen's crash)
     try:
@@ -152,12 +152,28 @@ def skin_widgets(text):
         for w in scr.iter("widget"):
             if w.get("name"):
                 names.add(w.get("name"))
+                if fonts is not None and w.get("font"):
+                    fonts.add(w.get("name"))
             if w.get("source"):
                 sources.add(w.get("source"))
     return names, sources
 
 
-def try_open(title, build, classic):
+# The screens' list components (Enigma2's eListbox): on DreamOS an
+# eListbox has no setFont, so a font= on one in the skin makes the screen
+# crash as it opens (a DM920 / Gemini 4.2: Settings in a theme -
+# "'eListbox' object has no attribute 'setFont'"). The "_cvs" skins and
+# the cvs builders leave it out.
+LIST_CLASSES = ("FakeConfigList", "FakeList", "GuideList", "ConfigList",
+                "MenuList", "m2list")
+
+
+def is_list(component):
+    return any(c.__name__ in LIST_CLASSES
+               for c in type(component).__mro__)
+
+
+def try_open(title, build, classic, dreamos=False):
     """(screen or None, problems)"""
     problems = []
     try:
@@ -169,11 +185,19 @@ def try_open(title, build, classic):
     if not text and not (classic and title in NO_OWN_SKIN_CLASSIC):
         problems.append("no skin of its own")
     if text:
+        fonts = set()
         try:
-            names, sources = skin_widgets(text)
+            names, sources = skin_widgets(text, fonts)
         except Exception as e:
             return scr, ["skin is not valid XML: %s" % e]
         have = set(scr.widgets)
+        if dreamos:
+            listed = sorted(n for n in fonts
+                            if n in have and is_list(scr.widgets[n]))
+            if listed:
+                problems.append(
+                    "a font on a list (DreamOS: eListbox has no setFont): "
+                    "%s" % ", ".join(listed))
         missing = sorted(n for n in names if n not in have)
         if missing:
             problems.append(
@@ -216,6 +240,43 @@ _scr, _problems = try_open("broken", lambda s: make(Broken, s), False)
 check(any("nope" in p for p in _problems) and any("Event" in p for p in _problems),
       "a widget / source the screen lacks: found (%s)" % "; ".join(_problems))
 
+print("== ... and a font on a list for DreamOS")
+
+
+class FontOnList(object):
+    skin = ('<screen name="F"><widget name="config" font="Regular;30"/>'
+            '<widget name="title" font="Regular;30"/></screen>')
+
+    def __init__(self, session):
+        self["config"] = FakeConfigList([])
+        self["title"] = plugin.Label("x")
+
+
+_scr, _problems = try_open("font", lambda s: make(FontOnList, s), False,
+                           True)
+check(any("font on a list" in p and "config" in p and "title" not in p
+          for p in _problems),
+      "DreamOS: a font on the config list found, a label's left alone "
+      "(%s)" % "; ".join(_problems))
+_scr, _problems = try_open("font", lambda s: make(FontOnList, s), False,
+                           False)
+check(not _problems, "other images: a font on a list is fine")
+plugin.IS_DREAMOS = True
+plugin.cfg.theme = V("prism")
+plugin.cfg.text_size = V("normal")
+plugin._theme_skin_cache.clear()
+_text = plugin.vavoo_theme.config_screen("prism", False, 1920, cvs=False,
+                                         base_dir=PLUGIN_DIR)
+check(' name="config"' in _text and 'font="' in _text.split(
+    ' name="config"')[1].split("/>")[0],
+    "the settings' theme skin elsewhere: the list has its font")
+_scr, _problems = try_open("Settings", lambda s: make(plugin.vavoo_config, s),
+                           False, True)
+check(not _problems and 'font="' not in plugin.to_text(_scr.skin).split(
+    ' name="config"')[1].split("/>")[0],
+    "DreamOS: the settings' theme skin has no font on the list (the "
+    "Gemini 4.2 crash): %s" % "; ".join(_problems))
+
 for dreamos, folder, width in [(d, f, w)
                                for d in (False, True) for f, w in RESOLUTIONS]:
     plugin.IS_DREAMOS = dreamos
@@ -236,7 +297,8 @@ for dreamos, folder, width in [(d, f, w)
                     "%s: the theme is in use (all its files there)" %
                     what)
             for title, build in SCREENS:
-                scr, problems = try_open(title, build, theme == "classic")
+                scr, problems = try_open(title, build, theme == "classic",
+                                         dreamos)
                 check(
                     not problems,
                     "%s: %s opens%s" %

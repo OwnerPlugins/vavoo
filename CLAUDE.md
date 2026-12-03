@@ -973,6 +973,17 @@ screen crash or a lookup fail there, never on Python 3):
   change a screen's layout/widgets in `plugin.py` / `ui_*.py`, check whether the
   corresponding skin XML(s) need matching updates across all three
   resolutions.
+- DreamOS: an `eListbox` (ConfigList, MenuList / `m2list`, the guide's
+  lists) has no `setFont`, so a `font=` on a list widget makes the
+  screen crash as it opens ("'eListbox' object has no attribute
+  'setFont'" - Settings in a theme on a DM920 / Gemini 4.2). The
+  Classic files that put a font on a list have a `_cvs` twin without
+  it (`defaultListScreen`, `vavoo_config`, `vavoo_search`,
+  `vavoo_pick`), loaded with `load_screen_skin(..., cvs=True)`, which
+  on `IS_DREAMOS` also builds the theme with `cvs=True` where the
+  builder takes it (`vavoo_theme.CVS_KINDS`: `config_screen()` then
+  leaves the font out). `test_screens_open.py` checks every screen's
+  lists on DreamOS.
 - `defaultListScreen.xml` (and its `_cvs` DreamOS twin) is one skin
   shared by three screens: `MainVavoo`, `vavoo` and `VavooFavourites`.
   A `<widget name="...">` added to it must be created by all three,

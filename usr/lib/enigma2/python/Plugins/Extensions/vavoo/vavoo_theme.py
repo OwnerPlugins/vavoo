@@ -795,7 +795,9 @@ def list_screen(theme, large, width, keys=KEY_NAMES, menu_key=True,
 def config_screen(theme, large, width, clock_24=True, cvs=False,
                   base_dir=None):
     """Settings (vavoo_config.xml): the wide list, its description
-    under it, the status line in the right column, RED and GREEN."""
+    under it, the status line in the right column, RED and GREEN.
+    cvs (DreamOS): no font on the list - its eListbox has no setFont, a
+    font there made the screen crash as it opened."""
     if not is_modern(theme):
         return None
     skin = _Skin(theme, large, width, base_dir)
@@ -807,10 +809,11 @@ def config_screen(theme, large, width, clock_24=True, cvs=False,
     left, top = skin.px(table["big_list"][0]), skin.px(table["big_list"][1])
     selection = "sel_big_" + ("l" if large else "n")
     skin.assets.append(selection)
+    font = [] if cvs else [("font", skin.font(table["row_font"] - 4))]
     skin.add("widget", [
         ("name", "config"), ("position", "%d,%d" % (left, top)),
         ("size", "%d,%d" % (skin.px(table["big_list"][2]), metrics["list_h"])),
-        ("zPosition", 2), ("font", skin.font(table["row_font"] - 4)),
+        ("zPosition", 2)] + font + [
         ("itemHeight", metrics["row_h"]), ("scrollbarMode", "showNever"),
         ("transparent", "1"), ("backgroundColor", solid(look["bg"])),
         ("foregroundColor", "#ffffff"),
@@ -1408,6 +1411,10 @@ def guide_classic(width, large=True, preview=False, over=False):
 
 # Everything a caller can ask for by name (plugin.py's
 # load_screen_skin(), the tests, the mock-ups).
+# The builders that take cvs (DreamOS: no font on a list widget -
+# ui_base.load_screen_skin() passes it there only).
+CVS_KINDS = ("config", "search")
+
 BUILDERS = {
     "list": list_screen,
     "config": config_screen,
