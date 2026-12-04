@@ -1051,7 +1051,7 @@ check(store.load_favourites() == [] and NOTES[-1]
       == "Favourites cleared", "yes: cleared")
 text = plugin.licences_text()
 check(
-    "CC BY-NC-SA 4.0" in text and all(
+    "GPL-2.0-or-later" in text and all(
         ("  %s  " %
          n) in text for n in (
             "Lexend",

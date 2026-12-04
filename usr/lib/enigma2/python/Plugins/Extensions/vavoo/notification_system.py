@@ -15,8 +15,8 @@ from .vUtils import make_print
 #                                                       #
 #  Vavoo Stream Live Plugin - Notification System       #
 #  Created by Lululla                                   #
-#  License: CC BY-NC-SA 4.0                             #
-#  https://creativecommons.org/licenses/by-nc-sa/4.0/   #
+#  License: GPL-2.0-or-later                            #
+#  https://www.gnu.org/licenses/gpl-2.0.html            #
 #  Last Modified: 20260317                              #
 #                                                       #
 #  Features:                                            #

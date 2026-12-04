@@ -2,14 +2,14 @@
 
 # Vavoo Stream Live - Post Installation Script
 # Author: Lululla
-# License: CC BY-NC-SA 4.0
+# License: GPL-2.0-or-later
 
 print_header() {
     echo "############################################################"
     echo "#                                                          #"
     echo "#  Vavoo Stream Live Plugin - Installation Complete        #"
     echo "#  Author: Lululla (https://github.com/Belfagor2005)       #"
-    echo "#  License: CC BY-NC-SA 4.0                                #"
+    echo "#  License: GPL-2.0-or-later                               #"
     echo "#                                                          #"
     echo "############################################################"
 }

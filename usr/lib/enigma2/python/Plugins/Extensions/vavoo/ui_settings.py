@@ -77,8 +77,8 @@ from .vUtils import (
 #                                                       #
 #  Vavoo Stream Live Plugin                             #
 #  Created by Lululla (https://github.com/Belfagor2005) #
-#  License: CC BY-NC-SA 4.0                             #
-#  https://creativecommons.org/licenses/by-nc-sa/4.0    #
+#  License: GPL-2.0-or-later                            #
+#  https://www.gnu.org/licenses/gpl-2.0.html            #
 #  Last Modified: 202600503                              #
 #                                                       #
 #  Credits:                                             #
@@ -87,8 +87,8 @@ from .vUtils import (
 #  - Additional contributions by Qu4k3                  #
 #  - Linuxsat-support.com & Corvoboys communities       #
 #                                                       #
-#  Usage of this code without proper attribution        #
-#  is strictly prohibited.                              #
+#  Free software: you may share and change it           #
+#  under the GNU GPL, version 2 or later.               #
 #  For modifications and redistribution,                #
 #  please maintain this credit header.                  #
 #########################################################
@@ -467,8 +467,8 @@ class vavoo_config(Screen, ConfigListScreen):
         self.list.append(getConfigListEntry(
             _("About"),
             cfg.about,
-            _("Vavoo Stream Live %s by Lululla & Qu4k3 - License CC "
-              "BY-NC-SA 4.0.") % __version__))
+            _("Vavoo Stream Live %s by Lululla & Qu4k3 - License GNU GPL "
+              "v2 or later.") % __version__))
         # every row ever shown is saved / cancelled (Enigma2 only does
         # the ones in the list - a change made in "All settings" and
         # then hidden again would be lost)
@@ -1609,7 +1609,7 @@ def licences_text():
     parts = [
         u"Vavoo Stream Live V.{} - {}".format(to_text(__version__),
                                               to_text(__author__)),
-        u"License: GPL-2.0-only - "
+        u"License: GPL-2.0-or-later - "
         u"https://www.gnu.org/licenses/old-licenses/gpl-2.0.html",
         to_text(_("Free software under the GNU General Public License "
                   "version 2 or later.")),
@@ -1678,9 +1678,9 @@ def show_about(session):
     message_parts.append(_("- No direct server hosting"))
     message_parts.append("")
 
-    message_parts.append(_("License: CC BY-NC-SA 4.0"))
-    message_parts.append(_("- Redistribution must maintain attribution"))
-    message_parts.append(_("- Commercial use is strictly prohibited"))
+    message_parts.append(
+        _("- Please keep the credit header when redistributing or "
+          "modifying"))
 
     info_text = "\n".join(message_parts)
 

@@ -13,8 +13,8 @@
     <img src="https://img.shields.io/badge/Python-2.7%2F3.x-yellow.svg" alt="Python">
   </a>
 
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">
-    <img src="https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-green.svg" alt="License">
+  <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">
+    <img src="https://img.shields.io/badge/License-GPL%20v2%2B-blue.svg" alt="License">
   </a>
 
   <a href="https://github.com/Belfagor2005/vavoo/actions/workflows/pylint.yml">
@@ -799,11 +799,15 @@ Vavoo sends **anonymous** startup notifications to help improve the plugin.
 - **Communities**: Linuxsat-support.com & Corvoboys
 
 ## 📄 License
-CC BY-NC-SA 4.0  
-https://creativecommons.org/licenses/by-nc-sa/4.0
+GPL-2.0-or-later  
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
-**Usage of this code without proper attribution is strictly prohibited.**
-**For modifications and redistribution, please maintain this credit header.**
+This program is free software; you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation; either version 2 of the License, or
+(at your option) any later version.
+
+**Please keep the credit header when redistributing or modifying.**
 
 ---
 *Last Modified: 2026-11-12*
