@@ -2,7 +2,7 @@
 
 # Vavoo Stream Live - Post Removal Script
 # Author: Lululla
-# License: CC BY-NC-SA 4.0
+# License: GPL-2.0-or-later
 
 print_header() {
     echo "############################################################"

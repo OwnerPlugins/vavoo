@@ -3,8 +3,8 @@ MAINTAINER = "Lululla"
 SECTION = "base"
 PRIORITY = "optional"
 
-# GPL-2.0-only (compatibile con OpenPLi / enigma2).
-LICENSE = "GPL-2.0-only"
+# GNU GPL version 2 or later (LICENSE holds the version 2 text).
+LICENSE = "GPL-2.0-or-later"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=570a9b3749dd0463a1778803b12a6dce"
 
 RDEPENDS:${PN} = "ffmpeg gstplayer exteplayer3 enigma2-plugin-systemplugins-serviceapp python3-requests python3-six"

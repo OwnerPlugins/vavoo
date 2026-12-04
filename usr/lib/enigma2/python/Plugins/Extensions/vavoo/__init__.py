@@ -4,7 +4,7 @@ from __future__ import absolute_import
 __author__ = "Lululla & Qu4k3"
 __email__ = "ekekaz@gmail.com"
 __copyright__ = 'Copyright (c) 2024 Lululla'
-__license__ = "CC BY-NC-SA 4.0"
+__license__ = "GPL-2.0-or-later"
 __version__ = "1.94"
 
 from Components.Language import language

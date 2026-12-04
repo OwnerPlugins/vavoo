@@ -168,8 +168,8 @@ class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
 #                                                       #
 #  Vavoo Stream Live Plugin                             #
 #  Created by Lululla (https://github.com/Belfagor2005) #
-#  License: CC BY-NC-SA 4.0                             #
-#  https://creativecommons.org/licenses/by-nc-sa/4.0    #
+#  License: GPL-2.0-or-later                            #
+#  https://www.gnu.org/licenses/gpl-2.0.html            #
 #  Last Modified: 202600503                              #
 #                                                       #
 #  Credits:                                             #
@@ -178,8 +178,8 @@ class ThreadedHTTPServer(ThreadingMixIn, HTTPServer):
 #  - Additional contributions by Qu4k3                  #
 #  - Linuxsat-support.com & Corvoboys communities       #
 #                                                       #
-#  Usage of this code without proper attribution        #
-#  is strictly prohibited.                              #
+#  Free software: you may share and change it           #
+#  under the GNU GPL, version 2 or later.               #
 #  For modifications and redistribution,                #
 #  please maintain this credit header.                  #
 #########################################################

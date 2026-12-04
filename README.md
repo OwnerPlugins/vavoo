@@ -14,7 +14,7 @@
   </a>
 
   <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">
-    <img src="https://img.shields.io/badge/License-GPL%20v2-blue.svg" alt="License">
+    <img src="https://img.shields.io/badge/License-GPL%20v2%2B-blue.svg" alt="License">
   </a>
 
   <a href="https://github.com/Belfagor2005/vavoo/actions/workflows/pylint.yml">
@@ -799,7 +799,7 @@ Vavoo sends **anonymous** startup notifications to help improve the plugin.
 - **Communities**: Linuxsat-support.com & Corvoboys
 
 ## 📄 License
-GPL-2.0-only  
+GPL-2.0-or-later  
 https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
 This program is free software; you can redistribute it and/or modify

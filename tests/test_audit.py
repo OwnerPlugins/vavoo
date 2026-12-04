@@ -412,6 +412,38 @@ check(
                     PLUGIN,
                     "readme.md")),
     "README.md and the plugin's readme.md are the same")
+# One licence in every place (GPL-2.0-or-later since 2026-12): the
+# relicence was first done in a few files only, and the About screen,
+# __license__, the file headers and the package scripts kept the old one.
+licence = re.search(r'__license__ = "([^"]+)"',
+                    read(os.path.join(PLUGIN, "__init__.py"))).group(1)
+bb_licence = re.search(
+    r'^LICENSE = "([^"]+)"',
+    read(os.path.join(REPO, "enigma2-plugin-extensions-vavoo.bb")),
+    re.M).group(1)
+check(licence == bb_licence == "GPL-2.0-or-later",
+      "the same licence in __init__ and the .bb (%s, %s)"
+      % (licence, bb_licence))
+licence_text = read(os.path.join(REPO, "LICENSE"))
+check("GNU GENERAL PUBLIC LICENSE" in licence_text[:200]
+      and "Version 2, June 1991" in licence_text[:200],
+      "LICENSE is the GPL version 2 text")
+old_licence = []
+licence_files = [os.path.join(REPO, n) for n in (
+    "README.md", "CLAUDE.md", "enigma2-plugin-extensions-vavoo.bb",
+    "installer.sh")]
+licence_files += [os.path.join(REPO, "CONTROL", n)
+                  for n in os.listdir(os.path.join(REPO, "CONTROL"))]
+for root, dirs, files in os.walk(PLUGIN):
+    dirs[:] = [d for d in dirs if d != "locale"]
+    licence_files += [os.path.join(root, n) for n in files
+                      if n.endswith((".py", ".md"))]
+for path in licence_files:
+    text = read(path)
+    if "BY-NC" in text or "GPL-2.0-only" in text:
+        old_licence.append(os.path.relpath(path, REPO))
+check(not old_licence,
+      "no other licence named anywhere (%s)" % old_licence)
 check(
     plugin.vUtils.is_remote_version_newer(
         "1.89",
