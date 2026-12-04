@@ -67,6 +67,79 @@ class FakeTimer(object):
         return _TimerSignal(self)
 
 
+class DreamConnection(object):
+    """What DreamOS's eTimer.timeout.connect() returns: the link lives as
+    long as this object does."""
+
+    def __init__(self, fn, where):
+        self.fn, self.where = fn, where
+
+
+class _DreamSignal(object):
+    def __init__(self, timer):
+        self.timer = timer
+
+    def connect(self, fn):
+        import traceback
+        import weakref
+        frame = traceback.extract_stack(limit=2)[0]
+        conn = DreamConnection(fn, "%s:%s" % (
+            frame[0].split("/")[-1], frame[1]))
+        self.timer.links.append(weakref.ref(conn))
+        self.timer.wheres.append(conn.where)
+        return conn
+
+
+class DreamTimer(object):
+    """DreamOS's eTimer: no callback list, timeout.connect() only - and
+    its connection is dropped (the timer never fires) unless the caller
+    keeps what connect() returned. ALL holds every one made (weakly)."""
+    ALL = []
+
+    def __init__(self):
+        import weakref
+        self.links = []         # weak references to the connections
+        self.wheres = []        # the code that connected
+        self.active = False
+        DreamTimer.ALL.append(weakref.ref(self))
+
+    @property
+    def timeout(self):
+        return _DreamSignal(self)
+
+    def live(self):
+        return [r() for r in self.links if r() is not None]
+
+    def fire(self):
+        for conn in self.live():
+            conn.fn()
+
+    def start(self, *a):
+        self.active = True
+
+    def startLongTimer(self, *a):
+        self.active = True
+
+    def stop(self):
+        self.active = False
+
+    def isActive(self):
+        return self.active
+
+
+def dropped_timers():
+    """The DreamTimers still alive whose code connected them but kept no
+    connection: on DreamOS they never fire. [where]"""
+    import gc
+    gc.collect()
+    lost = []
+    for ref in DreamTimer.ALL:
+        timer = ref()
+        if timer is not None and timer.wheres and not timer.live():
+            lost.extend(timer.wheres)
+    return sorted(set(lost))
+
+
 class Entry(object):
     """A list row's entry, keeping what it was given."""
 

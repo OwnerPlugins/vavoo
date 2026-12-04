@@ -21,6 +21,16 @@ vt = harness.vt
 store = harness.store
 import vavoo.vavoo_record as vr                 # noqa: E402
 import vavoo.notification_system as ns          # noqa: E402
+import vavoo.vavoo_stats as vstats              # noqa: E402
+
+
+def use_timer(cls):
+    """Every module's eTimer: the screens', vUtils', the notifications'
+    and the statistics'."""
+    plugin.eTimer = cls
+    for module in (plugin.vUtils, ns, vstats):
+        if hasattr(module, "eTimer"):
+            module.eTimer = cls
 
 PLUGIN_DIR = harness.PLUGIN_DIR
 
@@ -277,8 +287,49 @@ check(not _problems and 'font="' not in plugin.to_text(_scr.skin).split(
     "DreamOS: the settings' theme skin has no font on the list (the "
     "Gemini 4.2 crash): %s" % "; ".join(_problems))
 
+print("== DreamOS: every timer fires (its connection kept)")
+# DreamOS's eTimer has no callback list: timeout.connect() returns a
+# connection that must be kept, or the timer never fires. Dropped, the
+# country's channel list stayed on "Loading ..." for ever on a DM920 /
+# Gemini 4.2 (vavoo.cat() runs from its timer), the splash waited for
+# OK, the country list never came when the proxy was still starting.
+use_timer(harness.DreamTimer)
+plugin.IS_DREAMOS = True
+plugin.cfg.theme = V("classic")
+plugin._theme_skin_cache.clear()
+_ran = []
+_real_cat = plugin.vavoo.cat
+plugin.vavoo.cat = lambda self: _ran.append(self)
+try:
+    _scr, _problems = try_open("channel list",
+                               lambda s: make(plugin.vavoo, s, "Italy", None),
+                               True, True)
+    _scr.timer.fire()
+finally:
+    plugin.vavoo.cat = _real_cat
+check(_ran == [_scr],
+      "DreamOS: the channel list's timer runs cat() (the list loads)")
+_lost = harness.dropped_timers()
+check(not _lost, "DreamOS: no timer of the channel list lost (%s)" % _lost)
+
+
+class LostTimer(object):
+    def __init__(self, session):
+        self.timer = plugin.eTimer()
+        self.timer.timeout.connect(lambda: None)
+
+
+_scr = make(LostTimer, session())
+check(any("test_screens_open" in w for w in harness.dropped_timers()),
+      "the test finds a timer whose connection was not kept")
+del _scr
+harness.dropped_timers()
+use_timer(harness.FakeTimer)
+
+timers_checked = set()
 for dreamos, folder, width in [(d, f, w)
                                for d in (False, True) for f, w in RESOLUTIONS]:
+    use_timer(harness.DreamTimer if dreamos else harness.FakeTimer)
     plugin.IS_DREAMOS = dreamos
     plugin.screen_width = width
     plugin.THEME_WIDTH = width
@@ -299,6 +350,14 @@ for dreamos, folder, width in [(d, f, w)
             for title, build in SCREENS:
                 scr, problems = try_open(title, build, theme == "classic",
                                          dreamos)
+                kind = (title, theme == "classic")
+                if dreamos and kind not in timers_checked:
+                    timers_checked.add(kind)
+                    lost = harness.dropped_timers()
+                    if lost:
+                        problems.append(
+                            "timers that never fire on DreamOS (the "
+                            "connection not kept): %s" % ", ".join(lost))
                 check(
                     not problems,
                     "%s: %s opens%s" %

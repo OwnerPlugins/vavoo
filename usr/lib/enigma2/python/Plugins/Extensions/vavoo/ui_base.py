@@ -68,6 +68,7 @@ from .vUtils import (
     debug,
     make_print,
     get_country_code,
+    timer_connect,
     get_picon_cache_path
 )
 from .Console import Console
@@ -1323,10 +1324,8 @@ class NowNextPanel(object):
         self._epg_panel_wanted = None
         self._epg_panel_working = False
         self._epg_panel_timer = eTimer()
-        try:
-            self._epg_panel_timer.callback.append(self._epg_panel_tick)
-        except Exception:
-            self._epg_panel_timer.timeout.connect(self._epg_panel_tick)
+        self._epg_panel_timer_conn = timer_connect(
+            self._epg_panel_timer, self._epg_panel_tick)
         try:
             self.onExecBegin.append(self._epg_panel_resume)
         except Exception as e:

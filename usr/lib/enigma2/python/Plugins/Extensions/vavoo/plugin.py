@@ -87,6 +87,7 @@ from .bouquet_manager import (
 from .vUtils import (
     debug,
     make_print,
+    timer_connect,
     cleanup_old_temp_files,
     check_remote_installer_version,
     download_picon_online,
@@ -398,35 +399,24 @@ class startVavoo(Screen):
 
         # image-decode timer (unchanged, fires once at 500 ms)
         self.timer = eTimer()
-        if isfile('/var/lib/dpkg/status'):
-            self.timer.timeout.connect(self.decodeImage)
-        else:
-            self.timer.callback.append(self.decodeImage)
+        self.timer_conn = timer_connect(self.timer, self.decodeImage)
         self.timer.start(500, True)
 
         # animation tick timer (repeating, 30 ms interval, cosmetic only)
         self["progress"].setValue(0)
         self._anim_timer = eTimer()
-        if isfile('/var/lib/dpkg/status'):
-            self._anim_timer.timeout.connect(self._tick)
-        else:
-            self._anim_timer.callback.append(self._tick)
+        self._anim_timer_conn = timer_connect(self._anim_timer, self._tick)
         self._anim_timer.start(self.TICK_MS, False)
 
         # readiness-poll timer – repeating, decides when we actually finish
         self._ready_timer = eTimer()
-        if isfile('/var/lib/dpkg/status'):
-            self._ready_timer.timeout.connect(self._check_ready)
-        else:
-            self._ready_timer.callback.append(self._check_ready)
+        self._ready_timer_conn = timer_connect(
+            self._ready_timer, self._check_ready)
         self._ready_timer.start(self.POLL_MS, False)
 
         # hold timer – single-shot, started by _finish() once actually ready
         self._hold_timer = eTimer()
-        if isfile('/var/lib/dpkg/status'):
-            self._hold_timer.timeout.connect(self.clsgo)
-        else:
-            self._hold_timer.callback.append(self.clsgo)
+        self._hold_timer_conn = timer_connect(self._hold_timer, self.clsgo)
 
     def clsgo(self):
         global first
@@ -721,27 +711,15 @@ class MainVavoo(Screen, PreviewWindow):
 
         # Watchdog timer - check every 60 seconds
         self.proxy_watchdog_timer = eTimer()
-        try:
-            self.proxy_watchdog_timer.timeout.connect(
-                self._proxy_watchdog_check
-            )
-        except BaseException:
-            self.proxy_watchdog_timer.callback.append(
-                self._proxy_watchdog_check
-            )
+        self.proxy_watchdog_timer_conn = timer_connect(
+            self.proxy_watchdog_timer, self._proxy_watchdog_check)
 
         self.proxy_watchdog_timer.start(PROXY_WATCHDOG_INTERVAL_MS)
 
         # Monitor timer - check proxy status every 10 seconds
         self.proxy_monitor_timer = eTimer()
-        try:
-            self.proxy_monitor_timer.timeout.connect(
-                self._check_and_update_proxy_status
-            )
-        except BaseException:
-            self.proxy_monitor_timer.callback.append(
-                self._check_and_update_proxy_status
-            )
+        self.proxy_monitor_timer_conn = timer_connect(
+            self.proxy_monitor_timer, self._check_and_update_proxy_status)
 
         self.proxy_monitor_timer.start(PROXY_MONITOR_INTERVAL_MS)
 
@@ -758,12 +736,8 @@ class MainVavoo(Screen, PreviewWindow):
         # finish, then show the popup (if a newer version was found) now
         # that the main menu is actually open - see _check_update_popup_tick().
         self._update_popup_timer = eTimer()
-        if isfile('/var/lib/dpkg/status'):
-            self._update_popup_timer.timeout.connect(
-                self._check_update_popup_tick)
-        else:
-            self._update_popup_timer.callback.append(
-                self._check_update_popup_tick)
+        self._update_popup_timer_conn = timer_connect(
+            self._update_popup_timer, self._check_update_popup_tick)
         self._update_popup_timer.start(1000, False)
 
     def _initialize_labels(self):
@@ -1079,10 +1053,8 @@ class MainVavoo(Screen, PreviewWindow):
             return
         self._guide_preload_done = True
         timer = self._guide_preload_timer = eTimer()
-        try:
-            timer.callback.append(self._preload_guides)
-        except Exception:
-            timer.timeout.connect(self._preload_guides)
+        self._guide_preload_timer_conn = timer_connect(
+            timer, self._preload_guides)
         timer.start(self.GUIDE_PRELOAD_AFTER_MS, True)
 
     def _preload_go_on(self):
@@ -1416,11 +1388,8 @@ class MainVavoo(Screen, PreviewWindow):
         """Run cat() again in 500ms (single shot)."""
         if not hasattr(self, '_country_retry_timer'):
             self._country_retry_timer = eTimer()
-            try:
-                self._country_retry_timer.callback.append(self.cat)
-            except Exception:
-                # Fallback in case the callback attribute does not exist
-                self._country_retry_timer.timeout.connect(self.cat)
+            self._country_retry_timer_conn = timer_connect(
+                self._country_retry_timer, self.cat)
         self._country_retry_timer.start(500, True)
 
     def _on_countries_response(self, response, exc, counts=None,
@@ -2117,12 +2086,8 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
         # re-fetching the channel data over the network.
         self._channel_entries = []
         self.picon_refresh_timer = eTimer()
-        try:
-            self.picon_refresh_timer.callback.append(
-                self._refresh_channel_list_with_picons)
-        except Exception:
-            self.picon_refresh_timer.timeout.connect(
-                self._refresh_channel_list_with_picons)
+        self.picon_refresh_timer_conn = timer_connect(
+            self.picon_refresh_timer, self._refresh_channel_list_with_picons)
 
         # Do NOT try to initialize proxy here - it should already be running
         # Just verify it's ready
@@ -2137,10 +2102,8 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
         proxy goes away does it say so instead. A port check, no HTTP
         request on the GUI thread every 10 seconds."""
         self.proxy_status_timer = eTimer()
-        try:
-            self.proxy_status_timer.timeout.connect(self._check_proxy_alive)
-        except BaseException:
-            self.proxy_status_timer.callback.append(self._check_proxy_alive)
+        self.proxy_status_timer_conn = timer_connect(
+            self.proxy_status_timer, self._check_proxy_alive)
         self.proxy_status_timer.start(10000)
 
     def _check_proxy_alive(self):
@@ -2331,10 +2294,7 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
     def _initialize_timer(self):
         """Initialize the timer with proper timeout handling"""
         self.timer = eTimer()
-        try:
-            self.timer.callback.append(self.cat)
-        except BaseException:
-            self.timer.timeout.connect(self.cat)
+        self.timer_conn = timer_connect(self.timer, self.cat)
         self.timer.start(500, True)
 
     def cat(self):
@@ -3156,18 +3116,11 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
         try:
             self.timer.stop()
             try:
-                if hasattr(self.timer, 'callback'):
-                    try:
-                        self.timer.callback.remove(self.cat)
-                    except ValueError:
-                        pass  # already removed or method identity changed
-            except AttributeError:
-                pass
-            try:
-                if hasattr(self.timer, 'timeout'):
-                    self.timer.timeout.disconnect(self.cat)
-            except AttributeError:
-                pass
+                self.timer.callback.remove(self.cat)
+            except (AttributeError, ValueError):
+                pass    # DreamOS (no callback list), or already gone
+            # DreamOS: dropping the connection undoes it
+            self.timer_conn = None
         except Exception as e:
             print("Error stopping timer: " + str(e))
         try:
@@ -4646,10 +4599,7 @@ class AutoStartTimer(object):
         # config Save with an AttributeError - silently aborting save()
         # before it persisted the user's settings.
         self.timer = eTimer()
-        try:
-            self.timer.callback.append(self.on_timer)
-        except BaseException:
-            self.timer.timeout.connect(self.on_timer)
+        self.timer_conn = timer_connect(self.timer, self.on_timer)
 
         # The actual intended fire time, persisted across on_timer()
         # calls instead of recomputed fresh each time - see update()/
@@ -4934,6 +4884,7 @@ class AutoStartTimer(object):
 
 
 delayed_start_timer = None
+delayed_start_conn = None     # DreamOS: the timer's connection (kept)
 
 
 def delayed_boot_tasks():
@@ -4961,7 +4912,7 @@ def delayed_boot_tasks():
 
 
 def autostart(reason, session=None, **kwargs):
-    global _autostart_scheduled, delayed_start_timer
+    global _autostart_scheduled, delayed_start_timer, delayed_start_conn
 
     # NOTE: this must NOT set the module-level _session - that's how
     # delayed_boot_tasks() (below) tells whether the user has actually
@@ -4981,10 +4932,8 @@ def autostart(reason, session=None, **kwargs):
             print("[vavoo] Reminders not started: {}".format(e))
 
         delayed_start_timer = eTimer()
-        try:
-            delayed_start_timer.callback.append(delayed_boot_tasks)
-        except BaseException:
-            delayed_start_timer.timeout.connect(delayed_boot_tasks)
+        delayed_start_conn = timer_connect(
+            delayed_start_timer, delayed_boot_tasks)
 
         delayed_start_timer.startLongTimer(30)   # run 30 seconds after boot
 

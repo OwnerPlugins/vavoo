@@ -8,7 +8,7 @@ from enigma import eTimer
 from threading import Lock
 from twisted.internet import reactor
 
-from .vUtils import make_print
+from .vUtils import make_print, timer_connect
 
 """
 #########################################################
@@ -139,17 +139,12 @@ class HybridNotificationManager(object):
         self.window_skin = None
         self.session = None
         self.hide_timer = eTimer()
-        try:
-            self.hide_timer.callback.append(self._hideNotification)
-        except AttributeError:
-            self.hide_timer_conn = self.hide_timer.timeout.connect(
-                self._hideNotification)
+        self.hide_timer_conn = timer_connect(
+            self.hide_timer, self._hideNotification)
         self.pending_messages = []  # Queue for messages waiting
         self.pending_timer = eTimer()
-        try:
-            self.pending_timer.callback.append(self._processPendingMessages)
-        except AttributeError:
-            self.pending_timer.timeout.connect(self._processPendingMessages)
+        self.pending_timer_conn = timer_connect(
+            self.pending_timer, self._processPendingMessages)
 
     def initialize(self, session):
         """Initialize manager with session"""

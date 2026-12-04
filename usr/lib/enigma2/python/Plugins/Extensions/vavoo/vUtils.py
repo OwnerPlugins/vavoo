@@ -293,6 +293,22 @@ def make_print(area, level="INFO"):
     return _module_print
 
 
+def timer_connect(timer, fn):
+    """Have an eTimer call fn, on every image - the one place that does.
+    OpenATV / OpenPLi: its callback list (None is returned). DreamOS has
+    no callback list: timeout.connect(), whose connection must be kept
+    as long as the timer - dropped, it is undone at once and the timer
+    never fires (a DM920 / Gemini 4.2: the country's channel list stayed
+    on "Loading ..." for ever, the splash waited for OK). So keep what
+    this returns beside the timer: self.x_conn = timer_connect(self.x,
+    fn)."""
+    try:
+        timer.callback.append(fn)
+        return None
+    except AttributeError:
+        return timer.timeout.connect(fn)
+
+
 PLUGIN_PATH = PLUGIN_ROOT
 
 # The favourites (with their folders and order), hidden countries,
@@ -1019,29 +1035,8 @@ def remove_parentheses(text):
             errors='ignore')).strip()
 
 
-"""
-# def ReloadBouquets(delay=2000):
-    # from enigma import eDVBDB, eTimer
-    # try:
-        # def do_reload():
-            # try:
-                # db = eDVBDB.getInstance()
-                # db.reloadBouquets()
-                # db.reloadServicelist()
-                # print("Bouquets reloaded successfully")
-            # except Exception as e:
-                # print("Error during service reload: " + str(e))
-
-        # reload_timer = eTimer()
-        # try:
-            # reload_timer.callback.append(do_reload)
-        # except BaseException:
-            # reload_timer.timeout.connect(do_reload)
-        # reload_timer.start(delay, True)
-    # except Exception as e:
-        # print("Error setting up service reload: " + str(e))
-        # do_reload()
-"""
+# ReloadBouquets()' eTimer when there is no reactor: (timer, connection)
+_reload_timer = None
 
 
 def _in_main_thread():
@@ -1098,12 +1093,11 @@ def ReloadBouquets(delay=500):
         reactor.callLater(seconds, do_reload)
         return
 
-    # Fallback: eTimer
+    # Fallback: eTimer, kept (with its DreamOS connection) until it
+    # fires - a local one is gone, and never fires, when this returns
+    global _reload_timer
     timer = eTimer()
-    try:
-        timer.callback.append(do_reload)
-    except AttributeError:
-        timer.timeout.connect(do_reload)
+    _reload_timer = (timer, timer_connect(timer, do_reload))
     timer.start(delay, True)
 
 

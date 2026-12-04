@@ -34,7 +34,7 @@ from . import _
 from . import vUtils
 from . import vavoo_theme
 from . import vavoo_store
-from .vUtils import debug, make_print
+from .vUtils import debug, make_print, timer_connect
 try:
     # blends a picture's soft edges (the initials tiles' round corners)
     from Components.MultiContent import MultiContentEntryPixmapAlphaBlend
@@ -123,10 +123,7 @@ class _ReminderService(object):
             self.session = session
         if self.timer is None:
             self.timer = eTimer()
-            try:
-                self.timer.callback.append(self.tick)
-            except Exception:
-                self.timer.timeout.connect(self.tick)
+            self.timer_conn = timer_connect(self.timer, self.tick)
         try:
             vavoo_store.prune_timers()
         except Exception as e:
@@ -294,12 +291,10 @@ class VavooGuide(Screen):
         self._working = False
         self._settle_timer = eTimer()
         self._refresh_timer = eTimer()
-        for timer, fn in ((self._settle_timer, self._load_visible),
-                          (self._refresh_timer, self._refresh)):
-            try:
-                timer.callback.append(fn)
-            except Exception:
-                timer.timeout.connect(fn)
+        self._timer_conns = [
+            timer_connect(timer, fn)
+            for timer, fn in ((self._settle_timer, self._load_visible),
+                              (self._refresh_timer, self._refresh))]
 
         actions = {
             "ok": self.ok, "cancel": self.close_guide,
