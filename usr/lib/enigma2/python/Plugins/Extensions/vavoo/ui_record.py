@@ -37,7 +37,7 @@ from . import _, PROXY_BASE_URL
 from . import vUtils
 from . import vavoo_store
 from . import vavoo_record
-from .vUtils import debug, make_print, is_proxy_ready
+from .vUtils import debug, make_print, is_proxy_ready, timer_connect
 """
 #########################################################
 #                                                       #
@@ -204,10 +204,7 @@ class _LagWatch(object):
     def start(self):
         if self.timer is None:
             self.timer = eTimer()
-            try:
-                self.timer.callback.append(self.tick)
-            except Exception:
-                self.timer.timeout.connect(self.tick)
+            self.timer_conn = timer_connect(self.timer, self.tick)
         if not self.timer.isActive():
             self.last = None
             self.timer.start(LAG_TICK_MS, False)
@@ -620,10 +617,7 @@ class VavooRecordings(VavooPickScreen):
               "GREEN: delete."),
             (_("Back"), _("Delete"), "", ""))
         self._timer = eTimer()
-        try:
-            self._timer.callback.append(self._tick)
-        except Exception:
-            self._timer.timeout.connect(self._tick)
+        self._timer_conn = timer_connect(self._timer, self._tick)
         self.onClose.append(self._on_close)
 
     def _on_close(self):
@@ -953,12 +947,10 @@ class VavooRecordingPlayer(
         self._was_preview = False
         self._seek_timer = eTimer()
         self._tick_timer = eTimer()
-        for timer, function in ((self._seek_timer, self._seek_now),
-                                (self._tick_timer, self._tick)):
-            try:
-                timer.callback.append(function)
-            except Exception:
-                timer.timeout.connect(function)
+        self._timer_conns = [
+            timer_connect(timer, function)
+            for timer, function in ((self._seek_timer, self._seek_now),
+                                    (self._tick_timer, self._tick))]
         self.onFirstExecBegin.append(self._start)
         self.onClose.append(self._on_close)
 

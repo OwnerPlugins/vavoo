@@ -973,6 +973,20 @@ screen crash or a lookup fail there, never on Python 3):
   change a screen's layout/widgets in `plugin.py` / `ui_*.py`, check whether the
   corresponding skin XML(s) need matching updates across all three
   resolutions.
+- eTimers are connected only through `vUtils.timer_connect(timer, fn)`,
+  and what it returns is kept beside the timer (`self.x_conn =
+  timer_connect(self.x, fn)`, a list for several): DreamOS's eTimer has
+  no `callback` list, and its `timeout.connect()` returns a connection
+  that is undone as soon as it is dropped - the timer then never fires.
+  Every timer of the plugin dropped it, so on a DM920 / Gemini 4.2 the
+  country's channel list (`vavoo.cat()`, from its timer) stayed on
+  "Loading ..." for ever, the splash waited for OK and the country
+  list's retry never came. A timer made in a function is kept too (a
+  global / module variable), or it is gone when the function returns.
+  `test_audit.py` finds a raw `timeout.connect(` / `callback.append(`
+  and a dropped result; `test_screens_open.py` builds every screen with
+  `harness.DreamTimer` (DreamOS's: no `callback`, the connection held
+  weakly) and `harness.dropped_timers()` names a timer that lost it.
 - DreamOS: an `eListbox` (ConfigList, MenuList / `m2list`, the guide's
   lists) has no `setFont`, so a `font=` on a list widget makes the
   screen crash as it opens ("'eListbox' object has no attribute

@@ -365,6 +365,34 @@ check(not any(n.startswith(store.BACKUP_PREFIX) for n in store.RESET_FILES) and
       "disable_vavoo_stats" not in store.RESET_FILES,
       "...and not the backups nor the statistics choice")
 
+# eTimer: connected only through timer_connect(), and what it returns is
+# kept - on DreamOS a dropped connection never fires (a DM920 / Gemini
+# 4.2: the channel list stayed on "Loading ..." for ever)
+raw_connect = []
+dropped = []
+for path in CODE_FILES + [os.path.join(PLUGIN, "Console.py")]:
+    function = None
+    previous = ""
+    for number, line in enumerate(read(path).splitlines(), 1):
+        code = line.split("#")[0]
+        found = re.match(r"\s*def (\w+)", code)
+        if found:
+            function = found.group(1)
+        where = "%s:%d" % (os.path.basename(path), number)
+        if re.search(r"\.timeout\.connect\(|\.callback\.append\(", code) \
+                and function != "timer_connect":
+            raw_connect.append(where)
+        if "timer_connect(" in code and not found and not re.search(
+                r"[^=!<>]=[^=]*timer_connect\(|return timer_connect\(",
+                code) and not previous.rstrip().endswith(("[", "=")):
+            dropped.append(where)
+        if code.strip():
+            previous = code
+check(not raw_connect,
+      "every eTimer is connected through timer_connect() (%s)" % raw_connect)
+check(not dropped,
+      "what timer_connect() returns is always kept (%s)" % dropped)
+
 print("== the release: one version everywhere, the installer from this repository")
 REPO = harness.REPO
 version = re.search(

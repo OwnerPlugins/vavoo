@@ -66,6 +66,7 @@ from . import vavoo_record
 from .vUtils import (
     debug,
     make_print,
+    timer_connect,
     get_proxy_status,
     get_picon_cache_path,
     returnIMDB,
@@ -149,10 +150,7 @@ class _SleepTimer(object):
         self.warned = False
         if self.timer is None:
             self.timer = eTimer()
-            try:
-                self.timer.callback.append(self._tick)
-            except Exception:
-                self.timer.timeout.connect(self._tick)
+            self.timer_conn = timer_connect(self.timer, self._tick)
         self.timer.stop()
         if minutes:
             self.timer.start(15000, False)
@@ -232,10 +230,8 @@ class VavooPlayerList(Screen):
         self._guide_wanted = None
         self._guide_working = False
         self._guide_timer = eTimer()
-        try:
-            self._guide_timer.callback.append(self._guide_tick)
-        except Exception:
-            self._guide_timer.timeout.connect(self._guide_tick)
+        self._guide_timer_conn = timer_connect(
+            self._guide_timer, self._guide_tick)
         self["menulist"].onSelectionChanged.append(self._selection_changed)
         self.onLayoutFinish.append(self._fill)
 
@@ -554,33 +550,22 @@ class TvInfoBarShowHide():
 
         # Timer to update proxy status every 30s while overlays are visible
         self.proxy_update_timer = eTimer()
-        try:
-            self.proxy_update_timer.timeout.connect(
-                self.update_proxy_status_overlay)
-        except BaseException:
-            self.proxy_update_timer.callback.append(
-                self.update_proxy_status_overlay)
+        self.proxy_update_timer_conn = timer_connect(
+            self.proxy_update_timer, self.update_proxy_status_overlay)
 
         # Timer to auto‑hide custom overlays after 5 seconds
         self.hideTimer = eTimer()
-        try:
-            self.hideTimer.timeout.connect(self.doTimerHide)
-        except BaseException:
-            self.hideTimer.callback.append(self.doTimerHide)
+        self.hideTimer_conn = timer_connect(self.hideTimer, self.doTimerHide)
 
         # Timer for delayed start (to ensure infobar is rendered)
         self.delayed_start_timer = eTimer()
-        try:
-            self.delayed_start_timer.timeout.connect(self._delayed_start)
-        except BaseException:
-            self.delayed_start_timer.callback.append(self._delayed_start)
+        self.delayed_start_timer_conn = timer_connect(
+            self.delayed_start_timer, self._delayed_start)
 
         # Timer to retry serviceStarted if execing is False
         self.retry_start_timer = eTimer()
-        try:
-            self.retry_start_timer.timeout.connect(self._retry_start)
-        except BaseException:
-            self.retry_start_timer.callback.append(self._retry_start)
+        self.retry_start_timer_conn = timer_connect(
+            self.retry_start_timer, self._retry_start)
         self.onShow.append(self.__onShow)
         self.onHide.append(self.__onHide)
         debug("TvInfoBarShowHide.__init__ END")
@@ -969,20 +954,16 @@ class Playstream2(
         self._typed = 0
         self._previous_index = None
         self._digit_timer = eTimer()
-        try:
-            self._digit_timer.callback.append(self._commit_digits)
-        except Exception:
-            self._digit_timer.timeout.connect(self._commit_digits)
+        self._digit_timer_conn = timer_connect(
+            self._digit_timer, self._commit_digits)
         self._info_shown = False
         self._bar_epg_for = None
         # since when the channel plays (startStream()): the bar fetches
         # a guide that is not in memory only after BAR_EPG_WAIT
         self._stream_since = time.time()
         self._bar_epg_timer = eTimer()
-        try:
-            self._bar_epg_timer.callback.append(self._bar_epg_due)
-        except Exception:
-            self._bar_epg_timer.timeout.connect(self._bar_epg_due)
+        self._bar_epg_timer_conn = timer_connect(
+            self._bar_epg_timer, self._bar_epg_due)
         self._channel_logo_picload = None
         # Pause Live TV (the app's timeshift): the buffer being
         # recorded, the state (None = live, "paused" = live paused and
@@ -998,12 +979,11 @@ class Playstream2(
         self._shift_why = None
         self._shift_tick = eTimer()
         self._shift_seek = eTimer()
-        for timer, function in ((self._shift_tick, self._on_shift_tick),
-                                (self._shift_seek, self._shift_seek_now)):
-            try:
-                timer.callback.append(function)
-            except Exception:
-                timer.timeout.connect(function)
+        self._shift_conns = [
+            timer_connect(timer, function)
+            for timer, function in (
+                (self._shift_tick, self._on_shift_tick),
+                (self._shift_seek, self._shift_seek_now))]
 
         self.stream_running = False
         self.is_streaming = False
@@ -1361,10 +1341,8 @@ class Playstream2(
         timer = getattr(self, "_prefetch_timer", None)
         if timer is None:
             timer = self._prefetch_timer = eTimer()
-            try:
-                timer.callback.append(self._prefetch_next)
-            except Exception:
-                timer.timeout.connect(self._prefetch_next)
+            self._prefetch_timer_conn = timer_connect(
+                timer, self._prefetch_next)
         timer.stop()
         timer.start(self.PREFETCH_AFTER_MS, True)
 
@@ -2485,10 +2463,8 @@ class Playstream2(
                 self.eof_recovery_timer.stop()
 
             self.eof_recovery_timer = eTimer()
-            try:
-                self.eof_recovery_timer.callback.append(self.restartAfterEOF)
-            except BaseException:
-                self.eof_recovery_timer.timeout.connect(self.restartAfterEOF)
+            self.eof_recovery_timer_conn = timer_connect(
+                self.eof_recovery_timer, self.restartAfterEOF)
 
             self.eof_recovery_timer.start(delay_ms, True)
         except Exception as e:

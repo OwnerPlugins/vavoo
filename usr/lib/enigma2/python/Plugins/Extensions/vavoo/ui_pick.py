@@ -17,7 +17,7 @@ from Screens.Screen import Screen
 from Screens.VirtualKeyBoard import VirtualKeyBoard
 from . import _, __version__
 from . import vavoo_store
-from .vUtils import debug, make_print
+from .vUtils import debug, make_print, timer_connect
 """
 #########################################################
 #                                                       #
@@ -302,10 +302,8 @@ class VavooPin(Screen):
         self['list_keys'] = list_keys({"help": self.show_help,
                                        "back": self.cancel})
         self._submit_timer = eTimer()
-        try:
-            self._submit_timer.callback.append(self.submit)
-        except Exception:
-            self._submit_timer.timeout.connect(self.submit)
+        self._submit_timer_conn = timer_connect(
+            self._submit_timer, self.submit)
         self.onClose.append(self._mark_closed)
         self._draw()
 
