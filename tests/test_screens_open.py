@@ -32,6 +32,7 @@ def use_timer(cls):
         if hasattr(module, "eTimer"):
             module.eTimer = cls
 
+
 PLUGIN_DIR = harness.PLUGIN_DIR
 
 
