@@ -466,6 +466,18 @@ class ConfigAction(ConfigSelection):
         ConfigSelection.__init__(self, choices=[("ok", _("OK"))])
 
 
+class ConfigSection(ConfigSelection):
+    """A section's title row in Settings (the app's titles over its
+    groups of rows): one fixed value, so LEFT / RIGHT change nothing, and
+    UP / DOWN step over it (vavoo_config._step()). Its value is a short
+    line rather than nothing (see ConfigAction: an empty cell may keep
+    what an earlier row drew there)."""
+
+    def __init__(self):
+        ConfigSelection.__init__(
+            self, choices=[("", to_string(u"\u2014\u2014"))])
+
+
 config.plugins.vavoo = ConfigSubsection()
 cfg = config.plugins.vavoo
 cfg.autobouquetupdate = ConfigEnableDisable(default=False)
@@ -481,8 +493,10 @@ cfg.restore = NoSave(ConfigAction())
 cfg.clear_favourites = NoSave(ConfigAction())
 cfg.licences = NoSave(ConfigAction())
 cfg.about = NoSave(ConfigAction())
-# Settings: the last row, "All settings (n more)" / "Fewer settings"
-cfg.more_settings = NoSave(ConfigAction())
+cfg.reload_list = NoSave(ConfigAction())
+cfg.check_update = NoSave(ConfigAction())
+# Settings: every section's title row (one element for all of them)
+cfg.section = NoSave(ConfigSection())
 # A new install's welcome (ui_pick.run_welcome()) has run, or was not
 # needed (an install in use)
 cfg.welcome_done = ConfigYesNo(default=False)

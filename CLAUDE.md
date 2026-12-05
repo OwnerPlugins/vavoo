@@ -107,9 +107,10 @@ main menu (`MainVavoo`), channel/category browsing (`vavoo`),
 for the menu, plugin-menu, and autostart hooks (Enigma2 loads
 `Plugins.Extensions.vavoo.plugin`, so that stays its name). Rules:
 - A module never imports a higher one at its top (Python 2 fails on
-  an import cycle there): the three upward calls import inside the
-  function (`vavoo_config` → `VavooFavourites` / `check_configuring`,
-  `play_reminder` → `main`). A new upward need does the same.
+  an import cycle there): the upward calls import inside the
+  function (`vavoo_config` → `VavooFavourites` / `check_configuring` /
+  `offer_update`, `play_reminder` → `main`). A new upward need does the
+  same.
 - Imports are relative and explicit (`from .ui_base import (...)`, no
   `*`); each module has the credit header, its own `print =
   make_print("PLUGIN")` and the notification fallbacks it uses.
@@ -174,15 +175,28 @@ from them for the box's resolution. Rules:
   catalog), else what is wrong. The 60 s watchdog checks the port (the
   real proof the server answers) and never restarts a proxy that is
   only booting.
-- Settings (`vavoo_config`) open with `basic_rows()` (14: look, player,
-  lists, countries, PIN, recordings, backup / restore, About); the last
-  row, `cfg.more_settings` ("All settings (n more) ▶" / "◀ Fewer
-  settings"), is `toggle_all_settings()` from `gnm3u()`. Enigma2 only
-  saves / cancels the rows in its list, so `createSetup()` remembers
-  every row it built (`_rows_seen`) and save / extnok / the GREEN
-  caption use `_all_entries()` / `_settings_changed()` - never
-  `self["config"].list` / `.isChanged()` (a change made in "All
-  settings" and hidden again would be lost).
+- Settings (`vavoo_config`) are the app's: every row, by section, a
+  title row over each (`_section()`: "—— GENERAL", the element
+  `cfg.section`, a `ConfigSection` - one fixed value), in the app's
+  order: General, Channel lists, Player, Parental control &
+  recordings, Connection, then the plugin's own Bouquets & EPG, and
+  Backup & help; the actions sit with their settings (Choose
+  countries in Channel lists, Reload List in Connection, Check for
+  update in Backup & help). UP / DOWN step over the titles round the
+  end (`_step()`), CH+ / CH- (`info_page_keys`) go to the next /
+  previous section's first row, OK on a title does nothing, and the
+  screen never rests on one (`createSetup()` moves off it). Reload
+  List = `restart_proxy_in_background(fresh=True)` (MainVavoo fills its
+  list again when the settings close); Check for update runs
+  `check_remote_installer_version()` in thread "vv-update" and offers a
+  newer one through plugin.py's `offer_update()` (UpdatePopup, the
+  installer in a Console - shared with the start's check), else says
+  this is the latest. Enigma2 only saves / cancels the rows in its
+  list, so `createSetup()` remembers every row it built (`_rows_seen`)
+  and save / extnok / the GREEN caption use `_all_entries()` /
+  `_settings_changed()` - never `self["config"].list` / `.isChanged()`
+  (a change in a row that goes away again - Classic's Background, a
+  schedule's - would be lost).
 - A new install's welcome (`ui_pick.run_welcome()`, from
   `startVavoo.clsgo()` when `welcome_needed()`, then `_open_main()`):
   the look (applied at once - MainVavoo is not open yet and
