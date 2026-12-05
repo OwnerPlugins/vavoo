@@ -657,6 +657,50 @@ def guide_countries():
     return out
 
 
+def offer_update(session, remote_version, changelog, content):
+    """A newer version: UpdatePopup (a plain Yes / No when its skin
+    cannot be loaded), and on Yes the installer that came with the check
+    (content - no second download) runs in a Console. Used at the
+    plugin's start (MainVavoo) and by Settings -> Check for update."""
+
+    def confirmed(result):
+        if not result or not content:
+            return
+        installer_path = "/tmp/vavoo_installer_update.sh"
+        try:
+            with open(installer_path, 'w') as f:
+                f.write(content)
+        except Exception as e:
+            print("[Update] Error writing installer script: " + str(e))
+            session.open(
+                MessageBox,
+                _("Could not save the installer script."),
+                MessageBox.TYPE_ERROR,
+                timeout=5)
+            return
+        session.open(
+            Console,
+            title=_("Updating Vavoo Stream Live..."),
+            cmdlist=["chmod +x '{0}' && '{0}'".format(installer_path)])
+
+    try:
+        session.openWithCallback(confirmed, UpdatePopup, remote_version,
+                                 changelog)
+    except Exception as e:
+        # UpdatePopup's skin file may be missing/corrupt on this install
+        # (a manually-deployed copy that skipped the skin/ folder) - a
+        # plain MessageBox rather than no offer at all.
+        print("[Update] UpdatePopup failed to open ({}), falling back to "
+              "MessageBox".format(e))
+        message = _("New version available: v{}").format(remote_version)
+        message += "\n" + _("(you have v{})").format(__version__)
+        if changelog:
+            message += "\n\n" + _("Changelog:") + "\n" + changelog
+        message += "\n\n" + _("Update now?")
+        session.openWithCallback(confirmed, MessageBox, message,
+                                 MessageBox.TYPE_YESNO, default=False)
+
+
 class MainVavoo(Screen, PreviewWindow):
     _closed = True          # (ui_base's CLOSED_UNTIL_OPEN)
 
@@ -1182,62 +1226,7 @@ class MainVavoo(Screen, PreviewWindow):
         if not newer:
             return
         print("[Update] Opening update popup")
-
-        # Stashed for _on_update_confirmed() so a Yes doesn't need a
-        # second fetch of the same file.
-        self._pending_installer_content = content
-        try:
-            self.session.openWithCallback(
-                self._on_update_confirmed,
-                UpdatePopup,
-                remote_version,
-                changelog
-            )
-        except Exception as e:
-            # UpdatePopup's skin file may be missing/corrupt on this
-            # install (e.g. a manually-deployed copy that skipped the
-            # skin/ folder) - fall back to a plain MessageBox rather than
-            # taking down the main menu over a cosmetic dialog.
-            print(
-                "[Update] UpdatePopup failed to open ({}), falling back to MessageBox".format(e))
-            message = _("New version available: v{}").format(remote_version)
-            message += "\n" + _("(you have v{})").format(__version__)
-            if changelog:
-                message += "\n\n" + _("Changelog:") + "\n" + changelog
-            message += "\n\n" + _("Update now?")
-            self.session.openWithCallback(
-                self._on_update_confirmed,
-                MessageBox,
-                message,
-                MessageBox.TYPE_YESNO,
-                default=False
-            )
-
-    def _on_update_confirmed(self, result):
-        content = getattr(self, '_pending_installer_content', None)
-        self._pending_installer_content = None
-        if not result or not content:
-            return
-
-        installer_path = "/tmp/vavoo_installer_update.sh"
-        try:
-            with open(installer_path, 'w') as f:
-                f.write(content)
-        except Exception as e:
-            print("[MainVavoo] Error writing installer script: " + str(e))
-            self.session.open(
-                MessageBox,
-                _("Could not save the installer script."),
-                MessageBox.TYPE_ERROR,
-                timeout=5
-            )
-            return
-
-        self.session.open(
-            Console,
-            title=_("Updating Vavoo Stream Live..."),
-            cmdlist=["chmod +x '{0}' && '{0}'".format(installer_path)]
-        )
+        offer_update(self.session, remote_version, changelog, content)
 
     def start_vavoo_proxy(self):
         # If the proxy is already active and working, do nothing

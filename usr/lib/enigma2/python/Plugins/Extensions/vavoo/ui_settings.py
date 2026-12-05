@@ -10,8 +10,8 @@ from .ui_pick import (
 from .ui_base import (
     ENIGMA_PATH, PLUGIN_PATH, VavooLogViewer, _icon_cache, _theme_skin_cache,
     add_skin_back, cfg, clock_24, current_theme, downloadfree, list_keys,
-    load_screen_skin, named, open_action_menu, open_log_viewer, show_keys,
-    to_string, to_text, url_quote)
+    info_page_keys, load_screen_skin, named, open_action_menu,
+    open_log_viewer, show_keys, to_string, to_text, url_quote)
 
 import codecs
 import threading
@@ -62,6 +62,8 @@ from .bouquet_manager import (
 from .vUtils import (
     debug,
     make_print,
+    check_remote_installer_version,
+    is_remote_version_newer,
     ensure_vavoo_epg_sources_enabled,
     decodeHtml,
     ensure_str,
@@ -114,16 +116,6 @@ except ImportError as e:
 print = make_print("PLUGIN")
 
 
-def basic_rows():
-    """The settings shown first (the rest behind "All settings"): the
-    ones people change - the look, the player, the lists, the
-    countries, the PIN, recordings, backup and About."""
-    return (cfg.theme, cfg.back, cfg.text_size, cfg.clock_format,
-            cfg.preview_window, cfg.start_last, cfg.timeshift, cfg.list_epg,
-            cfg.logos, cfg.choose_countries, cfg.parental, cfg.recordings,
-            cfg.backup, cfg.restore, cfg.about)
-
-
 class vavoo_config(Screen, ConfigListScreen):
     _closed = True          # (ui_base's CLOSED_UNTIL_OPEN)
 
@@ -166,10 +158,11 @@ class vavoo_config(Screen, ConfigListScreen):
         }, -1)
         self['list_keys'] = list_keys({"help": self.show_help,
                                        "back": self.extnok})
+        # CH+ / CH-: the next / previous section
+        self["section_keys"] = info_page_keys({
+            "nextBouquet": self.next_section,
+            "prevBouquet": self.prev_section})
         self.update_status()
-        # Basic first: the rows people change (BASIC_ROWS); the last row
-        # shows all of them
-        self.show_all = False
         self._rows_seen = {}
         ConfigListScreen.__init__(
             self,
@@ -188,7 +181,7 @@ class vavoo_config(Screen, ConfigListScreen):
             (_("UP / DOWN"), _("Setting")),
             (_("LEFT / RIGHT"), _("Change it")),
             ("OK", _("Open (a row that opens a list or does something)")),
-            ("OK", _("On the last row: all settings / fewer")),
+            (_("CH+ / CH-"), _("Next / previous section")),
             (_("GREEN"), _("Save")),
             (_("RED / EXIT"), _("Back (without saving)")),
         ]
@@ -211,12 +204,26 @@ class vavoo_config(Screen, ConfigListScreen):
         self.setTitle(self.setup_title)
         self['version'].setText('V.' + __version__)
 
+    def _section(self, title):
+        """A section's title row (the app's titles): "—— GENERAL"."""
+        return getConfigListEntry(
+            to_string(u"——  " + to_text(title).upper()),
+            cfg.section, "")
+
     def createSetup(self):
+        """Every setting, by subject, a title over each group - the
+        app's Settings: General, Channel lists, Player, Parental control
+        & recordings, Connection, then the plugin's own Bouquets & EPG,
+        and Backup & help. The actions sit with the settings they go
+        with (Choose countries with the lists, Reload with the
+        connection...)."""
         self.editListEntry = None
         self.list = []
+        add = self.list.append
         indent = "- "
-        # The look first, as in the app's settings.
-        self.list.append(getConfigListEntry(
+
+        add(self._section(_("General")))
+        add(getConfigListEntry(
             _("Theme"),
             cfg.theme,
             _("Prism: Vavoo's violet. Halo: frosted glass over a blue "
@@ -226,279 +233,316 @@ class vavoo_config(Screen, ConfigListScreen):
         # Classic's backgrounds: a sub-option of the theme, only with it
         self._built_theme = cfg.theme.value
         if current_theme() == "classic":
-            self.list.append(getConfigListEntry(
+            add(getConfigListEntry(
                 indent + _("Background"),
                 cfg.back,
                 _("Classic's background (Oktus or Kiddac). Takes effect "
                   "when the plugin is opened again.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("Text Size"),
             cfg.text_size,
             _("Large: bigger lists, names and programme lines, easier to "
               "read from the sofa. Normal: smaller, more rows. Not used "
               "by Classic.")))
-        self.list.append(getConfigListEntry(
-            _("Show Counts"),
-            cfg.show_counts,
-            _("Show how many channels each country has, and how many "
-              "favourites, in the main list.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("Clock Format"),
             cfg.clock_format,
             _("Clock in the top-right corner and programme times. Not "
               "used by Classic's own clock.")))
-        self.list.append(
-            getConfigListEntry(
-                _("Generate .m3u files (Ok for Exec)"),
-                cfg.genm3u,
-                _("Generate .m3u files and save to device %s.") %
-                downloadfree))
 
-        self.list.append(getConfigListEntry(
-            _("Playlist Access Key (optional)"),
-            cfg.playlist_key,
-            _("If set, the live playlist at /playlist.m3u requires "
-              "?key=<this value> - leave empty for no key. "
-              "URL: http://%s:%d/playlist.m3u") % (PROXY_HOST, PORT)))
-
-        self.list.append(
-            getConfigListEntry(
-                _("Catalog/Stream Source"),
-                cfg.catalog_source,
-                _("Which service to load channels and streams from. "
-                  "Auto tries Geil first and falls back to Vavoo "
-                  "if it's unavailable; the other two options pin it "
-                  "to exactly that one source - while it gives no "
-                  "list, the saved one (or the other service's) is "
-                  "used meanwhile. Takes effect on save "
-                  "(restarts the proxy if it's running).")
-            )
-        )
-
-        self.list.append(getConfigListEntry(
-            _("Proxy startup timeout (seconds)"),
-            cfg.proxy_startup_timeout,
-            _("Increase if proxy takes long due to VPN or slow connection.")))
-
-        self.list.append(getConfigListEntry(
-            _("Enable Vavoo EPG"),
-            cfg.epg_enabled,
-            _("Create the EPG source for EPGImport with Vavoo program data "
-              "and enable it there after each export.")
-        ))
-
-        self.list.append(getConfigListEntry(
+        add(self._section(_("Channel lists")))
+        add(getConfigListEntry(
+            _("Choose countries"),
+            cfg.choose_countries,
+            _("Hide the countries you never watch from the main list and "
+              "from search.")))
+        add(getConfigListEntry(
+            _("Show Counts"),
+            cfg.show_counts,
+            _("Show how many channels each country has, and how many "
+              "favourites, in the main list.")))
+        add(getConfigListEntry(
+            _("Sub-categories"),
+            cfg.subcategories,
+            _("A country whose channels come in categories (Sport, "
+              "News...) lists them first: All channels, the categories, "
+              "General.")))
+        add(getConfigListEntry(
+            _("Favourites by country"),
+            cfg.fav_by_country,
+            _("The favourites under a title per country, as in the "
+              "favourites bouquet. Off: one list in your order.")))
+        add(getConfigListEntry(
+            _("Group Sources"),
+            cfg.group_sources,
+            _("The sources of one channel (.b, .c, .s) in one row; MENU "
+              "→ Source in the player picks one. Off: every source in "
+              "its own row.")))
+        add(getConfigListEntry(
+            _("Channel Logos"),
+            cfg.logos,
+            _("Show the channels' logos in the lists and the player. "
+              "Off: each channel's initials on a tile of its own colour "
+              "(Classic: the Vavoo icon), and no logo is downloaded.")))
+        add(getConfigListEntry(
+            _("Now/Next in channel list"),
+            cfg.list_epg,
+            _("Show the current and the next programme beside the "
+              "channel list. The country's programme guide is "
+              "downloaded when you open a country.")))
+        add(getConfigListEntry(
             _("Preview Window"),
             cfg.preview_window,
             _("OK plays the channel in the small window beside the list; "
               "OK again on it opens full screen (BLUE goes straight to "
               "full screen). Off: OK opens full screen at once.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("Start with last channel"),
             cfg.start_last,
             _("Open the last watched channel when the plugin starts.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
+            _("View Favourites (Ok to open)"),
+            cfg.view_favourites,
+            _("Browse and play your starred channels. Add or remove a "
+              "channel with the GREEN key while browsing.")))
+
+        add(self._section(_("Player")))
+        add(getConfigListEntry(
+            _("Movie Services Reference"),
+            cfg.services,
+            _("Configure service Reference Iptv-Gstreamer-Exteplayer3")))
+        add(getConfigListEntry(
             _("Pause Live TV"),
             cfg.timeshift,
             _("While a channel is paused it is recorded on the disk: play "
               "goes on from where you paused, LEFT / RIGHT move back and "
               "forth, EXIT returns to live (up to 2 hours).")))
 
-        self.list.append(getConfigListEntry(
-            _("Now/Next in channel list"),
-            cfg.list_epg,
-            _("Show the current and the next programme beside the "
-              "channel list. The country's programme guide is "
-              "downloaded when you open a country.")
-        ))
-        self.list.append(getConfigListEntry(
-            _("Group Sources"),
-            cfg.group_sources,
-            _("The sources of one channel (.b, .c, .s) in one row; MENU "
-              "→ Source in the player picks one. Off: every source in "
-              "its own row.")))
-        self.list.append(getConfigListEntry(
-            _("Favourites by country"),
-            cfg.fav_by_country,
-            _("The favourites under a title per country, as in the "
-              "favourites bouquet. Off: one list in your order.")))
-        self.list.append(getConfigListEntry(
-            _("Channel Logos"),
-            cfg.logos,
-            _("Show the channels' logos in the lists and the player. "
-              "Off: each channel's initials on a tile of its own colour "
-              "(Classic: the Vavoo icon), and no logo is downloaded.")))
-        self.list.append(getConfigListEntry(
-            _("Sub-categories"),
-            cfg.subcategories,
-            _("A country whose channels come in categories (Sport, "
-              "News...) lists them first: All channels, the categories, "
-              "General.")))
-
-        # Grouped with "Enable Vavoo EPG" above rather than left down by
-        # the other bouquet-related entries below: this schedule drives
-        # EPG refresh timing too, not just bouquet regeneration -
-        # AutoStartTimer._update_bouquets() does EPG matching, EPG
-        # feed downloads, and bouquet file I/O as one combined cycle.
-        self.list.append(
-            getConfigListEntry(
-                _("Scheduled EPG/Bouquet Update:"),
-                cfg.autobouquetupdate,
-                _("Periodically re-match EPG and refresh bouquets for your "
-                  "favorited countries in the background.")))
-        if cfg.autobouquetupdate.value is True:
-            try:
-                self.list.append(
-                    getConfigListEntry(
-                        indent + _("Schedule type:"),
-                        cfg.timetype,
-                        _("At an interval hours or fixed time")))
-            except Exception as e:
-                print("Error building 'Schedule type' config entry:", e)
-            # Each sub-entry is wrapped independently: getConfigListEntry()
-            # touches Enigma2 core config widgets (ConfigSelectionNumber/
-            # ConfigClock) outside this repo, whose behavior can differ by
-            # image/build (same class of issue as this session's wraparound-
-            # navigation fix). createSetup() has no exception handling
-            # anywhere else, and self["config"].l.setList(self.list) only
-            # runs once at the very end - previously, a single entry
-            # raising here silently aborted the ENTIRE rebuild, freezing
-            # the screen on whatever it showed before with no visible
-            # error, which is exactly what made "Update interval" (and
-            # everything listed after it) appear to have vanished for one
-            # user while working fine for another on a different image.
-            if cfg.timetype.value == "interval":
-                try:
-                    self.list.append(
-                        getConfigListEntry(
-                            2 * indent + _("EPG/Bouquet update interval (minutes):"),
-                            cfg.updateinterval,
-                            _("How often to re-match EPG and refresh "
-                              "bouquets, counting from now.")))
-                except Exception as e:
-                    print("Error building 'Update interval' config entry:", e)
-            if cfg.timetype.value == "fixed time":
-                try:
-                    self.list.append(
-                        getConfigListEntry(
-                            2 *
-                            indent +
-                            _("Time to start EPG/bouquet update:"),
-                            cfg.fixedtime,
-                            _("Configure at a fixed time")))
-                except Exception as e:
-                    print(
-                        "Error building 'Time to start update' config entry:", e)
-
-        self.list.append(
-            getConfigListEntry(
-                _("Movie Services Reference"),
-                cfg.services,
-                _("Configure service Reference Iptv-Gstreamer-Exteplayer3")))
-
-        self.list.append(
-            getConfigListEntry(
-                _("Bouquet Position in List"),
-                cfg.list_position,
-                _("Position of Vavoo bouquets in the main list"))
-        )
-
-        self.list.append(
-            getConfigListEntry(
-                _('Link in Main Menu'),
-                cfg.stmain,
-                _("Link in Main Menu")))
-        self.list.append(getConfigListEntry(_("Send Anonymous Statistics"), cfg.stats_enabled, _(
-            "Anonymous startup/heartbeat ping only (session id, version, timestamp - no personal data). Disable to opt out.")))
-        self.list.append(getConfigListEntry(_("Debug logging"), cfg.debug_logging, _(
-            "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting.")))
-        self.list.append(getConfigListEntry(
-            _("Choose countries"),
-            cfg.choose_countries,
-            _("Hide the countries you never watch from the main list and "
-              "from search.")))
-        self.list.append(getConfigListEntry(
+        add(self._section(_("Parental control & recordings")))
+        add(getConfigListEntry(
             _("Parental Control"),
             cfg.parental,
             _("A 4-digit PIN for adult channels, chosen countries and "
               "(optionally) the settings. Once entered, all is open for "
               "15 minutes or until the plugin is left.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("Recordings"),
             cfg.recordings,
             _("Reminders and recordings set in the guide, and the "
               "recordings on the disk. OK: play (or cancel a timer) - "
               "GREEN: delete.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             to_string(to_text(_("Recordings folder: {}")).format(
                 to_text(recordings_folder()))),
             cfg.record_folder,
             _("Where recordings go: Enigma2's movie folder, or another "
               "disk. They also show in the box's own movie list.")))
-        self.list.append(getConfigListEntry(
+
+        add(self._section(_("Connection")))
+        add(getConfigListEntry(
+            _("Catalog/Stream Source"),
+            cfg.catalog_source,
+            _("Which service to load channels and streams from. "
+              "Auto tries Geil first and falls back to Vavoo "
+              "if it's unavailable; the other two options pin it "
+              "to exactly that one source - while it gives no "
+              "list, the saved one (or the other service's) is "
+              "used meanwhile. Takes effect on save "
+              "(restarts the proxy if it's running).")))
+        add(getConfigListEntry(
+            _("Proxy startup timeout (seconds)"),
+            cfg.proxy_startup_timeout,
+            _("Increase if proxy takes long due to VPN or slow connection.")))
+        add(getConfigListEntry(
+            _("Playlist Access Key (optional)"),
+            cfg.playlist_key,
+            _("If set, the live playlist at /playlist.m3u requires "
+              "?key=<this value> - leave empty for no key. "
+              "URL: http://%s:%d/playlist.m3u") % (PROXY_HOST, PORT)))
+        add(getConfigListEntry(
+            _("Reload List"),
+            cfg.reload_list,
+            _("Download the channel list again: the proxy restarts. A "
+              "channel playing now stops for a moment.")))
+
+        add(self._section(_("Bouquets & EPG")))
+        add(getConfigListEntry(
+            _("Enable Vavoo EPG"),
+            cfg.epg_enabled,
+            _("Create the EPG source for EPGImport with Vavoo program data "
+              "and enable it there after each export.")))
+        # This schedule drives EPG refresh timing too, not just bouquet
+        # regeneration - AutoStartTimer._update_bouquets() does EPG
+        # matching, EPG feed downloads, and bouquet file I/O as one
+        # combined cycle.
+        add(getConfigListEntry(
+            _("Scheduled EPG/Bouquet Update:"),
+            cfg.autobouquetupdate,
+            _("Periodically re-match EPG and refresh bouquets for your "
+              "favorited countries in the background.")))
+        if cfg.autobouquetupdate.value is True:
+            # Each sub-entry is wrapped independently: getConfigListEntry()
+            # touches Enigma2 core config widgets (ConfigSelectionNumber/
+            # ConfigClock) whose behaviour differs by image - one entry
+            # raising here used to abort the whole rebuild, freezing the
+            # screen on what it showed before.
+            try:
+                add(getConfigListEntry(
+                    indent + _("Schedule type:"),
+                    cfg.timetype,
+                    _("At an interval hours or fixed time")))
+            except Exception as e:
+                print("Error building 'Schedule type' config entry:", e)
+            if cfg.timetype.value == "interval":
+                try:
+                    add(getConfigListEntry(
+                        2 * indent +
+                        _("EPG/Bouquet update interval (minutes):"),
+                        cfg.updateinterval,
+                        _("How often to re-match EPG and refresh "
+                          "bouquets, counting from now.")))
+                except Exception as e:
+                    print("Error building 'Update interval' config entry:", e)
+            if cfg.timetype.value == "fixed time":
+                try:
+                    add(getConfigListEntry(
+                        2 * indent + _("Time to start EPG/bouquet update:"),
+                        cfg.fixedtime,
+                        _("Configure at a fixed time")))
+                except Exception as e:
+                    print(
+                        "Error building 'Time to start update' config entry:", e)
+        add(getConfigListEntry(
+            _("Bouquet Position in List"),
+            cfg.list_position,
+            _("Position of Vavoo bouquets in the main list")))
+        add(getConfigListEntry(
+            _("Generate .m3u files (Ok for Exec)"),
+            cfg.genm3u,
+            _("Generate .m3u files and save to device %s.") % downloadfree))
+        add(getConfigListEntry(
+            _('Link in Main Menu'),
+            cfg.stmain,
+            _("Link in Main Menu")))
+
+        add(self._section(_("Backup & help")))
+        add(getConfigListEntry(
             _("Backup Settings & Favourites"),
             cfg.backup,
             _("Saves the settings, the favourites (with folders and "
               "order), recently watched, the chosen sources and countries "
               "in /media/hdd, /media/usb or /media/mmc (else %s) - not "
               "parental control.") % ENIGMA_PATH))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("Restore from Backup"),
             cfg.restore,
             _("Choose a backup: its settings and favourites replace the "
               "ones here.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
+            _("Check for update"),
+            cfg.check_update,
+            _("Looks for a newer version of the plugin and offers to "
+              "install it.")))
+        add(getConfigListEntry(
             _("Show Log (Ok to view)"),
             cfg.show_log,
             _("View the last 200 lines of %s.") % LOG_FILE))
-        self.list.append(getConfigListEntry(
-            _("View Favourites (Ok to open)"),
-            cfg.view_favourites,
-            _("Browse and play your starred channels. Add or remove a "
-              "channel with the GREEN key while browsing.")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
+            _("Debug logging"),
+            cfg.debug_logging,
+            _("Show verbose DEBUG-level messages in vavoo.log (UI "
+              "lifecycle, per-request detail). Takes effect immediately - "
+              "leave off unless troubleshooting.")))
+        add(getConfigListEntry(
+            _("Send Anonymous Statistics"),
+            cfg.stats_enabled,
+            _("Anonymous startup/heartbeat ping only (session id, "
+              "version, timestamp - no personal data). Disable to opt "
+              "out.")))
+        add(getConfigListEntry(
             _("Clear Favourites"),
             cfg.clear_favourites,
             _("Remove all favourite channels (asks to confirm).")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("Licences"),
             cfg.licences,
             _("The plugin's licence and the fonts' (SIL OFL).")))
-        self.list.append(getConfigListEntry(
+        add(getConfigListEntry(
             _("About"),
             cfg.about,
             _("Vavoo Stream Live %s by Lululla & Qu4k3 - License GNU GPL "
               "v2 or later.") % __version__))
         # every row ever shown is saved / cancelled (Enigma2 only does
-        # the ones in the list - a change made in "All settings" and
-        # then hidden again would be lost)
+        # the ones in the list - a change in a row that is gone again,
+        # Classic's Background or a schedule's, would be lost)
         for row in self.list:
             self._rows_seen[id(row[1])] = row[1]
-        basic = basic_rows()
-        hidden = [
-            row for row in self.list if not any(
-                row[1] is b for b in basic)]
-        if not self.show_all:
-            self.list = [
-                row for row in self.list if any(
-                    row[1] is b for b in basic)]
-            label = to_text(
-                _("All settings ({} more)")).format(
-                len(hidden)) + u" \u25b6"
-            info = _(
-                "Show every setting: the channel sources, the proxy, EPG import, "
-                "bouquets, playlists, the log...")
-        else:
-            label = u"\u25c0 " + to_text(_("Fewer settings"))
-            info = _("Back to the settings most people change.")
-        self.list.append(
-            getConfigListEntry(
-                to_string(label),
-                cfg.more_settings,
-                info))
         self["config"].list = self.list
         self["config"].l.setList(self.list)
+        # never on a title (the first row is one)
+        if self._is_section(self._index()):
+            self._step(1)
         self.setInfo()
+
+    # ---- moving: UP / DOWN step over the titles, CH+ / CH- jump to the
+    # next / previous section (the app's list does the same)
+
+    def _is_section(self, index):
+        try:
+            return self["config"].list[index][1] is cfg.section
+        except Exception:
+            return False
+
+    def _index(self):
+        try:
+            return self["config"].getCurrentIndex() or 0
+        except Exception:
+            try:
+                # (an image whose ConfigList lacks it: its eListbox)
+                return self["config"].instance.getCurrentIndex() or 0
+            except Exception:
+                return 0
+
+    def _select(self, index):
+        try:
+            self["config"].setCurrentIndex(index)
+        except Exception:
+            try:
+                self["config"].instance.moveSelectionTo(index)
+            except Exception as e:
+                debug("Settings: selection not moved: {}".format(e))
+
+    def _step(self, step):
+        """The next row up / down that is not a title, round the end."""
+        rows = self["config"].list
+        if not rows:
+            return
+        index = self._index()
+        for _n in range(len(rows)):
+            index = (index + step) % len(rows)
+            if not self._is_section(index):
+                break
+        self._select(index)
+
+    def _section_starts(self):
+        return [i + 1 for i in range(len(self["config"].list))
+                if self._is_section(i) and not self._is_section(i + 1) and
+                i + 1 < len(self["config"].list)]
+
+    def next_section(self):
+        starts = self._section_starts()
+        if starts:
+            here = self._index()
+            self._select(next((s for s in starts if s > here), starts[0]))
+            self.setInfo()
+
+    def prev_section(self):
+        starts = self._section_starts()
+        if starts:
+            here = self._index()
+            before = [s for s in starts if s < here]
+            self._select(before[-1] if before else starts[-1])
+            self.setInfo()
 
     def backup(self):
         path = vavoo_store.write_backup(plugin_settings(), __version__)
@@ -572,17 +616,69 @@ class vavoo_config(Screen, ConfigListScreen):
             if NOTIFICATION_AVAILABLE:
                 quick_notify(_("Favourites cleared"), 3)
 
-    def toggle_all_settings(self):
-        """The last row: every setting / only the basic ones. Opening
-        all goes to the first row that was hidden."""
-        before = len(self.list)
-        self.show_all = not self.show_all
-        self.createSetup()
+    def reload_list(self, answer=None):
+        """Reload List (the app's, also BLUE in the main list): the
+        proxy restarts and downloads the channel list again; the main
+        list fills again when the settings close."""
+        if answer is None:
+            self.session.openWithCallback(
+                self.reload_list,
+                MessageBox,
+                _("Reload the channel list?") + "\n" +
+                _("The proxy restarts and downloads the list again. A channel "
+                  "playing now stops for a moment."),
+                MessageBox.TYPE_YESNO,
+                default=True)
+            return
+        if not answer or self._closed:
+            return
         try:
-            self["config"].setCurrentIndex(
-                before - 1 if self.show_all else len(self.list) - 1)
+            # a new catalog from the network, not the saved one
+            restart_proxy_in_background(fresh=True)
         except Exception as e:
-            debug("Settings: selection not moved: {}".format(e))
+            print("[Settings] Reload failed: {}".format(e))
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(_("Reload failed: {}").format(str(e)), 4)
+            return
+        if NOTIFICATION_AVAILABLE:
+            quick_notify(_("Reloading channel list..."), 4)
+
+    def check_update(self):
+        """Check for update (the app's): installer.sh's version on
+        GitHub, in the background; a newer one is offered as at the
+        plugin's start, else it says this one is the latest."""
+        if NOTIFICATION_AVAILABLE:
+            quick_notify(_("Checking for updates..."), 3)
+
+        def work():
+            try:
+                result = check_remote_installer_version()
+            except Exception as e:
+                print("[Settings] Update check failed: {}".format(e))
+                result = None
+            reactor.callFromThread(self._update_checked, result)
+
+        thread = threading.Thread(target=named(work, "vv-update"))
+        thread.daemon = True
+        thread.start()
+
+    def _update_checked(self, result):
+        if self._closed:
+            return
+        version, changelog, content = result or (None, None, None)
+        if not version:
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(_("Could not check for updates"), 4)
+            return
+        if not is_remote_version_newer(__version__, version):
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(to_string(to_text(_(
+                    "You have the latest version (v{})")).format(
+                        to_text(__version__))), 4)
+            return
+        # (plugin.py imports this module)
+        from .plugin import offer_update
+        offer_update(self.session, version, changelog, content)
 
     def _all_entries(self):
         return list(self._rows_seen.values())
@@ -598,8 +694,13 @@ class vavoo_config(Screen, ConfigListScreen):
 
     def gnm3u(self):
         sel = self["config"].getCurrent()[1]
-        if sel is cfg.more_settings:
-            self.toggle_all_settings()
+        if sel is cfg.section:
+            return
+        if sel is cfg.reload_list:
+            self.reload_list()
+            return
+        if sel is cfg.check_update:
+            self.check_update()
             return
         if sel and sel == cfg.genm3u:
             self.session.openWithCallback(
@@ -1190,14 +1291,12 @@ class vavoo_config(Screen, ConfigListScreen):
         self.showhide()
 
     def keyDown(self):
-        self['config'].instance.moveSelection(self['config'].instance.moveDown)
-        self.createSetup()
-        self.showhide()
+        self._step(1)
+        self.setInfo()
 
     def keyUp(self):
-        self['config'].instance.moveSelection(self['config'].instance.moveUp)
-        self.createSetup()
-        self.showhide()
+        self._step(-1)
+        self.setInfo()
 
     def _reorganize_bouquets_position(self):
         """Reorganize all Vavoo bouquets to the new position"""

@@ -52,7 +52,7 @@ The Full HD skins of this version, drawn with sample channels.
 | ![Player info bar, Prism theme](/screen/prism_player.jpg)<br>**Player** (Prism) – the info bar: programme now and next, time left, source, clock and date, one row of keys | ![Channel list over the video, Halo theme](/screen/halo_player_list.jpg)<br>**Channel list over the video** (Halo, BLUE in the player) – with the mini guide |
 | ![Programme guide, Prism theme](/screen/prism_guide.jpg)<br>**Programme guide** (Prism) – ● recording set, ⏰ reminder; RED records the highlighted programme | ![Recordings, Orbit theme](/screen/orbit_recordings.jpg)<br>**Recordings** (Orbit) – timers set in the guide, a recording in progress, the recordings on the disk |
 | ![Favourites in folders, Orbit theme](/screen/orbit_favourites.jpg)<br>**Favourites** (Orbit) – in your own folders and order | ![Search all channels, Prism theme](/screen/prism_search.jpg)<br>**Search all channels** (Prism) – each result with its country |
-| ![Settings, Halo theme](/screen/halo_settings.jpg)<br>**Settings** (Halo) – the options most people change; "All settings ▶" shows the rest | ![Welcome, Prism theme](/screen/prism_welcome.jpg)<br>**Welcome** (Prism) – a new install's first opening: the look, then your countries and a PIN |
+| ![Settings, Halo theme](/screen/halo_settings.jpg)<br>**Settings** (Halo) – every option, by section, as in the Android app | ![Welcome, Prism theme](/screen/prism_welcome.jpg)<br>**Welcome** (Prism) – a new install's first opening: the look, then your countries and a PIN |
 | ![Classic theme](/screen/classic_main.jpg)<br>**Classic** – the plugin's original look | |
 
 ## ✨ Key Features
@@ -80,7 +80,7 @@ The Full HD skins of this version, drawn with sample channels.
 - **Favourites** – GREEN adds or removes the highlighted channel while browsing; GREEN in the main menu, or the "★ Favourites" row at the top of it, opens them. Put them in your own order (YELLOW Move) and in folders (BLUE Folder), as in the app; they show under a title per country (Portugal, then its channels, then Italy...). Kept in `/etc/enigma2`, so a plugin update keeps them
 - **Parental Control** – A 4-digit PIN for adult channels, chosen countries and (optionally) the settings; once entered, all is open for 15 minutes
 - **Backup / Restore** – The settings, favourites (with folders and order), recently watched, sources and countries in one file on your disk
-- **Simple Settings** – Settings open with the 14 options most people change; "All settings ▶" at the end shows the rest
+- **Settings by section** – as in the Android app: General, Channel lists, Player, Parental control & recordings, Connection, Bouquets & EPG, Backup & help - every option in view, CH+ / CH- jump from section to section
 - **Welcome** – On a new install, the first opening asks for the look, your countries and (if you want) a PIN for adult channels
 
 ### In your Enigma2 channel list
@@ -293,7 +293,8 @@ A recording still being recorded can be watched too (from its start; each move o
 | Key | Action |
 |-----|--------|
 | OK | Run the highlighted action ("Ok for Exec", "Ok to view", "Ok to open") or edit a text field |
-| OK on the last row | "All settings (n more) ▶": every option; "◀ Fewer settings": the basic ones again |
+| UP / DOWN | The next option (over the section titles) |
+| CH+ / CH- | The next / previous section |
 | LEFT / RIGHT | Change the highlighted option |
 | GREEN | Save |
 | HELP | The keys of this screen |
@@ -343,48 +344,57 @@ Each message stays for a few seconds and then hides by itself. The bar is centre
 - The plugin then closes and opens again at the welcome (look, countries, PIN)
 
 ## 🔧 User Configuration
-Press **MENU** → **Settings** in the main menu, the channel list or Favourites. Settings open with the basic options (✓ below); the last row, **"All settings (n more) ▶"**, shows every option, in this order (**"◀ Fewer settings"** goes back). A change is kept even when its row is hidden again:
+Press **MENU** → **Settings** in the main menu, the channel list or Favourites. As in the Android app, every option is there, by section, a title over each; **CH+ / CH-** jump from section to section:
 
-| Option | What it does | Default | Basic |
-|--------|--------------|---------|:-----:|
-| **Theme** | Prism, Halo, Orbit (the Android app's themes) or Classic (the plugin's original look). Takes effect when the plugin is opened again | Prism | ✓ |
-| – **Background** | Only with Classic, right under Theme: Classic's background image, Oktus or Kiddac (each other theme has its own). Takes effect when the plugin is opened again | Oktus | ✓ |
-| **Text Size** | Large: bigger lists, names and programme lines, easier to read from the sofa. Normal: smaller, more rows. Themes only | Large | ✓ |
-| **Show Counts** | Channel count per country and number of favourites in the main list | Yes |  |
-| **Clock Format** | 24 or 12 hours, for the clock and the programme times. Themes only | 24 hours | ✓ |
-| **Generate .m3u files (Ok for Exec)** | Press OK to export `.m3u` playlist files (one country or all), with links for this box only (127.0.0.1) or for other devices on your network | – |  |
-| **Playlist Access Key (optional)** | If set, the live playlist at `/playlist.m3u` requires `?key=<this value>` | empty (no key) |  |
-| **Catalog/Stream Source** | Where channels and streams come from: "Auto" (Geil first, Vavoo/Kool if Geil is unavailable), "Geil only" or "Vavoo/Kool only". Saving a change restarts the proxy | Auto |  |
-| **Proxy startup timeout (seconds)** | How long the start screen waits for the proxy. Raise it on a slow connection or VPN | 120 (15-300) |  |
-| **Enable Vavoo EPG** | Creates the EPG source for EPGImport with Vavoo programme data and enables it there after each export | Off |  |
-| **Preview Window** | OK on a channel plays it in the small window beside the list; OK again on it opens full screen (BLUE goes straight there). Off: OK opens full screen at once | Yes | ✓ |
-| **Start with last channel** | Open the last watched channel when the plugin starts | No | ✓ |
-| **Pause Live TV** | PAUSE in the player records the channel on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours). Off: PAUSE only pauses | Yes | ✓ |
-| **Now/Next in channel list** | Shows the current and the next programme of the highlighted channel beside the channel list and in Favourites. The country's programme guide is downloaded when you open a country (about 1.5 MB for Portugal, up to about 9 MB for the largest countries) and reused for 6 hours. Switch it off on a slow connection or a weak box | Yes | ✓ |
-| **Group Sources** | The sources of one channel (.b, .c, .s) in one row; MENU → Source in the player picks one. Off: every source in its own row | Yes |  |
-| **Favourites by country** | The favourites under a title per country, as in the favourites bouquet. Off: one list in your order | Yes |  |
-| **Channel Logos** | The channels' logos in the lists and the player. Off: each channel's initials on a tile of its own colour (Classic: the Vavoo icon), the country's flag in the player, and no logo is downloaded | No | ✓ |
-| **Sub-categories** | A country whose channels come in categories lists "All channels", the categories and "General" first | Yes |  |
-| **Scheduled EPG/Bouquet Update:** | Periodically re-matches EPG and refreshes the bouquets of your exported countries in the background | Off |  |
-| – **Schedule type:** | "interval" or "fixed time" (shown when the schedule is on) | interval |  |
-| – **EPG/Bouquet update interval (minutes):** | How often, counting from now | 360 (5-3600) |  |
-| – **Time to start EPG/bouquet update:** | Time of day, for "fixed time" | – |  |
-| **Movie Services Reference** | The Enigma2 player used for streams: 4097 always; 5001 when gstplayer is installed; 5002 when exteplayer3 is installed; 8193 on DreamOS images | 4097 |  |
-| **Bouquet Position in List** | Put the Vavoo bouquets at the top or the bottom of the channel list | Bottom |  |
-| **Link in Main Menu** | Show the plugin in the main Enigma2 menu | Yes |  |
-| **Send Anonymous Statistics** | Anonymous startup/heartbeat ping (see Privacy below) | Yes |  |
-| **Debug logging** | Verbose messages in `vavoo.log`; takes effect immediately. Leave off unless troubleshooting | No |  |
-| **Choose countries** | The countries of the main list and of "Search all": OK shows / hides one (✓ / ✗); Back · Save · Show all · Hide all. At least one stays | all shown | ✓ |
-| **Parental Control** | The PIN and what it locks (see below). Asks for the PIN first when one is set | no PIN | ✓ |
-| **Recordings** | The reminders and recordings set in the guide and the recordings on the disk (see "Recordings" above) | – | ✓ |
-| **Recordings folder: …** | Where recordings go: Enigma2's movie folder or the movie folder of another mounted disk (with its free space). They also show in the box's own movie list | movie folder |  |
-| **Backup Settings & Favourites** | Writes `VavooStream-backup-YYYYMMDD-HHMM.json` to `/media/hdd`, `/media/usb` or `/media/mmc` (the first that can be written; else `/etc/enigma2`): these settings, the favourites with folders and order, recently watched, the chosen sources and countries, the reminders and recording timers (not the recordings themselves) - not parental control. Asks for the PIN when one is set | – | ✓ |
-| **Restore from Backup** | Lists the backups found there, newest first; the chosen one replaces all of the above (no merge) and the proxy restarts. The theme and text size change when the plugin is opened again. Not while a recording runs ("Not now: a recording is running") | – | ✓ |
-| **Show Log (Ok to view)** | View the last 200 lines of `/tmp/vavoo.log` | – |  |
-| **View Favourites (Ok to open)** | Browse and play your starred channels | – |  |
-| **Clear Favourites** | Remove all favourite channels (asks first) | – |  |
-| **Licences** | The plugin's licence and the fonts' (SIL OFL) | – |  |
-| **About** | Version, authors, licence | – | ✓ |
+| Option | What it does | Default |
+|--------|--------------|---------|
+| **— General —** | | |
+| **Theme** | Prism, Halo, Orbit (the Android app's themes) or Classic (the plugin's original look). Takes effect when the plugin is opened again | Prism |
+| – **Background** | Only with Classic, right under Theme: Classic's background image, Oktus or Kiddac (each other theme has its own). Takes effect when the plugin is opened again | Oktus |
+| **Text Size** | Large: bigger lists, names and programme lines, easier to read from the sofa. Normal: smaller, more rows. Themes only | Large |
+| **Clock Format** | 24 or 12 hours, for the clock and the programme times. Themes only | 24 hours |
+| **— Channel lists —** | | |
+| **Choose countries** | The countries of the main list and of "Search all": OK shows / hides one (✓ / ✗); Back · Save · Show all · Hide all. At least one stays | all shown |
+| **Show Counts** | Channel count per country and number of favourites in the main list | Yes |
+| **Sub-categories** | A country whose channels come in categories lists "All channels", the categories and "General" first | Yes |
+| **Favourites by country** | The favourites under a title per country, as in the favourites bouquet. Off: one list in your order | Yes |
+| **Group Sources** | The sources of one channel (.b, .c, .s) in one row; MENU → Source in the player picks one. Off: every source in its own row | Yes |
+| **Channel Logos** | The channels' logos in the lists and the player. Off: each channel's initials on a tile of its own colour (Classic: the Vavoo icon), the country's flag in the player, and no logo is downloaded | No |
+| **Now/Next in channel list** | Shows the current and the next programme of the highlighted channel beside the channel list and in Favourites. The country's programme guide is downloaded when you open a country (about 1.5 MB for Portugal, up to about 9 MB for the largest countries) and reused for 6 hours. Switch it off on a slow connection or a weak box | Yes |
+| **Preview Window** | OK on a channel plays it in the small window beside the list; OK again on it opens full screen (BLUE goes straight there). Off: OK opens full screen at once | Yes |
+| **Start with last channel** | Open the last watched channel when the plugin starts | No |
+| **View Favourites (Ok to open)** | Browse and play your starred channels | – |
+| **— Player —** | | |
+| **Movie Services Reference** | The Enigma2 player used for streams: 4097 always; 5001 when gstplayer is installed; 5002 when exteplayer3 is installed; 8193 on DreamOS images | 4097 |
+| **Pause Live TV** | PAUSE in the player records the channel on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours). Off: PAUSE only pauses | Yes |
+| **— Parental control & recordings —** | | |
+| **Parental Control** | The PIN and what it locks (see below). Asks for the PIN first when one is set | no PIN |
+| **Recordings** | The reminders and recordings set in the guide and the recordings on the disk (see "Recordings" above) | – |
+| **Recordings folder: …** | Where recordings go: Enigma2's movie folder or the movie folder of another mounted disk (with its free space). They also show in the box's own movie list | movie folder |
+| **— Connection —** | | |
+| **Catalog/Stream Source** | Where channels and streams come from: "Auto" (Geil first, Vavoo/Kool if Geil is unavailable), "Geil only" or "Vavoo/Kool only". Saving a change restarts the proxy | Auto |
+| **Proxy startup timeout (seconds)** | How long the start screen waits for the proxy. Raise it on a slow connection or VPN | 120 (15-300) |
+| **Playlist Access Key (optional)** | If set, the live playlist at `/playlist.m3u` requires `?key=<this value>` | empty (no key) |
+| **Reload List** | Downloads the channel list again: the proxy restarts (asks first; a channel playing stops for a moment). The main list fills again when you leave the settings - the same as BLUE in the main list | – |
+| **— Bouquets & EPG —** | | |
+| **Enable Vavoo EPG** | Creates the EPG source for EPGImport with Vavoo programme data and enables it there after each export | Off |
+| **Scheduled EPG/Bouquet Update:** | Periodically re-matches EPG and refreshes the bouquets of your exported countries in the background | Off |
+| – **Schedule type:** | "interval" or "fixed time" (shown when the schedule is on) | interval |
+| – **EPG/Bouquet update interval (minutes):** | How often, counting from now | 360 (5-3600) |
+| – **Time to start EPG/bouquet update:** | Time of day, for "fixed time" | – |
+| **Bouquet Position in List** | Put the Vavoo bouquets at the top or the bottom of the channel list | Bottom |
+| **Generate .m3u files (Ok for Exec)** | Press OK to export `.m3u` playlist files (one country or all), with links for this box only (127.0.0.1) or for other devices on your network | – |
+| **Link in Main Menu** | Show the plugin in the main Enigma2 menu | Yes |
+| **— Backup & help —** | | |
+| **Backup Settings & Favourites** | Writes `VavooStream-backup-YYYYMMDD-HHMM.json` to `/media/hdd`, `/media/usb` or `/media/mmc` (the first that can be written; else `/etc/enigma2`): these settings, the favourites with folders and order, recently watched, the chosen sources and countries, the reminders and recording timers (not the recordings themselves) - not parental control. Asks for the PIN when one is set | – |
+| **Restore from Backup** | Lists the backups found there, newest first; the chosen one replaces all of the above (no merge) and the proxy restarts. The theme and text size change when the plugin is opened again. Not while a recording runs ("Not now: a recording is running") | – |
+| **Check for update** | Looks for a newer version of the plugin: if there is one it shows what is new and offers to install it, else it says you have the latest | – |
+| **Show Log (Ok to view)** | View the last 200 lines of `/tmp/vavoo.log` | – |
+| **Debug logging** | Verbose messages in `vavoo.log`; takes effect immediately. Leave off unless troubleshooting | No |
+| **Send Anonymous Statistics** | Anonymous startup/heartbeat ping (see Privacy below) | Yes |
+| **Clear Favourites** | Remove all favourite channels (asks first) | – |
+| **Licences** | The plugin's licence and the fonts' (SIL OFL) | – |
+| **About** | Version, authors, licence | – |
 
 The local proxy has no on/off switch: every channel list and stream goes through it, and it is started and monitored automatically.
 
@@ -395,7 +405,7 @@ The local proxy has no on/off switch: every channel list and stream goes through
 - **GREEN** in the main menu, the **"★ Favourites"** row, or Settings → **"View Favourites"** opens them, in your order (new ones at the end): YELLOW moves one, BLUE puts it in a folder (see the keys above)
 - They are kept in `/etc/enigma2/vavoo_favourites.json`, which a plugin update does not touch. Older versions kept them in the plugin folder, which every update deletes: the plugin, `installer.sh` and the ipk's `preinst` move that file (and the list of exported bouquets) to `/etc/enigma2` once, in the order you added them
 - A favourite whose channel got a new id in the catalog is found again by its name the next time you open its country
-- **Favourites by country** (Settings → All settings, on): a title per country with its channels under it; MENU → "Move this country" changes the countries' order. Off: one list in your order, as before
+- **Favourites by country** (Settings → Channel lists, on): a title per country with its channels under it; MENU → "Move this country" changes the countries' order. Off: one list in your order, as before
 - **The favourites bouquet**: MENU in the Favourites → "Export favourites as a bouquet" puts "Vavoo ★ Favourites" in your Enigma2 channel list (at the top or the bottom, as the country bouquets): a marker per country (a title line that does not play) and its channels under it, in the Favourites list's order. It follows the list by itself (added, removed, moved, a folder, a restore: written again 10 s later) and the scheduled update keeps it. With a PIN set, the channels that ask for it (a locked country, adult channels) are left out - the channel list plays them without one. MENU → "Remove the favourites bouquet" takes it out again
 
 ### Themes

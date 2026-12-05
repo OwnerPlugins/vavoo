@@ -951,20 +951,19 @@ plugin.vavoo_config.__getitem__ = lambda self, k: self.widgets[k]
 cs.setInfo = lambda: None
 real_current_theme = plugin.current_theme
 plugin.current_theme = lambda: "prism"
-cs.show_all = True                  # (all the rows: "All settings")
 cs._rows_seen = {}
 cs.createSetup()
 labels = [e[0] for e in cs.list]
 order = [
+    "Choose countries",
+    "Sub-categories",
     "Group Sources",
     "Channel Logos",
-    "Sub-categories",
-    "Choose countries",
+    "View Favourites (Ok to open)",
     "Parental Control",
     "Backup Settings & Favourites",
     "Restore from Backup",
     "Show Log (Ok to view)",
-    "View Favourites (Ok to open)",
     "Clear Favourites",
     "Licences",
     "About"]
@@ -979,9 +978,9 @@ plugin.cfg.theme = Elem("prism")
 cs.createSetup()
 labels = [e[0] for e in cs.list]
 check(
-    labels[0] == "Theme" and not any(
+    labels[1] == "Theme" and not any(
         "Background" in l for l in labels),
-    "Prism: no background row")
+    "Prism: no background row (Theme under the General title)")
 plugin.cfg.theme.value = "classic"
 cs.widgets["green"] = type(
     "G", (), {
@@ -992,7 +991,7 @@ cs.widgets["config"].isChanged = lambda: True
 cs.onChangedEntry = []
 cs.changedEntry()
 labels = [e[0] for e in cs.list]
-check(labels[:2] == ["Theme", "- Background"] and cs.list[1][1] is plugin.cfg.back,
+check(labels[1:3] == ["Theme", "- Background"] and cs.list[2][1] is plugin.cfg.back,
       "Classic chosen (without LEFT / RIGHT): '- Background' right under Theme %r" % labels[:3])
 check("Select Background" not in labels,
       "the old row after Clock Format is gone")

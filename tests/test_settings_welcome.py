@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Settings in two steps (the 14 rows people change, then "All
-settings") without losing a change made in the hidden ones, and the
-welcome of a new install (the look, the countries, a PIN) - never on an
-install in use."""
+"""Settings by section, as in the app (every row, a title over each
+group, UP / DOWN over the titles, CH+ / CH- from section to section,
+Reload List and Check for update), a change in a row that goes away
+kept, and the welcome of a new install (the look, the countries, a
+PIN) - never on an install in use."""
 from __future__ import print_function
 import os
 import sys
@@ -25,6 +26,9 @@ class El(object):
     def isChanged(self):
         return self.value != self.saved
 
+    def getValue(self):
+        return self.value
+
     def save(self):
         self.saved = self.value
 
@@ -44,6 +48,9 @@ class FakeConfigList(object):
     def getCurrent(self):
         return self.list[self.index] if self.list else None
 
+    def getCurrentIndex(self):
+        return self.index
+
     def setCurrentIndex(self, i):
         self.index = i
 
@@ -57,58 +64,183 @@ plugin.getConfigListEntry = lambda *a: a
 plugin.cfg.theme = harness.V("prism")
 cfg.show_counts = El(True)
 
-print("== Settings: the basic rows first")
+print("== Settings: every row, by section (the app's)")
 scr = make(plugin.vavoo_config, Session())
 rows = scr["config"].list
 labels = [plugin.to_text(r[0]) for r in rows]
-check(len(rows) == 15, "14 rows + the last one (%d)" % len(rows))
-check(rows[-1][1] is cfg.more_settings and u"All settings (" in labels[-1]
-      and u"more)" in labels[-1], "the last row: %r" % labels[-1])
-basic = plugin.basic_rows()
-check(all(any(r[1] is b for b in basic)
-      for r in rows[:-1]), "only basic rows above it")
-check(
-    labels[0] == "Theme" and "About" in labels and "Pause Live TV" in labels and "Choose countries" in labels,
-    "Theme first; Pause Live TV, Choose countries, About in it")
-check(
-    "Catalog/Stream Source" not in labels and "Debug logging" not in labels,
-    "the advanced ones hidden")
-hidden = int(labels[-1].split("(")[1].split()[0])
-scr["config"].index = len(rows) - 1
-scr.gnm3u()
-rows = scr["config"].list
-check(
-    scr.show_all and len(rows) == 14 +
-    hidden +
-    1,
-    "OK on it: all %d rows" %
-    len(rows))
-check(scr["config"].index == 14, "...the first one that was hidden selected")
-check(u"Fewer settings" in plugin.to_text(
-    rows[-1][0]), "the last row now: 'Fewer settings'")
+titles = [plugin.to_text(r[0]) for r in rows if r[1] is cfg.section]
+check(titles == [u"\u2014\u2014  " + t for t in (
+    "GENERAL", "CHANNEL LISTS", "PLAYER", "PARENTAL CONTROL & RECORDINGS",
+    "CONNECTION", "BOUQUETS & EPG", "BACKUP & HELP")],
+    "the sections in the app's order: %r" % titles)
+check(rows[0][1] is cfg.section and labels[1] == "Theme",
+      "a title first, Theme under it")
+check(scr["config"].index == 1, "opens on Theme, not on the title")
+check(not any(r[1] is getattr(cfg, "more_settings", None) for r in rows)
+      and not hasattr(plugin, "basic_rows"),
+      "no 'All settings' row any more: every row is there")
 
-print("== a change in a hidden row is kept")
-cfg.show_counts.value = False
-scr["config"].index = len(rows) - 1
+
+def section_of(label):
+    here = None
+    for r in rows:
+        if r[1] is cfg.section:
+            here = plugin.to_text(r[0]).split(u"  ", 1)[1]
+        elif plugin.to_text(r[0]) == label:
+            return here
+    return None
+
+
+for label, section in (
+        ("Theme", "GENERAL"), ("Clock Format", "GENERAL"),
+        ("Choose countries", "CHANNEL LISTS"),
+        ("Show Counts", "CHANNEL LISTS"),
+        ("View Favourites (Ok to open)", "CHANNEL LISTS"),
+        ("Pause Live TV", "PLAYER"),
+        ("Movie Services Reference", "PLAYER"),
+        ("Parental Control", "PARENTAL CONTROL & RECORDINGS"),
+        ("Recordings", "PARENTAL CONTROL & RECORDINGS"),
+        ("Catalog/Stream Source", "CONNECTION"),
+        ("Reload List", "CONNECTION"),
+        ("Enable Vavoo EPG", "BOUQUETS & EPG"),
+        ("Link in Main Menu", "BOUQUETS & EPG"),
+        ("Backup Settings & Favourites", "BACKUP & HELP"),
+        ("Check for update", "BACKUP & HELP"),
+        ("Debug logging", "BACKUP & HELP"),
+        ("About", "BACKUP & HELP")):
+    check(section_of(label) == section,
+          "%s under %s (%s)" % (label, section, section_of(label)))
+elements = set(id(r[1]) for r in rows)
+for name in ("theme", "text_size", "clock_format", "show_counts",
+             "genm3u", "playlist_key", "catalog_source",
+             "proxy_startup_timeout", "epg_enabled", "preview_window",
+             "start_last", "timeshift", "list_epg", "group_sources",
+             "fav_by_country", "logos", "subcategories",
+             "autobouquetupdate", "services", "list_position", "stmain",
+             "stats_enabled", "debug_logging", "choose_countries",
+             "parental", "recordings", "record_folder", "backup",
+             "restore", "show_log", "view_favourites", "clear_favourites",
+             "licences", "about", "reload_list", "check_update"):
+    check(id(getattr(cfg, name)) in elements, "%s has its row" % name)
+
+print("== UP / DOWN step over the titles, CH+ / CH- jump")
+general = [i for i, r in enumerate(rows) if r[1] is cfg.section]
+scr["config"].index = general[1] - 1            # the last row of General
+scr.keyDown()
+check(scr["config"].index == general[1] + 1,
+      "DOWN from General's last row: the first of Channel lists")
+scr.keyUp()
+check(scr["config"].index == general[1] - 1, "UP: back over the title")
+scr["config"].index = 1
+scr.keyUp()
+check(scr["config"].index == len(rows) - 1, "UP on the first row: the last")
+scr.keyDown()
+check(scr["config"].index == 1, "DOWN on the last row: the first")
+scr.next_section()
+check(scr["config"].index == general[1] + 1, "CH+: Channel lists' first row")
+scr.next_section()
+check(scr["config"].index == general[2] + 1, "CH+ again: Player's")
+scr["config"].index = general[2] + 2
+scr.prev_section()
+check(scr["config"].index == general[2] + 1,
+      "CH- inside a section: its first row")
+scr.prev_section()
+check(scr["config"].index == general[1] + 1, "CH- again: the one before")
+scr["config"].index = 0
 scr.gnm3u()
-check(
-    not scr.show_all and not any(
-        r[1] is cfg.show_counts for r in scr["config"].list),
-    "back to the basic rows: Show Counts hidden")
+check(scr["config"].index == 0, "OK on a title: nothing")
+check(any("section" in plugin.to_text(t).lower()
+      for _k, t in scr.help_rows()), "HELP says CH+ / CH-")
+check("nextBouquet" in scr.widgets["section_keys"].actions and
+      "prevBouquet" in scr.widgets["section_keys"].actions,
+      "CH+ / CH- mapped")
+
+print("== Reload List and Check for update")
+from harness import NOTES                       # noqa: E402
+restarts = []
+plugin.restart_proxy_in_background = lambda **k: restarts.append(k)
+s = Session()
+scr = make(plugin.vavoo_config, s)
+scr["config"].index = labels.index("Reload List")
+scr.gnm3u()
+check(s.opened and s.opened[-1][0] is plugin.MessageBox,
+      "Reload List asks first")
+scr.reload_list(False)
+check(not restarts, "No: nothing")
+scr.reload_list(True)
+check(restarts == [{"fresh": True}],
+      "Yes: the proxy restarts for a new list (%r)" % restarts)
+results = {}
+plugin.check_remote_installer_version = lambda: results["now"]
+threads = []
+real_thread = plugin.threading.Thread
+
+
+class NowThread(object):
+    def __init__(self, target=None, **k):
+        self.target = target
+
+    def start(self):
+        threads.append(self)
+        self.target()
+
+
+plugin.threading.Thread = NowThread
+real_call = plugin.reactor.callFromThread
+plugin.reactor.callFromThread = lambda fn, *a: fn(*a)
+offered = []
+real_offer = plugin.offer_update
+plugin.offer_update = lambda *a: offered.append(a)
+try:
+    scr["config"].index = labels.index("Check for update")
+    results["now"] = (plugin.__version__, "", "#!/bin/sh")
+    scr.gnm3u()
+    check(threads and u"latest version" in plugin.to_text(NOTES[-1]),
+          "the same version: says it is the latest (%r)" % NOTES[-1])
+    results["now"] = (None, None, None)
+    scr.check_update()
+    check(u"Could not check" in plugin.to_text(NOTES[-1]),
+          "no answer: says so")
+    results["now"] = ("99.0", "new", "#!/bin/sh\necho")
+    scr.check_update()
+    check(offered and offered[-1][1:] == ("99.0", "new", "#!/bin/sh\necho"),
+          "a newer one: offered (UpdatePopup, then the installer)")
+    scr._closed = True
+    offered[:] = []
+    scr.check_update()
+    check(not offered, "the settings left meanwhile: nothing opens")
+finally:
+    plugin.threading.Thread = real_thread
+    plugin.reactor.callFromThread = real_call
+    plugin.offer_update = real_offer
+
+print("== a change in a row that goes away is kept")
+scr = make(plugin.vavoo_config, Session())
+real_current = plugin.current_theme
+real_back = cfg.back
+plugin.current_theme = lambda: "classic"
+cfg.back = El("oktus")
+scr.createSetup()
+check(any(r[1] is cfg.back for r in scr["config"].list),
+      "Classic: the Background row")
+cfg.back.value = "kiddac"
+plugin.current_theme = lambda: "prism"
+scr.createSetup()
+check(not any(r[1] is cfg.back for r in scr["config"].list),
+      "another theme: the row is gone")
 check(scr._settings_changed(), "the change still counts (GREEN says Save)")
 scr.save()
-check(cfg.show_counts.saved is False, "GREEN: saved although hidden")
-cfg.show_counts.value = True
+check(cfg.back.saved == "kiddac", "GREEN: saved although gone")
+cfg.back.value = "oktus"
+plugin.current_theme = lambda: "classic"
 scr2 = make(plugin.vavoo_config, Session())
-scr2.show_all = True
-scr2.createSetup()
-scr2.show_all = False
+plugin.current_theme = lambda: "prism"
 scr2.createSetup()
 scr2.extnok(True)
-check(cfg.show_counts.value is False,
-      "leaving without saving: a hidden change is undone too")
-check(any("all settings" in plugin.to_text(t).lower()
-      for _k, t in scr.help_rows()), "HELP says it")
+check(cfg.back.value == "kiddac",
+      "leaving without saving: a change in a gone row is undone too")
+plugin.current_theme = real_current
+cfg.back = real_back
 
 print("== the welcome: only a new install")
 # (the faked Enigma2 config gives the old parental-PIN setting a value,
