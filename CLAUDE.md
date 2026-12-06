@@ -87,7 +87,8 @@ tests/                     # the tests: Enigma2 faked, the real plugin code run 
                           #   (+ headless_proxy.py: the proxy without a box, for the EPG DB workflow)
 screen/                    # README screenshots: <theme>_<screen>.jpg = the Full HD skins drawn
                           #   with sample data (README links them as /screen/..., so the plugin
-                          #   folder's identical readme.md works too); screen1-9 = old (1.61)
+                          #   folder's identical readme.md works too); screen1-9 = old (1.61);
+                          #   <theme>_settings.jpg comes from tests/draw_settings.py
 ```
 
 There is exactly one plugin in this repo (`vavoo`); `update_all_plugins.py`
@@ -1106,6 +1107,15 @@ Needs `six` and `requests`; the recording tests need `ffmpeg` /
   new screen goes into its `SCREENS`.
 - `test_keys_lib.py` simulates Enigma2's key dispatch with the images'
   own keymaps (`data/keymaps/`, GPL, copies - see its README).
+- `draw_settings.py` (a tool, not a test: run_tests.py runs `test_*`
+  only; needs Pillow) draws README's Settings picture,
+  `screen/<theme>_settings.jpg`: the theme's own skin
+  (`vavoo_theme.config_screen()`, Full HD, large text unless
+  `--normal`) with the first rows of the real `createSetup()` and
+  sample values by setting (`SAMPLE`; a row of `ConfigAction` shows
+  "OK", a title its line) - a setting with no sample stops it with its
+  name. Run it again when Settings' rows change (`--theme`,
+  `--select`, `--clock`, `--out`).
 - `fakehls.py` serves a fake live HLS channel (segments made once with
   ffmpeg in the temp folder) for the recording / pause tests.
 - Two checks need the real fr / pl guides (14 MB, not committed):
