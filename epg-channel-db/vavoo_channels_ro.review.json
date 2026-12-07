@@ -1,5 +1,9 @@
 [
   {
+    "name": "HISTORY CHANNEL",
+    "best_score": 0.636
+  },
+  {
     "name": "DIGI 4K TV",
     "best_score": 0.571
   },
@@ -9,10 +13,6 @@
   },
   {
     "name": "B 1",
-    "best_score": 0.5
-  },
-  {
-    "name": "DIVA CHANNEL",
     "best_score": 0.5
   },
   {
@@ -28,11 +28,15 @@
     "best_score": 0.0
   },
   {
-    "name": "A 7 TV",
+    "name": "2020 FILM",
     "best_score": 0.0
   },
   {
-    "name": "A7 TV",
+    "name": "2021 FILM",
+    "best_score": 0.0
+  },
+  {
+    "name": "2022 FILM",
     "best_score": 0.0
   },
   {
@@ -100,11 +104,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMA COMEDIE",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEMA DRAMA",
+    "name": "CINEMA CRIME",
     "best_score": 0.0
   },
   {
@@ -112,7 +112,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEMA THIRLLER",
+    "name": "CINEMA KIDS-DUBLAT",
     "best_score": 0.0
   },
   {
@@ -132,6 +132,10 @@
     "best_score": 0.0
   },
   {
+    "name": "DISCOVERY HD SHOWCASE",
+    "best_score": 0.0
+  },
+  {
     "name": "DISCOVERY INVESTIGATION",
     "best_score": 0.0
   },
@@ -148,6 +152,10 @@
     "best_score": 0.0
   },
   {
+    "name": "DTX HD RO",
+    "best_score": 0.0
+  },
+  {
     "name": "ENTERTAINMENT",
     "best_score": 0.0
   },
@@ -156,11 +164,11 @@
     "best_score": 0.0
   },
   {
-    "name": "FINE & LIVING",
+    "name": "FIGHTBOX HD",
     "best_score": 0.0
   },
   {
-    "name": "FISHING & HUNTING",
+    "name": "FINE & LIVING",
     "best_score": 0.0
   },
   {
@@ -177,6 +185,10 @@
   },
   {
     "name": "HDNETRO",
+    "best_score": 0.0
+  },
+  {
+    "name": "HELLO TASTE",
     "best_score": 0.0
   },
   {
@@ -208,7 +220,7 @@
     "best_score": 0.0
   },
   {
-    "name": "I.UMOR-S09",
+    "name": "I.UMOR-S10",
     "best_score": 0.0
   },
   {
@@ -236,19 +248,43 @@
     "best_score": 0.0
   },
   {
+    "name": "L.UMOR-S11",
+    "best_score": 0.0
+  },
+  {
+    "name": "LAS FIERBINTI SERIA 18",
+    "best_score": 0.0
+  },
+  {
     "name": "LAS FIERBINTI SERIA 20",
     "best_score": 0.0
   },
   {
-    "name": "LOOK PLUS",
+    "name": "LAS FIERBINTI SERIA 21",
     "best_score": 0.0
   },
   {
-    "name": "LOOK SPORT",
+    "name": "LOOK PLUS HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "LOOK SPORT HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "M9TV",
     "best_score": 0.0
   },
   {
     "name": "MASHA",
+    "best_score": 0.0
+  },
+  {
+    "name": "MDI TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "MEDICOOL TV",
     "best_score": 0.0
   },
   {
@@ -268,7 +304,15 @@
     "best_score": 0.0
   },
   {
+    "name": "MUSCEL TV",
+    "best_score": 0.0
+  },
+  {
     "name": "N 24",
+    "best_score": 0.0
+  },
+  {
+    "name": "NATIONAL CLUJ",
     "best_score": 0.0
   },
   {
@@ -276,7 +320,19 @@
     "best_score": 0.0
   },
   {
+    "name": "NET",
+    "best_score": 0.0
+  },
+  {
     "name": "NET COMEDY",
+    "best_score": 0.0
+  },
+  {
+    "name": "NET PREMIERE",
+    "best_score": 0.0
+  },
+  {
+    "name": "NETRO",
     "best_score": 0.0
   },
   {
@@ -285,6 +341,10 @@
   },
   {
     "name": "OBSERVATOR NEWS",
+    "best_score": 0.0
+  },
+  {
+    "name": "ORANGE SPORT 1",
     "best_score": 0.0
   },
   {
@@ -304,7 +364,7 @@
     "best_score": 0.0
   },
   {
-    "name": "PLOIESTI TV",
+    "name": "PARAMOUNT CHANNEL RO",
     "best_score": 0.0
   },
   {
@@ -328,7 +388,7 @@
     "best_score": 0.0
   },
   {
-    "name": "PRO 2",
+    "name": "PRO 2 HD",
     "best_score": 0.0
   },
   {
@@ -348,6 +408,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ROMANIA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ROTV VALENCIA",
     "best_score": 0.0
   },
@@ -357,6 +421,14 @@
   },
   {
     "name": "SAPTAMANII 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "SAPTAMANII 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "SCI-FI",
     "best_score": 0.0
   },
   {
@@ -385,14 +457,6 @@
   },
   {
     "name": "SERIALE- VLAD",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SHOWTIME 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SHOWTIME 2",
     "best_score": 0.0
   },
   {
@@ -465,10 +529,6 @@
   },
   {
     "name": "VH1",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIASAT EXPLORER",
     "best_score": 0.0
   },
   {

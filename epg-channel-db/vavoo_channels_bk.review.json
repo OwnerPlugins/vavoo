@@ -184,6 +184,10 @@
     "best_score": 0.0
   },
   {
+    "name": "CINE+ SELECT 1",
+    "best_score": 0.0
+  },
+  {
     "name": "CINE+ SELECT 10",
     "best_score": 0.0
   },
@@ -192,7 +196,11 @@
     "best_score": 0.0
   },
   {
-    "name": "CINE+ SELECT 6",
+    "name": "CINE+ SELECT 5",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINE+ SELECT 7",
     "best_score": 0.0
   },
   {
@@ -240,10 +248,6 @@
     "best_score": 0.0
   },
   {
-    "name": "DISNEY CHANEL",
-    "best_score": 0.0
-  },
-  {
     "name": "DOBRA",
     "best_score": 0.0
   },
@@ -284,6 +288,10 @@
     "best_score": 0.0
   },
   {
+    "name": "FEDERALNA TELEVIZIJA",
+    "best_score": 0.0
+  },
+  {
     "name": "FOOD NETWORK",
     "best_score": 0.0
   },
@@ -300,15 +308,11 @@
     "best_score": 0.0
   },
   {
-    "name": "GORA PREMIERE 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "HAHA",
-    "best_score": 0.0
-  },
-  {
     "name": "HEMA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "HISTORIJA TV",
     "best_score": 0.0
   },
   {
@@ -364,6 +368,10 @@
     "best_score": 0.0
   },
   {
+    "name": "MAXCRO SELECT 2",
+    "best_score": 0.0
+  },
+  {
     "name": "MAXCRO SELECT 3",
     "best_score": 0.0
   },
@@ -385,10 +393,6 @@
   },
   {
     "name": "MY TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "N1 SRB",
     "best_score": 0.0
   },
   {
@@ -425,6 +429,10 @@
   },
   {
     "name": "NETIP NETFLIX",
+    "best_score": 0.0
+  },
+  {
+    "name": "NICKJR HR",
     "best_score": 0.0
   },
   {
@@ -484,10 +492,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SOBRANISKI KANAL",
-    "best_score": 0.0
-  },
-  {
     "name": "SPORT KLUB 1",
     "best_score": 0.0
   },
@@ -528,14 +532,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SUPER STAR TV HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "TATABRADA TV",
-    "best_score": 0.0
-  },
-  {
     "name": "TK TUZLA",
     "best_score": 0.0
   },
@@ -572,11 +568,11 @@
     "best_score": 0.0
   },
   {
-    "name": "ZADRUGA 3",
+    "name": "ZADRUGA 2",
     "best_score": 0.0
   },
   {
-    "name": "ZADRUGA 4",
+    "name": "ZADRUGA 3",
     "best_score": 0.0
   },
   {

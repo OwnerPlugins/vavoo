@@ -72,6 +72,10 @@
     "best_score": 0.444
   },
   {
+    "name": "KLAN NOSTALGJI",
+    "best_score": 0.444
+  },
+  {
     "name": "BBF MUSIC TV",
     "best_score": 0.4
   },
@@ -112,7 +116,15 @@
     "best_score": 0.0
   },
   {
+    "name": "AHWAZ",
+    "best_score": 0.0
+  },
+  {
     "name": "ALAM (360P) [NOT 24/7]",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALB ISLAM",
     "best_score": 0.0
   },
   {
@@ -136,11 +148,23 @@
     "best_score": 0.0
   },
   {
+    "name": "ALJAZEERA BALKANS",
+    "best_score": 0.0
+  },
+  {
+    "name": "AMOL TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ANIMAL PLANET",
     "best_score": 0.0
   },
   {
     "name": "ANTENA TV SHKODER",
+    "best_score": 0.0
+  },
+  {
+    "name": "APOLLON TV",
     "best_score": 0.0
   },
   {
@@ -272,6 +296,10 @@
     "best_score": 0.0
   },
   {
+    "name": "BB KOSOVO 2",
+    "best_score": 0.0
+  },
+  {
     "name": "BESA",
     "best_score": 0.0
   },
@@ -356,6 +384,10 @@
     "best_score": 0.0
   },
   {
+    "name": "DARK AKSION",
+    "best_score": 0.0
+  },
+  {
     "name": "DARK ASHKALI",
     "best_score": 0.0
   },
@@ -388,11 +420,23 @@
     "best_score": 0.0
   },
   {
+    "name": "DARK GEZUAR",
+    "best_score": 0.0
+  },
+  {
     "name": "DARK HINDI",
     "best_score": 0.0
   },
   {
     "name": "DARK KAFENEJA JONE",
+    "best_score": 0.0
+  },
+  {
+    "name": "DARK KRYETARI I MIRE ME SHOK",
+    "best_score": 0.0
+  },
+  {
+    "name": "DARK MIXHA BIB",
     "best_score": 0.0
   },
   {
@@ -420,7 +464,15 @@
     "best_score": 0.0
   },
   {
+    "name": "DARK PRIME 3",
+    "best_score": 0.0
+  },
+  {
     "name": "DARK SPECIAL",
+    "best_score": 0.0
+  },
+  {
+    "name": "DARK STUPCAT EGJELI",
     "best_score": 0.0
   },
   {
@@ -433,6 +485,10 @@
   },
   {
     "name": "DARK TOM & JERRY",
+    "best_score": 0.0
+  },
+  {
+    "name": "DARK UJQIT",
     "best_score": 0.0
   },
   {
@@ -449,6 +505,10 @@
   },
   {
     "name": "DIGI GOLD",
+    "best_score": 0.0
+  },
+  {
+    "name": "DIGITALB 20",
     "best_score": 0.0
   },
   {
@@ -752,10 +812,6 @@
     "best_score": 0.0
   },
   {
-    "name": "FILMA24 WESTERN",
-    "best_score": 0.0
-  },
-  {
     "name": "FIRST TV",
     "best_score": 0.0
   },
@@ -796,10 +852,6 @@
     "best_score": 0.0
   },
   {
-    "name": "HAYAT TV (720P)",
-    "best_score": 0.0
-  },
-  {
     "name": "HBO",
     "best_score": 0.0
   },
@@ -809,10 +861,6 @@
   },
   {
     "name": "HBO 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "HETUESIA",
     "best_score": 0.0
   },
   {
@@ -837,10 +885,6 @@
   },
   {
     "name": "HS HORE",
-    "best_score": 0.0
-  },
-  {
-    "name": "HS SELECT SHQIP INFO",
     "best_score": 0.0
   },
   {
@@ -920,11 +964,19 @@
     "best_score": 0.0
   },
   {
+    "name": "ILLYRIAN NETFLIX AKSION",
+    "best_score": 0.0
+  },
+  {
     "name": "ILLYRIAN NETFLIX AVENTURE",
     "best_score": 0.0
   },
   {
     "name": "ILLYRIAN NETFLIX LUFT",
+    "best_score": 0.0
+  },
+  {
+    "name": "INVESTIGATION DISCOVERY",
     "best_score": 0.0
   },
   {
@@ -1044,15 +1096,23 @@
     "best_score": 0.0
   },
   {
+    "name": "KS CIFTELIA",
+    "best_score": 0.0
+  },
+  {
+    "name": "KS COMEDY",
+    "best_score": 0.0
+  },
+  {
     "name": "KS EPIC",
     "best_score": 0.0
   },
   {
-    "name": "KS ISLAM",
+    "name": "KS HOME ALONE",
     "best_score": 0.0
   },
   {
-    "name": "KS KIDS",
+    "name": "KS ISLAM",
     "best_score": 0.0
   },
   {
@@ -1080,6 +1140,10 @@
     "best_score": 0.0
   },
   {
+    "name": "KUJTESA SPORT 2 [LIVE DURING EVENTS ONLY]",
+    "best_score": 0.0
+  },
+  {
     "name": "KUJTESA SPORT 3",
     "best_score": 0.0
   },
@@ -1089,10 +1153,6 @@
   },
   {
     "name": "L-STAR DASMA",
-    "best_score": 0.0
-  },
-  {
-    "name": "L-STAR FARA E FLLIQT",
     "best_score": 0.0
   },
   {
@@ -1132,10 +1192,6 @@
     "best_score": 0.0
   },
   {
-    "name": "L-STAR SUPERMAN & LOIS",
-    "best_score": 0.0
-  },
-  {
     "name": "LIONTV HUMOR",
     "best_score": 0.0
   },
@@ -1164,15 +1220,7 @@
     "best_score": 0.0
   },
   {
-    "name": "LUGINA SERIALE TURKE",
-    "best_score": 0.0
-  },
-  {
     "name": "MAALI TV (FHD)",
-    "best_score": 0.0
-  },
-  {
-    "name": "MAHDI",
     "best_score": 0.0
   },
   {
@@ -1205,10 +1253,6 @@
   },
   {
     "name": "MEKKA",
-    "best_score": 0.0
-  },
-  {
-    "name": "MELODY TV",
     "best_score": 0.0
   },
   {
@@ -1300,11 +1344,19 @@
     "best_score": 0.0
   },
   {
+    "name": "OPOJA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ORA",
     "best_score": 0.0
   },
   {
     "name": "ORA NEWS",
+    "best_score": 0.0
+  },
+  {
+    "name": "PANORAMA TV",
     "best_score": 0.0
   },
   {
@@ -1316,10 +1368,6 @@
     "best_score": 0.0
   },
   {
-    "name": "PODUJEVA TV",
-    "best_score": 0.0
-  },
-  {
     "name": "POLLOGU",
     "best_score": 0.0
   },
@@ -1328,19 +1376,11 @@
     "best_score": 0.0
   },
   {
-    "name": "PREMIER SPORTS 2 [LIVE DURING EVENTS ONLY]",
-    "best_score": 0.0
-  },
-  {
     "name": "PREMIERE 5",
     "best_score": 0.0
   },
   {
     "name": "QANAT 9 (720P)",
-    "best_score": 0.0
-  },
-  {
-    "name": "QURAN AL KAREEM TV (MECCA) (720P) [NOT 24/7]",
     "best_score": 0.0
   },
   {
@@ -1381,10 +1421,6 @@
   },
   {
     "name": "RTV ALDI",
-    "best_score": 0.0
-  },
-  {
-    "name": "RTV ARBERIA 4",
     "best_score": 0.0
   },
   {
@@ -1432,6 +1468,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SHENJA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "SHOTA TV",
     "best_score": 0.0
   },
@@ -1468,10 +1508,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY SHQIP",
-    "best_score": 0.0
-  },
-  {
     "name": "SOLE TV",
     "best_score": 0.0
   },
@@ -1497,6 +1533,10 @@
   },
   {
     "name": "SUNNAH AL NABAWIYAH TV (MEDINA) (720P) [NOT 24/7]",
+    "best_score": 0.0
+  },
+  {
+    "name": "SUPER SONIC TV",
     "best_score": 0.0
   },
   {
@@ -1612,10 +1652,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TELE+ CINEMA",
-    "best_score": 0.0
-  },
-  {
     "name": "TELEVIZIJA 5",
     "best_score": 0.0
   },
@@ -1649,6 +1685,10 @@
   },
   {
     "name": "TEVE DRAME",
+    "best_score": 0.0
+  },
+  {
+    "name": "TEVE FANTASY",
     "best_score": 0.0
   },
   {
@@ -1725,10 +1765,6 @@
   },
   {
     "name": "TRING INTERNACIONAL",
-    "best_score": 0.0
-  },
-  {
-    "name": "TRING INTERNATIONAL",
     "best_score": 0.0
   },
   {
@@ -1856,15 +1892,7 @@
     "best_score": 0.0
   },
   {
-    "name": "X DRAMA HD",
-    "best_score": 0.0
-  },
-  {
     "name": "X FAMILY HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "X FILMA 24",
     "best_score": 0.0
   },
   {

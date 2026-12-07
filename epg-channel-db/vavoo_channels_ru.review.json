@@ -16,11 +16,19 @@
     "best_score": 0.0
   },
   {
+    "name": "2X2 TV",
+    "best_score": 0.0
+  },
+  {
     "name": "360 TUNEBOX",
     "best_score": 0.0
   },
   {
     "name": "360 НОВОСТИ",
+    "best_score": 0.0
+  },
+  {
+    "name": "365 DAYS",
     "best_score": 0.0
   },
   {
@@ -92,10 +100,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BELARUS 2",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUESTV",
     "best_score": 0.0
   },
@@ -133,6 +137,10 @@
   },
   {
     "name": "CGTN РУССКИЙ",
+    "best_score": 0.0
+  },
+  {
+    "name": "CGTN‑РУССКИЙ",
     "best_score": 0.0
   },
   {
@@ -213,10 +221,6 @@
   },
   {
     "name": "DUCKTV HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "E TV",
     "best_score": 0.0
   },
   {
@@ -368,14 +372,6 @@
     "best_score": 0.0
   },
   {
-    "name": "KINO CINEMA",
-    "best_score": 0.0
-  },
-  {
-    "name": "KINO FILM",
-    "best_score": 0.0
-  },
-  {
     "name": "KINO HIT",
     "best_score": 0.0
   },
@@ -496,10 +492,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MATCH OUR SPORTS",
-    "best_score": 0.0
-  },
-  {
     "name": "MATCH PLANET",
     "best_score": 0.0
   },
@@ -572,10 +564,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MUSIC",
-    "best_score": 0.0
-  },
-  {
     "name": "MUSIC BOX GOLD",
     "best_score": 0.0
   },
@@ -600,7 +588,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NAT GEO WILD",
+    "name": "NAT GEO WILD HD",
     "best_score": 0.0
   },
   {
@@ -716,10 +704,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RUSSIA COMEDY",
-    "best_score": 0.0
-  },
-  {
     "name": "RUSSIA DETECTIVE",
     "best_score": 0.0
   },
@@ -792,19 +776,11 @@
     "best_score": 0.0
   },
   {
-    "name": "TELE CAFE",
-    "best_score": 0.0
-  },
-  {
     "name": "TELEPUTESHESTVYA",
     "best_score": 0.0
   },
   {
     "name": "THT 4",
-    "best_score": 0.0
-  },
-  {
-    "name": "THT MUSIC",
     "best_score": 0.0
   },
   {
@@ -868,14 +844,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TV 1000 PREMIUM",
-    "best_score": 0.0
-  },
-  {
-    "name": "TV 1000 PYCCKOE",
-    "best_score": 0.0
-  },
-  {
     "name": "TV 1000 RUSKOE KINO",
     "best_score": 0.0
   },
@@ -909,6 +877,10 @@
   },
   {
     "name": "VIASAT EXPLORER",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIASAT HISTORY HD",
     "best_score": 0.0
   },
   {
@@ -1065,6 +1037,10 @@
   },
   {
     "name": "ИСТОРИЯ",
+    "best_score": 0.0
+  },
+  {
+    "name": "КАНАЛ DISNEY",
     "best_score": 0.0
   },
   {
@@ -1256,10 +1232,6 @@
     "best_score": 0.0
   },
   {
-    "name": "НТВ +6",
-    "best_score": 0.0
-  },
-  {
     "name": "НТВ +8",
     "best_score": 0.0
   },
@@ -1337,10 +1309,6 @@
   },
   {
     "name": "РОССИЯ 1 +2",
-    "best_score": 0.0
-  },
-  {
-    "name": "РОССИЯ 1 +4",
     "best_score": 0.0
   },
   {

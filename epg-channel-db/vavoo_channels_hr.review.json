@@ -60,6 +60,10 @@
     "best_score": 0.0
   },
   {
+    "name": "EBS+",
+    "best_score": 0.0
+  },
+  {
     "name": "FOX CHANNEL",
     "best_score": 0.0
   },
@@ -113,10 +117,6 @@
   },
   {
     "name": "KANAL RI",
-    "best_score": 0.0
-  },
-  {
-    "name": "KREATOR TV",
     "best_score": 0.0
   },
   {
@@ -177,6 +177,10 @@
   },
   {
     "name": "POLJOPRIVREDNA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "POSAVINA TV",
     "best_score": 0.0
   },
   {

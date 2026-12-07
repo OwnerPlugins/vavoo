@@ -8,10 +8,6 @@
     "best_score": 0.6
   },
   {
-    "name": "BTV LADY",
-    "best_score": 0.545
-  },
-  {
     "name": "TLC",
     "best_score": 0.429
   },
@@ -21,10 +17,6 @@
   },
   {
     "name": "AGRO TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "ALFA TV",
     "best_score": 0.0
   },
   {
@@ -92,7 +84,11 @@
     "best_score": 0.0
   },
   {
-    "name": "DISCOVERY SCIENCE",
+    "name": "CRIME+ INVESTIGATION",
+    "best_score": 0.0
+  },
+  {
+    "name": "DESTINATIONS",
     "best_score": 0.0
   },
   {
@@ -113,6 +109,10 @@
   },
   {
     "name": "DUCK TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "EBS+",
     "best_score": 0.0
   },
   {
@@ -156,7 +156,7 @@
     "best_score": 0.0
   },
   {
-    "name": "HOBBY LOV",
+    "name": "HIT MIX",
     "best_score": 0.0
   },
   {
@@ -165,6 +165,10 @@
   },
   {
     "name": "ICONCERTS",
+    "best_score": 0.0
+  },
+  {
+    "name": "JIM JAM",
     "best_score": 0.0
   },
   {
@@ -181,6 +185,10 @@
   },
   {
     "name": "MAGIC TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "MOVIE STAR",
     "best_score": 0.0
   },
   {

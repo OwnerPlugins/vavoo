@@ -48,10 +48,6 @@
     "best_score": 0.609
   },
   {
-    "name": "JUNIOR CHANNEL",
-    "best_score": 0.6
-  },
-  {
     "name": "KSW PPV (MATCH TIME)",
     "best_score": 0.6
   },
@@ -164,6 +160,10 @@
     "best_score": 0.375
   },
   {
+    "name": "TVT ZGORZELEC",
+    "best_score": 0.375
+  },
+  {
     "name": "TV TORUN",
     "best_score": 0.364
   },
@@ -261,6 +261,10 @@
   },
   {
     "name": "DUCK TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "EBS+",
     "best_score": 0.0
   },
   {
@@ -392,10 +396,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SPORTOWA TV",
-    "best_score": 0.0
-  },
-  {
     "name": "STARS TV",
     "best_score": 0.0
   },
@@ -425,6 +425,10 @@
   },
   {
     "name": "TVR",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIAPLAY KSW TV (MATCH TIME)",
     "best_score": 0.0
   },
   {
