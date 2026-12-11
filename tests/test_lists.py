@@ -1087,4 +1087,71 @@ ex._on_export_complete(True, 120, "EPG processing completed")
 ex._on_export_complete(False, 0, "feed unreachable")
 check(not NOTES, "plugin left: no message over the TV (%r)" % NOTES)
 
+print("24. The lists read from the proxy in this process (no HTTP)")
+import harness                                  # noqa: E402
+
+
+class InProcessProxy(object):
+    initialized = True
+    countries_list = [u"Albania", u"Italy"]
+
+    def __init__(self):
+        self.asked = []
+
+    def channel_rows(self, country, grouped=True):
+        self.asked.append((country, grouped))
+        return [{"id": u"1", "name": u"RAI 1", "country": u"Italy",
+                 "url": u"http://127.0.0.1:4323/vavoo?channel=1",
+                 "logo": u"", "epg_id": u"", "category": u""}]
+
+    def country_counts(self, grouped=True):
+        return {u"albania": 3, u"italy": 1}
+
+
+def no_http(*a, **k):
+    raise AssertionError("an HTTP request: %r" % (a,))
+
+
+saved_lists = (vp.proxy, plugin.getUrl, plugin.is_proxy_booting,
+               plugin.is_proxy_ready, plugin.cfg.group_sources)
+fake_proxy = InProcessProxy()
+vp.proxy = fake_proxy
+plugin.getUrl = no_http
+plugin.is_proxy_booting = lambda: False
+plugin.is_proxy_ready = lambda timeout=0: True
+plugin.cfg.group_sources = V(False)
+NOTES[:] = []
+pend = harness.Pending().hold()
+s = Session()
+ch = make(plugin.vavoo, s, "Italy", None, None)
+ch._preload_channel_picons = lambda: None
+ch.cat()
+fails = pend.run()
+check(not fails and fake_proxy.asked == [("Italy", False)] and
+      [r[0][0] for r in ch.widgets["menulist"].rows] == ["RAI 1"],
+      "a country's channels: channel_rows() (Group Sources off: "
+      "grouped=False) %r %r" % (fake_proxy.asked, fails))
+fake_proxy.initialized = False
+waits = []
+real_sleep = plugin.time.sleep
+plugin.time.sleep = lambda seconds: waits.append(seconds)
+ch2 = make(plugin.vavoo, s, "Italy", None, None)
+ch2.cat()
+fails = pend.run()
+plugin.time.sleep = real_sleep
+check(not fails and len(waits) == plugin.CHANNEL_FETCH_ATTEMPTS - 1 and
+      "proxy not responding" in plugin.to_text(ch2["name"].text),
+      "no catalog yet: asked again, then 'proxy not responding'")
+fake_proxy.initialized = True
+mv = make(plugin.MainVavoo, Session())
+pend.clear()
+mv.cat()
+fails = pend.run()
+names = [plugin.to_text(r[0][0]) for r in mv.widgets["menulist"].rows]
+check(not fails and u"Albania" in names and u"Italy" in names,
+      "the main list: the proxy's countries %r %r" % (names, fails))
+pend.release()
+(vp.proxy, plugin.getUrl, plugin.is_proxy_booting, plugin.is_proxy_ready,
+ plugin.cfg.group_sources) = saved_lists
+
 finish()

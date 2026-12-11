@@ -1644,6 +1644,7 @@ def reorganize_all_bouquets_position(list_position="bottom"):
             rename(temp_path, main_bouquet_path)
 
         print("Reorganized all Vavoo bouquets to " + list_position)
+        ReloadBouquets(500)
         return True
 
     except Exception as e:

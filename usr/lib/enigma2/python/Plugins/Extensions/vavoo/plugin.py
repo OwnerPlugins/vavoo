@@ -25,8 +25,7 @@ from .ui_base import (
     add_key_hint_labels, cfg, clock_24, favourite_channels, info_page_keys,
     info_text, list_keys, list_page_rows, load_screen_skin, m2list, named,
     open_action_menu, open_log_viewer, row_number, set_notification_theme,
-    show_keys, show_list, stop_preview, title_plug, to_string, to_text,
-    url_quote)
+    show_keys, show_list, stop_preview, title_plug, to_string, to_text)
 
 import codecs
 import time
@@ -61,8 +60,6 @@ from . import (
     _,
     __version__,
     export_lock,
-    PROXY_BASE_URL,
-    PROXY_COUNTRIES_URL,
     PROXY_REFRESH_URL,
     EPGIMPORT_CONF,
     group_separators
@@ -181,12 +178,19 @@ _update_check_started = False
 _update_check_done = False
 _update_check_result = None
 _update_popup_shown = False
+# when the last check that got an answer finished (time.time()): an
+# opening within UPDATE_CHECK_REUSE of it uses that answer
+_update_check_at = 0
+UPDATE_CHECK_REUSE = 6 * 3600
 
 
 def _start_update_check():
     """Check installer.sh on GitHub for a newer plugin version, in the
     background, every time the plugin is launched (i.e. every time the
-    splash screen runs, not just once per Enigma2 GUI process).
+    splash screen runs, not just once per Enigma2 GUI process) - with
+    the answer of a check under UPDATE_CHECK_REUSE (6 h) old reused, no
+    download (the popup still comes at each opening while there is a
+    newer version).
 
     Called from startVavoo so the check overlaps with the splash screen
     instead of adding to perceived load time. The result is only surfaced
@@ -196,6 +200,14 @@ def _start_update_check():
     can show the popup again, instead of only ever on the first launch.
     """
     global _update_check_started, _update_check_done, _update_check_result, _update_popup_shown
+    _update_popup_shown = False
+    if _update_check_done and _update_check_result and \
+            _update_check_result[0] and \
+            0 <= time.time() - _update_check_at < UPDATE_CHECK_REUSE:
+        print("[Update] The check of {} min ago: remote_version={}".format(
+            int(time.time() - _update_check_at) // 60,
+            _update_check_result[0]))
+        return
     _update_check_started = True
     _update_check_done = False
     _update_check_result = None
@@ -203,9 +215,11 @@ def _start_update_check():
     print("[Update] Starting background version check (local v{})".format(__version__))
 
     def _worker():
-        global _update_check_result, _update_check_done
+        global _update_check_result, _update_check_done, _update_check_at
         _update_check_result = check_remote_installer_version()
         version, changelog, content = _update_check_result
+        if version:
+            _update_check_at = time.time()
         print("[Update] Check finished: remote_version={} changelog_len={} content_len={}".format(
             version, len(changelog) if changelog else 0, len(content) if content else 0))
         _update_check_done = True
@@ -336,16 +350,19 @@ class startVavoo(Screen):
         # timer - it just stops advancing once it hits SOFT_CAP.
 
     # ── real readiness check (drives when the splash actually closes) ──────
-    def _check_ready(self):
-        self._elapsed_ms += self.POLL_MS
-
-        # Read in this process (no HTTP): ready = listening with its
-        # catalog.
+    def _ready_now(self):
+        """The proxy ready (read in this process, no HTTP: listening
+        with its catalog): the splash finishes. True if it did."""
         data = get_proxy_status()
-
         if data and data.get("ready"):
             self._channels_count = data.get("channels_count", 0) or 0
             self._finish()
+            return True
+        return False
+
+    def _check_ready(self):
+        self._elapsed_ms += self.POLL_MS
+        if self._ready_now():
             return
 
         if self._elapsed_ms >= self._max_wait_ms:
@@ -417,6 +434,12 @@ class startVavoo(Screen):
         # hold timer – single-shot, started by _finish() once actually ready
         self._hold_timer = eTimer()
         self._hold_timer_conn = timer_connect(self._hold_timer, self.clsgo)
+
+        # Opened again with the proxy serving already: finished now, the
+        # list after HOLD_MS - not after the first poll (400 ms) - and
+        # the big picture is not decoded for it (the GUI thread)
+        if self._ready_now():
+            self.timer.stop()
 
     def clsgo(self):
         global first
@@ -1024,16 +1047,9 @@ class MainVavoo(Screen, PreviewWindow):
         except Exception as e:
             print("[Close] Error restoring the service: %s" % str(e))
 
-        # Reload bouquets in background without popup
-        try:
-            db = eDVBDB.getInstance()
-            db.reloadBouquets()
-            db.reloadServicelist()
-            print("Bouquets reloaded successfully")
-        except Exception as e:
-            print("Error during service reload: " + str(e))
-            ReloadBouquets(500)
-
+        # No bouquet reload here: every write of a bouquet schedules its
+        # own (vUtils.ReloadBouquets(), one at a time), and this one held
+        # the exit up for seconds on a DM920 each time, for nothing.
         self.close()
 
     def _proxy_watchdog_check(self):
@@ -1294,20 +1310,21 @@ class MainVavoo(Screen, PreviewWindow):
         # the catalog these counts come from (_follow_catalog())
         self._catalog_seen = (get_proxy_status() or {}).get("catalog_version")
 
-        # getUrl() below can block for tens of seconds (default
-        # retries=3 with backoff) on a slow/unresponsive proxy -
-        # fetch it off the GUI/reactor thread (same pattern
-        # _fetch_countries_async() already proves out for the M3U
-        # wizard) so a flaky proxy can't freeze the whole box while
-        # the main menu is loading, same as every other screen opening
-        # for the first time.
+        # The countries read from the proxy in this process (what
+        # /countries answers, no HTTP and no JSON), off the GUI thread
+        # with the rest: the counts, the favourites, the recordings'
+        # disk.
         def _task():
             if self._closed:
                 return
             exc = None
             response = None
+            # (one instance for it all: a restart replaces the module's;
+            # one with no catalog yet - None - is asked again)
+            proxy = vavoo_proxy.proxy
             try:
-                response = getUrl(PROXY_COUNTRIES_URL, timeout=10)
+                if proxy is not None and proxy.initialized:
+                    response = list(proxy.countries_list)
             except Exception as e:
                 exc = e
             if self._closed:
@@ -1317,10 +1334,9 @@ class MainVavoo(Screen, PreviewWindow):
             # counted once, as the country's own list shows them) and
             # how many favourites there are.
             counts = {}
-            if response:
+            if response is not None:
                 try:
-                    counts = vavoo_proxy.proxy.country_counts(
-                        cfg.group_sources.value)
+                    counts = proxy.country_counts(cfg.group_sources.value)
                 except Exception as e:
                     debug("Channel counts not available: {}".format(e))
             favourite_count = len(vUtils.load_favourites())
@@ -1388,8 +1404,11 @@ class MainVavoo(Screen, PreviewWindow):
         try:
             if exc is not None:
                 raise exc
-            if response:
-                countries = loads(ensure_str(response))
+            if response is not None:
+                # (a list - the proxy's own; JSON text as /countries
+                # answers it)
+                countries = response if isinstance(response, list) \
+                    else loads(ensure_str(response))
                 print(
                     "[MainVavoo] Got {} countries from proxy".format(
                         len(countries)))
@@ -2003,7 +2022,7 @@ class MainVavoo(Screen, PreviewWindow):
             if current and len(current) > 0:
                 name = current[0][0]
                 self['name'].setText(to_string(name))
-                print("MainVavoo _update_selection_name: " + to_string(name))
+                debug("MainVavoo _update_selection_name: " + to_string(name))
             else:
                 self['name'].setText(_("No selection"))  # fallback
         except Exception as e:
@@ -2287,52 +2306,40 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
         self.timer.start(500, True)
 
     def cat(self):
-        """Load this country's channels from the proxy.
+        """Load this country's channels from the proxy: its
+        channel_rows() - what /channels answers - read in this process
+        (no HTTP, no JSON) in a background thread, as Search all does;
+        only the list-building is marshalled back to the reactor
+        thread.
 
-        The fetch is a blocking getUrl() call and this runs from a
-        GUI-thread eTimer every time a country is opened, so it runs
-        in a background thread (same pattern _fetch_countries_async()
-        already proves out for the M3U wizard) and only the actual
-        list-building is marshalled back to the reactor thread.
-
-        The proxy is the only source there is: a slow or empty answer
-        is simply asked for again (CHANNEL_FETCH_ATTEMPTS short tries
-        instead of one long one - a healthy proxy answers this from
-        memory in milliseconds, so a try that hasn't answered within
-        a few seconds isn't going to). This used to give up after a
-        single 10-second timeout and fall back to vavoo.to/kool.to's
-        old "/channels" listing, which no longer exists (both answer
-        404) - so one hiccup cost about 20 seconds and ended on an
-        empty screen, where simply asking again would have worked.
+        The proxy is the only source there is: one that has no catalog
+        yet (starting, restarted a moment ago) is simply asked again
+        (CHANNEL_FETCH_ATTEMPTS tries a second apart).
         """
         debug("vavoo.cat() called for country: " + str(self.country_name))
         if self._preloaded is not None:
             # a category's screen: the country's list came with it
             self._build_channel_list(self._preloaded)
             return
+        country = self.country_name
+        # (Group Sources off: every source its own row)
+        grouped = bool(cfg.group_sources.value)
 
         def _task():
             if self._closed:
                 return
             try:
-                country_encoded = url_quote(self.country_name)
-                proxy_url = PROXY_BASE_URL + \
-                    "/channels?country={}".format(country_encoded)
-                if not cfg.group_sources.value:
-                    # every source its own row (the app's Group
-                    # Sources off)
-                    proxy_url += "&grouped=0"
-
                 channels_data = None
                 for attempt in range(CHANNEL_FETCH_ATTEMPTS):
                     if self._closed:
                         return
-                    debug("Fetching from proxy: " + proxy_url)
+                    # (the module's instance each try: a restart
+                    # replaces it)
+                    proxy = vavoo_proxy.proxy
                     try:
-                        content = ensure_str(
-                            getUrl(proxy_url, timeout=5, retries=1))
-                        if content and content.strip() and content != "null":
-                            channels_data = loads(content)
+                        if proxy is not None and proxy.initialized:
+                            channels_data = proxy.channel_rows(
+                                country, grouped)
                             break
                     except Exception as proxy_error:
                         debug("[cat] Proxy error: " + str(proxy_error))
@@ -2355,7 +2362,7 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
                 if not self._closed:
                     reactor.callFromThread(self._handle_cat_error, e)
 
-        t = threading.Thread(target=_task)
+        t = threading.Thread(target=named(_task, "vv-channels"))
         t.daemon = True
         t.start()
 
@@ -4860,6 +4867,10 @@ class AutoStartTimer(object):
                 else:
                     print("[AutoStartTimer] ✗ Failed: " + name)
 
+            # (an old bouquet removed whose new one failed changed
+            # bouquets.tv too; with the exports' own it is one reload)
+            ReloadBouquets(3000)
+
             # 5. Update timestamp
             if successful_updates > 0:
                 localtime = time.asctime(time.localtime(time.time()))
@@ -4969,7 +4980,15 @@ def get_next_wakeup():
     return int(alarm) - WAKE_BEFORE
 
 
+# add_skin_font(): done in this Enigma2 (a font is registered once;
+# a new skin of the box's own restarts Enigma2)
+_fonts_added = [False]
+
+
 def add_skin_font():
+    if _fonts_added[0]:
+        return
+    _fonts_added[0] = True
     print('**********addFont')
     from enigma import addFont
     FNT_Path = join(PLUGIN_PATH, "fonts")
@@ -5030,25 +5049,46 @@ def main(session, **kwargs):
                 _("No Internet connection detected. Please check your network."),
                 MessageBox.TYPE_INFO)
             return
-        # if isfile(LOG_FILE):
-            # remove(LOG_FILE)
         add_skin_font()
         try:
             initialize_cache_with_local_flags()
-            cleanup_old_temp_files()
-            # the logos on a flash disk when there is one, else in /tmp
-            # (RAM: kept small)
-            folder = vUtils.set_picon_cache_dir(logo_folder())
-            print("[Picons] Logos in {}".format(folder))
-            vUtils.trim_picon_cache()
         except Exception as e:
             print("Cache initialization error: %s" % str(e))
-        clean_pause_leftovers()
+        housekeep_in_background()
         retitle_bouquets_in_background()
         session.open(startVavoo)
     except Exception as e:
         print('error as:', e)
         trace_error()
+
+
+def housekeep():
+    """What each opening tidies up: the logos' folder (a flash disk when
+    there is one, else /tmp - RAM, kept small) and its size, the pause
+    buffers left behind, old temporary files. It looks at every disk
+    (a hard disk asleep wakes up: seconds) and at every logo (thousands
+    on a disk): never on the GUI thread, where it held the plugin's
+    opening up."""
+    try:
+        folder = vUtils.set_picon_cache_dir(logo_folder())
+        print("[Picons] Logos in {}".format(folder))
+        vUtils.trim_picon_cache()
+    except Exception as e:
+        print("[Picons] Logo folder: {}".format(e))
+    try:
+        clean_pause_leftovers()
+    except Exception as e:
+        print("[vavoo] Pause buffers not cleaned: {}".format(e))
+    try:
+        cleanup_old_temp_files()
+    except Exception as e:
+        print("[Cleanup] Error: {}".format(e))
+
+
+def housekeep_in_background():
+    thread = threading.Thread(target=named(housekeep, "vv-housekeep"))
+    thread.daemon = True
+    thread.start()
 
 
 def retitle_bouquets_in_background():

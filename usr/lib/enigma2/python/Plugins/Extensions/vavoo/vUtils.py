@@ -1037,6 +1037,14 @@ def remove_parentheses(text):
 
 # ReloadBouquets()' eTimer when there is no reactor: (timer, connection)
 _reload_timer = None
+# ReloadBouquets(): the one reload waiting - when it is due (time()),
+# and whether one waits at all. Every bouquet write asks for one (an
+# export: 3 s after bouquets.tv, 0.5 s after the bouquet, again after
+# its guide), and each made Enigma2 read every bouquet and the whole
+# service list again on the GUI thread (seconds on a DM920).
+_reload_lock = threading.Lock()
+_reload_state = {"due": 0.0, "pending": False}
+_RELOAD_STALE = 60
 
 
 def _in_main_thread():
@@ -1046,8 +1054,60 @@ def _in_main_thread():
     return isinstance(threading.current_thread(), threading._MainThread)
 
 
+def _reload_now():
+    """Enigma2's bouquets and service list read again (GUI thread)."""
+    from enigma import eDVBDB
+    try:
+        db = eDVBDB.getInstance()
+        db.reloadBouquets()
+        db.reloadServicelist()
+        print("Bouquets reloaded successfully")
+    except Exception as e:
+        print("Error during service reload: " + str(e))
+
+
+def _reload_later(seconds):
+    """_reload_due() in `seconds`, on the GUI thread (this is called
+    there)."""
+    reactor = None
+    try:
+        from twisted.internet import reactor
+    except Exception as e:
+        debug("twisted reactor unavailable: {}".format(e))
+    if reactor is not None and reactor.running:
+        reactor.callLater(seconds, _reload_due)
+        return
+    # Fallback: eTimer, kept (with its DreamOS connection) until it
+    # fires - a local one is gone, and never fires, when this returns
+    global _reload_timer
+    timer = eTimer()
+    _reload_timer = (timer, timer_connect(timer, _reload_due))
+    timer.start(max(1, int(seconds * 1000)), True)
+
+
+def _reload_due():
+    """The waiting reload's time came (GUI thread): a later call moved
+    it on - wait again - else reload."""
+    with _reload_lock:
+        if not _reload_state["pending"]:
+            return
+        left = _reload_state["due"] - time()
+        if left <= 0.05 or left > _RELOAD_STALE:
+            # (over a minute ahead: the clock went back - reload now)
+            left = 0
+            _reload_state["pending"] = False
+    if left > 0.05:
+        _reload_later(left)
+        return
+    _reload_now()
+
+
 def ReloadBouquets(delay=500):
     """Reload Enigma2's bouquets and service list after `delay` ms.
+
+    One reload waits at a time: a call while one waits only moves it to
+    the later of the two times, so the files written one after the other
+    (an export's bouquet, bouquets.tv, its guide) cost one reload.
 
     The reload itself always runs on the GUI thread and the caller is
     never blocked. Called from a background thread (every bouquet
@@ -1058,47 +1118,41 @@ def ReloadBouquets(delay=500):
     threading.main_thread() (Python 3 only), so bouquets were never
     reloaded after an export.
     """
-    from enigma import eDVBDB
-
-    def do_reload():
-        try:
-            db = eDVBDB.getInstance()
-            db.reloadBouquets()
-            db.reloadServicelist()
-            print("Bouquets reloaded successfully")
-        except Exception as e:
-            print("Error during service reload: " + str(e))
-
     seconds = max(delay, 0) / 1000.0
+    in_main = _in_main_thread()
     reactor = None
     try:
         from twisted.internet import reactor
     except Exception as e:
         debug("twisted reactor unavailable: {}".format(e))
+    running = reactor is not None and reactor.running
 
-    if not _in_main_thread():
-        if reactor is not None and reactor.running:
-            reactor.callFromThread(reactor.callLater, seconds, do_reload)
-        else:
-            # No running reactor to hand it to - never the case inside
-            # Enigma2, where the reactor is the main loop.
-            do_reload()
+    if not in_main and not running:
+        # No running reactor to hand it to - never the case inside
+        # Enigma2, where the reactor is the main loop.
+        _reload_now()
+        return
+    if in_main and seconds <= 0:
+        with _reload_lock:
+            _reload_state["pending"] = False
+        _reload_now()
         return
 
-    if delay <= 0:
-        do_reload()
-        return
-
-    if reactor is not None and reactor.running:
-        reactor.callLater(seconds, do_reload)
-        return
-
-    # Fallback: eTimer, kept (with its DreamOS connection) until it
-    # fires - a local one is gone, and never fires, when this returns
-    global _reload_timer
-    timer = eTimer()
-    _reload_timer = (timer, timer_connect(timer, do_reload))
-    timer.start(delay, True)
+    due = time() + seconds
+    with _reload_lock:
+        # (one that should have gone off a minute ago never will - the
+        # clock jumped, a callback lost: this call schedules its own)
+        if _reload_state["pending"] and \
+                abs(due - _reload_state["due"]) < _RELOAD_STALE:
+            if due > _reload_state["due"]:
+                _reload_state["due"] = due
+            return
+        _reload_state["pending"] = True
+        _reload_state["due"] = due
+    if in_main:
+        _reload_later(seconds)
+    else:
+        reactor.callFromThread(_reload_later, seconds)
 
 
 def ensure_sref_trailing_colon(sref):

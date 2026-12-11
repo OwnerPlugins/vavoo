@@ -684,7 +684,10 @@ def load_saved_catalog(setting, path=None, now=None, any_setting=False):
                                 for e in raw) if c is not None]
         if len(channels) < 100:
             return None
-        _catalog_digest[0] = data.get("hash")
+        # (the file's hash is the list in use only when no entry was
+        # dropped: a refresh compares with it - catalog_hash)
+        _catalog_digest[0] = data.get("hash") if len(channels) == len(
+            raw) else ""
         # (a plain str: JSON gives unicode on Python 2, and the log
         # lines it goes into are byte strings with a "✓" there)
         return channels, str(source)
@@ -704,16 +707,24 @@ def _saved_digest(path):
     return _catalog_digest[0]
 
 
-def save_catalog(channels, source, setting, path=None):
+def catalog_body(channels):
+    """(the channels as the saved file holds them - bytes, their md5)."""
+    body = dumps(channels, sort_keys=True, separators=(",", ":"))
+    if not isinstance(body, bytes):
+        body = body.encode("utf-8")
+    return body, hashlib.md5(body).hexdigest()
+
+
+def save_catalog(channels, source, setting, path=None, body=None,
+                 digest=None):
     """Keep the catalog for the next start (atomic: a temp file renamed
     over it). Not written when it is the same as the saved one - the
-    flash is written as little as possible. True when written."""
+    flash is written as little as possible. True when written. body /
+    digest: catalog_body(channels), when the caller has it already."""
     path = path or CATALOG_FILE
     try:
-        body = dumps(channels, sort_keys=True, separators=(",", ":"))
-        if not isinstance(body, bytes):
-            body = body.encode("utf-8")
-        digest = hashlib.md5(body).hexdigest()
+        if body is None or digest is None:
+            body, digest = catalog_body(channels)
         if digest == _saved_digest(path):
             return False
         head = dumps({"format": CATALOG_FORMAT,
@@ -1251,6 +1262,9 @@ class VavooProxy(object):
         # new one once serving (start_catalog_refresh())
         self.catalog_needs_refresh = False
         self.catalog_refreshing = False
+        # the md5 of the catalog in use (catalog_body()), when known: a
+        # refresh that brings the same list puts nothing new in use
+        self.catalog_hash = None
         # why the last catalog download gave nothing, per source
         # ({"vavoo": "vavoo.to HTTP 500, kool.to HTTP 500"}; replaced,
         # never changed in place - read by the GUI) - see
@@ -1710,7 +1724,8 @@ class VavooProxy(object):
                 saved = load_saved_catalog(setting)
                 if saved is not None:
                     items, source = saved
-                    self._install_catalog(items, source)
+                    self._install_catalog(items, source,
+                                          digest=_catalog_digest[0])
                     self.catalog_needs_refresh = True
                     print(
                         " ✓ Started with the saved catalog: %d channels, %d countries (%s) - "
@@ -1720,8 +1735,10 @@ class VavooProxy(object):
                     return True
             items, source = self._download_catalog(setting)
             if items:
-                self._install_catalog(items, source)
-                save_catalog(items, source, setting)
+                body, digest = catalog_body(items)
+                self._install_catalog(items, source, digest=digest)
+                save_catalog(items, source, setting, body=body,
+                             digest=digest)
                 print(" ✓ Initialized: %d channels, %d countries" %
                       (len(items), len(self.countries_list)))
                 return True
@@ -1801,6 +1818,7 @@ class VavooProxy(object):
         is in use."""
         lent = load_saved_catalog(setting, any_setting=True)
         origin = "the saved"
+        digest = _catalog_digest[0] if lent is not None else None
         if lent is None and setting in ("geil", "vavoo"):
             other = "geil" if setting == "vavoo" else "vavoo"
             print(" %s gave no list - trying %s meanwhile" %
@@ -1822,7 +1840,8 @@ class VavooProxy(object):
         channels, source = lent
         fallback = setting if setting in ("geil", "vavoo") and \
             source != setting else None
-        self._install_catalog(channels, source, fallback=fallback)
+        self._install_catalog(channels, source, fallback=fallback,
+                              digest=digest)
         print("[Catalog] %s gave no list (%s) - %s %s list meanwhile: "
               "%d channels, %d countries; %s again in %d min" %
               (SOURCE_NAMES.get(setting, "Geil or Vavoo"),
@@ -1833,15 +1852,18 @@ class VavooProxy(object):
                CATALOG_RETRY_SOON[0] // 60))
         return True
 
-    def _install_catalog(self, channels, source, fallback=None):
+    def _install_catalog(self, channels, source, fallback=None,
+                         digest=None):
         """Put a catalog in use. Every index is built aside first and
         then assigned, so a reader (a request thread, the plugin's
         GUI) always sees whole dicts - a dict in use is never changed,
         which the indexes' users rely on (country_counts() even goes by
         the identity of channels_by_country). fallback: the source the
         setting is pinned to, when this is another source's list lent
-        meanwhile (_lend_catalog()). token_required: a Vavoo list with
-        an address that is not one of vavoo.to's channel index."""
+        meanwhile (_lend_catalog()). digest: catalog_body()'s md5 of
+        `channels`, when known (catalog_hash). token_required: a Vavoo
+        list with an address that is not one of vavoo.to's channel
+        index."""
         by_id = {}
         by_country = {}
         groups = {}
@@ -1872,6 +1894,7 @@ class VavooProxy(object):
         self.token_required = source != "geil" and (
             needs_token or not channels)
         self.catalog_fallback = fallback
+        self.catalog_hash = digest or None
         self.all_filtered_items = channels
         self.channels_by_id = by_id
         self._group_members_cache = groups
@@ -1905,9 +1928,22 @@ class VavooProxy(object):
                     if self.is_stopped():
                         return
                     if items:
-                        self._install_catalog(items, source)
+                        body, digest = catalog_body(items)
+                        if digest == self.catalog_hash and \
+                                source == self.catalog_source and \
+                                not self.catalog_fallback:
+                            # the list in use (most starts: the saved
+                            # one): nothing new to put in use - the
+                            # indexes, the counts and the screens'
+                            # lists stay as they are
+                            self.catalog_needs_refresh = False
+                            print("[Catalog] Unchanged: %d channels (%s)"
+                                  % (len(items), source))
+                            return
+                        self._install_catalog(items, source, digest=digest)
                         self.catalog_needs_refresh = False
-                        save_catalog(items, source, setting)
+                        save_catalog(items, source, setting, body=body,
+                                     digest=digest)
                         print(
                             "[Catalog] ✓ The new catalog is in: %d channels, %d countries (%s)" %
                             (len(items), len(

@@ -139,6 +139,24 @@ check(
     "42" not in plugin.to_text(
         start["status"].text),
     "not ready: keeps waiting")
+
+print("== opened again with the proxy serving: no first poll")
+real_splash = (plugin._start_update_check, plugin.is_proxy_running,
+               plugin.is_proxy_ready)
+plugin._start_update_check = lambda: None
+plugin.is_proxy_running = lambda: True
+plugin.is_proxy_ready = lambda timeout=0: True
+plugin.get_proxy_status = lambda: {"ready": True, "channels_count": 42}
+start = make(plugin.startVavoo, Session())
+harness.run_layout(start)
+check(start._pct == 100 and "42" in plugin.to_text(start["status"].text),
+      "finished as the layout is done (only the 250 ms hold left)")
+plugin.get_proxy_status = lambda: {"ready": False, "booting": True}
+start = make(plugin.startVavoo, Session())
+harness.run_layout(start)
+check(start._pct < 100, "the proxy still starting: the splash waits")
+(plugin._start_update_check, plugin.is_proxy_running,
+ plugin.is_proxy_ready) = real_splash
 plugin.get_proxy_status = vu.get_proxy_status
 
 restarts = []

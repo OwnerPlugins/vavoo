@@ -145,7 +145,9 @@ from them for the box's resolution. Rules:
   `make_theme_assets.py` and commit the PNGs. Selection bars are exactly
   one listbox row high; a list's row height is its height shared by
   whole rows (`list_metrics()`), and `m2list` / `show_list()` use the
-  same metrics (icons scaled with `ePicLoad` once each, `scaled_icon()`).
+  same metrics (icons scaled with `ePicLoad` once each, `scaled_icon()`:
+  `_icon_cache`, the least recently used out at `_ICON_CACHE_MAX`;
+  Classic's logos too).
 - Colours in the tables are Android `#AARRGGBB` (AA = opacity);
   `e2_color()` converts to Enigma2's inverted transparency.
 - A theme skin names only widgets its screen creates: the list skin
@@ -164,7 +166,11 @@ from them for the box's resolution. Rules:
   progress_track / progress) when the theme skin is used.
 - Main-list counts come from `vavoo_proxy.proxy.country_counts()`
   (in-process, from `cat()`'s background thread; grouped like
-  `/channels`, computed once per catalog). `cat()` notes the catalog's
+  `/channels`, computed once per catalog), its countries from the
+  instance's `countries_list` (what `/countries` answers), and a
+  country's channels (`vavoo.cat()`, thread "vv-channels") from its
+  `channel_rows()` - never over HTTP; an instance not `initialized`
+  is asked again. `cat()` notes the catalog's
   `catalog_version`; `MainVavoo._follow_catalog()` (from the 10 s
   monitor) runs `cat()` again when a new catalog came in behind the
   saved one (highlight kept). "Reload List" =
@@ -198,6 +204,13 @@ from them for the box's resolution. Rules:
   `_settings_changed()` - never `self["config"].list` / `.isChanged()`
   (a change in a row that goes away again - Classic's Background, a
   schedule's - would be lost).
+- The splash (`startVavoo`) closes `HOLD_MS` (250 ms) after the proxy
+  is ready (`_ready_now()`: polled every `POLL_MS` 400 ms, and once as
+  its layout is done - opened again with the proxy serving, that is
+  all it waits). `add_skin_font()` registers the fonts once per
+  Enigma2 (`_fonts_added`); `_start_update_check()` reuses an answer
+  under `UPDATE_CHECK_REUSE` (6 h) old (`_update_check_at`), the popup
+  still at each opening while a newer version is out.
 - A new install's welcome (`ui_pick.run_welcome()`, from
   `startVavoo.clsgo()` when `welcome_needed()`, then `_open_main()`):
   the look (applied at once - MainVavoo is not open yet and
@@ -389,7 +402,11 @@ on `127.0.0.1:4323`. It:
   set yet takes it - / entries cleaned, at least 100)
   so the port opens at once, and `start_proxy()` then calls
   `start_catalog_refresh()` (thread "vv-catalog": `_download_catalog()`
-  - which never touches the catalog in use - then `_install_catalog()`,
+  - which never touches the catalog in use - then `_install_catalog()`;
+  a list whose `catalog_body()` md5 is the one in use
+  (`catalog_hash`, the saved file's `hash` at a saved start), of the
+  same source and not lent, is not put in use again - "[Catalog]
+  Unchanged", no `catalog_version` bump, no list filled again -
   else again while the instance lives: `catalog_retry_wait()`, 1 / 2 /
   5 min (`CATALOG_RETRY_SOON`) while there is no list of the source in
   use, then every `CATALOG_RETRY` 15 min). A source that gives nothing
@@ -474,6 +491,14 @@ the bouquets exported before their prefix - only the `#NAME` line.
   `vavoo._on_export_complete()`, which only logs them once the plugin
   was left (`ACTIVE["main"]` is None) - a DM920 showed "EPG processing
   completed" over the TV well after the exit.
+- Enigma2 reads the bouquets again only through `vUtils.ReloadBouquets(
+  delay)`, which every write of a bouquet (or of bouquets.tv) calls:
+  one reload waits at a time (`_reload_state`; a call while one waits
+  moves it to the later of the two times, on the GUI thread), so an
+  export's bouquet, bouquets.tv and guide cost one reload (seconds on
+  a DM920). `MainVavoo.closex()` reloads nothing (it did at every exit,
+  for nothing); a new writer calls `ReloadBouquets()`
+  (`tests/test_reload.py`).
 - The favourites bouquet (`FAVOURITES_BOUQUET` =
   `userbouquet.vavoo_favourites.tv`, "Vavoo ★ Favourites"):
   `favourites_bouquet_lines()` - a marker (`#SERVICE
@@ -848,7 +873,10 @@ records and timeshifts only DVB, so the plugin does it itself:
   hard disk (waking it holds the list while rows draw logos on the GUI
   thread); else `/tmp/vavoo_picons` (RAM) trimmed to 8 MB. Leftover
   pause buffers are deleted (`clean_pause_leftovers()`) each time
-  `main()` runs; the guide's load line carries `memory_note()`.
+  `main()` runs - the logo folder, its trim, that and the old temp
+  files in thread "vv-housekeep" (`housekeep()`: every disk and every
+  logo, never on the GUI thread); the guide's load line carries
+  `memory_note()`.
 - `MEMORY_WATCH` (`_MemoryWatch`, ticked by `_ReminderService.tick()`,
   so it runs while the plugin is closed too) reads `/proc/meminfo` once
   a minute and logs "[MEM] " + `memory_note()` every 30 minutes, with
