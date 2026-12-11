@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 # (the plugin's modules through the harness: it puts them on the path -
 # an "import vavoo..." line here would be moved above it by CI's autopep8)
 from harness import (plugin, store, check, finish, make, row_text, Session,
-                     NOTES, MENUS, V, vt)
+                     NOTES, MENUS, V, vt, enigma2_close)
 vp = plugin.vavoo_proxy
 REAL_REQUIRE = plugin._require_parental_pin
 
@@ -1067,5 +1067,24 @@ check(cls is plugin.VavooLogViewer and kw.get("title") == "Licences" and kw.get(
 cs.widgets["config"].getCurrent = lambda: ("x", plugin.cfg.about)
 cs.gnm3u()
 check(s.opened[-1][0] is plugin.MessageBox, "About: the information box")
+
+print("23. A bouquet export's guide step ends after the plugin was left")
+# (a DM920: "EPG processing completed" came over the TV well after the
+# exit - the matching runs on, slower while a channel plays)
+plugin.ACTIVE["main"] = object()          # the plugin open
+ex = make(plugin.vavoo, Session(), "Italy", None)
+del NOTES[:]
+ex._on_export_complete(True, 120, "EPG processing completed")
+check(NOTES and "120" in plugin.to_text(NOTES[-1]),
+      "plugin open: the guide's message (%r)" % NOTES)
+enigma2_close(ex)                         # the country's list left
+del NOTES[:]
+ex._on_export_complete(True, 120, "EPG processing completed")
+check(NOTES, "back in the main list (plugin still open): still said")
+plugin.ACTIVE["main"] = None              # the plugin left
+del NOTES[:]
+ex._on_export_complete(True, 120, "EPG processing completed")
+ex._on_export_complete(False, 0, "feed unreachable")
+check(not NOTES, "plugin left: no message over the TV (%r)" % NOTES)
 
 finish()

@@ -2959,10 +2959,20 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
                 quick_notify(_("Bouquet creation error: {}").format(str(e)), 5)
 
     def _on_export_complete(self, success, ch_count, message):
-        """Callback for bouquet export completion"""
+        """Callback for bouquet export completion. The guide's matching
+        (the second step) can take minutes on a slow box - more while a
+        channel plays, when the work gives way to the stream - so it
+        often ends after the plugin was left: then it is only logged,
+        not a message over the TV (on a DM920 it came well after the
+        exit). This screen may be closed: only the arguments are used
+        below the first message."""
         debug(
             "_on_export_complete CALLED - success=%s, ch_count=%s, message='%s'" %
             (success, ch_count, message))
+        if message != "Bouquet created" and ACTIVE.get("main") is None:
+            print("[Bouquet] {} ({} channels) - the plugin was left: no "
+                  "message".format(message, ch_count))
+            return
 
         try:
             if not success:

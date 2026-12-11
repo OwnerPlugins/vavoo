@@ -466,6 +466,14 @@ Favourites"), written as text; the file names stay from `name`.
 `retitle_vavoo_bouquets()` (plugin.py's `retitle_bouquets_in_background()`
 from `main()`, thread "vv-retitle", under `export_lock` when free) gives
 the bouquets exported before their prefix - only the `#NAME` line.
+- A country's export (`export_bouquet_async()`, thread) has two steps:
+  the bouquet (seconds; "Bouquet ready" only while that country's
+  screen is open) and the guide's matching
+  (`process_epg_matching_background()`, minutes on a slow box, more
+  while a channel plays). Its messages after that go to
+  `vavoo._on_export_complete()`, which only logs them once the plugin
+  was left (`ACTIVE["main"]` is None) - a DM920 showed "EPG processing
+  completed" over the TV well after the exit.
 - The favourites bouquet (`FAVOURITES_BOUQUET` =
   `userbouquet.vavoo_favourites.tv`, "Vavoo ★ Favourites"):
   `favourites_bouquet_lines()` - a marker (`#SERVICE
