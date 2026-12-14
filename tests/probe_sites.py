@@ -76,8 +76,42 @@ def ping_tokens(p):
     return out
 
 
+def alone(p, domain):
+    """Only `domain` for the index and its plays: the proxy goes on to
+    the next index site by itself (VAVOO_INDEX_SITES), which would show
+    vavoo.to's answer under every domain."""
+    site = "https://" + domain
+    p.index_sites = [site]
+    p.index_site = site
+    p._index_play_site = None
+
+
+def front_page(p, domain):
+    """What the site's own page says: where it sends to, or the API
+    addresses its web app names ("endpoints")."""
+    try:
+        r = p.session.get("https://%s/" % domain, timeout=15,
+                          allow_redirects=False,
+                          headers={"user-agent": "Mozilla/5.0"})
+        code = r.status_code
+        location = r.headers.get("location") or ""
+        text = r.text[:200000] if code == 200 else ""
+        r.close()
+    except Exception as e:
+        return vp.short_error(e)
+    if location:
+        return "HTTP %s -> %s" % (code, location)
+    found = re.search(r'"endpoints"\s*:\s*\[([^\]]*)\]', text)
+    if found:
+        names = re.findall(r'"([^"]+)"', found.group(1))
+        return "HTTP %s, its app's endpoints: %s" % (code, ", ".join(names))
+    title = re.search(r"<title>([^<]*)</title>", text, re.I)
+    return "HTTP %s%s" % (code, (" " + title.group(1).strip()) if title
+                          else "")
+
+
 def index_of(p, domain):
-    p.index_site = "https://" + domain
+    alone(p, domain)
     started = time.time()
     channels = p.load_vavoo_index()
     took = time.time() - started
@@ -122,6 +156,7 @@ def index_resolve(p, domain, play_url):
     if not play_url:
         return "no index channel to try"
     url = re.sub(r"^https?://[^/]+", "https://" + domain, play_url)
+    alone(p, domain)
     stream = p._resolve_vavoo_index(url, 1, cache=False)
     return ("-> %s" % host_of(stream)) if stream else "no stream"
 
@@ -157,12 +192,16 @@ def main(argv=None):
     index_logo = ""
     api_sample = None
     results = {}
+    homes = {}
     for domain in VAVOO_DOMAINS:
         ips = addresses(domain)
         say("%s: %s" % (domain, ips))
         if ips.startswith("DNS"):
             results[domain] = [ips, "-", "-"]
+            homes[domain] = "-"
             continue
+        homes[domain] = front_page(p, domain)
+        say("%s home: %s" % (domain, homes[domain]))
         channels, index_text = index_of(p, domain)
         if channels and index_sample is None:
             index_sample = channels[0]
@@ -199,6 +238,7 @@ def main(argv=None):
         if ips.startswith("DNS"):
             geil[domain] = [ips, "-", "-"]
             continue
+        say("%s home: %s" % (domain, front_page(p, domain)))
         p.geil_sites = ["https://" + domain]
         p.geil_site_index = 0
         started = time.time()
@@ -236,6 +276,7 @@ def main(argv=None):
         print("%-10s |   index: %s" % ("", index_text))
         print("%-10s |   catalog API: %s" % ("", api_text))
         print("%-10s |   resolve: API %s; index play %s" % ("", a, i))
+        print("%-10s |   home: %s" % ("", homes[domain]))
     print("Geil mirrors")
     for domain in GEIL_DOMAINS:
         ips, text, res = geil[domain]

@@ -1174,7 +1174,12 @@ Needs `six` and `requests`; the recording tests need `ffmpeg` /
   kool.ws) and each Geil mirror what it answers today, with the
   proxy's own code: DNS, the channel index (`load_vavoo_index()`), the
   catalog API (`_load_catalog_site()`, a token from each ping), a
-  resolve, the logo hosts - a table at the end. `.github/workflows/
+  resolve, the logo hosts, and the site's own page (its redirect -
+  vavoo.to's goes to geil.to - or the "endpoints" its web app names:
+  how new mirrors show up) - a table at the end. Each site alone
+  (`alone()`: `index_sites` of that one site, no preferred play site):
+  the proxy goes on to the next index site by itself, which showed
+  vavoo.to's list under every domain. `.github/workflows/
   probe_sites.yml` runs it on GitHub's runners (a push to develop that
   changes it, or by hand); a box elsewhere may be answered otherwise.
   Before a site goes into `BASE_SITES` / `GEIL_SITES`, it answers here.
