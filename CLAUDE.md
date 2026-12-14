@@ -84,7 +84,8 @@ installer.sh              # curl|bash-style installer: detects OS/Python version
 update_all_plugins.py     # repo-root dev script: finds every plugin's locale dir and runs its update_translations.py
 .github/workflows/         # CI (see below)
 tests/                     # the tests: Enigma2 faked, the real plugin code run (see "Tests")
-                          #   (+ headless_proxy.py: the proxy without a box, for the EPG DB workflow)
+                          #   (+ headless_proxy.py: the proxy without a box, for the EPG DB workflow;
+                          #   probe_sites.py: what each Vavoo / Geil site answers, probe_sites.yml)
 screen/                    # README screenshots: <theme>_<screen>.jpg = the Full HD skins drawn
                           #   with sample data (README links them as /screen/..., so the plugin
                           #   folder's identical readme.md works too); screen1-9 = old (1.61);
@@ -1152,6 +1153,15 @@ Needs `six` and `requests`; the recording tests need `ffmpeg` /
   "OK", a title its line) - a setting with no sample stops it with its
   name. Run it again when Settings' rows change (`--theme`,
   `--select`, `--clock`, `--out`).
+- `probe_sites.py` (a tool) asks every Vavoo domain (vavoo.to, kool.to
+  and the mirrors others name: huhu.to, oha.to, voltop.net, vavoo.net,
+  kool.ws) and each Geil mirror what it answers today, with the
+  proxy's own code: DNS, the channel index (`load_vavoo_index()`), the
+  catalog API (`_load_catalog_site()`, a token from each ping), a
+  resolve, the logo hosts - a table at the end. `.github/workflows/
+  probe_sites.yml` runs it on GitHub's runners (a push to develop that
+  changes it, or by hand); a box elsewhere may be answered otherwise.
+  Before a site goes into `BASE_SITES` / `GEIL_SITES`, it answers here.
 - `fakehls.py` serves a fake live HLS channel (segments made once with
   ffmpeg in the temp folder) for the recording / pause tests.
 - Two checks need the real fr / pl guides (14 MB, not committed):
