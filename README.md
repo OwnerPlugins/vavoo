@@ -311,6 +311,21 @@ Each message stays for a few seconds and then hides by itself. The bar is centre
 
 ## 🚀 Quick Start Guide
 
+### Install / update
+On the box (telnet or ssh, as root) - the latest version from this repository's `main`, the same installer the plugin's update notice runs:
+
+```sh
+wget -q --no-check-certificate https://raw.githubusercontent.com/OwnerPlugins/vavoo/main/installer.sh -O - | /bin/bash
+```
+
+Without wget:
+
+```sh
+curl -kLs https://raw.githubusercontent.com/OwnerPlugins/vavoo/main/installer.sh | /bin/bash
+```
+
+Your favourites and settings are kept (they live in `/etc/enigma2`). Then restart the Enigma2 GUI (Menu > Standby/Restart > Restart GUI, or `init 4; sleep 2; init 3`): the new version starts after it. The installer's log: `/tmp/vavoo_install.log` (a copy in `/home/root`).
+
 ### First-Time Setup
 0. **The package** (ipk / deb) depends on nothing, so it installs on DreamOS too; it only *recommends* `python3-requests`, `python3-six`, `ffmpeg`, `gstplayer`, `exteplayer3` and ServiceApp (opkg installs the ones its feed has). After the install it says what is missing and the command for your image (`opkg install ...` / `apt-get install ...`): `requests` and `six` are required, the rest optional (recordings, players 5001 / 5002)
 1. **Open the Vavoo Plugin** – The proxy starts automatically (a start screen shows its progress; from the second time on it starts with the last channel list, at once)
