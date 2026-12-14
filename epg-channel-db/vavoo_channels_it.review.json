@@ -36,10 +36,6 @@
     "best_score": 0.545
   },
   {
-    "name": "FOX",
-    "best_score": 0.545
-  },
-  {
     "name": "BLOOMBERG TV EMEA LIVE EVENT",
     "best_score": 0.486
   },
@@ -88,10 +84,6 @@
     "best_score": 0.0
   },
   {
-    "name": "A2ITV",
-    "best_score": 0.0
-  },
-  {
     "name": "A3",
     "best_score": 0.0
   },
@@ -132,15 +124,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ARTE NETWORK",
-    "best_score": 0.0
-  },
-  {
     "name": "AURORA ARTE",
-    "best_score": 0.0
-  },
-  {
-    "name": "AVENGERS GRIMM CHANNEL",
     "best_score": 0.0
   },
   {
@@ -165,10 +149,6 @@
   },
   {
     "name": "BIANCONERA JUVENTUS TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLAZE",
     "best_score": 0.0
   },
   {
@@ -228,7 +208,15 @@
     "best_score": 0.0
   },
   {
+    "name": "CASA ITALIA 53",
+    "best_score": 0.0
+  },
+  {
     "name": "CG ENTERTAINMENT",
+    "best_score": 0.0
+  },
+  {
+    "name": "CG GRANDI FILM",
     "best_score": 0.0
   },
   {
@@ -244,7 +232,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CRIME + INV",
+    "name": "DAZN 3",
     "best_score": 0.0
   },
   {
@@ -356,15 +344,11 @@
     "best_score": 0.0
   },
   {
-    "name": "GOLD TV",
+    "name": "GRANDUCATO",
     "best_score": 0.0
   },
   {
     "name": "ICARO TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "IMAS TV",
     "best_score": 0.0
   },
   {
@@ -404,6 +388,14 @@
     "best_score": 0.0
   },
   {
+    "name": "LA TR3",
+    "best_score": 0.0
+  },
+  {
+    "name": "LA TR3 MARSALA",
+    "best_score": 0.0
+  },
+  {
     "name": "LAC NEWS 24",
     "best_score": 0.0
   },
@@ -440,10 +432,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MEDIASET 1",
-    "best_score": 0.0
-  },
-  {
     "name": "MEDIASET 20",
     "best_score": 0.0
   },
@@ -476,7 +464,7 @@
     "best_score": 0.0
   },
   {
-    "name": "OL3 RADIO",
+    "name": "NET TV",
     "best_score": 0.0
   },
   {
@@ -493,6 +481,10 @@
   },
   {
     "name": "PADRE PIO TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "PAROLE DI VITA",
     "best_score": 0.0
   },
   {
@@ -560,10 +552,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RADIO IGLESIAS SARDEGNA",
-    "best_score": 0.0
-  },
-  {
     "name": "RADIO MONTE CARLO",
     "best_score": 0.0
   },
@@ -584,7 +572,19 @@
     "best_score": 0.0
   },
   {
+    "name": "RAKUTEN ACTION MOVIES",
+    "best_score": 0.0
+  },
+  {
     "name": "RAKUTEN COMEDY MOVIES",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV ACTION MOVIES ITALY",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV ASIAN CINEMA ITALY",
     "best_score": 0.0
   },
   {
@@ -596,7 +596,11 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV TOP MOVIES ITALY",
+    "name": "RAKUTEN TV FAMILY MOVIES ITALY",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV ROMANCE MOVIES ITALY",
     "best_score": 0.0
   },
   {
@@ -680,11 +684,15 @@
     "best_score": 0.0
   },
   {
+    "name": "SKY PRIMAFILA 11",
+    "best_score": 0.0
+  },
+  {
     "name": "SKY PRIMAFILA 12",
     "best_score": 0.0
   },
   {
-    "name": "SKY PRIMAFILA 14",
+    "name": "SKY PRIMAFILA 13",
     "best_score": 0.0
   },
   {
@@ -693,10 +701,6 @@
   },
   {
     "name": "SKY PRIMAFILA 16",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY PRIMAFILA 18",
     "best_score": 0.0
   },
   {
@@ -752,10 +756,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ST EUROPE CHANNEL",
-    "best_score": 0.0
-  },
-  {
     "name": "STAR LIFE",
     "best_score": 0.0
   },
@@ -792,10 +792,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TELE PAVIA",
-    "best_score": 0.0
-  },
-  {
     "name": "TELE TRICOLORE",
     "best_score": 0.0
   },
@@ -828,10 +824,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TELEBOARIO",
-    "best_score": 0.0
-  },
-  {
     "name": "TELECOLOR",
     "best_score": 0.0
   },
@@ -860,14 +852,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TELEPACE 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "TELEPACE 2",
-    "best_score": 0.0
-  },
-  {
     "name": "TELEPACE 3",
     "best_score": 0.0
   },
@@ -877,10 +861,6 @@
   },
   {
     "name": "TELEPACE TRENTO (HISTORY LAB)",
-    "best_score": 0.0
-  },
-  {
-    "name": "TELEQUATTRO",
     "best_score": 0.0
   },
   {
@@ -976,11 +956,7 @@
     "best_score": 0.0
   },
   {
-    "name": "VIDEOSTAR TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIDEOTOLENTINO",
+    "name": "VIDEOLINA",
     "best_score": 0.0
   },
   {

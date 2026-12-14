@@ -56,6 +56,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ABTO 24",
+    "best_score": 0.0
+  },
+  {
     "name": "AMC",
     "best_score": 0.0
   },
@@ -96,7 +100,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BELARUS 1",
+    "name": "BELARUS 2",
     "best_score": 0.0
   },
   {
@@ -141,10 +145,6 @@
   },
   {
     "name": "CGTN‑РУССКИЙ",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHE",
     "best_score": 0.0
   },
   {
@@ -224,6 +224,10 @@
     "best_score": 0.0
   },
   {
+    "name": "E TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ENGLISH CLUB",
     "best_score": 0.0
   },
@@ -288,10 +292,6 @@
     "best_score": 0.0
   },
   {
-    "name": "FOTBALL",
-    "best_score": 0.0
-  },
-  {
     "name": "FOX",
     "best_score": 0.0
   },
@@ -301,10 +301,6 @@
   },
   {
     "name": "GULLI GIRL",
-    "best_score": 0.0
-  },
-  {
-    "name": "HAWE",
     "best_score": 0.0
   },
   {
@@ -344,10 +340,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ILLUSION",
-    "best_score": 0.0
-  },
-  {
     "name": "ISTORIYA",
     "best_score": 0.0
   },
@@ -384,19 +376,11 @@
     "best_score": 0.0
   },
   {
-    "name": "KINO KOMEDIJA",
-    "best_score": 0.0
-  },
-  {
     "name": "KINO MIX",
     "best_score": 0.0
   },
   {
     "name": "KINO PREMIUM",
-    "best_score": 0.0
-  },
-  {
-    "name": "KINO ROKAS 1",
     "best_score": 0.0
   },
   {
@@ -421,10 +405,6 @@
   },
   {
     "name": "KINOXIT",
-    "best_score": 0.0
-  },
-  {
-    "name": "KOMEDIJA TV",
     "best_score": 0.0
   },
   {
@@ -453,18 +433,6 @@
   },
   {
     "name": "M‑1 GLOBAL",
-    "best_score": 0.0
-  },
-  {
-    "name": "M2",
-    "best_score": 0.0
-  },
-  {
-    "name": "MAMA",
-    "best_score": 0.0
-  },
-  {
-    "name": "MATCH (MAT4)",
     "best_score": 0.0
   },
   {
@@ -500,10 +468,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MATCH SPORTS [LIVE DURING EVENTS ONLY]",
-    "best_score": 0.0
-  },
-  {
     "name": "MATCH TV",
     "best_score": 0.0
   },
@@ -536,10 +500,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MOYA PLANETA",
-    "best_score": 0.0
-  },
-  {
     "name": "MTV",
     "best_score": 0.0
   },
@@ -552,15 +512,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MTV LIVE",
-    "best_score": 0.0
-  },
-  {
-    "name": "MTV LIVE INTERNATIONAL HD",
-    "best_score": 0.0
-  },
-  {
     "name": "MULT TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "MUSIC",
     "best_score": 0.0
   },
   {
@@ -592,7 +548,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NATIONAL GEOGRAPHIC",
+    "name": "NATIONAL GEOGRAPHIC HD",
     "best_score": 0.0
   },
   {
@@ -600,7 +556,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NICKELODEON",
+    "name": "NICKELODEON HD",
     "best_score": 0.0
   },
   {
@@ -621,18 +577,6 @@
   },
   {
     "name": "PARAMOUNT COMEDY",
-    "best_score": 0.0
-  },
-  {
-    "name": "PEH TB",
-    "best_score": 0.0
-  },
-  {
-    "name": "PERVIY",
-    "best_score": 0.0
-  },
-  {
-    "name": "PETPO",
     "best_score": 0.0
   },
   {
@@ -704,6 +648,10 @@
     "best_score": 0.0
   },
   {
+    "name": "RUSSIA COMEDY",
+    "best_score": 0.0
+  },
+  {
     "name": "RUSSIA DETECTIVE",
     "best_score": 0.0
   },
@@ -764,11 +712,19 @@
     "best_score": 0.0
   },
   {
+    "name": "STAR",
+    "best_score": 0.0
+  },
+  {
     "name": "STAR TB",
     "best_score": 0.0
   },
   {
     "name": "TB 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "TBA LIFE",
     "best_score": 0.0
   },
   {
@@ -781,6 +737,10 @@
   },
   {
     "name": "THT 4",
+    "best_score": 0.0
+  },
+  {
+    "name": "THT MUSIC",
     "best_score": 0.0
   },
   {
@@ -840,7 +800,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TV 1000 MEGAHIT",
+    "name": "TV 1000 PYCCKOE",
     "best_score": 0.0
   },
   {
@@ -873,10 +833,6 @@
   },
   {
     "name": "VIASAT EXPLORE HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIASAT EXPLORER",
     "best_score": 0.0
   },
   {
@@ -1232,6 +1188,10 @@
     "best_score": 0.0
   },
   {
+    "name": "НТВ +6",
+    "best_score": 0.0
+  },
+  {
     "name": "НТВ +8",
     "best_score": 0.0
   },
@@ -1384,6 +1344,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ТВ‑3",
+    "best_score": 0.0
+  },
+  {
     "name": "ТВЦ",
     "best_score": 0.0
   },
@@ -1401,10 +1365,6 @@
   },
   {
     "name": "ТНВ‑ПЛАНЕТА",
-    "best_score": 0.0
-  },
-  {
-    "name": "ТНТ MUSIC",
     "best_score": 0.0
   },
   {

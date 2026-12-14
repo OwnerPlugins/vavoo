@@ -296,10 +296,6 @@
     "best_score": 0.0
   },
   {
-    "name": "FX",
-    "best_score": 0.0
-  },
-  {
     "name": "FX COMEDY",
     "best_score": 0.0
   },
@@ -396,6 +392,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORTOWA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "STARS TV",
     "best_score": 0.0
   },
@@ -425,10 +425,6 @@
   },
   {
     "name": "TVR",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY KSW TV (MATCH TIME)",
     "best_score": 0.0
   },
   {
