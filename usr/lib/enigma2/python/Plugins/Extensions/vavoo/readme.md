@@ -457,15 +457,24 @@ The local proxy has no on/off switch: every channel list and stream goes through
   chosen service is asked again after 1, 2, 5 and then every 15
   minutes; its own list replaces the lent one as soon as it answers.
   A server error (HTTP 5xx) or a lost connection on vavoo.to tries
-  kool.to too (before, only an HTTP 451 did).
-- **Vavoo's catalog down**: when neither vavoo.to nor kool.to gives
-  Vavoo's catalog (both answered HTTP 500 "Internal error" to every
-  request in November 2026), the proxy loads vavoo.to's own channel
-  index instead (`/live2/index`, about 10 000 channels in 17
-  countries, no token). Its channels play straight from vavoo.to, with
-  no token at all - recordings and the zap ahead too. vavoo.log says
-  "[Vavoo] catalog API: vavoo.to HTTP 500, kool.to HTTP 500 - using
-  vavoo.to's channel index: n channels".
+  kool.to and then vavoo.net (another server) too, for the list and
+  for a channel (before, only an HTTP 451 did).
+- **Vavoo's catalog down**: when none of vavoo.to, kool.to and
+  vavoo.net gives Vavoo's catalog (they answered HTTP 500 "Internal
+  error" to every request since November 2026), the proxy loads
+  vavoo.to's own channel index instead (`/live2/index`, about 8 000 -
+  10 000 channels in 17 countries, no token). Its channels play
+  straight from vavoo.to, with no token at all - recordings and the
+  zap ahead too. vavoo.log says "[Vavoo] catalog API: vavoo.to HTTP
+  500, kool.to HTTP 500, vavoo.net HTTP 500 - using vavoo.to's channel
+  index: n channels".
+- **vavoo.to down**: the same channel index is on vavoo.net and
+  voltop.net, two other servers (checked on 14 December 2026 - huhu.to,
+  oha.to and kool.ws no longer serve it). When vavoo.to does not give
+  the list, it comes from the next ("[Vavoo] Channel index from
+  vavoo.net ..."), and a channel whose play address fails there plays
+  through the next one ("[Vavoo] Index play via vavoo.net ..."), which
+  then goes first.
 - **One proxy per box**: `/status` says which copy of the plugin serves
   (`instance`, `pid`, `module`, `version`). If the plugin's modules are
   loaded twice in one Enigma2 (seen on a box: the second copy held the

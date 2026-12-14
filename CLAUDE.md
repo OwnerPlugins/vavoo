@@ -436,16 +436,26 @@ on `127.0.0.1:4323`. It:
   first source by
   `_ordered_group_members()` (read-only: no `_group_state`); no stream
   count; one at a time (`_prefetch_lock`).
-- Falls back from `vavoo.to` to `kool.to` on HTTP 451, and (`load_catalog()`
-  over `_load_catalog_site()`) for the catalog on any first-page
-  failure: an HTTP 5xx (asked once more first), no connection, a broken
-  answer.
+- Vavoo's sites (`__init__.py`, as `tests/probe_sites.py` found them on
+  2026-12-14 - run `probe_sites.yml` again before changing them):
+  `BASE_SITES` = vavoo.to, kool.to, vavoo.net (the catalog API; vavoo.net
+  is another server), `VAVOO_INDEX_SITES` = vavoo.to, vavoo.net,
+  voltop.net (the channel index and its play addresses, three servers).
+  Left out: kool.ws (kool.to's address), huhu.to and oha.to (HTTP 404:
+  not Vavoo's any more). It goes to the next of `BASE_SITES`
+  (`_switch_to_next_base()`) on HTTP 451, a resolve on a 5xx
+  (`RESOLVE_NEXT_SITE`) or a lost connection (another 4xx is the
+  request's: no switch), and (`load_catalog()` over
+  `_load_catalog_site()`) the catalog on any first-page failure: an
+  HTTP 5xx (asked once more first), no connection, a broken answer.
 - When no site gives Vavoo's catalog API (`/mediahubmx-catalog.json`
   answered HTTP 500 "Internal error" on both, to every token and
   request, 2026-11), `load_catalog()` takes vavoo.to's channel index
   (`load_vavoo_index()`: `VAVOO_INDEX_PATH` `/live2/index?...&output=
-  json` on `index_site`, user-agent `VAVOO/2.6`, no token; kool.to has
-  none). Its entries become catalog channels: the id from the play
+  json` on `index_site`, else the other `index_sites` in order - the
+  one that gave it is `index_site` from then on; user-agent
+  `VAVOO/2.6`, no token; kool.to has none). Its entries become catalog
+  channels: the id from the play
   address, `fix_geil_name()` on the name ("(1)/(6)/(7)" -> ".b/.c/.s",
   so sources group as Geil's), `tvg_id` as `epg_id`, at least 100. Its
   failure is only logged (`_index_error`): the status line keeps the
@@ -454,7 +464,13 @@ on `127.0.0.1:4323`. It:
   address each time: `_resolve_vavoo_index()` asks once (no redirect
   followed) and caches the `Location` like any resolve - no token for
   the player, a recording (`resolve_own()`) or `prefetch()`
-  (`tests/test_vavoo_index.py`).
+  (`tests/test_vavoo_index.py`). The index gives every play address
+  on vavoo.to, whichever site listed it; one that fails there is asked
+  on the same path of the next index site (`_index_play_candidates()`:
+  one try each, "[Vavoo] Index play via ..."), the address as the
+  index gave it staying the cache key and what the catalog keeps; the
+  site that played then goes first (`_index_play_site`) until the
+  address's own plays again.
 - It listens on every address (bouquets and `/playlist.m3u` serve other
   devices), but its controls (`LOCAL_ONLY_PATHS`: `/shutdown`,
   `/refresh_token`) answer only the box itself (`is_loopback()`, 403
