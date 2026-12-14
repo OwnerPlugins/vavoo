@@ -1,9 +1,5 @@
 [
   {
-    "name": "FRANCE 24 (EN)",
-    "best_score": 0.692
-  },
-  {
     "name": "SKY SPORT MOTO GP",
     "best_score": 0.692
   },
@@ -144,6 +140,10 @@
     "best_score": 0.0
   },
   {
+    "name": "AVENGERS GRIMM CHANNEL",
+    "best_score": 0.0
+  },
+  {
     "name": "BABY TV",
     "best_score": 0.0
   },
@@ -161,6 +161,10 @@
   },
   {
     "name": "BELLLA & MONELLA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "BIANCONERA JUVENTUS TV",
     "best_score": 0.0
   },
   {
@@ -228,7 +232,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CG GRANDI FILM",
+    "name": "CG TV",
     "best_score": 0.0
   },
   {
@@ -265,6 +269,14 @@
   },
   {
     "name": "DISCOVERY NOVE",
+    "best_score": 0.0
+  },
+  {
+    "name": "DISCOVERY SCIENCE",
+    "best_score": 0.0
+  },
+  {
+    "name": "EBS+",
     "best_score": 0.0
   },
   {
@@ -316,6 +328,10 @@
     "best_score": 0.0
   },
   {
+    "name": "EXTRA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "FAILARMY",
     "best_score": 0.0
   },
@@ -344,11 +360,11 @@
     "best_score": 0.0
   },
   {
-    "name": "GRANDE FRATELLO",
+    "name": "ICARO TV",
     "best_score": 0.0
   },
   {
-    "name": "ICARO TV",
+    "name": "IMAS TV",
     "best_score": 0.0
   },
   {
@@ -388,14 +404,6 @@
     "best_score": 0.0
   },
   {
-    "name": "LA TR3",
-    "best_score": 0.0
-  },
-  {
-    "name": "LA TR3 MARSALA",
-    "best_score": 0.0
-  },
-  {
     "name": "LAC NEWS 24",
     "best_score": 0.0
   },
@@ -405,6 +413,10 @@
   },
   {
     "name": "LAZIO TV 13",
+    "best_score": 0.0
+  },
+  {
+    "name": "LE CRONACHE TV",
     "best_score": 0.0
   },
   {
@@ -464,7 +476,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NET TV",
+    "name": "OL3 RADIO",
     "best_score": 0.0
   },
   {
@@ -485,10 +497,6 @@
   },
   {
     "name": "PEER TV ALTO ADIGE",
-    "best_score": 0.0
-  },
-  {
-    "name": "PEOPLE ARE AWESOME",
     "best_score": 0.0
   },
   {
@@ -576,11 +584,7 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN ACTION MOVIES",
-    "best_score": 0.0
-  },
-  {
-    "name": "RAKUTEN TV ASIAN CINEMA ITALY",
+    "name": "RAKUTEN COMEDY MOVIES",
     "best_score": 0.0
   },
   {
@@ -588,7 +592,11 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV ROMANCE MOVIES ITALY",
+    "name": "RAKUTEN TV DRAMA MOVIES ITALY",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV TOP MOVIES ITALY",
     "best_score": 0.0
   },
   {
@@ -601,10 +609,6 @@
   },
   {
     "name": "REGGIO TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "REI TV",
     "best_score": 0.0
   },
   {
@@ -621,10 +625,6 @@
   },
   {
     "name": "RETE TV ITALIA",
-    "best_score": 0.0
-  },
-  {
-    "name": "RETE VENETA (VENETO)",
     "best_score": 0.0
   },
   {
@@ -672,11 +672,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY PRIMAFILA 10",
+    "name": "SKY PRIMAFILA 1",
     "best_score": 0.0
   },
   {
-    "name": "SKY PRIMAFILA 11",
+    "name": "SKY PRIMAFILA 10",
     "best_score": 0.0
   },
   {
@@ -732,10 +732,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY PRIMAFILA PREMIERE 01",
-    "best_score": 0.0
-  },
-  {
     "name": "SKY PRIMAFILA PREMIERE 02",
     "best_score": 0.0
   },
@@ -749,6 +745,10 @@
   },
   {
     "name": "SPORT ITALIA",
+    "best_score": 0.0
+  },
+  {
+    "name": "SPORT ITALIA SOLO CALCIO [LIVE DURING EVENTS ONLY]",
     "best_score": 0.0
   },
   {
@@ -880,6 +880,10 @@
     "best_score": 0.0
   },
   {
+    "name": "TELEQUATTRO",
+    "best_score": 0.0
+  },
+  {
     "name": "TELERAMA",
     "best_score": 0.0
   },
@@ -900,7 +904,15 @@
     "best_score": 0.0
   },
   {
+    "name": "TG COM 24",
+    "best_score": 0.0
+  },
+  {
     "name": "TOP CALCIO 24",
+    "best_score": 0.0
+  },
+  {
+    "name": "TRG MEDIA",
     "best_score": 0.0
   },
   {
@@ -921,6 +933,10 @@
   },
   {
     "name": "TV2000",
+    "best_score": 0.0
+  },
+  {
+    "name": "TV7 NEWS",
     "best_score": 0.0
   },
   {
@@ -957,6 +973,14 @@
   },
   {
     "name": "VIDEO NOVARA",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIDEOSTAR TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIDEOTOLENTINO",
     "best_score": 0.0
   },
   {

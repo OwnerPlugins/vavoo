@@ -56,10 +56,6 @@
     "best_score": 0.5
   },
   {
-    "name": "MTV 24 MUSIC",
-    "best_score": 0.4
-  },
-  {
     "name": "XITE CLASSIC COUNTRY",
     "best_score": 0.333
   },
@@ -100,10 +96,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BOOMERANG",
-    "best_score": 0.0
-  },
-  {
     "name": "BR6 TV",
     "best_score": 0.0
   },
@@ -113,6 +105,10 @@
   },
   {
     "name": "CBS REALITY",
+    "best_score": 0.0
+  },
+  {
+    "name": "CRIME &INVESTIGATION",
     "best_score": 0.0
   },
   {
@@ -128,7 +124,7 @@
     "best_score": 0.0
   },
   {
-    "name": "DEN HAAG FM",
+    "name": "DAZN SOPORT 3 HD",
     "best_score": 0.0
   },
   {
@@ -140,11 +136,11 @@
     "best_score": 0.0
   },
   {
-    "name": "EX SPORT (MATCH TIME)",
+    "name": "EBS+",
     "best_score": 0.0
   },
   {
-    "name": "EXTREME SPORTS CHANNEL",
+    "name": "EX SPORT (MATCH TIME)",
     "best_score": 0.0
   },
   {
@@ -184,19 +180,11 @@
     "best_score": 0.0
   },
   {
-    "name": "INPLUS",
-    "best_score": 0.0
-  },
-  {
     "name": "INULTRA",
     "best_score": 0.0
   },
   {
     "name": "INVESTIGATION DISCOVERY",
-    "best_score": 0.0
-  },
-  {
-    "name": "JIMJAM",
     "best_score": 0.0
   },
   {
@@ -237,10 +225,6 @@
   },
   {
     "name": "NPO ZAPPELIN",
-    "best_score": 0.0
-  },
-  {
-    "name": "NPO ZAPPELIN EXTRA/HUMOR",
     "best_score": 0.0
   },
   {
@@ -296,6 +280,10 @@
     "best_score": 0.0
   },
   {
+    "name": "RTV CONNECT TV",
+    "best_score": 0.0
+  },
+  {
     "name": "RTV MAASTRICHT",
     "best_score": 0.0
   },
@@ -316,10 +304,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RTV RIJNSTREEK TV",
-    "best_score": 0.0
-  },
-  {
     "name": "RTV SLINGELAND",
     "best_score": 0.0
   },
@@ -329,10 +313,6 @@
   },
   {
     "name": "SALTO 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "SALTO BRASA MUSIC",
     "best_score": 0.0
   },
   {
@@ -357,10 +337,6 @@
   },
   {
     "name": "STREEK TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "TRAVELXP",
     "best_score": 0.0
   },
   {
@@ -397,10 +373,6 @@
   },
   {
     "name": "WOS TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "ZFM ZOETERMEER",
     "best_score": 0.0
   },
   {
