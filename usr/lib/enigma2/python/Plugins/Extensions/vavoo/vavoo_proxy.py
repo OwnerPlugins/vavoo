@@ -32,6 +32,7 @@ from . import (
     PORT,
     PROXY_HOST,
     BASE_SITES,
+    VAVOO_INDEX_SITES,
     GEIL_SITES,
     GEIL_LIVE_PATH,
     group_separators,
@@ -684,7 +685,10 @@ def load_saved_catalog(setting, path=None, now=None, any_setting=False):
                                 for e in raw) if c is not None]
         if len(channels) < 100:
             return None
-        _catalog_digest[0] = data.get("hash")
+        # (the file's hash is the list in use only when no entry was
+        # dropped: a refresh compares with it - catalog_hash)
+        _catalog_digest[0] = data.get("hash") if len(channels) == len(
+            raw) else ""
         # (a plain str: JSON gives unicode on Python 2, and the log
         # lines it goes into are byte strings with a "✓" there)
         return channels, str(source)
@@ -704,16 +708,24 @@ def _saved_digest(path):
     return _catalog_digest[0]
 
 
-def save_catalog(channels, source, setting, path=None):
+def catalog_body(channels):
+    """(the channels as the saved file holds them - bytes, their md5)."""
+    body = dumps(channels, sort_keys=True, separators=(",", ":"))
+    if not isinstance(body, bytes):
+        body = body.encode("utf-8")
+    return body, hashlib.md5(body).hexdigest()
+
+
+def save_catalog(channels, source, setting, path=None, body=None,
+                 digest=None):
     """Keep the catalog for the next start (atomic: a temp file renamed
     over it). Not written when it is the same as the saved one - the
-    flash is written as little as possible. True when written."""
+    flash is written as little as possible. True when written. body /
+    digest: catalog_body(channels), when the caller has it already."""
     path = path or CATALOG_FILE
     try:
-        body = dumps(channels, sort_keys=True, separators=(",", ":"))
-        if not isinstance(body, bytes):
-            body = body.encode("utf-8")
-        digest = hashlib.md5(body).hexdigest()
+        if body is None or digest is None:
+            body, digest = catalog_body(channels)
         if digest == _saved_digest(path):
             return False
         head = dumps({"format": CATALOG_FORMAT,
@@ -962,8 +974,13 @@ def fix_geil_name(name):
 # Names carry geil.to's "(N)" source numbers (fix_geil_name()). A play
 # address (/live2/play3/<n>.m3u8) answers a 302 to a stream server, a
 # different address each time: _resolve_vavoo_index() takes it once and
-# keeps it like any resolved address. kool.to has no such list.
-VAVOO_INDEX_SITE = BASE_SITES[0]
+# keeps it like any resolved address. kool.to has no such list; the
+# same list and play addresses are on vavoo.net and voltop.net too
+# (VAVOO_INDEX_SITES, other servers): load_vavoo_index() and
+# _resolve_vavoo_index() go on to them when vavoo.to fails.
+VAVOO_INDEX_SITE = VAVOO_INDEX_SITES[0]
+# a resolve answered with these goes to the next of BASE_SITES (451 too)
+RESOLVE_NEXT_SITE = (500, 502, 503, 504)
 VAVOO_INDEX_PATH = "/live2/index?countries=all&output=json"
 VAVOO_INDEX_AGENT = "VAVOO/2.6"
 _VAVOO_INDEX_PLAY_RE = re.compile(r'/live2/play\d*/([^/?#]+?)(?:\.m3u8)?$')
@@ -1251,6 +1268,9 @@ class VavooProxy(object):
         # new one once serving (start_catalog_refresh())
         self.catalog_needs_refresh = False
         self.catalog_refreshing = False
+        # the md5 of the catalog in use (catalog_body()), when known: a
+        # refresh that brings the same list puts nothing new in use
+        self.catalog_hash = None
         # why the last catalog download gave nothing, per source
         # ({"vavoo": "vavoo.to HTTP 500, kool.to HTTP 500"}; replaced,
         # never changed in place - read by the GUI) - see
@@ -1305,9 +1325,13 @@ class VavooProxy(object):
         # _install_catalog(), read by the token monitor and /status
         self.token_required = True
         # vavoo.to's channel index, when its catalog API gives nothing
-        # (load_vavoo_index())
+        # (load_vavoo_index()): the site that gave it, of index_sites
+        self.index_sites = list(VAVOO_INDEX_SITES)
         self.index_site = VAVOO_INDEX_SITE
         self._index_error = ""
+        # the index site that played when an address's own did not
+        # (_index_play_candidates() puts it first), else None
+        self._index_play_site = None
 
         # Per grouped (multi-source) channel, guarded by group_lock:
         # group_id -> {"member": id of the source it is playing from,
@@ -1710,7 +1734,8 @@ class VavooProxy(object):
                 saved = load_saved_catalog(setting)
                 if saved is not None:
                     items, source = saved
-                    self._install_catalog(items, source)
+                    self._install_catalog(items, source,
+                                          digest=_catalog_digest[0])
                     self.catalog_needs_refresh = True
                     print(
                         " ✓ Started with the saved catalog: %d channels, %d countries (%s) - "
@@ -1720,8 +1745,10 @@ class VavooProxy(object):
                     return True
             items, source = self._download_catalog(setting)
             if items:
-                self._install_catalog(items, source)
-                save_catalog(items, source, setting)
+                body, digest = catalog_body(items)
+                self._install_catalog(items, source, digest=digest)
+                save_catalog(items, source, setting, body=body,
+                             digest=digest)
                 print(" ✓ Initialized: %d channels, %d countries" %
                       (len(items), len(self.countries_list)))
                 return True
@@ -1801,6 +1828,7 @@ class VavooProxy(object):
         is in use."""
         lent = load_saved_catalog(setting, any_setting=True)
         origin = "the saved"
+        digest = _catalog_digest[0] if lent is not None else None
         if lent is None and setting in ("geil", "vavoo"):
             other = "geil" if setting == "vavoo" else "vavoo"
             print(" %s gave no list - trying %s meanwhile" %
@@ -1822,7 +1850,8 @@ class VavooProxy(object):
         channels, source = lent
         fallback = setting if setting in ("geil", "vavoo") and \
             source != setting else None
-        self._install_catalog(channels, source, fallback=fallback)
+        self._install_catalog(channels, source, fallback=fallback,
+                              digest=digest)
         print("[Catalog] %s gave no list (%s) - %s %s list meanwhile: "
               "%d channels, %d countries; %s again in %d min" %
               (SOURCE_NAMES.get(setting, "Geil or Vavoo"),
@@ -1833,15 +1862,18 @@ class VavooProxy(object):
                CATALOG_RETRY_SOON[0] // 60))
         return True
 
-    def _install_catalog(self, channels, source, fallback=None):
+    def _install_catalog(self, channels, source, fallback=None,
+                         digest=None):
         """Put a catalog in use. Every index is built aside first and
         then assigned, so a reader (a request thread, the plugin's
         GUI) always sees whole dicts - a dict in use is never changed,
         which the indexes' users rely on (country_counts() even goes by
         the identity of channels_by_country). fallback: the source the
         setting is pinned to, when this is another source's list lent
-        meanwhile (_lend_catalog()). token_required: a Vavoo list with
-        an address that is not one of vavoo.to's channel index."""
+        meanwhile (_lend_catalog()). digest: catalog_body()'s md5 of
+        `channels`, when known (catalog_hash). token_required: a Vavoo
+        list with an address that is not one of vavoo.to's channel
+        index."""
         by_id = {}
         by_country = {}
         groups = {}
@@ -1872,6 +1904,7 @@ class VavooProxy(object):
         self.token_required = source != "geil" and (
             needs_token or not channels)
         self.catalog_fallback = fallback
+        self.catalog_hash = digest or None
         self.all_filtered_items = channels
         self.channels_by_id = by_id
         self._group_members_cache = groups
@@ -1905,9 +1938,22 @@ class VavooProxy(object):
                     if self.is_stopped():
                         return
                     if items:
-                        self._install_catalog(items, source)
+                        body, digest = catalog_body(items)
+                        if digest == self.catalog_hash and \
+                                source == self.catalog_source and \
+                                not self.catalog_fallback:
+                            # the list in use (most starts: the saved
+                            # one): nothing new to put in use - the
+                            # indexes, the counts and the screens'
+                            # lists stay as they are
+                            self.catalog_needs_refresh = False
+                            print("[Catalog] Unchanged: %d channels (%s)"
+                                  % (len(items), source))
+                            return
+                        self._install_catalog(items, source, digest=digest)
                         self.catalog_needs_refresh = False
-                        save_catalog(items, source, setting)
+                        save_catalog(items, source, setting, body=body,
+                                     digest=digest)
                         print(
                             "[Catalog] ✓ The new catalog is in: %d channels, %d countries (%s)" %
                             (len(items), len(
@@ -2144,9 +2190,31 @@ class VavooProxy(object):
         channels in the catalog loaders' shape: the id from the play
         address, the name with its source number as a tag
         (fix_geil_name(): "ARTE (7)" -> "ARTE .s", so sources group and
-        show like the others), the guide id (tvg_id) as epg_id. None
-        when it gives no list (why in self._index_error, and the log)."""
-        url = self.index_site.rstrip('/') + VAVOO_INDEX_PATH
+        show like the others), the guide id (tvg_id) as epg_id. From
+        index_site, else the other index_sites in their order (the same
+        list on other servers); the one that gave it is index_site from
+        then on. None when none gives a list (why in
+        self._index_error - every site's - and the log)."""
+        current = self.index_site
+        sites = [current] + [s for s in self.index_sites if s != current]
+        errors = []
+        for site in sites:
+            channels, error = self._load_vavoo_index_site(site)
+            if channels:
+                if site != current:
+                    print("[Vavoo] Channel index from %s (%s)" % (
+                        site_name(site), ", ".join(errors)))
+                self.index_site = site
+                self._index_error = ""
+                return channels
+            errors.append("%s index %s" % (site_name(site), error))
+        self._index_error = ", ".join(errors)
+        return None
+
+    def _load_vavoo_index_site(self, site):
+        """(channels, None) of one site's channel index, or (None, why
+        in a few words)."""
+        url = site.rstrip('/') + VAVOO_INDEX_PATH
         try:
             r = self.session.get(
                 url, headers={"user-agent": VAVOO_INDEX_AGENT,
@@ -2181,13 +2249,10 @@ class VavooProxy(object):
                         "[Vavoo] Skipping malformed index item: {0}".format(e))
             if len(channels) < 100:
                 raise IOError("only %d channels" % len(channels))
-            self._index_error = ""
-            return channels
+            return channels, None
         except Exception as e:
-            self._index_error = "%s index %s" % (
-                site_name(self.index_site), short_error(e))
             print("[Vavoo] No channel index from %s: %s" % (url, e))
-            return None
+            return None, short_error(e)
 
     def _load_catalog_site(self, sig):
         """The complete catalog from the current site, with improved
@@ -2951,17 +3016,54 @@ class VavooProxy(object):
                             if now - v["ts"] >= self.resolve_cache_ttl]:
                     self.resolve_cache.pop(key, None)
 
+    def _index_play_candidates(self, channel_url):
+        """An index play address and the same path on the other
+        index_sites (the same play addresses on other servers): the
+        site that played last time the address's own did not
+        (_index_play_site) first, then the address as it is, then the
+        rest in index_sites' order. [(site, address)]."""
+        url = channel_url or ""
+        own = None
+        rest = None
+        for site in self.index_sites:
+            base = site.rstrip('/')
+            if url.startswith(base + "/"):
+                own, rest = base, url[len(base):]
+                break
+        if rest is None:
+            m = re.match(r'^(https?://[^/]+)(/.*)$', url)
+            if not m:
+                return [(None, url)]
+            own, rest = m.group(1), m.group(2)
+        out = [(own, url)]
+        for site in self.index_sites:
+            base = site.rstrip('/')
+            if base != own:
+                out.append((base, base + rest))
+        preferred = self._index_play_site
+        if preferred and preferred != own:
+            out.sort(key=lambda item: item[0] != preferred)
+        return out
+
     def _resolve_vavoo_index(self, channel_url, max_retries, cache=True):
         """A play address of vavoo.to's channel index -> the stream
         server's address it redirects to, no token. Each request there
         gives a different address, so it is asked once and kept like any
-        resolved address (cache; a recording's is not cached). A 200
-        (no redirect) plays the address itself."""
+        resolved address (cache - under channel_url, whichever site
+        answered; a recording's is not cached). A 200 (no redirect)
+        plays the address itself. A site that fails (no connection, an
+        HTTP error) hands over to the same path on the next index site
+        (_index_play_candidates()): one try each, max_retries at least."""
+        candidates = self._index_play_candidates(channel_url)
+        tries = max(1, max_retries, len(candidates))
+        own = candidates[0][0] if candidates else None
         last_exception = None
-        for attempt in range(max(1, max_retries)):
+        failed = []
+        for attempt in range(tries):
+            site, url = candidates[attempt % len(candidates)]
             try:
                 r = self.session.get(
-                    channel_url,
+                    url,
                     headers={"user-agent": VAVOO_INDEX_AGENT,
                              "accept": "*/*"},
                     timeout=15, allow_redirects=False)
@@ -2975,22 +3077,31 @@ class VavooProxy(object):
                         location.startswith(("http://", "https://")):
                     stream_url = location
                 elif code == 200:
-                    stream_url = channel_url
+                    stream_url = url
                 if stream_url:
+                    if failed:
+                        print("[Vavoo] Index play via %s (%s)" % (
+                            site_name(site), ", ".join(failed)))
+                    if failed or self._index_play_site:
+                        # the site that played goes first from now on
+                        # (the address's own again: no preference)
+                        self._index_play_site = None if site == own \
+                            else site
                     if cache:
                         self._cache_resolved_url(channel_url, stream_url)
                     return stream_url
+                failed.append("%s: HTTP %s" % (site_name(site), code))
                 print("[Vavoo] Index play address answered HTTP %s "
-                      "(attempt %d/%d)" % (code, attempt + 1, max_retries))
+                      "(attempt %d/%d)" % (code, attempt + 1, tries))
             except Exception as e:
                 last_exception = e
+                failed.append("%s: %s" % (site_name(site), short_error(e)))
                 print("[Vavoo] Index play address failed (attempt %d/%d): %s"
-                      % (attempt + 1, max_retries, e))
-            if attempt < max_retries - 1:
+                      % (attempt + 1, tries, e))
+            if attempt < tries - 1 and len(candidates) == 1:
                 select.select([], [], [], 1)
-        if last_exception:
-            print("[Vavoo] Failed to resolve {0}: {1}".format(
-                channel_url, last_exception))
+        print("[Vavoo] Failed to resolve {0}: {1}".format(
+            channel_url, ", ".join(failed) or last_exception))
         return None
 
     def _resolve_geil_channel(self, channel_url, max_retries, cache=True):
@@ -3102,16 +3213,20 @@ class VavooProxy(object):
                 # proxying path) - close() returns the connection to the
                 # pool instead of leaking it when we discard this response
                 # and retry/switch mirrors without ever reading its body.
-                if r_resolve.status_code == 451:
+                # HTTP 451 (the region) or a server error: the next
+                # site (BASE_SITES - vavoo.net is another server), as the
+                # catalog does; another 4xx is this request's, not the
+                # site's
+                code = r_resolve.status_code
+                if code == 451 or code in RESOLVE_NEXT_SITE:
                     r_resolve.close()
-                    self._switch_to_next_base("(HTTP 451 on resolve)")
+                    self._switch_to_next_base(
+                        "(HTTP %d on resolve)" % code)
                     if attempt < max_retries - 1:
                         continue
-
-                if r_resolve.status_code == 502 and attempt < max_retries - 1:
-                    r_resolve.close()
-                    select.select([], [], [], 0.25)
-                    continue
+                    print(" HTTP %d in resolve attempt %d" % (
+                        code, attempt + 1))
+                    break
 
                 r_resolve.raise_for_status()
                 result = decode_response(r_resolve)
@@ -3132,14 +3247,16 @@ class VavooProxy(object):
                 print(
                     " HTTP error in resolve attempt %d: %s" %
                     (attempt + 1, str(e)))
-                try:
-                    if e.response is not None and e.response.status_code == 451:
-                        self._switch_to_next_base(
-                            "(HTTP 451 on resolve HTTPError)")
-                except Exception as e2:
-                    debug("_switch_to_next_base failed: {}".format(e2))
                 if attempt < max_retries - 1:
                     select.select([], [], [], 0.25)
+            except (requests.exceptions.ConnectionError,
+                    requests.exceptions.Timeout) as e:
+                # the site does not answer: the next one
+                print(
+                    " Error in resolve attempt %d: %s" %
+                    (attempt + 1, str(e)))
+                self._switch_to_next_base(
+                    "(%s on resolve)" % short_error(e))
             except Exception as e:
                 print(
                     " Error in resolve attempt %d: %s" %

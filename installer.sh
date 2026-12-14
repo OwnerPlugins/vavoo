@@ -4,13 +4,16 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.94'
-changelog="- DreamOS: Settings no longer closes Enigma2 in the Prism, Halo and
-  Orbit looks; Choose countries, Parental Control and Recordings no
-  longer crash in the Classic look
-- The package installs on DreamOS too: its requirements are recommended,
-  not required, and after the install it says what is missing with the
-  command for your image"
+version='1.95'
+changelog="- Faster: leaving the plugin no longer reloads every bouquet (seconds
+  on a DM920), opening it no longer waits for the disks, the start
+  screen closes sooner, and an export reloads the bouquets once
+- The channel lists open faster, and a channel list that did not
+  change is not loaded again
+- When vavoo.to does not answer, the channels come from vavoo.net or
+  voltop.net
+- DreamOS: the bouquet export's guide message no longer shows on the
+  TV after you leave the plugin"
 
 LOGFILE=/tmp/vavoo_install.log
 

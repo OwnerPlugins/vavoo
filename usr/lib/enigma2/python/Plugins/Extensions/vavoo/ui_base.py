@@ -7,6 +7,7 @@ from __future__ import absolute_import, print_function
 
 import codecs
 import re
+from collections import OrderedDict
 import time
 import threading
 from os import listdir, unlink
@@ -729,8 +730,10 @@ def load_screen_skin(kind, classic_file, cvs=False, background=True,
 # Icons of the rows, already scaled to the theme's icon box. Flags and
 # picons come in all sizes and MultiContentEntryPixmapAlphaTest does not
 # scale - so each is decoded to size once and kept, instead of once
-# per row every time a list is drawn again.
-_icon_cache = {}
+# per row every time a list is drawn again. The least recently used
+# goes when it is full (it was emptied whole: a country of 400 logos
+# decoded them all again at each redraw).
+_icon_cache = OrderedDict()
 _ICON_CACHE_MAX = 300
 
 
@@ -738,8 +741,10 @@ def scaled_icon(path, width, height):
     """The picture at `path` scaled to fit width x height (aspect
     kept, transparent around it), or None."""
     key = (path, width, height)
-    pixmap = _icon_cache.get(key)
+    pixmap = _icon_cache.pop(key, None)
     if pixmap is not None:
+        # (the most recently used at the end)
+        _icon_cache[key] = pixmap
         return pixmap
     try:
         picload = ePicLoad()
@@ -755,8 +760,8 @@ def scaled_icon(path, width, height):
         debug("Icon decode failed for {}: {}".format(path, e))
         pixmap = None
     if pixmap is not None:
-        if len(_icon_cache) >= _ICON_CACHE_MAX:
-            _icon_cache.clear()
+        while len(_icon_cache) >= _ICON_CACHE_MAX:
+            _icon_cache.popitem(last=False)
         _icon_cache[key] = pixmap
     return pixmap
 
@@ -1009,25 +1014,10 @@ def show_list(name, link, is_category=False, is_channel=False, logo_url=None,
         if png_data is None and icon_path != default_icon:
             png_data = scaled_icon(default_icon, icon_size[0], icon_size[1])
     elif using_channel_picon:
-        try:
-            picload = ePicLoad()
-            av_scale = AVSwitch().getFramebufferScale()
-            # Same setPara()/startDecode() shape as
-            # startVavoo.decodeImage()/_update_overlay_picon() -
-            # resize_mode=1 scales to fit while preserving aspect
-            # ratio, padded with the given transparent background,
-            # rather than mode=0 (plain stretch).
-            picload.setPara([
-                icon_size[0], icon_size[1],
-                av_scale[0], av_scale[1], 0, 1, '#00000000'])
-            if isfile("/var/lib/dpkg/status"):
-                picload.startDecode(icon_path, False)
-            else:
-                picload.startDecode(icon_path, 0, 0, False)
-            png_data = picload.getData()
-        except Exception as e:
-            debug("Picon decode failed for {}: {}".format(icon_path, e))
-            png_data = None
+        # scaled to fit, aspect kept (ePicLoad's resize mode 1), and
+        # decoded once: scaled_icon()'s cache, as in the themes - it was
+        # decoded again for every row each time the list was built
+        png_data = scaled_icon(icon_path, icon_size[0], icon_size[1])
 
     if not png_data and not themed:
         # Either not a channel picon (default icon / country flag,

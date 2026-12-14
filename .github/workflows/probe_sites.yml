@@ -1,0 +1,39 @@
+name: Probe Vavoo and Geil sites
+
+# What each Vavoo / Geil site answers today (DNS, the channel index, the
+# catalog API, a resolve, the logos), asked with the plugin's own proxy
+# code on GitHub's runners (tests/probe_sites.py, Enigma2 faked as in
+# the tests). Read-only: it commits nothing. GitHub's runners are in
+# data centres; a box elsewhere may be answered differently (HTTP 451
+# by region), so a box's own log has the last word.
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - tests/probe_sites.py
+      - .github/workflows/probe_sites.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the plugin's own dependencies
+        run: python -m pip install six requests
+
+      - name: Probe the sites
+        run: python3 tests/probe_sites.py

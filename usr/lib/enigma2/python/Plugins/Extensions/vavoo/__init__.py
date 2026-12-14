@@ -5,7 +5,7 @@ __author__ = "Lululla & Qu4k3"
 __email__ = "ekekaz@gmail.com"
 __copyright__ = 'Copyright (c) 2024 Lululla'
 __license__ = "GPL-2.0-or-later"
-__version__ = "1.94"
+__version__ = "1.95"
 
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
@@ -55,7 +55,18 @@ PICON_CACHE_DIR = "/tmp/vavoo_picons"
 LOG_FILE = "/tmp/vavoo.log"
 PRIMARY_BASE_URL = "https://vavoo.to"
 FALLBACK_BASE_URL = "https://kool.to"
-BASE_SITES = [PRIMARY_BASE_URL, FALLBACK_BASE_URL]
+# Vavoo's sites, as tests/probe_sites.py found them (GitHub's runners,
+# 2026-12-14; .github/workflows/probe_sites.yml - run it again before
+# changing these): the catalog API (/mediahubmx-catalog.json, HTTP 500
+# everywhere since 2026-11) on vavoo.to (31.59.128.29), kool.to
+# (176.123.4.224) and vavoo.net (80.96.112.16, another server); the
+# channel index (/live2/index) and its play addresses on vavoo.to,
+# vavoo.net and voltop.net (131.123.43.89) - three servers. Left out:
+# kool.ws (kool.to's address), huhu.to and oha.to (HTTP 404 to both:
+# not Vavoo's any more).
+BASE_SITES = [PRIMARY_BASE_URL, FALLBACK_BASE_URL, "https://vavoo.net"]
+VAVOO_INDEX_SITES = [PRIMARY_BASE_URL, "https://vavoo.net",
+                     "https://voltop.net"]
 # geil.to (and its mirrors - the same service) serves the same kind of
 # IPTV catalog with no addonSig/token step at all - tried first since
 # it needs no token, with BASE_SITES above as the fallback catalog

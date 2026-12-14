@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Belfagor2005/vavoo">
-    <img src="https://img.shields.io/badge/Version-1.94-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.95-blue.svg" alt="Version">
   </a>
 
   <a href="https://www.enigma2.net">
@@ -96,7 +96,7 @@ The Full HD skins of this version, drawn with sample channels.
 - **Two Catalog Sources** – Geil (default, needs no token) with automatic fallback to Vavoo/Kool, or pin one of them in the settings
 - **Mirror Fallback** – Automatic switch to a mirror when a site answers HTTP 451 or is unreachable
 - **Real-time Notifications** – A bar at the top of the screen for exports, EPG processing and errors, on any screen resolution
-- **Update Check** – On start the plugin checks this repository (OwnerPlugins/vavoo, branch `main`) for a newer version and shows its changelog; one key press installs it
+- **Update Check** – On start the plugin checks this repository (OwnerPlugins/vavoo, branch `main`) for a newer version (at most every 6 hours; the answer is kept in between) and shows its changelog; one key press installs it
 - **In-UI Log Viewer** – "Show Log" in Config shows the last 200 lines of `vavoo.log`; "Debug logging" adds detail when troubleshooting
 - **Cache Format Fix** – MENU → "Fix EPG cache" in the main menu cleans up the EPG match cache
 - **Multi-Language** – Translated into 90+ languages
@@ -457,15 +457,24 @@ The local proxy has no on/off switch: every channel list and stream goes through
   chosen service is asked again after 1, 2, 5 and then every 15
   minutes; its own list replaces the lent one as soon as it answers.
   A server error (HTTP 5xx) or a lost connection on vavoo.to tries
-  kool.to too (before, only an HTTP 451 did).
-- **Vavoo's catalog down**: when neither vavoo.to nor kool.to gives
-  Vavoo's catalog (both answered HTTP 500 "Internal error" to every
-  request in November 2026), the proxy loads vavoo.to's own channel
-  index instead (`/live2/index`, about 10 000 channels in 17
-  countries, no token). Its channels play straight from vavoo.to, with
-  no token at all - recordings and the zap ahead too. vavoo.log says
-  "[Vavoo] catalog API: vavoo.to HTTP 500, kool.to HTTP 500 - using
-  vavoo.to's channel index: n channels".
+  kool.to and then vavoo.net (another server) too, for the list and
+  for a channel (before, only an HTTP 451 did).
+- **Vavoo's catalog down**: when none of vavoo.to, kool.to and
+  vavoo.net gives Vavoo's catalog (they answered HTTP 500 "Internal
+  error" to every request since November 2026), the proxy loads
+  vavoo.to's own channel index instead (`/live2/index`, about 8 000 -
+  10 000 channels in 17 countries, no token). Its channels play
+  straight from vavoo.to, with no token at all - recordings and the
+  zap ahead too. vavoo.log says "[Vavoo] catalog API: vavoo.to HTTP
+  500, kool.to HTTP 500, vavoo.net HTTP 500 - using vavoo.to's channel
+  index: n channels".
+- **vavoo.to down**: the same channel index is on vavoo.net and
+  voltop.net, two other servers (checked on 14 December 2026 - huhu.to,
+  oha.to and kool.ws no longer serve it). When vavoo.to does not give
+  the list, it comes from the next ("[Vavoo] Channel index from
+  vavoo.net ..."), and a channel whose play address fails there plays
+  through the next one ("[Vavoo] Index play via vavoo.net ..."), which
+  then goes first.
 - **One proxy per box**: `/status` says which copy of the plugin serves
   (`instance`, `pid`, `module`, `version`). If the plugin's modules are
   loaded twice in one Enigma2 (seen on a box: the second copy held the
@@ -721,7 +730,7 @@ dmesg | grep -iE "out of memory|killed process" | tail -5
 grep -E "MemAvailable|Shmem:|Slab" /proc/meminfo
 ```
 
-In `top -H` the plugin's own threads have names: `vv-guide` (programme guide), `vv-nownext` (Now/Next beside the list), `vv-bar` / `vv-miniguide` (the player's programme lines), `vv-rec` / `vv-pause` (a recording / the pause buffer, with `ffmpeg` beside them at a lower priority), `vv-proxy` / `vv-token` / `vv-proxymain` / `vv-catalog` (the local proxy and its catalog fetched behind the saved one), `vv-prefetch` (the next channel prepared), `vv-preload` (the favourites' guides loaded ahead), `vv-lists`, `vv-search`, `vv-logos`, `vv-export`. `/tmp/vavoo.log` says how long each guide took to read and how much memory Enigma2 used and the box had left at that moment ("[EPG] Guide pl loaded in 23.4s ... (enigma2 148 MB, box 412 MB free)"), and every channel whose guide took over a second to find ("[EPG] slow match"). `/tmp` is the box's RAM: without a USB stick, SD card or SSD the plugin keeps its logo cache there to 8 MB (`/tmp/vavoo_picons`, the oldest logos go first), and it deletes pause buffers left behind each time it opens.
+In `top -H` the plugin's own threads have names: `vv-guide` (programme guide), `vv-nownext` (Now/Next beside the list), `vv-bar` / `vv-miniguide` (the player's programme lines), `vv-rec` / `vv-pause` (a recording / the pause buffer, with `ffmpeg` beside them at a lower priority), `vv-proxy` / `vv-token` / `vv-proxymain` / `vv-catalog` (the local proxy and its catalog fetched behind the saved one), `vv-prefetch` (the next channel prepared), `vv-preload` (the favourites' guides loaded ahead), `vv-housekeep` (the tidying up as the plugin opens: logos, old pause buffers), `vv-lists`, `vv-channels`, `vv-search`, `vv-logos`, `vv-export`. `/tmp/vavoo.log` says how long each guide took to read and how much memory Enigma2 used and the box had left at that moment ("[EPG] Guide pl loaded in 23.4s ... (enigma2 148 MB, box 412 MB free)"), and every channel whose guide took over a second to find ("[EPG] slow match"). `/tmp` is the box's RAM: without a USB stick, SD card or SSD the plugin keeps its logo cache there to 8 MB (`/tmp/vavoo_picons`, the oldest logos go first), and it deletes pause buffers left behind each time it opens.
 
 The plugin also keeps an eye on the box's memory, whether it is open or not. Every 30 minutes `/tmp/vavoo.log` gets a line like "[MEM] enigma2 166 MB, box 367 MB free" - over hours or days these show whether Enigma2 keeps growing. When the box has less than 100 MB left, it writes a report to `/etc/enigma2/vavoo_memory.log` (see above: it is still there after the reboot that a full memory usually ends in) and gives back what is its own: the programme guides in memory except the one of the country being watched, its icons, and the logo cache down to 4 MB ("[MEM] Low memory ..." / "[MEM] Released ..." in the log). If the box was slow or rebooted by itself, send that file.
 

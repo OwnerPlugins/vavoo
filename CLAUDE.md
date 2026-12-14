@@ -84,10 +84,12 @@ installer.sh              # curl|bash-style installer: detects OS/Python version
 update_all_plugins.py     # repo-root dev script: finds every plugin's locale dir and runs its update_translations.py
 .github/workflows/         # CI (see below)
 tests/                     # the tests: Enigma2 faked, the real plugin code run (see "Tests")
-                          #   (+ headless_proxy.py: the proxy without a box, for the EPG DB workflow)
+                          #   (+ headless_proxy.py: the proxy without a box, for the EPG DB workflow;
+                          #   probe_sites.py: what each Vavoo / Geil site answers, probe_sites.yml)
 screen/                    # README screenshots: <theme>_<screen>.jpg = the Full HD skins drawn
                           #   with sample data (README links them as /screen/..., so the plugin
-                          #   folder's identical readme.md works too); screen1-9 = old (1.61)
+                          #   folder's identical readme.md works too); screen1-9 = old (1.61);
+                          #   <theme>_settings.jpg comes from tests/draw_settings.py
 ```
 
 There is exactly one plugin in this repo (`vavoo`); `update_all_plugins.py`
@@ -144,7 +146,9 @@ from them for the box's resolution. Rules:
   `make_theme_assets.py` and commit the PNGs. Selection bars are exactly
   one listbox row high; a list's row height is its height shared by
   whole rows (`list_metrics()`), and `m2list` / `show_list()` use the
-  same metrics (icons scaled with `ePicLoad` once each, `scaled_icon()`).
+  same metrics (icons scaled with `ePicLoad` once each, `scaled_icon()`:
+  `_icon_cache`, the least recently used out at `_ICON_CACHE_MAX`;
+  Classic's logos too).
 - Colours in the tables are Android `#AARRGGBB` (AA = opacity);
   `e2_color()` converts to Enigma2's inverted transparency.
 - A theme skin names only widgets its screen creates: the list skin
@@ -163,7 +167,11 @@ from them for the box's resolution. Rules:
   progress_track / progress) when the theme skin is used.
 - Main-list counts come from `vavoo_proxy.proxy.country_counts()`
   (in-process, from `cat()`'s background thread; grouped like
-  `/channels`, computed once per catalog). `cat()` notes the catalog's
+  `/channels`, computed once per catalog), its countries from the
+  instance's `countries_list` (what `/countries` answers), and a
+  country's channels (`vavoo.cat()`, thread "vv-channels") from its
+  `channel_rows()` - never over HTTP; an instance not `initialized`
+  is asked again. `cat()` notes the catalog's
   `catalog_version`; `MainVavoo._follow_catalog()` (from the 10 s
   monitor) runs `cat()` again when a new catalog came in behind the
   saved one (highlight kept). "Reload List" =
@@ -197,6 +205,13 @@ from them for the box's resolution. Rules:
   `_settings_changed()` - never `self["config"].list` / `.isChanged()`
   (a change in a row that goes away again - Classic's Background, a
   schedule's - would be lost).
+- The splash (`startVavoo`) closes `HOLD_MS` (250 ms) after the proxy
+  is ready (`_ready_now()`: polled every `POLL_MS` 400 ms, and once as
+  its layout is done - opened again with the proxy serving, that is
+  all it waits). `add_skin_font()` registers the fonts once per
+  Enigma2 (`_fonts_added`); `_start_update_check()` reuses an answer
+  under `UPDATE_CHECK_REUSE` (6 h) old (`_update_check_at`), the popup
+  still at each opening while a newer version is out.
 - A new install's welcome (`ui_pick.run_welcome()`, from
   `startVavoo.clsgo()` when `welcome_needed()`, then `_open_main()`):
   the look (applied at once - MainVavoo is not open yet and
@@ -388,7 +403,11 @@ on `127.0.0.1:4323`. It:
   set yet takes it - / entries cleaned, at least 100)
   so the port opens at once, and `start_proxy()` then calls
   `start_catalog_refresh()` (thread "vv-catalog": `_download_catalog()`
-  - which never touches the catalog in use - then `_install_catalog()`,
+  - which never touches the catalog in use - then `_install_catalog()`;
+  a list whose `catalog_body()` md5 is the one in use
+  (`catalog_hash`, the saved file's `hash` at a saved start), of the
+  same source and not lent, is not put in use again - "[Catalog]
+  Unchanged", no `catalog_version` bump, no list filled again -
   else again while the instance lives: `catalog_retry_wait()`, 1 / 2 /
   5 min (`CATALOG_RETRY_SOON`) while there is no list of the source in
   use, then every `CATALOG_RETRY` 15 min). A source that gives nothing
@@ -417,16 +436,26 @@ on `127.0.0.1:4323`. It:
   first source by
   `_ordered_group_members()` (read-only: no `_group_state`); no stream
   count; one at a time (`_prefetch_lock`).
-- Falls back from `vavoo.to` to `kool.to` on HTTP 451, and (`load_catalog()`
-  over `_load_catalog_site()`) for the catalog on any first-page
-  failure: an HTTP 5xx (asked once more first), no connection, a broken
-  answer.
+- Vavoo's sites (`__init__.py`, as `tests/probe_sites.py` found them on
+  2026-12-14 - run `probe_sites.yml` again before changing them):
+  `BASE_SITES` = vavoo.to, kool.to, vavoo.net (the catalog API; vavoo.net
+  is another server), `VAVOO_INDEX_SITES` = vavoo.to, vavoo.net,
+  voltop.net (the channel index and its play addresses, three servers).
+  Left out: kool.ws (kool.to's address), huhu.to and oha.to (HTTP 404:
+  not Vavoo's any more). It goes to the next of `BASE_SITES`
+  (`_switch_to_next_base()`) on HTTP 451, a resolve on a 5xx
+  (`RESOLVE_NEXT_SITE`) or a lost connection (another 4xx is the
+  request's: no switch), and (`load_catalog()` over
+  `_load_catalog_site()`) the catalog on any first-page failure: an
+  HTTP 5xx (asked once more first), no connection, a broken answer.
 - When no site gives Vavoo's catalog API (`/mediahubmx-catalog.json`
   answered HTTP 500 "Internal error" on both, to every token and
   request, 2026-11), `load_catalog()` takes vavoo.to's channel index
   (`load_vavoo_index()`: `VAVOO_INDEX_PATH` `/live2/index?...&output=
-  json` on `index_site`, user-agent `VAVOO/2.6`, no token; kool.to has
-  none). Its entries become catalog channels: the id from the play
+  json` on `index_site`, else the other `index_sites` in order - the
+  one that gave it is `index_site` from then on; user-agent
+  `VAVOO/2.6`, no token; kool.to has none). Its entries become catalog
+  channels: the id from the play
   address, `fix_geil_name()` on the name ("(1)/(6)/(7)" -> ".b/.c/.s",
   so sources group as Geil's), `tvg_id` as `epg_id`, at least 100. Its
   failure is only logged (`_index_error`): the status line keeps the
@@ -435,7 +464,13 @@ on `127.0.0.1:4323`. It:
   address each time: `_resolve_vavoo_index()` asks once (no redirect
   followed) and caches the `Location` like any resolve - no token for
   the player, a recording (`resolve_own()`) or `prefetch()`
-  (`tests/test_vavoo_index.py`).
+  (`tests/test_vavoo_index.py`). The index gives every play address
+  on vavoo.to, whichever site listed it; one that fails there is asked
+  on the same path of the next index site (`_index_play_candidates()`:
+  one try each, "[Vavoo] Index play via ..."), the address as the
+  index gave it staying the cache key and what the catalog keeps; the
+  site that played then goes first (`_index_play_site`) until the
+  address's own plays again.
 - It listens on every address (bouquets and `/playlist.m3u` serve other
   devices), but its controls (`LOCAL_ONLY_PATHS`: `/shutdown`,
   `/refresh_token`) answer only the box itself (`is_loopback()`, 403
@@ -465,6 +500,22 @@ Favourites"), written as text; the file names stay from `name`.
 `retitle_vavoo_bouquets()` (plugin.py's `retitle_bouquets_in_background()`
 from `main()`, thread "vv-retitle", under `export_lock` when free) gives
 the bouquets exported before their prefix - only the `#NAME` line.
+- A country's export (`export_bouquet_async()`, thread) has two steps:
+  the bouquet (seconds; "Bouquet ready" only while that country's
+  screen is open) and the guide's matching
+  (`process_epg_matching_background()`, minutes on a slow box, more
+  while a channel plays). Its messages after that go to
+  `vavoo._on_export_complete()`, which only logs them once the plugin
+  was left (`ACTIVE["main"]` is None) - a DM920 showed "EPG processing
+  completed" over the TV well after the exit.
+- Enigma2 reads the bouquets again only through `vUtils.ReloadBouquets(
+  delay)`, which every write of a bouquet (or of bouquets.tv) calls:
+  one reload waits at a time (`_reload_state`; a call while one waits
+  moves it to the later of the two times, on the GUI thread), so an
+  export's bouquet, bouquets.tv and guide cost one reload (seconds on
+  a DM920). `MainVavoo.closex()` reloads nothing (it did at every exit,
+  for nothing); a new writer calls `ReloadBouquets()`
+  (`tests/test_reload.py`).
 - The favourites bouquet (`FAVOURITES_BOUQUET` =
   `userbouquet.vavoo_favourites.tv`, "Vavoo ★ Favourites"):
   `favourites_bouquet_lines()` - a marker (`#SERVICE
@@ -839,7 +890,10 @@ records and timeshifts only DVB, so the plugin does it itself:
   hard disk (waking it holds the list while rows draw logos on the GUI
   thread); else `/tmp/vavoo_picons` (RAM) trimmed to 8 MB. Leftover
   pause buffers are deleted (`clean_pause_leftovers()`) each time
-  `main()` runs; the guide's load line carries `memory_note()`.
+  `main()` runs - the logo folder, its trim, that and the old temp
+  files in thread "vv-housekeep" (`housekeep()`: every disk and every
+  logo, never on the GUI thread); the guide's load line carries
+  `memory_note()`.
 - `MEMORY_WATCH` (`_MemoryWatch`, ticked by `_ReminderService.tick()`,
   so it runs while the plugin is closed too) reads `/proc/meminfo` once
   a minute and logs "[MEM] " + `memory_note()` every 30 minutes, with
@@ -1106,6 +1160,29 @@ Needs `six` and `requests`; the recording tests need `ffmpeg` /
   new screen goes into its `SCREENS`.
 - `test_keys_lib.py` simulates Enigma2's key dispatch with the images'
   own keymaps (`data/keymaps/`, GPL, copies - see its README).
+- `draw_settings.py` (a tool, not a test: run_tests.py runs `test_*`
+  only; needs Pillow) draws README's Settings picture,
+  `screen/<theme>_settings.jpg`: the theme's own skin
+  (`vavoo_theme.config_screen()`, Full HD, large text unless
+  `--normal`) with the first rows of the real `createSetup()` and
+  sample values by setting (`SAMPLE`; a row of `ConfigAction` shows
+  "OK", a title its line) - a setting with no sample stops it with its
+  name. Run it again when Settings' rows change (`--theme`,
+  `--select`, `--clock`, `--out`).
+- `probe_sites.py` (a tool) asks every Vavoo domain (vavoo.to, kool.to
+  and the mirrors others name: huhu.to, oha.to, voltop.net, vavoo.net,
+  kool.ws) and each Geil mirror what it answers today, with the
+  proxy's own code: DNS, the channel index (`load_vavoo_index()`), the
+  catalog API (`_load_catalog_site()`, a token from each ping), a
+  resolve, the logo hosts, and the site's own page (its redirect -
+  vavoo.to's goes to geil.to - or the "endpoints" its web app names:
+  how new mirrors show up) - a table at the end. Each site alone
+  (`alone()`: `index_sites` of that one site, no preferred play site):
+  the proxy goes on to the next index site by itself, which showed
+  vavoo.to's list under every domain. `.github/workflows/
+  probe_sites.yml` runs it on GitHub's runners (a push to develop that
+  changes it, or by hand); a box elsewhere may be answered otherwise.
+  Before a site goes into `BASE_SITES` / `GEIL_SITES`, it answers here.
 - `fakehls.py` serves a fake live HLS channel (segments made once with
   ffmpeg in the temp folder) for the recording / pause tests.
 - Two checks need the real fr / pl guides (14 MB, not committed):

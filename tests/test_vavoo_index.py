@@ -37,7 +37,8 @@ vp.VavooProxy.own_signature = (
     lambda self, slot, force=False: OWN.append(slot) or "own")
 
 # ---------------------------------------------------------------- the site
-STATE = {"api": 500, "index": 200, "index_n": 150, "play": 302}
+STATE = {"api": 500, "index": 200, "index_n": 150, "play": 302,
+         "down": None, "down_code": 503}
 HITS = {"api": 0, "index": 0, "play": 0}
 
 
@@ -71,17 +72,33 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def site_down(self):
+        """The site of this request (/a, /b) answers STATE's down_code."""
+        if STATE["down"] and self.path.split("/")[1] == STATE["down"]:
+            self.answer(STATE["down_code"], b"down")
+            return True
+        return False
+
     def do_POST(self):
         length = int(self.headers.get("content-length") or 0)
         if length:
             self.rfile.read(length)
         HITS["api"] += 1
+        if self.site_down():
+            return
+        if "mediahubmx-resolve" in self.path:
+            body = json.dumps([{"url": "http://127.0.0.1:%d/stream/api%s" %
+                                (SITE_PORT, self.path.split("/")[1])}])
+            return self.answer(200, body.encode("utf-8"))
         if STATE["api"] == 200:
             body = json.dumps({"items": api_items(), "nextCursor": None})
             return self.answer(200, body.encode("utf-8"))
         self.answer(STATE["api"], b'{"error":"Internal error"}')
 
     def do_GET(self):
+        if "/live2/" in self.path and self.site_down():
+            HITS["index" if "/live2/index" in self.path else "play"] += 1
+            return
         if "/live2/index" in self.path:
             HITS["index"] += 1
             if STATE["index"] != 200:
@@ -120,11 +137,14 @@ def fresh():
     p.base_site_index = 0
     p._update_endpoints()
     p.index_site = SITES[0]
+    # (never the real sites: the fake ones only)
+    p.index_sites = list(SITES)
     return p
 
 
 def reset(**state):
-    STATE.update({"api": 500, "index": 200, "index_n": 150, "play": 302})
+    STATE.update({"api": 500, "index": 200, "index_n": 150, "play": 302,
+                  "down": None, "down_code": 503})
     STATE.update(state)
     for name in HITS:
         HITS[name] = 0
@@ -281,6 +301,104 @@ p = fresh()
 items, source = p._download_catalog("vavoo")
 check(items == [] and "only" in p._index_error,
       "an index of a few channels is not taken: %r" % p._index_error)
+
+print("== the sites: vavoo.to, then the same list on other servers")
+check(list(vp.BASE_SITES) == ["https://vavoo.to", "https://kool.to",
+                              "https://vavoo.net"],
+      "the catalog API: vavoo.to, kool.to, vavoo.net: %r" % vp.BASE_SITES)
+check(list(vp.VAVOO_INDEX_SITES) == ["https://vavoo.to", "https://vavoo.net",
+                                     "https://voltop.net"],
+      "the channel index: vavoo.to, vavoo.net, voltop.net: %r" %
+      vp.VAVOO_INDEX_SITES)
+check(vp.VavooProxy().index_sites == list(vp.VAVOO_INDEX_SITES),
+      "a new proxy starts on them")
+
+print("== the index from the next site when the first fails")
+reset(down="a", down_code=503)
+p = fresh()
+items, source = p._download_catalog("vavoo")
+check(len(items) == 154 and p.index_site == SITES[1] and
+      p._index_error == "",
+      "/a answers 503: the list from /b (%d), /b in use: %r" %
+      (len(items), p.index_site))
+check(HITS["index"] == 2, "each site asked once (%d)" % HITS["index"])
+reset(down="b", down_code=503)
+items, source = p._download_catalog("vavoo")
+check(len(items) == 154 and p.index_site == SITES[0],
+      "/b fails next time: back to /a: %r" % p.index_site)
+reset(index=500)
+p = fresh()
+items, source = p._download_catalog("vavoo")
+check(items == [] and p._index_error.count("index HTTP 500") == 2,
+      "both fail: both in the error: %r" % p._index_error)
+
+print("== a play address that fails plays from the next site")
+reset()
+p = fresh()
+items, source = p._download_catalog("vavoo")
+p._install_catalog(items, source)
+by_id = dict((c["id"], c) for c in items)
+url_a = by_id["1010"]["url"]
+check(url_a.startswith(SITES[0] + "/"), "the index's address: %r" % url_a)
+reset(down="a", down_code=503)
+got = p.resolve_with_retry(url_a)
+check(got and "/stream/1010" in got and HITS["play"] == 2,
+      "/a answers 503: resolved through /b (%r, %d asked)" %
+      (got, HITS["play"]))
+check(p.resolve_with_retry(url_a) == got and HITS["play"] == 2,
+      "kept under the address as the index gave it")
+check(p._index_play_site == SITES[1].rstrip("/"),
+      "/b goes first from now on: %r" % p._index_play_site)
+p.resolve_with_retry(by_id["1011"]["url"])
+check(HITS["play"] == 3, "the next channel: straight to /b (%d asked)" %
+      HITS["play"])
+reset(down="b", down_code=503)
+got = p.resolve_with_retry(by_id["1012"]["url"])
+check(got and "/stream/1012" in got and p._index_play_site is None,
+      "/b fails then, /a plays: no site preferred any more (%r)" %
+      p._index_play_site)
+reset(play=404)
+check(p.resolve_with_retry(by_id["1013"]["url"]) is None and
+      HITS["play"] == 2, "every site 404: nothing to play, each asked "
+      "once (%d)" % HITS["play"])
+dead = socket.socket()
+dead.bind(("127.0.0.1", 0))
+DEAD = "http://127.0.0.1:%d/x" % dead.getsockname()[1]
+dead.close()
+reset()
+q = fresh()
+q.index_sites = [DEAD, SITES[1]]
+got = q.resolve_with_retry(DEAD + "/live2/play3/1020.m3u8")
+check(got and "/stream/1020" in got,
+      "a site that refuses the connection: the next one: %r" % got)
+check(q._index_play_site == SITES[1],
+      "...which goes first from now on: %r" % q._index_play_site)
+z = fresh()
+z.index_sites = [DEAD, SITES[1]]
+check([u for _s, u in z._index_play_candidates(
+    "https://vavoo.to/live2/play3/7.m3u8")] == [
+    "https://vavoo.to/live2/play3/7.m3u8", DEAD + "/live2/play3/7.m3u8",
+    SITES[1] + "/live2/play3/7.m3u8"],
+    "an address of another host: as it is first, then each site's")
+r = vp.VavooProxy()
+check([u for _s, u in r._index_play_candidates(
+    "https://vavoo.to/live2/play3/7.m3u8")] == [
+    "https://vavoo.to/live2/play3/7.m3u8",
+    "https://vavoo.net/live2/play3/7.m3u8",
+    "https://voltop.net/live2/play3/7.m3u8"],
+    "the real sites: vavoo.to, then vavoo.net, voltop.net")
+
+print("== Vavoo's API: a server error goes to the next site")
+reset(down="a", down_code=500)
+p = fresh()
+p.catalog_source = "vavoo"
+got = p._do_resolve_with_retry("http://vavoo/7", 2)
+check(got and got.endswith("/stream/apib") and p.base_site_index == 1,
+      "/a answers 500: resolved on /b, /b in use (%r)" % got)
+reset(down="b", down_code=404)
+check(p._do_resolve_with_retry("http://vavoo/8", 2) is None and
+      p.base_site_index == 1,
+      "a 404 is the request's, not the site's: no switch")
 
 proxy_server.shutdown()
 server.shutdown()

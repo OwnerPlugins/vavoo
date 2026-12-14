@@ -335,8 +335,13 @@ cur = g._selected_programme()
 check(cur[0] <= NOWT < cur[1], "...exactly the one on now")
 r = w["ruler"].rows[0]
 labels = [e.text for e in r[1:] if getattr(e, "text", "")]
+# (midnight's label carries the weekday: "Mon 00:00" - the test run
+# in the first half hour of a day)
+first_label = plugin.clock_text(H0)
+if time.localtime(H0).tm_hour == 0 and time.localtime(H0).tm_min == 0:
+    first_label = time.strftime("%a ", time.localtime(H0)) + first_label
 check(
-    len(labels) == 6 and labels[0] == plugin.clock_text(H0),
+    len(labels) == 6 and labels[0] == first_label,
     "ruler: six half-hour labels from %r: %r" %
     (plugin.clock_text(H0),
      labels))

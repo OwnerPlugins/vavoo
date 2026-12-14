@@ -256,8 +256,43 @@ plugin.MEMORY_WATCH.release()
 check(trims and trims[-1].get("max_bytes") == 4 * 1024 *
       1024, "in /tmp: trimmed to 4 MB on low memory")
 vu.trim_picon_cache = real_trim
-check("set_picon_cache_dir(logo_folder())" in harness.source_of(
-    "main"), "main() chooses the folder each opening")
+
+print("== main(): the tidying up in a thread, not on the GUI thread")
+done = []
+saved = (vu.trim_picon_cache, plugin.clean_pause_leftovers,
+         plugin.logo_folder, plugin.checkInternet,
+         plugin.retitle_bouquets_in_background,
+         plugin.initialize_cache_with_local_flags)
+vu.trim_picon_cache = lambda *a, **k: done.append("trim")
+plugin.clean_pause_leftovers = lambda: done.append("pause")
+plugin.logo_folder = lambda: done.append("folder") or None
+plugin.checkInternet = lambda: True
+plugin.retitle_bouquets_in_background = lambda: False
+plugin.initialize_cache_with_local_flags = lambda: 0
+pend = harness.Pending().hold()
+s = Session()
+plugin.main(s)
+check(s.opened and s.opened[-1][0] is plugin.startVavoo and not done,
+      "the splash opens, no disk / logo folder looked at on the GUI thread")
+names = [t.target.__name__ for t in pend.threads]
+check(len(pend.threads) == 1, "one thread for it: %r" % names)
+failures = pend.run()
+pend.release()
+check(not failures and done == ["folder", "trim", "pause"],
+      "the thread: the logo folder chosen, trimmed, the pause buffers "
+      "cleaned: %r %r" % (done, failures))
+(vu.trim_picon_cache, plugin.clean_pause_leftovers, plugin.logo_folder,
+ plugin.checkInternet, plugin.retitle_bouquets_in_background,
+ plugin.initialize_cache_with_local_flags) = saved
+vu.set_picon_cache_dir(None)
+fonts = []
+plugin._fonts_added[0] = False
+sys.modules["enigma"].addFont = lambda *a: fonts.append(a[1])
+plugin.add_skin_font()
+first = len(fonts)
+plugin.add_skin_font()
+check(first and len(fonts) == first,
+      "the fonts registered at the first opening only (%d)" % first)
 
 print("== the favourites' guides, loaded ahead")
 loads = []

@@ -190,6 +190,56 @@ check(
         saved[0]) == 200,
     "the new one saved for the next start")
 
+print("== a refresh that brings the list in use changes nothing")
+vp._catalog_digest[0] = None
+vp.save_catalog(items, "geil", "auto")
+mtime = os.path.getmtime(vp.CATALOG_FILE)
+same = vp.VavooProxy()
+same._download_catalog = lambda setting: (
+    [dict(c) for c in items], "geil")
+same.initialize_proxy()
+by_country, counts = same.channels_by_country, same.country_counts(True)
+check(same.catalog_hash and same.catalog_version == 1,
+      "started with the saved list, its hash known")
+same.start_catalog_refresh()
+for _i in range(100):
+    if not same.catalog_refreshing:
+        break
+    time.sleep(0.02)
+check(same.catalog_version == 1 and same.channels_by_country is by_country
+      and same.country_counts(True) is counts,
+      "the same list again: not put in use again (version 1, the same "
+      "indexes and counts - the main list is not filled again)")
+check(not same.catalog_needs_refresh and os.path.getmtime(
+    vp.CATALOG_FILE) == mtime, "...done, and the file not written")
+other = vp.VavooProxy()
+other._download_catalog = lambda setting: (
+    [dict(c) for c in items], "vavoo")
+other.initialize_proxy()
+other.start_catalog_refresh()
+for _i in range(100):
+    if not other.catalog_refreshing:
+        break
+    time.sleep(0.02)
+check(other.catalog_version == 2 and other.catalog_source == "vavoo",
+      "the same channels from the other source: put in use")
+lent = vp.VavooProxy()
+lent._install_catalog(list(items), "geil", fallback="vavoo",
+                      digest=vp.catalog_body(items)[1])
+lent.catalog_needs_refresh = True
+lent._download_catalog = lambda setting: ([dict(c) for c in items], "geil")
+lent.start_catalog_refresh()
+for _i in range(100):
+    if not lent.catalog_refreshing:
+        break
+    time.sleep(0.02)
+check(lent.catalog_version == 2 and lent.catalog_fallback is None,
+      "a lent list (waiting for another source): the new one put in use")
+vp.save_catalog(items, "geil", "auto")
+saved_raw = vp.load_saved_catalog("auto")
+check(saved_raw and vp._catalog_digest[0] == vp.catalog_body(items)[1],
+      "the saved file's hash = catalog_body()'s")
+
 print("== a refresh that fails keeps what is in use, and tries again")
 real_retry = vp.CATALOG_RETRY
 vp.CATALOG_RETRY = 0.05

@@ -13,9 +13,9 @@ inherit allarch gitpkgv python3-compileall
 
 # Keep in sync with __version__ in usr/lib/.../vavoo/__init__.py,
 # CONTROL/control's Version:, and installer.sh's version=.
-PV = "1.94+git${SRCPV}"
-PKGV = "1.94+git${GITPKGV}"
-VER = "1.94"
+PV = "1.95+git${SRCPV}"
+PKGV = "1.95+git${GITPKGV}"
+VER = "1.95"
 PR = "r0"
 
 SRC_URI = "git://github.com/OwnerPlugins/vavoo.git;protocol=https;branch=main"
