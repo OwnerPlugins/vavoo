@@ -20,6 +20,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ALFA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ALJAZEERA ENGLISH",
     "best_score": 0.0
   },
@@ -44,15 +48,15 @@
     "best_score": 0.0
   },
   {
-    "name": "BBC EARTH",
-    "best_score": 0.0
-  },
-  {
     "name": "BG MUSIC",
     "best_score": 0.0
   },
   {
     "name": "BG MUSIC CHANNEL",
+    "best_score": 0.0
+  },
+  {
+    "name": "BNT 2",
     "best_score": 0.0
   },
   {
@@ -84,11 +88,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CRIME+ INVESTIGATION",
-    "best_score": 0.0
-  },
-  {
-    "name": "DESTINATIONS",
+    "name": "DIEMA TV",
     "best_score": 0.0
   },
   {
@@ -136,10 +136,6 @@
     "best_score": 0.0
   },
   {
-    "name": "FILM PLUS",
-    "best_score": 0.0
-  },
-  {
     "name": "FOLKLOR",
     "best_score": 0.0
   },
@@ -156,7 +152,7 @@
     "best_score": 0.0
   },
   {
-    "name": "HIT MIX",
+    "name": "HOBBY LOV",
     "best_score": 0.0
   },
   {
@@ -204,6 +200,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ON AIR",
+    "best_score": 0.0
+  },
+  {
     "name": "PLOVDIVSKA PRAVOSLAVNA TV",
     "best_score": 0.0
   },
@@ -225,6 +225,10 @@
   },
   {
     "name": "SKAT (СКАТ)",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKAT TV",
     "best_score": 0.0
   },
   {
@@ -273,10 +277,6 @@
   },
   {
     "name": "WILD TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "WNESS TV",
     "best_score": 0.0
   },
   {

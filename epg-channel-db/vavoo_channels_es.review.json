@@ -56,10 +56,6 @@
     "best_score": 0.4
   },
   {
-    "name": "TVG CULTURAL",
-    "best_score": 0.4
-  },
-  {
     "name": "TVG INFANTIL",
     "best_score": 0.4
   },
@@ -92,10 +88,6 @@
     "best_score": 0.0
   },
   {
-    "name": "7 TELEVALENCIA",
-    "best_score": 0.0
-  },
-  {
     "name": "7 TV MURCIA",
     "best_score": 0.0
   },
@@ -112,11 +104,11 @@
     "best_score": 0.0
   },
   {
-    "name": "A3 SERIES HD",
+    "name": "ACTIVA TV",
     "best_score": 0.0
   },
   {
-    "name": "ACTIVA TV",
+    "name": "ADORAM TV",
     "best_score": 0.0
   },
   {
@@ -148,11 +140,19 @@
     "best_score": 0.0
   },
   {
+    "name": "BABY TV",
+    "best_score": 0.0
+  },
+  {
     "name": "BARCA TV",
     "best_score": 0.0
   },
   {
     "name": "BEIN SPORTS LA LIGA",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN SPORTS N",
     "best_score": 0.0
   },
   {
@@ -272,6 +272,10 @@
     "best_score": 0.0
   },
   {
+    "name": "CRIME DISTRICT",
+    "best_score": 0.0
+  },
+  {
     "name": "CULTURA 24 TV",
     "best_score": 0.0
   },
@@ -336,6 +340,10 @@
     "best_score": 0.0
   },
   {
+    "name": "GOL TV",
+    "best_score": 0.0
+  },
+  {
     "name": "HAMAIKA TELEBISTA",
     "best_score": 0.0
   },
@@ -389,10 +397,6 @@
   },
   {
     "name": "LIGA TV BAR 3 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGA TV BAR 4 HD",
     "best_score": 0.0
   },
   {
@@ -500,6 +504,10 @@
     "best_score": 0.0
   },
   {
+    "name": "NAT GEO WILD HD",
+    "best_score": 0.0
+  },
+  {
     "name": "NATURE TIME",
     "best_score": 0.0
   },
@@ -548,11 +556,23 @@
     "best_score": 0.0
   },
   {
+    "name": "RAKUTEN TV ACTION MOVIES SPAIN",
+    "best_score": 0.0
+  },
+  {
     "name": "RAKUTEN TV CINE ESPAÑOL",
     "best_score": 0.0
   },
   {
+    "name": "RAKUTEN TV COMEDY MOVIES SPAIN",
+    "best_score": 0.0
+  },
+  {
     "name": "RAKUTEN TV CRIME SERIES SPAIN",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV DRAMA MOVIES SPAIN",
     "best_score": 0.0
   },
   {
@@ -701,6 +721,10 @@
   },
   {
     "name": "UNIVERS TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "UROLA TELEBISTA",
     "best_score": 0.0
   },
   {

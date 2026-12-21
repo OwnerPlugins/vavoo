@@ -20,10 +20,6 @@
     "best_score": 0.606
   },
   {
-    "name": "L1",
-    "best_score": 0.571
-  },
-  {
     "name": "VIAPLAY INFO GUIDE",
     "best_score": 0.56
   },
@@ -42,10 +38,6 @@
   {
     "name": "RTL ZWEE",
     "best_score": 0.545
-  },
-  {
-    "name": "VIAPLAY F1 OLAV MOL",
-    "best_score": 0.538
   },
   {
     "name": "XITE GOSPEL",
@@ -124,7 +116,7 @@
     "best_score": 0.0
   },
   {
-    "name": "DAZN SOPORT 3 HD",
+    "name": "DEN HAAG FM",
     "best_score": 0.0
   },
   {
@@ -137,10 +129,6 @@
   },
   {
     "name": "EBS+",
-    "best_score": 0.0
-  },
-  {
-    "name": "EX SPORT (MATCH TIME)",
     "best_score": 0.0
   },
   {
@@ -188,14 +176,6 @@
     "best_score": 0.0
   },
   {
-    "name": "LANSINGERLAND TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "LOE TV",
-    "best_score": 0.0
-  },
-  {
     "name": "NAT GEO",
     "best_score": 0.0
   },
@@ -204,19 +184,11 @@
     "best_score": 0.0
   },
   {
-    "name": "NICK JUNIOR",
-    "best_score": 0.0
-  },
-  {
     "name": "NICK TOONS",
     "best_score": 0.0
   },
   {
     "name": "NICKMUSIC",
-    "best_score": 0.0
-  },
-  {
-    "name": "NPO EXTRA 1",
     "best_score": 0.0
   },
   {
@@ -229,10 +201,6 @@
   },
   {
     "name": "OMROEP FRYSLAN",
-    "best_score": 0.0
-  },
-  {
-    "name": "OMROEP TILBURG",
     "best_score": 0.0
   },
   {
@@ -261,10 +229,6 @@
   },
   {
     "name": "QMUSIC",
-    "best_score": 0.0
-  },
-  {
-    "name": "RADIO 350",
     "best_score": 0.0
   },
   {
@@ -320,10 +284,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SAMEN1 TV",
-    "best_score": 0.0
-  },
-  {
     "name": "SLAM",
     "best_score": 0.0
   },
@@ -336,15 +296,7 @@
     "best_score": 0.0
   },
   {
-    "name": "STREEK TV",
-    "best_score": 0.0
-  },
-  {
     "name": "TV ELLEF",
-    "best_score": 0.0
-  },
-  {
-    "name": "TV GELDERLAND",
     "best_score": 0.0
   },
   {

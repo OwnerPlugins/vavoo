@@ -64,10 +64,6 @@
     "best_score": 0.533
   },
   {
-    "name": "AXN ADRIA",
-    "best_score": 0.5
-  },
-  {
     "name": "MOJA TV PREMIJER LIGA",
     "best_score": 0.5
   },
@@ -94,10 +90,6 @@
   {
     "name": "OTV VALENTINO",
     "best_score": 0.375
-  },
-  {
-    "name": "TV SEHARA",
-    "best_score": 0.364
   },
   {
     "name": "TV SEVDAH",
@@ -160,15 +152,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ARENA BOX",
-    "best_score": 0.0
-  },
-  {
     "name": "ARENA SPORT PREMIUM 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "ARENA SPORT PREMIUM 2",
     "best_score": 0.0
   },
   {
@@ -176,31 +160,11 @@
     "best_score": 0.0
   },
   {
-    "name": "BOSNA TV 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "CC EXTRA",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINE+ SELECT 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINE+ SELECT 10",
-    "best_score": 0.0
-  },
-  {
     "name": "CINE+ SELECT 4",
     "best_score": 0.0
   },
   {
-    "name": "CINE+ SELECT 5",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINE+ SELECT 7",
+    "name": "CINE+ SELECT 9",
     "best_score": 0.0
   },
   {
@@ -209,6 +173,10 @@
   },
   {
     "name": "CINESTAR ACTION TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINESTAR COMEDY",
     "best_score": 0.0
   },
   {
@@ -308,11 +276,11 @@
     "best_score": 0.0
   },
   {
-    "name": "HEMA TV",
+    "name": "GORA PREMIERE 1",
     "best_score": 0.0
   },
   {
-    "name": "HISTORIJA TV",
+    "name": "HEMA TV",
     "best_score": 0.0
   },
   {
@@ -325,10 +293,6 @@
   },
   {
     "name": "HNTV",
-    "best_score": 0.0
-  },
-  {
-    "name": "IDJ KIDS",
     "best_score": 0.0
   },
   {
@@ -368,10 +332,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MAXCRO SELECT 2",
-    "best_score": 0.0
-  },
-  {
     "name": "MAXCRO SELECT 3",
     "best_score": 0.0
   },
@@ -384,19 +344,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MAXCRO SELECT 9",
-    "best_score": 0.0
-  },
-  {
     "name": "MINI TV",
     "best_score": 0.0
   },
   {
     "name": "MY TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "NATIONAL GEO WILD HD",
     "best_score": 0.0
   },
   {
@@ -420,15 +372,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NETIP DOMACI FILMOVI 1",
-    "best_score": 0.0
-  },
-  {
     "name": "NETIP DOMACI FILMOVI 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "NETIP NETFLIX",
     "best_score": 0.0
   },
   {
@@ -441,10 +385,6 @@
   },
   {
     "name": "PAROVI 1 LIVE",
-    "best_score": 0.0
-  },
-  {
-    "name": "PAROVI 2 LIVE",
     "best_score": 0.0
   },
   {

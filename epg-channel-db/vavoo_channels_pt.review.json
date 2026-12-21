@@ -20,14 +20,6 @@
     "best_score": 0.5
   },
   {
-    "name": "SYFY PORTUGAL",
-    "best_score": 0.471
-  },
-  {
-    "name": "TVI FICÇÃO",
-    "best_score": 0.462
-  },
-  {
     "name": "SIC NOTICIAS",
     "best_score": 0.4
   },
@@ -49,6 +41,10 @@
   },
   {
     "name": "AR TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "BENFICA TV",
     "best_score": 0.0
   },
   {
@@ -85,10 +81,6 @@
   },
   {
     "name": "CAZA Y PESCA",
-    "best_score": 0.0
-  },
-  {
-    "name": "CBS REALITY",
     "best_score": 0.0
   },
   {
@@ -240,10 +232,6 @@
     "best_score": 0.0
   },
   {
-    "name": "JIMJAM",
-    "best_score": 0.0
-  },
-  {
     "name": "KANUCA TV",
     "best_score": 0.0
   },
@@ -273,10 +261,6 @@
   },
   {
     "name": "NAT GEO WILD",
-    "best_score": 0.0
-  },
-  {
-    "name": "NBA TV",
     "best_score": 0.0
   },
   {
