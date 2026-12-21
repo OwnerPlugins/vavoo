@@ -121,26 +121,33 @@ class _MemoryWatch(object):
     vavoo_memory.log, and the plugin lets go of what it can."""
 
     def __init__(self):
-        self.checked_at = 0
-        self.trend_at = 0
-        self.reported_at = 0
+        # (seconds of vavoo_store.uptime(), not of the clock: a box sets
+        # its clock after the start - a DM920's went from 2021 to 2026
+        # and the "[CPU]" line said "(3139944 min)"; None = not yet)
+        self.checked_at = None
+        self.trend_at = None
+        self.reported_at = None
         # (when, vUtils.thread_cpu()) at the last "[MEM]" line: the
         # "[CPU]" line beside it says what the process spent since
         self.cpu_sample = None
 
+    @staticmethod
+    def _due(at, now, every):
+        return at is None or not 0 <= now - at < every
+
     def tick(self, now=None):
-        now = time.time() if now is None else now
-        if now - self.checked_at < MEMORY_CHECK_EVERY:
+        now = vavoo_store.uptime() if now is None else now
+        if not self._due(self.checked_at, now, MEMORY_CHECK_EVERY):
             return
         self.checked_at = now
-        if now - self.trend_at >= MEMORY_TREND_EVERY:
+        if self._due(self.trend_at, now, MEMORY_TREND_EVERY):
             self.trend_at = now
             print("[MEM] " + vUtils.memory_note())
             self.cpu_note(now)
         available = vUtils.read_meminfo().get("MemAvailable")
         if available is None or available >= MEMORY_LOW_KB:
             return
-        if now - self.reported_at < MEMORY_REPORT_EVERY:
+        if not self._due(self.reported_at, now, MEMORY_REPORT_EVERY):
             return
         self.reported_at = now
         report = vUtils.memory_report()
@@ -169,7 +176,7 @@ class _MemoryWatch(object):
         which threads (a box got sluggish and its channels stuttered;
         this says whether the plugin's work was it)."""
         sample = vUtils.thread_cpu() if sample is None else sample
-        if self.cpu_sample is not None:
+        if self.cpu_sample is not None and now > self.cpu_sample[0]:
             text = vUtils.cpu_report(
                 self.cpu_sample[1], sample, now - self.cpu_sample[0])
             if text:
@@ -199,7 +206,7 @@ class _LagWatch(object):
         self.timer = None
         self.last = None
         self.sample = None
-        self.logged_at = 0
+        self.logged_at = None
 
     def start(self):
         if self.timer is None:
@@ -210,15 +217,18 @@ class _LagWatch(object):
             self.timer.start(LAG_TICK_MS, False)
 
     def tick(self, now=None, sample=None):
-        """True when it logged a "[PERF]" line."""
-        now = time.time() if now is None else now
+        """True when it logged a "[PERF]" line. (vavoo_store.uptime():
+        the clock set at the start is no wait - a DM920 logged "GUI held
+        up 188396590.6 s", its clock going from 2021 to 2026.)"""
+        now = vavoo_store.uptime() if now is None else now
         sample = vUtils.thread_cpu() if sample is None else sample
         last, before = self.last, self.sample
         self.last, self.sample = now, sample
-        if last is None:
+        if last is None or now < last:
             return False
         late = now - last - LAG_TICK_MS / 1000.0
-        if late < LAG_LATE or now - self.logged_at < LAG_LOG_EVERY:
+        if late < LAG_LATE or (self.logged_at is not None and
+                               0 <= now - self.logged_at < LAG_LOG_EVERY):
             return False
         self.logged_at = now
         busy = vUtils.busy_text(vUtils.cpu_by_name(before or {}, sample))

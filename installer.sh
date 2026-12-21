@@ -4,14 +4,18 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.96'
-changelog="- Python 2 images (DreamOS, older OpenPLi / OpenATV): the countries'
-  channel lists open again - 1.95 showed 'Could not load channels' -
-  and a channel with an accent in its name plays with Group Sources on
-- If a channel list cannot be read inside the plugin, it is asked from
-  the proxy as before, and the reason goes to the log
-- A pause started while the plugin was opening is no longer deleted
-- When vavoo.to fails, the site that played stays first"
+version='1.97'
+# The notes the plugin's update popup shows (vUtils.
+# check_remote_installer_version() reads notes=). Never a line with
+# "changelog" and an equals sign: 1.95 / 1.96 read that, and on DreamOS
+# (Python 2) their popup took Enigma2 down with its text - with nothing
+# found they show "No changelog provided." and update. ASCII only: they
+# write this file with Python 2's ASCII codec.
+notes="- DreamOS / Python 2: Enigma2 no longer goes down when the plugin
+  offers an update (1.95 and 1.96 crashed at every opening once a newer
+  version was out)
+- The log's [PERF] and [CPU] lines no longer count a clock that was
+  set after the box started"
 
 LOGFILE=/tmp/vavoo_install.log
 
@@ -135,7 +139,7 @@ diagnostics() {
 # installazione
 # ---------------------------------------------------------------------
 main() {
-    echo "$changelog"
+    echo "$notes"
 
     diagnostics
 

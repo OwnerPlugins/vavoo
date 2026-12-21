@@ -103,6 +103,27 @@ check(reports == [1, 1] or len(reports) == 2,
       "after 10 minutes, still low: a second report")
 plugin.ACTIVE["player"] = None
 
+print("== the clock set meanwhile: the [CPU] span follows the uptime")
+# (a DM920 set its clock from 2021 to 2026 after the start and said
+# "[CPU] 0 % of a core (3139944 min)")
+avail["kb"] = 400 * 1024
+up = [500.0]
+real_uptime, real_time = plugin.vavoo_store.uptime, time.time
+plugin.vavoo_store.uptime = lambda: up[0]
+w = plugin._MemoryWatch()
+del logged[:]
+w.tick()
+check(any(line.startswith("[MEM] ") for line in logged),
+      "first tick (no clock given): a [MEM] line at once")
+time.time = lambda: real_time() + 188396590.0
+up[0] += 1800
+w.tick()
+time.time = real_time
+check(logged and logged[-1].startswith("[CPU] ") and
+      "(30 min)" in logged[-1],
+      "30 minutes of uptime later: '(30 min)' %r" % logged[-1:])
+plugin.vavoo_store.uptime = real_uptime
+
 print("== the report file stays small")
 with open(path, "w") as f:
     f.write(("x" * 99 + "\n") * 700)          # 70 KB

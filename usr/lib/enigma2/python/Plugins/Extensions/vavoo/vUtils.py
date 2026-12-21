@@ -994,8 +994,13 @@ def check_remote_installer_version():
 
     installer.sh is expected to contain lines shaped like:
         version='1.76'
-        changelog="- line one
+        notes="- line one
         - line two"
+
+    (notes=, not changelog=: 1.95 / 1.96 read changelog= and on DreamOS
+    their popup took Enigma2 down with it; an old installer's changelog=
+    is still read.) The texts are unicode on Python 2 (ensure_str()):
+    to_string() before a widget.
 
     raw_content is returned too so callers that want to actually run the
     installer don't need a second fetch.
@@ -1014,9 +1019,10 @@ def check_remote_installer_version():
         remote_version = version_match.group(1).strip()
 
         changelog_match = search(
+            r'(?m)^notes\s*=\s*"(.*?)"', content, DOTALL) or search(
             r'changelog\s*=\s*"(.*?)"', content, IGNORECASE | DOTALL)
         changelog = changelog_match.group(
-            1).strip() if changelog_match else ""
+            1).strip() if changelog_match else u""
 
         return remote_version, changelog, content
 

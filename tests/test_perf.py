@@ -253,6 +253,23 @@ check(lag.tick(t0 + 8.0, s1) is False and len(logged) == 1,
 check(lag.tick(t0 + 70.0, s1) is True and len(logged) == 2 and
       logged[-1] == "[PERF] GUI held up 61.0 s",
       "a minute on: said again (nothing busy: no list) %r" % logged[-1:])
+# (a DM920 set its clock from 2021 to 2026 after the start: "GUI held
+# up 188396590.6 s" - the ticks count the uptime, not the clock)
+up = [300.0]
+real_uptime, real_time = plugin.vavoo_store.uptime, time.time
+plugin.vavoo_store.uptime = lambda: up[0]
+clock = plugin._LagWatch()
+del logged[:]
+clock.tick(sample=s0)
+time.time = lambda: real_time() + 188396590.0
+up[0] += 1.0
+said = clock.tick(sample=s0)
+time.time = real_time
+plugin.vavoo_store.uptime = real_uptime
+check(said is False and not logged,
+      "the clock set by years between two ticks: nothing said %r" % logged)
+check(clock.tick(250.0, s0) is False and not logged,
+      "a tick before the last one (no monotonic clock): nothing said")
 plugin.print = real_print
 check(plugin._ReminderService and "LAG_WATCH.start()" in
       harness.e2env.source_of("_ReminderService"),
