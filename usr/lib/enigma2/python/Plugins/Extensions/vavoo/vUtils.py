@@ -2033,10 +2033,14 @@ class VavooEPGMatcher(object):
         feed_match_id = _find_feed_id_by_name(
             channel_name, self, name_index) if name_index else None
         if not feed_match_id:
-            print(u"[Match] No match found for '{}'".format(ensure_str(channel_name, errors="ignore")))
+            print(u"[Match] No match found for '{}'".format(
+                ensure_str(channel_name, errors="ignore")))
             return None, None
-        print(u"[Match] FEED NAME MATCH: '{}' -> {}".format(
-            ensure_str(channel_name, errors="ignore"), ensure_str(feed_match_id, errors="ignore")))
+        print(
+            u"[Match] FEED NAME MATCH: '{}' -> {}".format(
+                ensure_str(
+                    channel_name, errors="ignore"), ensure_str(
+                    feed_match_id, errors="ignore")))
         if channel_id:
             return feed_match_id, unique_fallback_sref(servicetype, channel_id)
         return feed_match_id, _NO_SREF
@@ -2072,7 +2076,9 @@ class VavooEPGMatcher(object):
             return None
         print(
             u"[Match] Promoting cached match to curated DB: {} -> {}".format(
-                ensure_str(channel_name, errors="ignore"), ensure_str(curated_id, errors="ignore")))
+                ensure_str(
+                    channel_name, errors="ignore"), ensure_str(
+                    curated_id, errors="ignore")))
         self._cleanup_stale_unmatched(channel_name, country_code, servicetype)
         return (
             curated_id, unique_fallback_sref(servicetype, channel_id),
@@ -2203,7 +2209,9 @@ class VavooEPGMatcher(object):
             if feed_id:
                 print(
                     u"[Match] GUIDE ID HIT (source catalog): {} -> {}".format(
-                        ensure_str(channel_name, errors="ignore"), ensure_str(feed_id, errors="ignore")))
+                        ensure_str(
+                            channel_name, errors="ignore"), ensure_str(
+                            feed_id, errors="ignore")))
                 return hit(feed_id, 'live')
 
         # 2. The alias table. self.alias_map (loaded from the on-disk
@@ -2235,8 +2243,11 @@ class VavooEPGMatcher(object):
                     feed_id = (_feed_spelling(alias_id, feed_ids)
                                if feed_ids else alias_id)
                     if feed_id:
-                        print(u"[Match] ALIAS HIT: {} -> {}".format(
-                            ensure_str(norm_name, errors="ignore"), ensure_str(feed_id, errors="ignore")))
+                        print(
+                            u"[Match] ALIAS HIT: {} -> {}".format(
+                                ensure_str(
+                                    norm_name, errors="ignore"), ensure_str(
+                                    feed_id, errors="ignore")))
                         return hit(feed_id, 'alias')
 
         search_key = self._normalize_key(channel_name, country_code or "")
@@ -2282,8 +2293,11 @@ class VavooEPGMatcher(object):
                           .format(curated_id, country_code))
                 curated_id = spelled
             if curated_id:
-                print(u"[Match] CURATED DB HIT: {} -> {}".format(
-                    ensure_str(channel_name, errors="ignore"), ensure_str(curated_id, errors="ignore")))
+                print(
+                    u"[Match] CURATED DB HIT: {} -> {}".format(
+                        ensure_str(
+                            channel_name, errors="ignore"), ensure_str(
+                            curated_id, errors="ignore")))
                 return hit(curated_id, 'curated')
 
         # 5. The feed's own channel names.
@@ -4224,8 +4238,10 @@ def write_epg_mapping_file(epg_entries, country_code, bouquet_dir=None):
                     debug(
                         u"EPG mapping fallback: '{}' id '{}' not "
                         u"in feed, using '{}' instead".format(
-                            ensure_str(ch_name, errors="ignore"), ensure_str(epg_id, errors="ignore"),
-                            ensure_str(fallback_id, errors="ignore")))
+                            ensure_str(
+                                ch_name, errors="ignore"), ensure_str(
+                                epg_id, errors="ignore"), ensure_str(
+                                fallback_id, errors="ignore")))
                     epg_id = fallback_id
             unique[dvb_ref] = (epg_id, ch_name)
 

@@ -206,7 +206,7 @@ def http_get(path):
 
 status, _body = http_get("/vavoo?channel=" + vp.url_part(grp))
 check(status == 302, "/vavoo?channel=%s: HTTP %r" % (vp.url_part(grp),
-                                                    status))
+                                                     status))
 status, body = http_get("/channels?country=Arabia")
 listed = json.loads(body.decode("utf-8")) if status == 200 else []
 names = [plugin.to_text(r.get("name")) for r in listed]

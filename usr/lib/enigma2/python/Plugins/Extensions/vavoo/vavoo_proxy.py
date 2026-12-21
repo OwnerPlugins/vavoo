@@ -106,6 +106,7 @@ def url_part(value):
         value = value.decode("utf-8", "ignore")
     return quote(u"%s" % (value,), safe='')
 
+
 # Python 2/3 compatibility for exception names used in handlers
 try:
     BrokenPipeError

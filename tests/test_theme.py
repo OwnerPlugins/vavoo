@@ -20,6 +20,7 @@ class NS(object):
     def __init__(self, **k):
         self.__dict__.update(k)
 
+
 import e2env                                    # noqa: E402
 REPO = e2env.REPO
 PLUGIN_DIR = e2env.PLUGIN_DIR

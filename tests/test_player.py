@@ -12,12 +12,12 @@ import types
 import xml.etree.ElementTree as ET
 
 
-
 class NS(object):
     """types.SimpleNamespace, which Python 2 has not."""
 
     def __init__(self, **k):
         self.__dict__.update(k)
+
 
 import e2env                                    # noqa: E402
 PLUGIN_DIR = e2env.PLUGIN_DIR
@@ -709,15 +709,21 @@ check(
 plugin.get_proxy_status = lambda: {
     "token_required": True,
     "addon_sig_age": 500}
-check(plugin.to_text(plugin.classic_help_line(plugin.classic_proxy_problem())).endswith(
-    u"|  ✗ Proxy Expired"), "the Vavoo catalog with an old token: said")
+check(
+    plugin.to_text(
+        plugin.classic_help_line(
+            plugin.classic_proxy_problem())).endswith(u"|  ✗ Proxy Expired"),
+    "the Vavoo catalog with an old token: said")
 plugin.get_proxy_status = lambda: {"listening": False, "booting": False}
 check(plugin.to_text(plugin.classic_help_line(
     plugin.classic_proxy_problem())).endswith(u"✗ Proxy Offline"),
     "proxy down: said")
 plugin.get_proxy_status = lambda: {"listening": False, "booting": True}
-check(plugin.to_text(plugin.classic_help_line(plugin.classic_proxy_problem())).endswith(
-    u"Loading channels..."), "proxy starting: 'Loading channels...', not 'Offline'")
+check(
+    plugin.to_text(
+        plugin.classic_help_line(
+            plugin.classic_proxy_problem())).endswith(u"Loading channels..."),
+    "proxy starting: 'Loading channels...', not 'Offline'")
 check(len(plugin.to_text(plugin.classic_help_line())) <= 100,
       "fits one line (%d characters)" % len(
           plugin.to_text(plugin.classic_help_line())))

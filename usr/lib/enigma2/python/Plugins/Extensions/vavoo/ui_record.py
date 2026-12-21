@@ -561,7 +561,7 @@ class _Recordings(object):
         with self.lock:
             self.active[recorder.id] = recorder
         print(u"[vavoo] Recording {} -> {}".format(to_text(name),
-                                                    to_text(path)))
+                                                   to_text(path)))
         return recorder
 
     def stop(self, recorder):
