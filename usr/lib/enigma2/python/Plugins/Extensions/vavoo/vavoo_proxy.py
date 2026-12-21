@@ -26,6 +26,7 @@ except ImportError:
 import os
 import random
 import re
+import sys
 from json import loads, load, dumps
 
 from . import (
@@ -83,6 +84,27 @@ try:
 except ImportError:
     from urllib import quote
     from urlparse import urlparse, parse_qs
+
+
+def url_part(value):
+    """`value` quoted for an address, every character but the
+    unreserved ones (safe=''). Python 2's urllib.quote() takes no
+    unicode beyond ASCII - KeyError: a group of sources whose name has
+    an accent ("RTP MEMORIA" with an O-acute, "TV MANA ARGENTINA") made
+    channel_rows() fail, so on DreamOS (Python 2) 1.95 opened no such
+    country - and str() of a unicode id raises too: text goes as
+    UTF-8, as Python 3's quote() does."""
+    if value is None:
+        value = u""
+    if sys.version_info[0] == 2:
+        if not isinstance(value, (str, type(u""))):
+            value = u"%s" % (value,)
+        if isinstance(value, type(u"")):
+            value = value.encode("utf-8")
+        return quote(value, safe='')
+    if isinstance(value, bytes):
+        value = value.decode("utf-8", "ignore")
+    return quote(u"%s" % (value,), safe='')
 
 # Python 2/3 compatibility for exception names used in handlers
 try:
@@ -2029,7 +2051,7 @@ class VavooProxy(object):
                 while page <= max_pages:
                     url = base + GEIL_LIVE_PATH + "/catalog/live/channels.json"
                     if cursor:
-                        url += "?cursor=" + quote(cursor, safe='')
+                        url += "?cursor=" + url_part(cursor)
 
                     data = None
                     # Same "give up fast on an empty page, retry harder
@@ -2659,7 +2681,7 @@ class VavooProxy(object):
                 return True
             return bool(self.resolve_with_retry(url, max_retries=1))
         except Exception as e:
-            debug("Prefetch of {} failed: {}".format(channel_id, e))
+            debug("Prefetch of %s failed: %r" % (channel_id, e))
             return False
         finally:
             self._prefetch_lock.release()
@@ -2707,7 +2729,7 @@ class VavooProxy(object):
                     state["member"] = member_id
                     state["failures"] = 0
             if changed:
-                print("[Proxy] {0} now playing from source {1}".format(
+                print("[Proxy] %s now playing from source %s" % (
                     group_id, member_id))
             return stream_url
         return None
@@ -2768,10 +2790,10 @@ class VavooProxy(object):
                 break
         if gave_up:
             print(
-                "[Proxy] {0}: source {1} keeps failing, trying another".format(
+                "[Proxy] %s: source %s keeps failing, trying another" % (
                     channel_id, failed_member_id))
         else:
-            print("[Proxy] {0}: source {1} failed, retrying it".format(
+            print("[Proxy] %s: source %s failed, retrying it" % (
                 channel_id, failed_member_id))
 
     def channel_rows(self, country, grouped=True):
@@ -2846,7 +2868,7 @@ class VavooProxy(object):
                 epg_id = next((m.get("epg_id")
                                for m in members if m.get("epg_id")), "")
                 proxy_url = "http://%s:%d/vavoo?channel=%s" % (
-                    local_ip, PORT, quote(group_id, safe=''))
+                    local_ip, PORT, url_part(group_id))
                 response_channels.append({
                     "id": group_id,
                     "name": display_name,
@@ -2873,7 +2895,7 @@ class VavooProxy(object):
                 # with a "&"/"#"/space in it could still corrupt
                 # the query string.
                 proxy_url = "http://%s:%d/vavoo?channel=%s" % (
-                    local_ip, PORT, quote(str(channel_id), safe=''))
+                    local_ip, PORT, url_part(channel_id))
                 raw_name = channel.get("name", "")
                 shown_name = raw_name if not grouped else (
                     _strip_source_suffix(raw_name) or raw_name)
@@ -2983,7 +3005,7 @@ class VavooProxy(object):
             self._group_pins[group_id] = member_id
             pins = dict(self._group_pins)
         self._save_source_prefs(pins)
-        print("[Proxy] {0}: source {1} picked by user".format(
+        print("[Proxy] %s: source %s picked by user" % (
             group_id, member_id))
         return True
 
@@ -3056,7 +3078,10 @@ class VavooProxy(object):
         (_index_play_candidates()): one try each, max_retries at least."""
         candidates = self._index_play_candidates(channel_url)
         tries = max(1, max_retries, len(candidates))
-        own = candidates[0][0] if candidates else None
+        # the address's own site (not the first tried: the preferred
+        # one goes first, and it playing must not clear the preference)
+        own = next((site for site, url in candidates
+                    if url == channel_url), None)
         last_exception = None
         failed = []
         for attempt in range(tries):
@@ -3100,8 +3125,8 @@ class VavooProxy(object):
                       % (attempt + 1, tries, e))
             if attempt < tries - 1 and len(candidates) == 1:
                 select.select([], [], [], 1)
-        print("[Vavoo] Failed to resolve {0}: {1}".format(
-            channel_url, ", ".join(failed) or last_exception))
+        print("[Vavoo] Failed to resolve %s: %s" % (
+            channel_url, ", ".join(failed) or repr(last_exception)))
         return None
 
     def _resolve_geil_channel(self, channel_url, max_retries, cache=True):
@@ -3127,7 +3152,7 @@ class VavooProxy(object):
         last_exception = None
         for site in sites[:max(1, max_retries)]:
             url = site.rstrip('/') + GEIL_LIVE_PATH + "/resolve?url=" + \
-                quote(channel_url, safe='')
+                url_part(channel_url)
             try:
                 r = self.session.get(url, headers=headers, timeout=15)
                 r.raise_for_status()
@@ -3344,6 +3369,16 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
         try:
             parsed_path = urlparse(self.path)
             query_params = parse_qs(parsed_path.query)
+            if sys.version_info[0] == 2:
+                # (parse_qs gives UTF-8 bytes there; the catalog's ids,
+                # groups and countries are unicode: an accented group -
+                # 'grp:portugal:rtp memoria' with its accent - or a
+                # category was never found, 404)
+                query_params = dict(
+                    (key, [value.decode("utf-8", "replace")
+                           if isinstance(value, bytes) else value
+                           for value in values])
+                    for key, values in query_params.items())
 
             # Bind the module-global proxy once for this whole request.
             # start_proxy() reassigns `proxy` on every restart
@@ -3515,7 +3550,7 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
                         # injection gap and a stray "&"/"#"/space
                         # corrupting the query string itself.
                         channel_url = "http://%s:%d/vavoo?channel=%s" % (
-                            local_ip, PORT, quote(str(channel_id), safe=''))
+                            local_ip, PORT, url_part(channel_id))
                         m3u_lines.append("#EXTINF:-1,%s" % channel_name)
                         m3u_lines.append(channel_url)
                 m3u_text = "\n".join(m3u_lines) + "\n"

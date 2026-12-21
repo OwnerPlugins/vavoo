@@ -4,16 +4,14 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.95'
-changelog="- Faster: leaving the plugin no longer reloads every bouquet (seconds
-  on a DM920), opening it no longer waits for the disks, the start
-  screen closes sooner, and an export reloads the bouquets once
-- The channel lists open faster, and a channel list that did not
-  change is not loaded again
-- When vavoo.to does not answer, the channels come from vavoo.net or
-  voltop.net
-- DreamOS: the bouquet export's guide message no longer shows on the
-  TV after you leave the plugin"
+version='1.96'
+changelog="- Python 2 images (DreamOS, older OpenPLi / OpenATV): the countries'
+  channel lists open again - 1.95 showed 'Could not load channels' -
+  and a channel with an accent in its name plays with Group Sources on
+- If a channel list cannot be read inside the plugin, it is asked from
+  the proxy as before, and the reason goes to the log
+- A pause started while the plugin was opening is no longer deleted
+- When vavoo.to fails, the site that played stays first"
 
 LOGFILE=/tmp/vavoo_install.log
 

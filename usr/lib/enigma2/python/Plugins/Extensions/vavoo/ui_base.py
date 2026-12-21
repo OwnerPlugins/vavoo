@@ -1679,8 +1679,8 @@ class _NowPlaying(object):
             session.nav.stopService()
             session.nav.playService(sref)
         except Exception as e:
-            print("[Preview] Could not play {}: {}".format(
-                channel.get('name'), e))
+            print(u"[Preview] Could not play {}: {!r}".format(
+                to_text(channel.get('name')), e))
             self._ended()
             return False
         self.owner = self.PREVIEW
@@ -1790,7 +1790,8 @@ class _NowPlaying(object):
                 session.nav.stopService()
             except Exception:
                 pass
-            print("[Preview] Giving up on {}".format(channel.get('name')))
+            print(u"[Preview] Giving up on {}".format(
+                to_text(channel.get('name'))))
             return False
         try:
             session.nav.stopService()

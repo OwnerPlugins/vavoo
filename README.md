@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Belfagor2005/vavoo">
-    <img src="https://img.shields.io/badge/Version-1.95-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.96-blue.svg" alt="Version">
   </a>
 
   <a href="https://www.enigma2.net">
@@ -310,6 +310,21 @@ A bar at the top of the screen gives feedback while you work:
 Each message stays for a few seconds and then hides by itself. The bar is centred on HD, Full HD and WQHD screens.
 
 ## 🚀 Quick Start Guide
+
+### Install / update
+On the box (telnet or ssh, as root) - the latest version from this repository's `main`, the same installer the plugin's update notice runs:
+
+```sh
+wget -q --no-check-certificate https://raw.githubusercontent.com/OwnerPlugins/vavoo/main/installer.sh -O - | /bin/bash
+```
+
+Without wget:
+
+```sh
+curl -kLs https://raw.githubusercontent.com/OwnerPlugins/vavoo/main/installer.sh | /bin/bash
+```
+
+Your favourites and settings are kept (they live in `/etc/enigma2`). Then restart the Enigma2 GUI (Menu > Standby/Restart > Restart GUI, or `init 4; sleep 2; init 3`): the new version starts after it. The installer's log: `/tmp/vavoo_install.log` (a copy in `/home/root`).
 
 ### First-Time Setup
 0. **The package** (ipk / deb) depends on nothing, so it installs on DreamOS too; it only *recommends* `python3-requests`, `python3-six`, `ffmpeg`, `gstplayer`, `exteplayer3` and ServiceApp (opkg installs the ones its feed has). After the install it says what is missing and the command for your image (`opkg install ...` / `apt-get install ...`): `requests` and `six` are required, the rest optional (recordings, players 5001 / 5002)
@@ -673,7 +688,7 @@ The proxy provides these endpoints:
 
 - **Recordings**: in the recordings folder (Enigma2's movie folder unless Settings → Recordings folder says another), `YYYYMMDD HHMM - Channel - Title.ts` (MPEG-TS, the stream copied as it came - no re-encoding), its `.ts.meta` (Enigma2's own: service, title, description, time, length, size) and its `.ts.vavoo.json` (`{"format": "vavoo_recording", "name", "title", "url", "country", "country_code", "logo", "start", "stop_at", "duration", "bytes", "finished", "failure"}`). Delete a recording from the plugin's list or from the box's movie list (a record left without its `.ts` is cleaned up)
 
-- **Pause buffer**: `vavoo_pause_<time>.ts` in Enigma2's timeshift folder (else the recordings folder, else the top folder of a disk under `/media`) - deleted when you go back to live, zap or close the player, and leftovers when the plugin starts again
+- **Pause buffer**: `vavoo_pause_<time>.ts` in Enigma2's timeshift folder (else the recordings folder, else the top folder of a disk under `/media`) - deleted when you go back to live, zap or close the player, and leftovers (not written for 10 minutes) when the plugin starts again
 
 - **Recording log**: `/tmp/vavoo_record.log` – What `ffmpeg` said while recording (errors only)
 
@@ -741,7 +756,7 @@ The plugin also keeps an eye on the box's memory, whether it is open or not. Eve
 | The main list has no countries, only "No channels: Vavoo: HTTP 500 ..." (status line "✗ No channels") | The catalog source does not answer. With Settings → Catalog/Stream Source on "Vavoo/Kool only" or "Geil only", OK on that row opens the settings: choose **Auto**. On Auto both services failed: OK reloads the list |
 | Channels stutter or freeze, the box feels slow | While a stream plays the plugin's background work (reading a country's programme guide, 13 to 47 MB) gives way to it, and guides are not loaded ahead. To see what loads the box: `grep "\[PERF\]\|\[CPU\]" /tmp/vavoo.log` - "[CPU]" every 30 minutes says how much of a core Enigma2 used and in which threads (vv-guide, vv-http, vv-catalog...), "[PERF] GUI held up" when the menus were stuck and who was busy. To compare, try Settings → Look: Classic and Settings → "Now/Next in channel list": No |
 | The main list stays on "Proxy not ready" while the port answers | Another copy of the plugin held the port; since 1.91 the plugin takes it over by itself. `grep "Second copy\|held by another copy" /tmp/vavoo.log` shows what happened |
-| "Could not load channels - proxy not responding" | The proxy did not answer after three tries: wait for the proxy status to show OK, then open the country again |
+| "Could not load channels - proxy not responding" | The proxy did not answer after three tries: wait for the proxy status to show OK, then open the country again. On a Python 2 image (DreamOS, older OpenPLi / OpenATV), 1.95 showed it for every country: update to 1.96 or later |
 | Bouquets don't open | Ensure proxy is running (check with curl) |
 | Stream doesn't start | Check the proxy status line; on the Vavoo source press TEXT to refresh the token |
 | A channel stops after a while | The player retries it by itself and then moves to another source; if it keeps happening, press MENU → Source and pick another source |

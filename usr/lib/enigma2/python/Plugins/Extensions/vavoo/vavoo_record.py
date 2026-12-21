@@ -355,10 +355,13 @@ def shift_path(folder):
         SHIFT_PREFIX, int(time.time() * 1000))))
 
 
-def clean_shift_files(folder, keep=()):
-    """Pause buffers left over (the box was switched off meanwhile)."""
+def clean_shift_files(folder, keep=(), min_age=0):
+    """Pause buffers left over (the box was switched off meanwhile).
+    min_age: seconds since a file was last written - a younger one may
+    be a buffer being recorded right now, kept."""
     folder = _native(folder)
     keep = set(_native(path) for path in keep)
+    now = time.time()
     try:
         names = os.listdir(folder)
     except Exception:
@@ -370,6 +373,8 @@ def clean_shift_files(folder, keep=()):
             if path in keep:
                 continue
             try:
+                if min_age and now - os.path.getmtime(path) < min_age:
+                    continue
                 os.remove(path)
                 removed += 1
             except Exception:

@@ -3,7 +3,10 @@
 guide is reused for 6 hours, thread names, slow-match log, ffmpeg at a
 lower priority."""
 from __future__ import print_function
-import builtins
+try:
+    import builtins
+except ImportError:            # Python 2
+    import __builtin__ as builtins
 import gzip
 import os
 import sys
@@ -202,8 +205,11 @@ seen = {}
 
 def named_work():
     tid = getattr(threading, "get_native_id", lambda: None)()
+    # (Python 2 has no get_native_id: the running thread's own entry)
+    path = "/proc/self/task/%d/comm" % tid if tid else \
+        "/proc/thread-self/comm"
     try:
-        seen["comm"] = open("/proc/self/task/%d/comm" % tid).read().strip()
+        seen["comm"] = open(path).read().strip()
     except Exception as e:
         seen["comm"] = str(e)
 

@@ -352,6 +352,12 @@ check(p._index_play_site == SITES[1].rstrip("/"),
 p.resolve_with_retry(by_id["1011"]["url"])
 check(HITS["play"] == 3, "the next channel: straight to /b (%d asked)" %
       HITS["play"])
+check(p._index_play_site == SITES[1].rstrip("/"),
+      "/b playing first keeps it first (it is not the address's own): %r"
+      % p._index_play_site)
+p.resolve_with_retry(by_id["1014"]["url"])
+check(HITS["play"] == 4, "and the channel after it: straight to /b too "
+      "(%d asked)" % HITS["play"])
 reset(down="b", down_code=503)
 got = p.resolve_with_retry(by_id["1012"]["url"])
 check(got and "/stream/1012" in got and p._index_play_site is None,

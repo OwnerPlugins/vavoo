@@ -264,7 +264,8 @@ saved = (vu.trim_picon_cache, plugin.clean_pause_leftovers,
          plugin.retitle_bouquets_in_background,
          plugin.initialize_cache_with_local_flags)
 vu.trim_picon_cache = lambda *a, **k: done.append("trim")
-plugin.clean_pause_leftovers = lambda: done.append("pause")
+plugin.clean_pause_leftovers = lambda min_age=0: done.append(
+    "pause" if min_age == plugin.PAUSE_LEFTOVER_AGE else "pause, no age")
 plugin.logo_folder = lambda: done.append("folder") or None
 plugin.checkInternet = lambda: True
 plugin.retitle_bouquets_in_background = lambda: False
@@ -280,7 +281,7 @@ failures = pend.run()
 pend.release()
 check(not failures and done == ["folder", "trim", "pause"],
       "the thread: the logo folder chosen, trimmed, the pause buffers "
-      "cleaned: %r %r" % (done, failures))
+      "not written for PAUSE_LEFTOVER_AGE cleaned: %r %r" % (done, failures))
 (vu.trim_picon_cache, plugin.clean_pause_leftovers, plugin.logo_folder,
  plugin.checkInternet, plugin.retitle_bouquets_in_background,
  plugin.initialize_cache_with_local_flags) = saved

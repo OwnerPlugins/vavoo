@@ -8,12 +8,18 @@ import io
 import os
 import re
 import struct
-import sys
 import time as real_time
-import types
 import xml.etree.ElementTree as ET
 
 import tempfile                                 # noqa: E402
+
+
+class NS(object):
+    """types.SimpleNamespace, which Python 2 has not."""
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
+
 import e2env                                    # noqa: E402
 REPO = e2env.REPO
 PLUGIN_DIR = e2env.PLUGIN_DIR
@@ -46,7 +52,7 @@ def png_size(path):
 
 
 def jpg_size(path):
-    data = open(path, "rb").read()
+    data = bytearray(open(path, "rb").read())   # (ints on Python 2 too)
     i = 2
     while i < len(data):
         if data[i] != 0xFF:
@@ -54,9 +60,9 @@ def jpg_size(path):
             continue
         marker = data[i + 1]
         if marker in (0xC0, 0xC1, 0xC2):
-            h, w = struct.unpack(">HH", data[i + 5:i + 9])
+            h, w = struct.unpack(">HH", bytes(data[i + 5:i + 9]))
             return w, h
-        i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+        i += 2 + struct.unpack(">H", bytes(data[i + 2:i + 4]))[0]
     return None
 
 
@@ -341,13 +347,25 @@ print("3. Keys, MENU and the status lines")
 
 class FakeLabel(object):
     def __init__(self, text=""):
-        self.text = text
+        self.raw = text
+
+    @property
+    def text(self):
+        # what it shows, as text: on Python 2 the plugin gives Enigma2
+        # UTF-8 bytes, and the checks compare with u"..."
+        raw = self.raw
+        return raw.decode("utf-8", "replace") if isinstance(
+            raw, bytes) else raw
+
+    @text.setter
+    def text(self, value):
+        self.raw = value
 
     def setText(self, text):
-        self.text = text
+        self.raw = text
 
     def getText(self):
-        return self.text
+        return self.raw
 
 
 class FakeList(object):
@@ -505,7 +523,7 @@ URL1 = "http://127.0.0.1:4323/vavoo?channel=sic"
 v._build_channel_list([{"name": "SIC", "url": URL1, "logo": ""},
                        {"name": "RTP 1", "url": "u2", "logo": ""}])
 check(
-    v.widgets["proxy_status"].text == "Portugal · 1/2" and v.widgets["green"].text == "Add Fav",
+    v.widgets["proxy_status"].text == u"Portugal · 1/2" and v.widgets["green"].text == "Add Fav",
     "status line 'Portugal · 1/2', GREEN = Add Fav: %r" %
     v.widgets["proxy_status"].text)
 toggled = []
@@ -518,12 +536,12 @@ def fake_toggle(name, url, **kw):
 
 plugin.vUtils.toggle_favourite = fake_toggle
 v.toggle_favourite()
-check(v.widgets["proxy_status"].text == "Portugal · 1/2  ★" and v.widgets["green"].text ==
+check(v.widgets["proxy_status"].text == u"Portugal · 1/2  ★" and v.widgets["green"].text ==
       "Remove Fav", "after GREEN: star on the line, GREEN = Remove Fav")
 v.widgets["menulist"].moveToIndex(1)
 v._update_status_line()
 check(
-    v.widgets["proxy_status"].text == "Portugal · 2/2" and v.widgets["green"].text == "Add Fav",
+    v.widgets["proxy_status"].text == u"Portugal · 2/2" and v.widgets["green"].text == "Add Fav",
     "another row: its own state")
 v._proxy_down = True
 v._update_status_line()
@@ -569,7 +587,7 @@ plugin.vUtils.load_favourites = lambda: [
 fv._epg_panel_changed = lambda: None
 fv._build_list()
 check(
-    fv.widgets["proxy_status"].text == "★ Favourites · 1/2" and fv.widgets["name"].text == "SIC",
+    fv.widgets["proxy_status"].text == u"★ Favourites · 1/2" and fv.widgets["name"].text == "SIC",
     "Favourites status line and name")
 
 # ---------------------------------------------------------------- 4
@@ -629,7 +647,7 @@ plugin.show_list = real_show_list
 # ---------------------------------------------------------------- 5
 print("5. Now / Next lines, clock, search, counts, notifications, updates")
 T = real_time.mktime((2026, 11, 15, 20, 50, 0, 0, 0, -1))
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     localtime=real_time.localtime,
     strftime=real_time.strftime,
     time=lambda: T)
@@ -667,7 +685,7 @@ s.widgets = {}
 plugin.VavooSearch.__setitem__ = lambda self, k, v: self.widgets.__setitem__(
     k, v)
 plugin.VavooSearch.__getitem__ = lambda self, k: self.widgets[k]
-plugin.NumericalTextInput = lambda **k: types.SimpleNamespace(
+plugin.NumericalTextInput = lambda **k: NS(
     nextKey=lambda: None)
 plugin.VavooSearch.__init__(
     s, None, None, [
@@ -715,13 +733,16 @@ fp.channels_by_country = {
                 "id": "2", "name": "SIC .c"}, {
                     "id": "3", "name": "RTP 1"}, {
                         "id": "4", "name": "!!!"}]}
-counts = vp.VavooProxy.country_counts(fp)
+# (the function itself: Python 2 takes no other instance for a method)
+country_counts = getattr(vp.VavooProxy.country_counts, "__func__",
+                         vp.VavooProxy.country_counts)
+counts = country_counts(fp)
 check(
     counts == {
         "portugal": 3},
     "country_counts(): sources of one channel counted once %r" %
     counts)
-check(vp.VavooProxy.country_counts(fp) is counts,
+check(country_counts(fp) is counts,
       "...worked out once per catalog")
 
 ns.set_notify_skin("<screen name=\"x\"/>")

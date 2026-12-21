@@ -11,6 +11,14 @@ import time as real_time
 import types
 import xml.etree.ElementTree as ET
 
+
+
+class NS(object):
+    """types.SimpleNamespace, which Python 2 has not."""
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
+
 import e2env                                    # noqa: E402
 PLUGIN_DIR = e2env.PLUGIN_DIR
 PREFS = e2env.DATA
@@ -95,14 +103,26 @@ class V(object):
 
 class FakeLabel(object):
     def __init__(self, text=""):
-        self.text = text
+        self.raw = text
         self.visible = True
 
+    @property
+    def text(self):
+        # what it shows, as text: on Python 2 the plugin gives Enigma2
+        # UTF-8 bytes, and the checks compare with u"..."
+        raw = self.raw
+        return raw.decode("utf-8", "replace") if isinstance(
+            raw, bytes) else raw
+
+    @text.setter
+    def text(self, value):
+        self.raw = value
+
     def setText(self, t):
-        self.text = t
+        self.raw = t
 
     def getText(self):
-        return self.text
+        return self.raw
 
     def show(self):
         self.visible = True
@@ -372,7 +392,7 @@ check(
             now=T)[0],
     "agrees with now_next()")
 check(g.schedule("nope") == [], "unknown channel: empty")
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     time=lambda: T,
     localtime=real_time.localtime,
     strftime=real_time.strftime)
@@ -533,14 +553,14 @@ check(W["key_green"].text == u"★ Fav", "favourite: ★ Fav")
 
 # sleep timer
 st = plugin._SleepTimer()
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     time=lambda: 1000.0,
     localtime=real_time.localtime,
     strftime=real_time.strftime)
 st.set(Session(), 30)
 check(st.minutes_left() == 30 and st.timer.running ==
       15000, "sleep 30 min: counting")
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     time=lambda: 1000.0 + 29 * 60 + 10,
     localtime=real_time.localtime,
     strftime=real_time.strftime)
@@ -678,7 +698,7 @@ plugin.get_proxy_status = lambda: {
     "listening": True,
     "token_required": False,
     "addon_sig_age": 99999}
-line = plugin.classic_help_line(plugin.classic_proxy_problem())
+line = plugin.to_text(plugin.classic_help_line(plugin.classic_proxy_problem()))
 check(
     line == u"OK bar · CH± zap · GREEN fav · YELLOW source · BLUE list · EPG guide · MENU options · HELP keys",
     "the keys, nothing else while the proxy is fine: %r" %
@@ -689,16 +709,18 @@ check(
 plugin.get_proxy_status = lambda: {
     "token_required": True,
     "addon_sig_age": 500}
-check(plugin.classic_help_line(plugin.classic_proxy_problem()).endswith(
+check(plugin.to_text(plugin.classic_help_line(plugin.classic_proxy_problem())).endswith(
     u"|  ✗ Proxy Expired"), "the Vavoo catalog with an old token: said")
 plugin.get_proxy_status = lambda: {"listening": False, "booting": False}
-check(plugin.classic_help_line(plugin.classic_proxy_problem()
-                               ).endswith(u"✗ Proxy Offline"), "proxy down: said")
+check(plugin.to_text(plugin.classic_help_line(
+    plugin.classic_proxy_problem())).endswith(u"✗ Proxy Offline"),
+    "proxy down: said")
 plugin.get_proxy_status = lambda: {"listening": False, "booting": True}
-check(plugin.classic_help_line(plugin.classic_proxy_problem()).endswith(
+check(plugin.to_text(plugin.classic_help_line(plugin.classic_proxy_problem())).endswith(
     u"Loading channels..."), "proxy starting: 'Loading channels...', not 'Offline'")
-check(len(plugin.classic_help_line()) <= 100,
-      "fits one line (%d characters)" % len(plugin.classic_help_line()))
+check(len(plugin.to_text(plugin.classic_help_line())) <= 100,
+      "fits one line (%d characters)" % len(
+          plugin.to_text(plugin.classic_help_line())))
 src = e2env.plugin_source()
 check(
     '"left": self.key_left' in src and '"right": self.key_right' in src,

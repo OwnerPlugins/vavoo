@@ -3,7 +3,7 @@
 
     python3 tests/run_tests.py            every test this Python can run
     python3 tests/run_tests.py --quick    without the ffmpeg ones (slow)
-    python2.7 tests/run_tests.py          the Python 2 list
+    python2.7 tests/run_tests.py          all but PYTHON3_ONLY
     python3 tests/run_tests.py test_guide test_lists   only these
 
 Each test is a plain script (Enigma2 faked by e2env.py / harness.py):
@@ -23,38 +23,14 @@ PY2 = sys.version_info[0] == 2
 # tests that record a fake live channel with ffmpeg (fakehls.py)
 FFMPEG = ("test_memory", "test_proxy_rec", "test_record", "test_record_disk",
           "test_recservice", "test_shift")
-# what runs on Python 2 (the rest uses Python 3 only things in the test
-# itself - the plugin code they test is checked there too)
-PYTHON2 = (
-    "test_audit",
-    "test_bad_files",
-    "test_caches",
-    "test_direct_keys",
-    "test_epg_match",
-    "test_catalog_cache",
-    "test_catalog_source",
-    "test_closed",
-    "test_epg_sources",
-    "test_every_key",
-    "test_export_lock",
-    "test_export_sources",
-    "test_factory_reset",
-    "test_fav_countries",
-    "test_keys",
-    "test_list_keys",
-    "test_log",
-    "test_perf",
-    "test_proxy_start",
-    "test_proxy_state",
-    "test_py2_separators",
-    "test_reload",
-    "test_screens_open",
-    "test_screens_rows",
-    "test_settings_welcome",
-    "test_speedups",
-    "test_store",
-    "test_two_copies",
-    "test_vavoo_index")
+# what does not run on Python 2: the recording tests (fakehls.py and
+# the tests ask with Python 3's http.server / urllib.request; the
+# python:2.7 container has no ffmpeg either) and the test of a Python 3
+# tool of the repository (generate_epg_channel_db.py). Every other test
+# runs on both - a new one too (1.95 opened no country on Python 2 with
+# an accented source group, and the test of that path was not in the
+# old list of the tests that ran there).
+PYTHON3_ONLY = FFMPEG + ("test_epg_db_workflow",)
 TIMEOUT = 600
 
 
@@ -103,7 +79,7 @@ def main(argv):
     if wanted:
         names = [n for n in names if n in wanted]
     elif PY2:
-        names = [n for n in names if n in PYTHON2]
+        names = [n for n in names if n not in PYTHON3_ONLY]
     has_ffmpeg = which("ffmpeg") is not None and which("ffprobe") is not None
     before = repo_state()
     results = []

@@ -15,16 +15,36 @@ import vavoo.vavoo_theme as vt                  # noqa: E402
 
 # ---- fake widgets, put into Enigma2's (faked) modules before the plugin
 # is imported, so every plugin module gets them whatever it imports
+def as_text(value):
+    """What a widget shows, as text on both Pythons: on Python 2 the
+    plugin gives Enigma2 UTF-8 bytes (its widgets take no unicode) and
+    a test compares with u"..." - which on bytes raised
+    UnicodeDecodeError, so the screen tests could not run there."""
+    if isinstance(value, bytes):
+        return value.decode("utf-8", "replace")
+    return value
+
+
 class FakeLabel(object):
+    """A Label: `raw` what the screen gave it, `text` that as text."""
+
     def __init__(self, text=""):
-        self.text = text
+        self.raw = text
         self.visible = True
 
+    @property
+    def text(self):
+        return as_text(self.raw)
+
+    @text.setter
+    def text(self, value):
+        self.raw = value
+
     def setText(self, text):
-        self.text = text
+        self.raw = text
 
     def getText(self):
-        return self.text
+        return self.raw
 
     def show(self):
         self.visible = True
@@ -141,7 +161,21 @@ def dropped_timers():
 
 
 class Entry(object):
-    """A list row's entry, keeping what it was given."""
+    """A list row's entry, keeping what it was given (`text` as text,
+    see as_text())."""
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
+
+    @property
+    def text(self):
+        if "text" not in self.__dict__:
+            raise AttributeError("text")
+        return as_text(self.__dict__["text"])
+
+
+class NS(object):
+    """types.SimpleNamespace, which Python 2 has not."""
 
     def __init__(self, **k):
         self.__dict__.update(k)
