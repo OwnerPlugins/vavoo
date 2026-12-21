@@ -212,29 +212,37 @@ SCREENS = [
     ("MainVavoo", lambda s: make(plugin.MainVavoo, s), fill_main),
     ("channel list", lambda s: make(plugin.vavoo, s, "Italy", None), fill_channels),
     ("Favourites", lambda s: make(plugin.VavooFavourites, s), fill_favourites),
-    ("Recently watched", lambda s: make(plugin.VavooFavourites, s, "recent"), fill_favourites),
+    ("Recently watched", lambda s: make(
+        plugin.VavooFavourites, s, "recent"), fill_favourites),
     ("guide", lambda s: make(plugin.VavooGuide, s, GUIDE_CH, 0, "Italy"), None),
     ("guide over the player", lambda s: make(plugin.VavooGuide, s, GUIDE_CH, 0, "Italy", over_player=True,
                                              on_zap=lambda d: None), None),
     ("Recordings", lambda s: make(plugin.VavooRecordings, s), None),
-    ("Choose countries", lambda s: make(plugin.VavooCountries, s, ["Albania", "Italy"]), None),
-    ("Parental Control", lambda s: make(plugin.VavooParental, s, ["Italy", "Albania"]), None),
-    ("PIN pad", lambda s: make(plugin.VavooPin, s, "Enter the PIN", 4, lambda pin: True), None),
+    ("Choose countries", lambda s: make(
+        plugin.VavooCountries, s, ["Albania", "Italy"]), None),
+    ("Parental Control", lambda s: make(
+        plugin.VavooParental, s, ["Italy", "Albania"]), None),
+    ("PIN pad", lambda s: make(plugin.VavooPin, s,
+     "Enter the PIN", 4, lambda pin: True), None),
     ("Search", lambda s: make(plugin.VavooSearch, s, None,
-                              [u"RAI 1###" + URL1 + "###Italy", u"Canale 5 Más###" + URL2 + "###Italy"],
+                              [u"RAI 1###" + URL1 + "###Italy",
+                                  u"Canale 5 Más###" + URL2 + "###Italy"],
                               scope="all channels"), None),
-    ("menu", lambda s: make(plugin.VavooMenu, s, "Options", [("Settings", "s"), ("About", "a")]), None),
+    ("menu", lambda s: make(plugin.VavooMenu, s, "Options",
+     [("Settings", "s"), ("About", "a")]), None),
     ("Settings", lambda s: make(plugin.vavoo_config, s), None),
     # (as check_remote_installer_version() gives them: text - unicode on
     # Python 2 - with accents, more than one page)
     ("update popup", lambda s: make(plugin.UpdatePopup, s, u"9.9",
                                     u"- Écran plus rapide\n" * 12), None),
-    ("log viewer", lambda s: make(plugin.VavooLogViewer, s, "Log", "/nonexistent.log"), None),
+    ("log viewer", lambda s: make(
+        plugin.VavooLogViewer, s, "Log", "/nonexistent.log"), None),
     ("player channel list", lambda s: make(plugin.VavooPlayerList, s, [("RAI 1", URL1), ("Canale 5", URL2)], 0,
                                            ["it", "it"], ["", ""], ["Italy", "Italy"]), None),
     ("player", lambda s: make(plugin.Playstream2, s, "RAI 1", URL1, 0, None,
                               [("RAI 1", URL1), ("Canale 5", URL2)], "it"), None),
-    ("recording player", lambda s: make(plugin.VavooRecordingPlayer, s, recording_data()), None),
+    ("recording player", lambda s: make(
+        plugin.VavooRecordingPlayer, s, recording_data()), None),
 ]
 
 
