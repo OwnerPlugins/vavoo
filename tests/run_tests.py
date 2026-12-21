@@ -33,6 +33,7 @@ PYTHON2 = (
     "test_epg_match",
     "test_catalog_cache",
     "test_catalog_source",
+    "test_channel_rows",
     "test_closed",
     "test_epg_sources",
     "test_every_key",

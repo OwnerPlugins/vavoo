@@ -1,0 +1,118 @@
+# -*- coding: utf-8 -*-
+"""1.95 read a country's channels from the proxy in-process
+(VavooProxy.channel_rows()) instead of over HTTP, and on Python 2
+(DreamOS) no country opened: "No channel list from proxy (attempt 3/3)",
+"Could not load channels - proxy not responding". This runs that path
+with names as the real catalogs have them (accents, other scripts, a
+source group whose key is not ASCII), the country as the list row gives
+it (UTF-8 bytes on Python 2) and as text, from the saved catalog and
+from a downloaded one, and through the channel screen (vavoo.cat()).
+In the Python 2 list of run_tests.py."""
+from __future__ import print_function
+import os
+import sys
+import traceback
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import harness                                  # noqa: E402
+from harness import check, finish, make, Session, V  # noqa: E402
+plugin = harness.plugin
+vp = plugin.vavoo_proxy
+vp.catalog_setting = lambda: "auto"
+
+
+def entry(cid, name, country, group=None):
+    return {"id": u"%d" % cid, "name": name,
+            "url": u"https://geil.to/live/play/%d" % cid,
+            "country": country, "logo": u"",
+            "group": group or country, "epg_id": u""}
+
+
+CATALOG = [
+    entry(1, u"TF1 .b", u"France"), entry(2, u"TF1 .c", u"France"),
+    entry(3, u"USHUAÏA TV .c", u"France"),
+    entry(4, u"FILMRISE SÉRIES FRANCE .c", u"France"),
+    entry(5, u"BEIN SPORTS 1 .b", u"France", u"France ➾ Sport"),
+    entry(6, u"BEIN SPORTS 1 .c", u"France", u"France ➾ Sport"),
+    entry(7, u"TV MANÁ ARGENTINA .b", u"Arabia"),
+    entry(8, u"TV MANÁ ARGENTINA .c", u"Arabia"),
+    entry(9, u"الجزيرة .b", u"Arabia"),
+    entry(10, u"360 НОВОСТИ .b", u"Russia"),
+    entry(11, u"RTP MEMÓRIA .b", u"Portugal"),
+    entry(12, u"RTP MEMÓRIA .c", u"Portugal"),
+    entry(13, u"RTP 1 .b", u"Portugal"),
+]
+# (save_catalog() / load_saved_catalog() want 100 at least)
+CATALOG += [entry(100 + i, u"CANAL %d" % i, u"Spain") for i in range(100)]
+
+
+def rows_of(p, country, grouped):
+    """(rows, None) or (None, the traceback)."""
+    try:
+        return p.channel_rows(country, grouped), None
+    except Exception:
+        return None, traceback.format_exc()
+
+
+def check_country(p, label):
+    for country in (u"France", u"Arabia", u"Portugal", u"Russia"):
+        for given in (plugin.to_string(country), plugin.to_text(country)):
+            for grouped in (True, False):
+                rows, problem = rows_of(p, given, grouped)
+                check(problem is None and rows,
+                      "%s: %s (%s), grouped=%s: %d rows%s" % (
+                          label, country, type(given).__name__, grouped,
+                          len(rows or []),
+                          "" if problem is None else "\n" + problem))
+
+
+print("== a downloaded catalog")
+p = vp.VavooProxy()
+p._install_catalog([dict(c) for c in CATALOG], "geil")
+check_country(p, "downloaded")
+rows, _p = rows_of(p, plugin.to_string(u"France"), True)
+names = sorted(plugin.to_text(r["name"]) for r in rows or [])
+check(u"TF1" in names and u"USHUAÏA TV" in names,
+      "France's rows, its sources in one: %r" % names)
+group = [r for r in rows or [] if plugin.to_text(r["name"]) == u"TF1"]
+check(group and plugin.to_text(group[0]["id"]).startswith(u"grp:france:"),
+      "the group's id: %r" % (group and group[0]["id"]))
+rows, _p = rows_of(p, plugin.to_string(u"Arabia"), True)
+mana = [r for r in rows or []
+        if plugin.to_text(r["name"]) == u"TV MANÁ ARGENTINA"]
+check(mana and "%" in mana[0]["url"] and
+      plugin.to_text(mana[0]["id"]) == u"grp:arabia:tv maná argentina",
+      "a group whose key is not ASCII: its address quoted: %r" %
+      (mana and mana[0]["url"]))
+
+print("== the saved catalog (a box's start, kept when unchanged)")
+vp._catalog_digest[0] = None
+vp.save_catalog([dict(c) for c in CATALOG], "geil", "auto")
+saved = vp.VavooProxy()
+saved._download_catalog = lambda setting: ([], "geil")
+saved.initialize_proxy(use_saved=True)
+check(saved.initialized and len(saved.all_filtered_items) == len(CATALOG),
+      "started with the saved catalog (%d)" % len(saved.all_filtered_items))
+check_country(saved, "saved")
+
+print("== the channel screen")
+saved_state = (vp.proxy, plugin.cfg.group_sources)
+vp.proxy = saved
+for grouped in (True, False):
+    plugin.cfg.group_sources = V(grouped)
+    pend = harness.Pending().hold()
+    screen = make(plugin.vavoo, Session(), plugin.to_string(u"France"),
+                  None, None)
+    screen._preload_channel_picons = lambda: None
+    screen.cat()
+    fails = pend.run()
+    pend.release()
+    shown = [plugin.to_text(r[0][0]) for r in screen.widgets["menulist"].rows]
+    check(not fails and u"USHUAÏA TV" in u" ".join(shown) and
+          "proxy not responding" not in plugin.to_text(
+              screen["name"].text),
+          "France opens (Group Sources %s): %d rows %r" % (
+              "on" if grouped else "off", len(shown), fails))
+(vp.proxy, plugin.cfg.group_sources) = saved_state
+finish()
