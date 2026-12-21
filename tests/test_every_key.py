@@ -436,9 +436,15 @@ check(
     (len(FAILS),
      len(seen)))
 if PY2:
-    for kind, text, stack in BAD_TEXT[:15]:
-        print("-" * 70)
-        print("unicode to %s: %r\n%s" % (kind, text, stack))
+    # (each place once, on a line run_tests.py shows: "FAIL" in it)
+    places = {}
+    for kind, text, stack in BAD_TEXT:
+        frames = [line.strip() for line in stack.splitlines()
+                  if "Extensions/vavoo/" in line or "Extensions\\vavoo" in line]
+        where = frames[-1] if frames else stack.strip().splitlines()[-1]
+        places.setdefault((kind, where), text)
+    for (kind, where), text in sorted(places.items()):
+        print("  FAIL unicode to %s: %r - %s" % (kind, text, where))
     check(
         not BAD_TEXT,
         "Python 2: widgets only got bytes (%d unicode)" %

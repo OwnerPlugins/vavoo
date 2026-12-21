@@ -268,8 +268,8 @@ class VavooGuide(Screen):
         # _update_record_key()); EXIT / BACK close
         self['red'] = Label(to_string(u"\u25cf " + to_text(_("Record"))))
         self['green'] = Label(_("Watch"))
-        self['yellow'] = Label(u"◀ " + to_text(_("Earlier")))
-        self['blue'] = Label(to_text(_("Later")) + u" ▶")
+        self['yellow'] = Label(to_string(u"◀ " + to_text(_("Earlier"))))
+        self['blue'] = Label(to_string(to_text(_("Later")) + u" ▶"))
 
         now = time.time()
         self.min_start = floor_half_hour(now - GUIDE_BACK)
