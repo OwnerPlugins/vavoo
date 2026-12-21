@@ -1,9 +1,5 @@
 [
   {
-    "name": "BIBEL TV IMPULS",
-    "best_score": 0.696
-  },
-  {
     "name": "DISCOVERY CHANNEL HD",
     "best_score": 0.692
   },
@@ -12,11 +8,7 @@
     "best_score": 0.688
   },
   {
-    "name": "CANAL+ GOLF",
-    "best_score": 0.667
-  },
-  {
-    "name": "DF1 TV",
+    "name": "DAZN NBA HD",
     "best_score": 0.667
   },
   {
@@ -64,7 +56,7 @@
     "best_score": 0.667
   },
   {
-    "name": "VOX HD+ (BACKUP)",
+    "name": "VOX HD+",
     "best_score": 0.667
   },
   {
@@ -73,10 +65,6 @@
   },
   {
     "name": "WELT/ N24 HD",
-    "best_score": 0.667
-  },
-  {
-    "name": "ZDF HD+",
     "best_score": 0.667
   },
   {
@@ -98,10 +86,6 @@
   {
     "name": "SERVUS TV",
     "best_score": 0.621
-  },
-  {
-    "name": "DAZN RISE",
-    "best_score": 0.615
   },
   {
     "name": "ORF1 RAW",
@@ -132,11 +116,11 @@
     "best_score": 0.6
   },
   {
-    "name": "ANIXE SERIES",
-    "best_score": 0.588
+    "name": "ZDF RAW",
+    "best_score": 0.6
   },
   {
-    "name": "CANAL+ ACTION",
+    "name": "ANIXE SERIES",
     "best_score": 0.588
   },
   {
@@ -144,11 +128,11 @@
     "best_score": 0.571
   },
   {
-    "name": "DAZN BAR 1 []",
+    "name": "DAZN BAR 1 HD",
     "best_score": 0.571
   },
   {
-    "name": "DAZN BAR 2 []",
+    "name": "DAZN BAR 2 HD",
     "best_score": 0.571
   },
   {
@@ -156,7 +140,7 @@
     "best_score": 0.545
   },
   {
-    "name": "QVC LIVE",
+    "name": "QVC LIVE HD",
     "best_score": 0.545
   },
   {
@@ -208,6 +192,10 @@
     "best_score": 0.5
   },
   {
+    "name": "DAZN EVENT 3 HD",
+    "best_score": 0.5
+  },
+  {
     "name": "DAZN EVENT 4 HD",
     "best_score": 0.5
   },
@@ -240,15 +228,11 @@
     "best_score": 0.5
   },
   {
-    "name": "HSE 24 TV",
+    "name": "HSE TREND",
     "best_score": 0.5
   },
   {
     "name": "ONE MUSIC",
-    "best_score": 0.5
-  },
-  {
-    "name": "ONE TERRA",
     "best_score": 0.5
   },
   {
@@ -257,10 +241,6 @@
   },
   {
     "name": "RTL NITRO",
-    "best_score": 0.5
-  },
-  {
-    "name": "RTL SHINE",
     "best_score": 0.5
   },
   {
@@ -324,14 +304,6 @@
     "best_score": 0.471
   },
   {
-    "name": "UHD1 BY ASTRA",
-    "best_score": 0.471
-  },
-  {
-    "name": "RTL COMEDY",
-    "best_score": 0.462
-  },
-  {
     "name": "RTL+ LIVE 1",
     "best_score": 0.462
   },
@@ -360,10 +332,6 @@
     "best_score": 0.462
   },
   {
-    "name": "WDR 1 LIVE",
-    "best_score": 0.462
-  },
-  {
     "name": "HSE24 EXTRA",
     "best_score": 0.429
   },
@@ -376,11 +344,11 @@
     "best_score": 0.429
   },
   {
-    "name": "RTL+ EVENT 1",
+    "name": "RTL+ EVENT 3",
     "best_score": 0.429
   },
   {
-    "name": "RTL+ EVENT 2",
+    "name": "RTL+ EVENT 4",
     "best_score": 0.429
   },
   {
@@ -389,14 +357,6 @@
   },
   {
     "name": "RTL+ EVENT 7",
-    "best_score": 0.429
-  },
-  {
-    "name": "RTL+ EVENT 8",
-    "best_score": 0.429
-  },
-  {
-    "name": "RTL+ EVENT 9",
     "best_score": 0.429
   },
   {
@@ -429,6 +389,10 @@
   },
   {
     "name": "HSE 24 TREND",
+    "best_score": 0.4
+  },
+  {
+    "name": "MTV MUSIC 24",
     "best_score": 0.4
   },
   {
@@ -472,16 +436,8 @@
     "best_score": 0.333
   },
   {
-    "name": "RTL LUXEMBOURG 2",
-    "best_score": 0.316
-  },
-  {
     "name": "RTL PLUS AUSTRIA",
     "best_score": 0.316
-  },
-  {
-    "name": "RTL+ HUNDKATZEMAUS",
-    "best_score": 0.3
   },
   {
     "name": "RTL+ SPORT EVENT 1",
@@ -516,7 +472,7 @@
     "best_score": 0.3
   },
   {
-    "name": "RTL+ SPORT EVENT 9",
+    "name": "RTL+ SPORT EVENT 9 [LIVE DURING EVENTS ONLY]",
     "best_score": 0.3
   },
   {
@@ -524,12 +480,12 @@
     "best_score": 0.286
   },
   {
-    "name": "RTL SHOPPING QUEEN",
+    "name": "RTL+ SPORT EVENT 10",
     "best_score": 0.286
   },
   {
-    "name": "RTL+ SPORT EVENT 10",
-    "best_score": 0.286
+    "name": "WDR FERNSEHEN ESSEN",
+    "best_score": 0.273
   },
   {
     "name": "WDR FERNSEHEN DUISBURG",
@@ -544,11 +500,19 @@
     "best_score": 0.222
   },
   {
-    "name": "BR FERNSEHEN NORD",
-    "best_score": 0.211
+    "name": "WDR FERNSEHEN DÜSSELDORF",
+    "best_score": 0.222
+  },
+  {
+    "name": "MDR FERNSEHEN SACHSEN ANHALT",
+    "best_score": 0.194
   },
   {
     "name": "1.2.3 TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "13TH STREET HD+",
     "best_score": 0.0
   },
   {
@@ -560,15 +524,15 @@
     "best_score": 0.0
   },
   {
+    "name": "ALEX BERLIN",
+    "best_score": 0.0
+  },
+  {
     "name": "ALLGAU",
     "best_score": 0.0
   },
   {
     "name": "ALLGAU TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "ALTENBURG TV",
     "best_score": 0.0
   },
   {
@@ -580,27 +544,11 @@
     "best_score": 0.0
   },
   {
-    "name": "AMAZON PRIME SPORT [NUR LIVE STREAMING]",
-    "best_score": 0.0
-  },
-  {
-    "name": "ANTENNE KAERNTEN",
-    "best_score": 0.0
-  },
-  {
-    "name": "ANTENNE STEIERMARK",
-    "best_score": 0.0
-  },
-  {
     "name": "APART TV",
     "best_score": 0.0
   },
   {
     "name": "ARD DAS ERSTE",
-    "best_score": 0.0
-  },
-  {
-    "name": "ARISTO TV",
     "best_score": 0.0
   },
   {
@@ -621,10 +569,6 @@
   },
   {
     "name": "BADEN TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "BALLERMANN TV",
     "best_score": 0.0
   },
   {
@@ -652,10 +596,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUE ACTION HD",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUE SPORT 1 FHD",
     "best_score": 0.0
   },
@@ -664,27 +604,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUE SPORT 10 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT 11 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT 12 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT 13 FHD",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUE SPORT 14 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT 15 FHD",
     "best_score": 0.0
   },
   {
@@ -693,10 +613,6 @@
   },
   {
     "name": "BLUE SPORT 2 UHD HDR",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT 3 FHD",
     "best_score": 0.0
   },
   {
@@ -724,10 +640,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUE SPORT 8 FHD",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUE SPORT 9 FHD",
     "best_score": 0.0
   },
@@ -744,14 +656,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUE SPORT DIRECT 11 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 12 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUE SPORT DIRECT 13 HD",
     "best_score": 0.0
   },
@@ -760,15 +664,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUE SPORT DIRECT 15 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUE SPORT DIRECT 16 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 18 HD",
     "best_score": 0.0
   },
   {
@@ -780,31 +676,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUE SPORT DIRECT 3 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 3 UHD HDR",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 4 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 4 UHD HDR",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUE SPORT DIRECT 5 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 6 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUE SPORT DIRECT 7 HD",
     "best_score": 0.0
   },
   {
@@ -860,10 +732,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUETV 4K SCI-FI",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUETV 4K THRILLER",
     "best_score": 0.0
   },
@@ -896,14 +764,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUETV FAMILIE 1 ʜᴅ",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLUETV FAMILIE 2 ʜᴅ",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUETV FANTASY ʜᴅ",
     "best_score": 0.0
   },
@@ -912,15 +772,15 @@
     "best_score": 0.0
   },
   {
-    "name": "BLUETV HORROR 1 ʜᴅ",
-    "best_score": 0.0
-  },
-  {
     "name": "BLUETV KOMODIE ʜᴅ",
     "best_score": 0.0
   },
   {
-    "name": "BLUETV KRIEGSFILM ʜᴅ",
+    "name": "BLUETV KRIMI ʜᴅ",
+    "best_score": 0.0
+  },
+  {
+    "name": "BLUETV MARVEL ʜᴅ",
     "best_score": 0.0
   },
   {
@@ -940,7 +800,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CHEMNITZ FERNSEHEN",
+    "name": "C+I HD",
     "best_score": 0.0
   },
   {
@@ -948,31 +808,23 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEDOME 007",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEDOME ACTION",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEDOME CINEMA",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINEDOME DC MOVIES",
-    "best_score": 0.0
-  },
-  {
     "name": "CINEDOME FAMILIE",
     "best_score": 0.0
   },
   {
-    "name": "CINEDOME FILMAX ACTION",
+    "name": "CINEDOME FILMAX ANIMATION",
     "best_score": 0.0
   },
   {
-    "name": "CINEDOME FILMAX HORROR",
+    "name": "CINEDOME FILMAX COMEDY",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEDOME FILMAX DENZEL WASHINGTON",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEDOME FILMAX JASON STATHAM",
     "best_score": 0.0
   },
   {
@@ -980,11 +832,19 @@
     "best_score": 0.0
   },
   {
-    "name": "CINEDOME FILMAX TOMMY LEE JONES",
+    "name": "CINEDOME FILMAX KURT RUSSELL",
     "best_score": 0.0
   },
   {
-    "name": "CINEDOME HORROR",
+    "name": "CINEDOME FILMAX STAR WARS",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEDOME FILMAX THE FAST & THE FURIOUS",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINEDOME JACKIE CHAN",
     "best_score": 0.0
   },
   {
@@ -1016,6 +876,10 @@
     "best_score": 0.0
   },
   {
+    "name": "DB LIGA 4 HD",
+    "best_score": 0.0
+  },
+  {
     "name": "DB LIGA 5 HD",
     "best_score": 0.0
   },
@@ -1032,15 +896,15 @@
     "best_score": 0.0
   },
   {
-    "name": "DB LIGA 9 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "DELUXE DANCE",
     "best_score": 0.0
   },
   {
-    "name": "DELUXE RAP",
+    "name": "DELUXE LOUNGE",
+    "best_score": 0.0
+  },
+  {
+    "name": "DELUXE ROCK",
     "best_score": 0.0
   },
   {
@@ -1049,6 +913,14 @@
   },
   {
     "name": "DER KLEINE RITTER TRENK",
+    "best_score": 0.0
+  },
+  {
+    "name": "DEUTSCHE SINEMA",
+    "best_score": 0.0
+  },
+  {
+    "name": "DEUTSCHE SPORT",
     "best_score": 0.0
   },
   {
@@ -1108,11 +980,19 @@
     "best_score": 0.0
   },
   {
-    "name": "DYN SPORT 1 HD",
+    "name": "DYN EVENT INFO CHANNEL []",
     "best_score": 0.0
   },
   {
-    "name": "DYN SPORT 14",
+    "name": "DYN SPORT 1",
+    "best_score": 0.0
+  },
+  {
+    "name": "DYN SPORT 12",
+    "best_score": 0.0
+  },
+  {
+    "name": "DYN SPORT 18",
     "best_score": 0.0
   },
   {
@@ -1120,15 +1000,11 @@
     "best_score": 0.0
   },
   {
-    "name": "DYN SPORT 2",
+    "name": "DYN SPORT 2 HD",
     "best_score": 0.0
   },
   {
     "name": "DYN SPORT 21",
-    "best_score": 0.0
-  },
-  {
-    "name": "DYN SPORT 22",
     "best_score": 0.0
   },
   {
@@ -1137,14 +1013,6 @@
   },
   {
     "name": "DYN SPORT 25",
-    "best_score": 0.0
-  },
-  {
-    "name": "DYN SPORT 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "DYN SPORT 4",
     "best_score": 0.0
   },
   {
@@ -1161,10 +1029,6 @@
   },
   {
     "name": "DYN SPORT 9",
-    "best_score": 0.0
-  },
-  {
-    "name": "DYN SPORT MIX",
     "best_score": 0.0
   },
   {
@@ -1240,10 +1104,6 @@
     "best_score": 0.0
   },
   {
-    "name": "E! ENTERTAINM. HEVC",
-    "best_score": 0.0
-  },
-  {
     "name": "E! ENTERTAINMENT",
     "best_score": 0.0
   },
@@ -1260,11 +1120,11 @@
     "best_score": 0.0
   },
   {
-    "name": "EBS+",
+    "name": "EB COLLECTION TERMINATOR",
     "best_score": 0.0
   },
   {
-    "name": "EDGE SPORT",
+    "name": "EBS+",
     "best_score": 0.0
   },
   {
@@ -1280,23 +1140,11 @@
     "best_score": 0.0
   },
   {
-    "name": "ERZ TV STOLLBERG",
-    "best_score": 0.0
-  },
-  {
-    "name": "EUROSPORT 360 HD 6",
-    "best_score": 0.0
-  },
-  {
-    "name": "EUROSPORT 360 HD 8",
-    "best_score": 0.0
-  },
-  {
     "name": "FASHIONTV",
     "best_score": 0.0
   },
   {
-    "name": "FC BAYERN",
+    "name": "FC BAYERN HD",
     "best_score": 0.0
   },
   {
@@ -1329,10 +1177,6 @@
   },
   {
     "name": "FILM 24/7 FINAL DESTINATION",
-    "best_score": 0.0
-  },
-  {
-    "name": "FILM 24/7 JASON STATHAM",
     "best_score": 0.0
   },
   {
@@ -1404,15 +1248,11 @@
     "best_score": 0.0
   },
   {
-    "name": "FILSTALWELLE TV",
+    "name": "FOLX",
     "best_score": 0.0
   },
   {
-    "name": "FIX&FOXI",
-    "best_score": 0.0
-  },
-  {
-    "name": "FOX",
+    "name": "FOX HD",
     "best_score": 0.0
   },
   {
@@ -1440,7 +1280,7 @@
     "best_score": 0.0
   },
   {
-    "name": "GEO TV",
+    "name": "GEO TV HD",
     "best_score": 0.0
   },
   {
@@ -1500,7 +1340,7 @@
     "best_score": 0.0
   },
   {
-    "name": "GERMANY BOX AMAZON PRIME",
+    "name": "GERMANY BOX AMAZON PRIME HD",
     "best_score": 0.0
   },
   {
@@ -1516,19 +1356,7 @@
     "best_score": 0.0
   },
   {
-    "name": "GERMANY BOX FAMILY",
-    "best_score": 0.0
-  },
-  {
     "name": "GERMANY BOX HORROR",
-    "best_score": 0.0
-  },
-  {
-    "name": "GERMANY BOX INDISCH",
-    "best_score": 0.0
-  },
-  {
-    "name": "GERMANY BOX KRIEGS",
     "best_score": 0.0
   },
   {
@@ -1612,11 +1440,19 @@
     "best_score": 0.0
   },
   {
+    "name": "HGTV",
+    "best_score": 0.0
+  },
+  {
     "name": "HISTORY",
     "best_score": 0.0
   },
   {
     "name": "HISTORY HD+",
+    "best_score": 0.0
+  },
+  {
+    "name": "HISTORY RAW",
     "best_score": 0.0
   },
   {
@@ -1636,15 +1472,15 @@
     "best_score": 0.0
   },
   {
-    "name": "JUST FISHING",
-    "best_score": 0.0
-  },
-  {
     "name": "JUWELO",
     "best_score": 0.0
   },
   {
     "name": "JUWELO TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "KABEL 1",
     "best_score": 0.0
   },
   {
@@ -1660,10 +1496,6 @@
     "best_score": 0.0
   },
   {
-    "name": "KABEL 1 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "KABEL 1 HD+",
     "best_score": 0.0
   },
@@ -1673,10 +1505,6 @@
   },
   {
     "name": "KANAL 5",
-    "best_score": 0.0
-  },
-  {
-    "name": "KAUFBEI TV",
     "best_score": 0.0
   },
   {
@@ -1697,10 +1525,6 @@
   },
   {
     "name": "KULTUR MD",
-    "best_score": 0.0
-  },
-  {
-    "name": "L-TV",
     "best_score": 0.0
   },
   {
@@ -1804,11 +1628,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT 10",
+    "name": "MAGENTA SPORT 10 HD",
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT 11",
+    "name": "MAGENTA SPORT 11 HD",
     "best_score": 0.0
   },
   {
@@ -1824,19 +1648,19 @@
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT 15",
+    "name": "MAGENTA SPORT 15 HD",
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT 16",
+    "name": "MAGENTA SPORT 16 HD",
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT 17",
+    "name": "MAGENTA SPORT 17 HD",
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT 18",
+    "name": "MAGENTA SPORT 18 HD",
     "best_score": 0.0
   },
   {
@@ -1845,6 +1669,10 @@
   },
   {
     "name": "MAGENTA SPORT 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "MAGENTA SPORT 20",
     "best_score": 0.0
   },
   {
@@ -1876,10 +1704,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MAGENTA SPORT GOLF 1",
-    "best_score": 0.0
-  },
-  {
     "name": "MASCHA UND DER BAR",
     "best_score": 0.0
   },
@@ -1892,11 +1716,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MAX KINO COLLECTION",
+    "name": "MAX KINO 3",
     "best_score": 0.0
   },
   {
-    "name": "MDF 1",
+    "name": "MAX KINO COLLECTION",
     "best_score": 0.0
   },
   {
@@ -1908,15 +1732,7 @@
     "best_score": 0.0
   },
   {
-    "name": "MOVIEDOME",
-    "best_score": 0.0
-  },
-  {
-    "name": "MS GOLF 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "MS GOLF 2",
+    "name": "MR BEAN",
     "best_score": 0.0
   },
   {
@@ -1924,11 +1740,7 @@
     "best_score": 0.0
   },
   {
-    "name": "MYTEAMTV 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 10",
+    "name": "MUSIK",
     "best_score": 0.0
   },
   {
@@ -1936,23 +1748,7 @@
     "best_score": 0.0
   },
   {
-    "name": "MYTEAMTV 13",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 15",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 16",
-    "best_score": 0.0
-  },
-  {
     "name": "MYTEAMTV 18",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 2",
     "best_score": 0.0
   },
   {
@@ -1960,27 +1756,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MYTEAMTV 5",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 6",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 7",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 8",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYTEAMTV 9",
-    "best_score": 0.0
-  },
-  {
     "name": "N24 DOCU",
+    "best_score": 0.0
+  },
+  {
+    "name": "NACHRICHTEN",
     "best_score": 0.0
   },
   {
@@ -2013,14 +1793,6 @@
   },
   {
     "name": "NIEDERBAYERN TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "NIEDERBAYERN TV DEGGENDORF & STRAUBING",
-    "best_score": 0.0
-  },
-  {
-    "name": "NIEDERBAYERN TV LANDSHUT",
     "best_score": 0.0
   },
   {
@@ -2064,19 +1836,15 @@
     "best_score": 0.0
   },
   {
-    "name": "OK FLENSBURG",
+    "name": "OK KAISERSLAUTERN",
     "best_score": 0.0
   },
   {
-    "name": "OK KIEL",
+    "name": "OK KASSEL",
     "best_score": 0.0
   },
   {
     "name": "OK LUDWIGSHAFEN",
-    "best_score": 0.0
-  },
-  {
-    "name": "OK MERSEBURG",
     "best_score": 0.0
   },
   {
@@ -2088,31 +1856,7 @@
     "best_score": 0.0
   },
   {
-    "name": "OK WEINSTRASSE",
-    "best_score": 0.0
-  },
-  {
-    "name": "OK WERNIGERODE",
-    "best_score": 0.0
-  },
-  {
-    "name": "OK4",
-    "best_score": 0.0
-  },
-  {
     "name": "OKD",
-    "best_score": 0.0
-  },
-  {
-    "name": "ONEBY",
-    "best_score": 0.0
-  },
-  {
-    "name": "ORF 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "OUT TV",
     "best_score": 0.0
   },
   {
@@ -2128,23 +1872,19 @@
     "best_score": 0.0
   },
   {
+    "name": "PJ MASKS",
+    "best_score": 0.0
+  },
+  {
     "name": "PLANET",
     "best_score": 0.0
   },
   {
-    "name": "PLUTO TV N24 DOKU",
+    "name": "PLUTO TV MTV",
     "best_score": 0.0
   },
   {
-    "name": "POPCORN SELECT 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "POPCORN SELECT 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "POPCORN SELECT 4",
+    "name": "PLUTO TV NICK",
     "best_score": 0.0
   },
   {
@@ -2152,7 +1892,11 @@
     "best_score": 0.0
   },
   {
-    "name": "POPCORN SELECT 7",
+    "name": "POPCORN SELECT 6",
+    "best_score": 0.0
+  },
+  {
+    "name": "POPCORN SELECT 9",
     "best_score": 0.0
   },
   {
@@ -2180,6 +1924,10 @@
     "best_score": 0.0
   },
   {
+    "name": "PRO SIEBEN RAW",
+    "best_score": 0.0
+  },
+  {
     "name": "PRO7 FUN HD",
     "best_score": 0.0
   },
@@ -2204,11 +1952,7 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV ACTION MOVIES GERMANY",
-    "best_score": 0.0
-  },
-  {
-    "name": "RAKUTEN TV COMEDY MOVIES GERMANY",
+    "name": "RADIO WASER TV BREMEN",
     "best_score": 0.0
   },
   {
@@ -2220,11 +1964,15 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV TOP MOVIES GERMANY",
+    "name": "RAKUTEN TV ROMANCE MOVIES GERMANY",
     "best_score": 0.0
   },
   {
-    "name": "RAN 1",
+    "name": "RAKUTEN TV THRILLERS GERMANY",
+    "best_score": 0.0
+  },
+  {
+    "name": "RAKUTEN TV TOP MOVIES GERMANY",
     "best_score": 0.0
   },
   {
@@ -2240,23 +1988,7 @@
     "best_score": 0.0
   },
   {
-    "name": "REGIO TV BODENSEE",
-    "best_score": 0.0
-  },
-  {
-    "name": "REGIO TV SCHWABEN",
-    "best_score": 0.0
-  },
-  {
     "name": "REGIO TV STUTTGART",
-    "best_score": 0.0
-  },
-  {
-    "name": "RENNSTEIG TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "RFH",
     "best_score": 0.0
   },
   {
@@ -2272,7 +2004,7 @@
     "best_score": 0.0
   },
   {
-    "name": "RHEINLOKAL",
+    "name": "RHEINMAIN TV",
     "best_score": 0.0
   },
   {
@@ -2281,10 +2013,6 @@
   },
   {
     "name": "ROCK ANTENNE",
-    "best_score": 0.0
-  },
-  {
-    "name": "ROCKY CHANNEL",
     "best_score": 0.0
   },
   {
@@ -2300,7 +2028,7 @@
     "best_score": 0.0
   },
   {
-    "name": "S. SPORT 1 FHD",
+    "name": "S. SPORT 1 HD",
     "best_score": 0.0
   },
   {
@@ -2308,7 +2036,7 @@
     "best_score": 0.0
   },
   {
-    "name": "S. SPORT 11 HD",
+    "name": "S. SPORT 2 FHD",
     "best_score": 0.0
   },
   {
@@ -2316,11 +2044,15 @@
     "best_score": 0.0
   },
   {
-    "name": "S. SPORT 5 FHD",
+    "name": "S. SPORT 4 FHD",
     "best_score": 0.0
   },
   {
-    "name": "S. SPORT 6 FHD",
+    "name": "S. SPORT 5 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "S. SPORT 6 HD",
     "best_score": 0.0
   },
   {
@@ -2336,7 +2068,7 @@
     "best_score": 0.0
   },
   {
-    "name": "S. SPORT GOLF FHD",
+    "name": "S. SPORT LIGA UHD",
     "best_score": 0.0
   },
   {
@@ -2360,11 +2092,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SAARLAND FERNSEHEN 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "SAARLAND FERNSEHEN 2",
+    "name": "SACHSEN EINS",
     "best_score": 0.0
   },
   {
@@ -2381,10 +2109,6 @@
   },
   {
     "name": "SEENLUFT 24",
-    "best_score": 0.0
-  },
-  {
-    "name": "SEENLUFT24",
     "best_score": 0.0
   },
   {
@@ -2568,10 +2292,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY ARTS",
-    "best_score": 0.0
-  },
-  {
     "name": "SKY BEST OF",
     "best_score": 0.0
   },
@@ -2580,11 +2300,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX ABENTEUER HD",
+    "name": "SKY BOX ABENTEUER",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX ACTION",
+    "name": "SKY BOX ACTION HD",
     "best_score": 0.0
   },
   {
@@ -2596,19 +2316,19 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX DRAMA",
+    "name": "SKY BOX DRAMA HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX FAMILIE",
+    "name": "SKY BOX FAMILIE HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX FANTASY",
+    "name": "SKY BOX FANTASY HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX HISTORIE HD",
+    "name": "SKY BOX HISTORIE",
     "best_score": 0.0
   },
   {
@@ -2616,7 +2336,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX KARATE",
+    "name": "SKY BOX KARATE HD",
     "best_score": 0.0
   },
   {
@@ -2624,11 +2344,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX KRIEGSFILM",
+    "name": "SKY BOX KRIEGSFILM HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX KRIMI",
+    "name": "SKY BOX KRIMI HD",
     "best_score": 0.0
   },
   {
@@ -2636,11 +2356,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX MYSTERY",
+    "name": "SKY BOX MYSTERY HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX PREMIEREN 1",
+    "name": "SKY BOX PREMIEREN 1 HD",
     "best_score": 0.0
   },
   {
@@ -2680,7 +2400,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX PREMIEREN 2",
+    "name": "SKY BOX PREMIEREN 2 HD",
     "best_score": 0.0
   },
   {
@@ -2688,7 +2408,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX PREMIEREN 3",
+    "name": "SKY BOX PREMIEREN 3 HD",
     "best_score": 0.0
   },
   {
@@ -2696,11 +2416,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX PREMIEREN 5",
+    "name": "SKY BOX PREMIEREN 5 HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX PREMIEREN 6",
+    "name": "SKY BOX PREMIEREN 6 HD",
     "best_score": 0.0
   },
   {
@@ -2712,15 +2432,15 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX SCI-FI",
+    "name": "SKY BOX SCI-FI HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX THRILLER",
+    "name": "SKY BOX THRILLER HD",
     "best_score": 0.0
   },
   {
-    "name": "SKY BOX WESTERN",
+    "name": "SKY BOX WESTERN HD",
     "best_score": 0.0
   },
   {
@@ -2757,10 +2477,6 @@
   },
   {
     "name": "SKY BUNDESLIGA 2 HD+",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY BUNDESLIGA 2 RAW",
     "best_score": 0.0
   },
   {
@@ -2824,10 +2540,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY BUNDESLIGA 8 RAW",
-    "best_score": 0.0
-  },
-  {
     "name": "SKY BUNDESLIGA 9 HD",
     "best_score": 0.0
   },
@@ -2837,10 +2549,6 @@
   },
   {
     "name": "SKY BUNDESLIGA 9 RAW",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY BUNDESLIGA HD+",
     "best_score": 0.0
   },
   {
@@ -2860,11 +2568,19 @@
     "best_score": 0.0
   },
   {
+    "name": "SKY CINEMA 24",
+    "best_score": 0.0
+  },
+  {
     "name": "SKY CINEMA BEST OF",
     "best_score": 0.0
   },
   {
     "name": "SKY CINEMA BEST OF HD+",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY CINEMA BEST OF RAW",
     "best_score": 0.0
   },
   {
@@ -2885,10 +2601,6 @@
   },
   {
     "name": "SKY CINEMA HITS",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY CINEMA KRIMI",
     "best_score": 0.0
   },
   {
@@ -2924,7 +2636,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY CINEMA SPECIAL HD+",
+    "name": "SKY CINEMA SPECIAL RAW",
     "best_score": 0.0
   },
   {
@@ -2944,7 +2656,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY COMEDY",
+    "name": "SKY COMEDY HD",
     "best_score": 0.0
   },
   {
@@ -3072,23 +2784,15 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY SELECT PREMIERE 1",
-    "best_score": 0.0
-  },
-  {
     "name": "SKY SELECT PREMIERE 10",
     "best_score": 0.0
   },
   {
-    "name": "SKY SELECT PREMIERE 18",
+    "name": "SKY SELECT PREMIERE 13",
     "best_score": 0.0
   },
   {
-    "name": "SKY SELECT PREMIERE 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SELECT PREMIERE 20",
+    "name": "SKY SELECT PREMIERE 19",
     "best_score": 0.0
   },
   {
@@ -3096,27 +2800,15 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY SELECT PREMIERE 5",
+    "name": "SKY SELECT PREMIERE 4",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY SELECT PREMIERE 7",
     "best_score": 0.0
   },
   {
     "name": "SKY SELECT PREMIERE 8",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SELECT PREMIERE 9",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SELECT PREMIERE VITRINE",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SELECT PROGRAMM BERSICHT",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY SERIEN&SHOWS HD+",
     "best_score": 0.0
   },
   {
@@ -3160,6 +2852,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SONY CHANNEL HD+",
+    "best_score": 0.0
+  },
+  {
     "name": "SPIEGEL TV KONFLIKTE",
     "best_score": 0.0
   },
@@ -3176,7 +2872,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SPORTDEUTSCHLAND EVENT 10",
+    "name": "SPORTDEUTSCHLAND EVENT 1",
     "best_score": 0.0
   },
   {
@@ -3220,10 +2916,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SPORTDEUTSCHLAND EVENT 20",
-    "best_score": 0.0
-  },
-  {
     "name": "SPORTDEUTSCHLAND EVENT 21",
     "best_score": 0.0
   },
@@ -3244,6 +2936,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORTDEUTSCHLAND EVENT 26",
+    "best_score": 0.0
+  },
+  {
     "name": "SPORTDEUTSCHLAND EVENT 27",
     "best_score": 0.0
   },
@@ -3256,7 +2952,15 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORTDEUTSCHLAND EVENT 3",
+    "best_score": 0.0
+  },
+  {
     "name": "SPORTDEUTSCHLAND EVENT 30",
+    "best_score": 0.0
+  },
+  {
+    "name": "SPORTDEUTSCHLAND EVENT 31",
     "best_score": 0.0
   },
   {
@@ -3288,11 +2992,27 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORTDEUTSCHLAND EVENT 39",
+    "best_score": 0.0
+  },
+  {
     "name": "SPORTDEUTSCHLAND EVENT 4",
     "best_score": 0.0
   },
   {
+    "name": "SPORTDEUTSCHLAND EVENT 40",
+    "best_score": 0.0
+  },
+  {
     "name": "SPORTDEUTSCHLAND EVENT 5",
+    "best_score": 0.0
+  },
+  {
+    "name": "SPORTDEUTSCHLAND EVENT 6",
+    "best_score": 0.0
+  },
+  {
+    "name": "SPORTDEUTSCHLAND EVENT 7",
     "best_score": 0.0
   },
   {
@@ -3316,11 +3036,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SR FERNSEHEN",
-    "best_score": 0.0
-  },
-  {
-    "name": "STAR WARS CHANNEL",
+    "name": "SR FERNSEHEN HD",
     "best_score": 0.0
   },
   {
@@ -3332,27 +3048,11 @@
     "best_score": 0.0
   },
   {
-    "name": "STINGRAY ICONCERTS",
-    "best_score": 0.0
-  },
-  {
     "name": "SWR",
     "best_score": 0.0
   },
   {
-    "name": "SWR 3 VISUAL RADIO",
-    "best_score": 0.0
-  },
-  {
     "name": "SWR BW HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "SWR DASDING 90.8",
-    "best_score": 0.0
-  },
-  {
-    "name": "SWR FERNSEHEN",
     "best_score": 0.0
   },
   {
@@ -3472,11 +3172,11 @@
     "best_score": 0.0
   },
   {
-    "name": "THE WICKED TUNA",
+    "name": "TIDE TV",
     "best_score": 0.0
   },
   {
-    "name": "TIDE TV",
+    "name": "TNT COMEDY HD+",
     "best_score": 0.0
   },
   {
@@ -3496,11 +3196,11 @@
     "best_score": 0.0
   },
   {
-    "name": "TOP FILME",
+    "name": "TV INGOLSTADT",
     "best_score": 0.0
   },
   {
-    "name": "TV INGOLSTADT",
+    "name": "TV MAINFRANKEN",
     "best_score": 0.0
   },
   {
@@ -3516,15 +3216,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TV3 PULS",
-    "best_score": 0.0
-  },
-  {
     "name": "TV3 SPORT",
-    "best_score": 0.0
-  },
-  {
-    "name": "TV3+ HD",
     "best_score": 0.0
   },
   {
@@ -3556,23 +3248,11 @@
     "best_score": 0.0
   },
   {
-    "name": "V FILM PREMIERE",
-    "best_score": 0.0
-  },
-  {
-    "name": "V SERIES",
-    "best_score": 0.0
-  },
-  {
     "name": "V SPORT GOLF",
     "best_score": 0.0
   },
   {
     "name": "VF: DE: DISCOVERY HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "VF: DE: NATGEO HD",
     "best_score": 0.0
   },
   {
@@ -3584,11 +3264,11 @@
     "best_score": 0.0
   },
   {
-    "name": "VIASAT NATURE",
+    "name": "VIASAT HISTORY",
     "best_score": 0.0
   },
   {
-    "name": "WAIDWERK",
+    "name": "VIASAT NATURE",
     "best_score": 0.0
   },
   {
@@ -3620,27 +3300,11 @@
     "best_score": 0.0
   },
   {
-    "name": "WEDO MOVIES",
-    "best_score": 0.0
-  },
-  {
-    "name": "WEDO SPORTS",
-    "best_score": 0.0
-  },
-  {
     "name": "WELT/N24 SD",
     "best_score": 0.0
   },
   {
-    "name": "WETTER.COM TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "WICKED TUNA",
-    "best_score": 0.0
-  },
-  {
-    "name": "WORLD POKER TOUR",
+    "name": "WETTIN TV",
     "best_score": 0.0
   },
   {
@@ -3648,15 +3312,7 @@
     "best_score": 0.0
   },
   {
-    "name": "XITE",
-    "best_score": 0.0
-  },
-  {
-    "name": "YAKARI TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "YU-GI-OH!",
+    "name": "XITE HD",
     "best_score": 0.0
   }
 ]

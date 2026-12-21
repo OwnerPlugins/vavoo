@@ -12,7 +12,15 @@
     "best_score": 0.692
   },
   {
+    "name": "FRANCE 24 ENGLISH",
+    "best_score": 0.692
+  },
+  {
     "name": "E!",
+    "best_score": 0.667
+  },
+  {
+    "name": "NAT GEO PEOPLE",
     "best_score": 0.667
   },
   {
@@ -28,8 +36,20 @@
     "best_score": 0.6
   },
   {
+    "name": "MTV HITS",
+    "best_score": 0.545
+  },
+  {
     "name": "MTV LIVE",
     "best_score": 0.545
+  },
+  {
+    "name": "B4U PLUS",
+    "best_score": 0.5
+  },
+  {
+    "name": "MTV MUSIC",
+    "best_score": 0.5
   },
   {
     "name": "MTV ROCKS",
@@ -96,10 +116,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ASTRO PL2",
-    "best_score": 0.0
-  },
-  {
     "name": "ASTRO PREMIER LEAGUE",
     "best_score": 0.0
   },
@@ -120,11 +136,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BARNET F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "BARROW A.F.C.",
+    "name": "BARNSLEY F.C.",
     "best_score": 0.0
   },
   {
@@ -136,23 +148,11 @@
     "best_score": 0.0
   },
   {
-    "name": "BBC ONE EAST E",
-    "best_score": 0.0
-  },
-  {
-    "name": "BBC ONE EAST W",
-    "best_score": 0.0
-  },
-  {
     "name": "BBC ONE W MID",
     "best_score": 0.0
   },
   {
     "name": "BBC ONE WALES",
-    "best_score": 0.0
-  },
-  {
-    "name": "BBC ONE YK&LI",
     "best_score": 0.0
   },
   {
@@ -184,15 +184,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN SPORTS LA LIGA",
-    "best_score": 0.0
-  },
-  {
-    "name": "BLACKPOOL F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "BOLTON WANDERERS F.C.",
+    "name": "BEIN SPORTS USA",
     "best_score": 0.0
   },
   {
@@ -216,19 +208,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BT SPORT ESPN HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BURTON ALBION F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "C4 L",
-    "best_score": 0.0
-  },
-  {
-    "name": "CARDIFF CITY F.C.",
+    "name": "BT SPORT ESPN",
     "best_score": 0.0
   },
   {
@@ -256,15 +236,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CHAMPS BIRMINGHAM CITY",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHAMPS HULL CITY",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHAMPS LEICESTER CITY F.C.",
+    "name": "CHAMPS BLACKBURN ROVERS",
     "best_score": 0.0
   },
   {
@@ -272,35 +244,19 @@
     "best_score": 0.0
   },
   {
-    "name": "CHAMPS PORTSMOUTH FC",
+    "name": "CHAMPS PRESTON NORTH END F.C.",
     "best_score": 0.0
   },
   {
-    "name": "CHAMPS SHEFFIELD UNITED F.C.",
+    "name": "CHAMPS QUEENS PARK RANGERS F.C.",
     "best_score": 0.0
   },
   {
-    "name": "CHAMPS SHEFFIELD WEDNESDAY F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHAMPS STOKE CITY",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHAMPS SWANSEA CITY",
+    "name": "CHAMPS SOUTHAMPTON F.C.",
     "best_score": 0.0
   },
   {
     "name": "CHAMPS WEST BROMWICH ALBION F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHAMPS WREXHAM A.F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHELTENHAM TOWN F.C.",
     "best_score": 0.0
   },
   {
@@ -412,22 +368,6 @@
     "best_score": 0.0
   },
   {
-    "name": "EPL 04",
-    "best_score": 0.0
-  },
-  {
-    "name": "EPL 05",
-    "best_score": 0.0
-  },
-  {
-    "name": "EPL 08",
-    "best_score": 0.0
-  },
-  {
-    "name": "EPL 09",
-    "best_score": 0.0
-  },
-  {
     "name": "ETV1",
     "best_score": 0.0
   },
@@ -468,19 +408,7 @@
     "best_score": 0.0
   },
   {
-    "name": "FIVE",
-    "best_score": 0.0
-  },
-  {
-    "name": "FLOW SPORT",
-    "best_score": 0.0
-  },
-  {
     "name": "FOX NEWS",
-    "best_score": 0.0
-  },
-  {
-    "name": "FREE SPORTS HD",
     "best_score": 0.0
   },
   {
@@ -505,22 +433,6 @@
   },
   {
     "name": "GOOD FOOD",
-    "best_score": 0.0
-  },
-  {
-    "name": "GREAT! CLASS+1",
-    "best_score": 0.0
-  },
-  {
-    "name": "GREAT! CLASSIC",
-    "best_score": 0.0
-  },
-  {
-    "name": "GREAT! REAL",
-    "best_score": 0.0
-  },
-  {
-    "name": "GREAT! REAL+1",
     "best_score": 0.0
   },
   {
@@ -564,11 +476,19 @@
     "best_score": 0.0
   },
   {
-    "name": "HORROR CHANNEL",
+    "name": "HORROR CH+1",
+    "best_score": 0.0
+  },
+  {
+    "name": "HORROR CHANNEL (BACKUP)",
     "best_score": 0.0
   },
   {
     "name": "HORSE & COUNTRY",
+    "best_score": 0.0
+  },
+  {
+    "name": "HORSE AND COUNTRY",
     "best_score": 0.0
   },
   {
@@ -585,6 +505,10 @@
   },
   {
     "name": "HUB PREMIER 1",
+    "best_score": 0.0
+  },
+  {
+    "name": "HUB PREMIER 10",
     "best_score": 0.0
   },
   {
@@ -605,10 +529,6 @@
   },
   {
     "name": "HUB PREMIER 6",
-    "best_score": 0.0
-  },
-  {
-    "name": "HUB PREMIER 8",
     "best_score": 0.0
   },
   {
@@ -704,15 +624,11 @@
     "best_score": 0.0
   },
   {
-    "name": "LFC TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "LINCOLN CITY F.C.",
-    "best_score": 0.0
-  },
-  {
     "name": "LIVERPOOL FC",
+    "best_score": 0.0
+  },
+  {
+    "name": "LUTON TOWN F.C.",
     "best_score": 0.0
   },
   {
@@ -788,6 +704,10 @@
     "best_score": 0.0
   },
   {
+    "name": "PARAMOUNT",
+    "best_score": 0.0
+  },
+  {
     "name": "PEACE TV",
     "best_score": 0.0
   },
@@ -804,10 +724,6 @@
     "best_score": 0.0
   },
   {
-    "name": "PORT VALE F.C.",
-    "best_score": 0.0
-  },
-  {
     "name": "PRIMAL KIDS",
     "best_score": 0.0
   },
@@ -816,15 +732,15 @@
     "best_score": 0.0
   },
   {
+    "name": "RACING POST TV HD",
+    "best_score": 0.0
+  },
+  {
     "name": "RACING UK",
     "best_score": 0.0
   },
   {
     "name": "RANGERS FC",
-    "best_score": 0.0
-  },
-  {
-    "name": "READING F.C.",
     "best_score": 0.0
   },
   {
@@ -840,10 +756,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ROTHERHAM UNITED F.C.",
-    "best_score": 0.0
-  },
-  {
     "name": "RT HD",
     "best_score": 0.0
   },
@@ -853,10 +765,6 @@
   },
   {
     "name": "RTE 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "RTE JR",
     "best_score": 0.0
   },
   {
@@ -900,6 +808,10 @@
     "best_score": 0.0
   },
   {
+    "name": "S*Y SP*RTS NEWS",
+    "best_score": 0.0
+  },
+  {
     "name": "S*Y SP*RTS PR*MIER L*AGUE",
     "best_score": 0.0
   },
@@ -909,10 +821,6 @@
   },
   {
     "name": "SAB TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "SALFORD CITY F.C.",
     "best_score": 0.0
   },
   {
@@ -960,6 +868,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SKY CINEMA ANIMATION",
+    "best_score": 0.0
+  },
+  {
     "name": "SKY CINEMA DISNEY",
     "best_score": 0.0
   },
@@ -989,6 +901,10 @@
   },
   {
     "name": "SKY MAX",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY MOVIES HITS",
     "best_score": 0.0
   },
   {
@@ -1072,11 +988,19 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY STORE PREMIERE 1 ᴴᴰ",
+    "name": "SKY SPORTS ULTRA 1 4K (EVENT ONLY)",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY STORE PREMIERE 10 ᴴᴰ",
     "best_score": 0.0
   },
   {
     "name": "SKY STORE PREMIERE 12 ᴴᴰ",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY STORE PREMIERE 13 ᴴᴰ",
     "best_score": 0.0
   },
   {
@@ -1085,6 +1009,10 @@
   },
   {
     "name": "SKY STORE PREMIERE 15 ᴴᴰ",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKY STORE PREMIERE 16 ᴴᴰ",
     "best_score": 0.0
   },
   {
@@ -1104,7 +1032,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY STORE PREMIERE 23 ᴴᴰ",
+    "name": "SKY STORE PREMIERE 24 ᴴᴰ",
     "best_score": 0.0
   },
   {
@@ -1116,11 +1044,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY STORE PREMIERE 28 ᴴᴰ",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY STORE PREMIERE 29 ᴴᴰ",
+    "name": "SKY STORE PREMIERE 27 ᴴᴰ",
     "best_score": 0.0
   },
   {
@@ -1136,23 +1060,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SKY STORE PREMIERE 5 ᴴᴰ",
-    "best_score": 0.0
-  },
-  {
     "name": "SKY STORE PREMIERE 6 ᴴᴰ",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY STORE PREMIERE 7 ᴴᴰ",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY STORE PREMIERE 8 ᴴᴰ",
-    "best_score": 0.0
-  },
-  {
-    "name": "SKY STORE PREMIERE 9 ᴴᴰ",
     "best_score": 0.0
   },
   {
@@ -1168,31 +1076,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SONY CHANNEL",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPFL 01 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPFL 02 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPFL 03 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPFL 04 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
     "name": "SPFL 05 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPFL 06 (MATCH TIME)",
     "best_score": 0.0
   },
   {
@@ -1204,19 +1088,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SPFL 09 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
-    "name": "SPFL 10 (MATCH TIME)",
-    "best_score": 0.0
-  },
-  {
     "name": "STAR TREK PICARD ꜱᴇƦꞮᴇ",
-    "best_score": 0.0
-  },
-  {
-    "name": "STARZ KIDS & FAMILY",
     "best_score": 0.0
   },
   {
@@ -1228,23 +1100,11 @@
     "best_score": 0.0
   },
   {
-    "name": "STEVENAGE F.C.",
-    "best_score": 0.0
-  },
-  {
-    "name": "STOCKPORT COUNTY F.C.",
-    "best_score": 0.0
-  },
-  {
     "name": "STRANGER THINGS",
     "best_score": 0.0
   },
   {
     "name": "SUPERMAN AND ALOIS",
-    "best_score": 0.0
-  },
-  {
-    "name": "SUPERRIX MOVIES",
     "best_score": 0.0
   },
   {
@@ -1256,11 +1116,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SUPERSPORT 3",
+    "name": "SUPERSPORT ACTION",
     "best_score": 0.0
   },
   {
-    "name": "SUPERSPORT ACTION",
+    "name": "SUPERSPORT GOLF",
     "best_score": 0.0
   },
   {
@@ -1340,10 +1200,6 @@
     "best_score": 0.0
   },
   {
-    "name": "UFC FIGHT PASS",
-    "best_score": 0.0
-  },
-  {
     "name": "UNIVERSAL CHANNEL",
     "best_score": 0.0
   },
@@ -1368,59 +1224,11 @@
     "best_score": 0.0
   },
   {
-    "name": "VIAPLAY EVENT 11",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 12",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 14",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 15",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 4",
-    "best_score": 0.0
-  },
-  {
     "name": "VIAPLAY EVENT 5",
     "best_score": 0.0
   },
   {
-    "name": "VIAPLAY EVENT 6",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 7",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 8",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY EVENT 9",
-    "best_score": 0.0
-  },
-  {
     "name": "VIAPLAY SPORTS 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIAPLAY SPORTS 2",
     "best_score": 0.0
   },
   {
@@ -1440,11 +1248,11 @@
     "best_score": 0.0
   },
   {
-    "name": "WALSALL F.C.",
+    "name": "WAREHOUSE ꜱᴇƦꞮᴇ",
     "best_score": 0.0
   },
   {
-    "name": "WAREHOUSE ꜱᴇƦꞮᴇ",
+    "name": "WATCH",
     "best_score": 0.0
   },
   {
@@ -1465,10 +1273,6 @@
   },
   {
     "name": "WWE",
-    "best_score": 0.0
-  },
-  {
-    "name": "WYCOMBE WANDERERS",
     "best_score": 0.0
   },
   {

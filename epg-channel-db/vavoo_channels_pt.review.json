@@ -20,6 +20,10 @@
     "best_score": 0.5
   },
   {
+    "name": "TVI FICÇÃO",
+    "best_score": 0.462
+  },
+  {
     "name": "SIC NOTICIAS",
     "best_score": 0.4
   },
@@ -40,15 +44,7 @@
     "best_score": 0.0
   },
   {
-    "name": "AR TV",
-    "best_score": 0.0
-  },
-  {
     "name": "BENFICA TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "BIGGS",
     "best_score": 0.0
   },
   {
@@ -148,10 +144,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ELEVEN SPORT 6",
-    "best_score": 0.0
-  },
-  {
     "name": "ELEVEN SPORTS 1 HD",
     "best_score": 0.0
   },
@@ -172,19 +164,11 @@
     "best_score": 0.0
   },
   {
-    "name": "ELEVEN SPORTS 6 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "FASHIONTV",
     "best_score": 0.0
   },
   {
     "name": "FATIMA TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "FIREMAN SAM",
     "best_score": 0.0
   },
   {
@@ -260,7 +244,11 @@
     "best_score": 0.0
   },
   {
-    "name": "NAT GEO WILD",
+    "name": "NAT GEO WILD HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "NBA TV",
     "best_score": 0.0
   },
   {
@@ -333,10 +321,6 @@
   },
   {
     "name": "TV GLOBO",
-    "best_score": 0.0
-  },
-  {
-    "name": "TV GLOBO NOW",
     "best_score": 0.0
   },
   {

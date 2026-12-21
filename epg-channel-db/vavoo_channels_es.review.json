@@ -12,10 +12,6 @@
     "best_score": 0.625
   },
   {
-    "name": "VAMOS BAR 2 HD",
-    "best_score": 0.625
-  },
-  {
     "name": "XTRM FULL HD",
     "best_score": 0.615
   },
@@ -88,6 +84,10 @@
     "best_score": 0.0
   },
   {
+    "name": "7 TELEVALENCIA",
+    "best_score": 0.0
+  },
+  {
     "name": "7 TV MURCIA",
     "best_score": 0.0
   },
@@ -101,6 +101,10 @@
   },
   {
     "name": "A&E",
+    "best_score": 0.0
+  },
+  {
+    "name": "A3 SERIES HD",
     "best_score": 0.0
   },
   {
@@ -145,10 +149,6 @@
   },
   {
     "name": "BARCA TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "BEIN SPORTS LA LIGA",
     "best_score": 0.0
   },
   {
@@ -280,11 +280,11 @@
     "best_score": 0.0
   },
   {
-    "name": "D KISS",
+    "name": "DIEZ TV",
     "best_score": 0.0
   },
   {
-    "name": "DIEZ TV",
+    "name": "DISCOVERY WORLD",
     "best_score": 0.0
   },
   {
@@ -316,14 +316,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ESPN 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "ESPN DEPORTES",
-    "best_score": 0.0
-  },
-  {
     "name": "ETB BASQUE",
     "best_score": 0.0
   },
@@ -340,7 +332,7 @@
     "best_score": 0.0
   },
   {
-    "name": "GOL TV",
+    "name": "GOL TV HD",
     "best_score": 0.0
   },
   {
@@ -368,10 +360,6 @@
     "best_score": 0.0
   },
   {
-    "name": "INVESTIGATION DISCOVERY",
-    "best_score": 0.0
-  },
-  {
     "name": "LA LIGA TV BAR HD",
     "best_score": 0.0
   },
@@ -385,10 +373,6 @@
   },
   {
     "name": "LANCELOT TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGA CAMPEONES HD",
     "best_score": 0.0
   },
   {
@@ -425,10 +409,6 @@
   },
   {
     "name": "M.FORMULA 1 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "M.GOLF HD",
     "best_score": 0.0
   },
   {
@@ -472,6 +452,10 @@
     "best_score": 0.0
   },
   {
+    "name": "MOVISTAR ESTRENOS HD",
+    "best_score": 0.0
+  },
+  {
     "name": "MOVISTAR F1 HD",
     "best_score": 0.0
   },
@@ -500,11 +484,15 @@
     "best_score": 0.0
   },
   {
+    "name": "MTV ESPANA",
+    "best_score": 0.0
+  },
+  {
     "name": "NAT GEO",
     "best_score": 0.0
   },
   {
-    "name": "NAT GEO WILD HD",
+    "name": "NAT GEO WILD",
     "best_score": 0.0
   },
   {
