@@ -395,14 +395,23 @@ def pause_folder():
     return best
 
 
-def clean_pause_leftovers():
-    """Pause buffers left behind (the box was switched off, Enigma2
-    restarted while paused) - each can be gigabytes."""
-    keep = []
+# (main()'s tidying up runs in a thread while the plugin opens: a
+# buffer written in the last minutes may be the player's, just started)
+PAUSE_LEFTOVER_AGE = 600
+
+
+def _pause_paths_in_use():
     player = ACTIVE.get("player")
     shift = getattr(player, "_shift", None) if player is not None else None
-    if shift is not None:
-        keep.append(shift.path)
+    return [shift.path] if shift is not None else []
+
+
+def clean_pause_leftovers(min_age=0):
+    """Pause buffers left behind (the box was switched off, Enigma2
+    restarted while paused) - each can be gigabytes. min_age: only
+    files not written for that long (the thread at the plugin's
+    opening: PAUSE_LEFTOVER_AGE); the player's buffer is asked for at
+    each folder, never deleted."""
     folders = [recordings_folder()]
     try:
         folders.append(config.usage.timeshift_path.value)
@@ -413,7 +422,8 @@ def clean_pause_leftovers():
     for folder in folders:
         try:
             if folder and os.path.isdir(folder):
-                removed = vavoo_record.clean_shift_files(folder, keep)
+                removed = vavoo_record.clean_shift_files(
+                    folder, _pause_paths_in_use(), min_age=min_age)
                 if removed:
                     print("[vavoo] {} old pause buffers deleted from "
                           "{}".format(removed, folder))

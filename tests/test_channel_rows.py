@@ -7,10 +7,13 @@ with names as the real catalogs have them (accents, other scripts, a
 source group whose key is not ASCII), the country as the list row gives
 it (UTF-8 bytes on Python 2) and as text, from the saved catalog and
 from a downloaded one, and through the channel screen (vavoo.cat()).
-In the Python 2 list of run_tests.py."""
+Runs on Python 2 too (run_tests.py)."""
 from __future__ import print_function
+import json
 import os
+import socket
 import sys
+import threading
 import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -165,5 +168,60 @@ check(asked and asked[0].endswith("/channels?country=France%20Sport"
       "the address as 1.94 asked it: %r" % asked)
 (plugin.getUrl, plugin.trace_error) = real
 del saved.channel_rows
+
+print("== over HTTP: a group whose key is not ASCII, the country's list")
+# (Python 2's parse_qs gives UTF-8 bytes; the catalog's keys are text:
+# the bytes id was not found, HTTP 404 - every bouquet entry of a group
+# with an accent in its name, and every player with Group Sources on)
+plays.get_local_ip = lambda: "127.0.0.1"
+plays.refresh_addon_sig_if_needed = lambda force=False: None
+vp.proxy = plays
+server = vp.ThreadedHTTPServer(("127.0.0.1", 0), vp.VavooHTTPHandler)
+serving = threading.Thread(target=server.serve_forever)
+serving.daemon = True
+serving.start()
+
+
+def http_get(path):
+    """(status, body bytes) of a GET to the test server."""
+    s = socket.create_connection(("127.0.0.1", server.server_address[1]),
+                                 timeout=10)
+    try:
+        s.sendall(("GET %s HTTP/1.0\r\nHost: x\r\n\r\n" % path).encode(
+            "ascii"))
+        data = b""
+        while True:
+            chunk = s.recv(65536)
+            if not chunk:
+                break
+            data += chunk
+    finally:
+        s.close()
+    head, _sep, body = data.partition(b"\r\n\r\n")
+    try:
+        return int(head.split(b" ")[1]), body
+    except Exception:
+        return head, body
+
+
+status, _body = http_get("/vavoo?channel=" + vp.url_part(grp))
+check(status == 302, "/vavoo?channel=%s: HTTP %r" % (vp.url_part(grp),
+                                                    status))
+status, body = http_get("/channels?country=Arabia")
+listed = json.loads(body.decode("utf-8")) if status == 200 else []
+names = [plugin.to_text(r.get("name")) for r in listed]
+check(status == 200 and u"TV MANÁ ARGENTINA" in names,
+      "/channels?country=Arabia: HTTP %r, %r" % (status, names))
+mana = [r for r in listed if plugin.to_text(r.get("name")) ==
+        u"TV MANÁ ARGENTINA"]
+if mana:
+    path = mana[0]["url"].split("4323", 1)[-1]
+    path = path[path.index("/vavoo"):]
+    status, _body = http_get(path)
+    check(status == 302, "...its address (%s): HTTP %r" % (path, status))
+status, _body = http_get("/channels?country=" + vp.url_part(u"Arabia"))
+check(status == 200, "a quoted country: HTTP %r" % status)
+server.shutdown()
+server.server_close()
 (vp.proxy, plugin.cfg.group_sources) = saved_state
 finish()

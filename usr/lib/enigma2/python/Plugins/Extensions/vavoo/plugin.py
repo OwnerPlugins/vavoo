@@ -10,6 +10,7 @@ from .ui_settings import (
 from .ui_record import (
     RECORDINGS,
     VavooRecordings,
+    PAUSE_LEFTOVER_AGE,
     clean_pause_leftovers,
     logo_folder,
     record_channel,
@@ -5095,9 +5096,9 @@ def housekeep():
     except Exception as e:
         print("[Picons] Logo folder: {}".format(e))
     try:
-        clean_pause_leftovers()
+        clean_pause_leftovers(min_age=PAUSE_LEFTOVER_AGE)
     except Exception as e:
-        print("[vavoo] Pause buffers not cleaned: {}".format(e))
+        print("[vavoo] Pause buffers not cleaned: {!r}".format(e))
     try:
         cleanup_old_temp_files()
     except Exception as e:

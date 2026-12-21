@@ -8,9 +8,7 @@ import io
 import os
 import re
 import struct
-import sys
 import time as real_time
-import types
 import xml.etree.ElementTree as ET
 
 import tempfile                                 # noqa: E402
@@ -525,7 +523,7 @@ URL1 = "http://127.0.0.1:4323/vavoo?channel=sic"
 v._build_channel_list([{"name": "SIC", "url": URL1, "logo": ""},
                        {"name": "RTP 1", "url": "u2", "logo": ""}])
 check(
-    v.widgets["proxy_status"].text == "Portugal · 1/2" and v.widgets["green"].text == "Add Fav",
+    v.widgets["proxy_status"].text == u"Portugal · 1/2" and v.widgets["green"].text == "Add Fav",
     "status line 'Portugal · 1/2', GREEN = Add Fav: %r" %
     v.widgets["proxy_status"].text)
 toggled = []
@@ -538,12 +536,12 @@ def fake_toggle(name, url, **kw):
 
 plugin.vUtils.toggle_favourite = fake_toggle
 v.toggle_favourite()
-check(v.widgets["proxy_status"].text == "Portugal · 1/2  ★" and v.widgets["green"].text ==
+check(v.widgets["proxy_status"].text == u"Portugal · 1/2  ★" and v.widgets["green"].text ==
       "Remove Fav", "after GREEN: star on the line, GREEN = Remove Fav")
 v.widgets["menulist"].moveToIndex(1)
 v._update_status_line()
 check(
-    v.widgets["proxy_status"].text == "Portugal · 2/2" and v.widgets["green"].text == "Add Fav",
+    v.widgets["proxy_status"].text == u"Portugal · 2/2" and v.widgets["green"].text == "Add Fav",
     "another row: its own state")
 v._proxy_down = True
 v._update_status_line()
@@ -589,7 +587,7 @@ plugin.vUtils.load_favourites = lambda: [
 fv._epg_panel_changed = lambda: None
 fv._build_list()
 check(
-    fv.widgets["proxy_status"].text == "★ Favourites · 1/2" and fv.widgets["name"].text == "SIC",
+    fv.widgets["proxy_status"].text == u"★ Favourites · 1/2" and fv.widgets["name"].text == "SIC",
     "Favourites status line and name")
 
 # ---------------------------------------------------------------- 4

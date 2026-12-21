@@ -3078,7 +3078,10 @@ class VavooProxy(object):
         (_index_play_candidates()): one try each, max_retries at least."""
         candidates = self._index_play_candidates(channel_url)
         tries = max(1, max_retries, len(candidates))
-        own = candidates[0][0] if candidates else None
+        # the address's own site (not the first tried: the preferred
+        # one goes first, and it playing must not clear the preference)
+        own = next((site for site, url in candidates
+                    if url == channel_url), None)
         last_exception = None
         failed = []
         for attempt in range(tries):
@@ -3366,6 +3369,16 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
         try:
             parsed_path = urlparse(self.path)
             query_params = parse_qs(parsed_path.query)
+            if sys.version_info[0] == 2:
+                # (parse_qs gives UTF-8 bytes there; the catalog's ids,
+                # groups and countries are unicode: an accented group -
+                # 'grp:portugal:rtp memoria' with its accent - or a
+                # category was never found, 404)
+                query_params = dict(
+                    (key, [value.decode("utf-8", "replace")
+                           if isinstance(value, bytes) else value
+                           for value in values])
+                    for key, values in query_params.items())
 
             # Bind the module-global proxy once for this whole request.
             # start_proxy() reassigns `proxy` on every restart

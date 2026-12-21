@@ -170,7 +170,11 @@ from them for the box's resolution. Rules:
   `/channels`, computed once per catalog), its countries from the
   instance's `countries_list` (what `/countries` answers), and a
   country's channels (`vavoo.cat()`, thread "vv-channels") from its
-  `channel_rows()` - never over HTTP; an instance not `initialized`
+  `channel_rows()` - over HTTP (`channels_over_http()`, 1.94's
+  `/channels` request) only when that raises, logged with its
+  traceback (`trace_error()`, never only `debug()`: 1.95 hid the
+  Python 2 error that opened no country); `MainVavoo.cat()` asks
+  `/countries` the same way; an instance not `initialized`
   is asked again. `cat()` notes the catalog's
   `catalog_version`; `MainVavoo._follow_catalog()` (from the 10 s
   monitor) runs `cat()` again when a new catalog came in behind the
@@ -890,7 +894,9 @@ records and timeshifts only DVB, so the plugin does it itself:
   hard disk (waking it holds the list while rows draw logos on the GUI
   thread); else `/tmp/vavoo_picons` (RAM) trimmed to 8 MB. Leftover
   pause buffers are deleted (`clean_pause_leftovers()`) each time
-  `main()` runs - the logo folder, its trim, that and the old temp
+  `main()` runs (only those not written for `PAUSE_LEFTOVER_AGE`
+  10 min: the player may be pausing meanwhile; its buffer,
+  `_pause_paths_in_use()`, is asked again for each folder) - the logo folder, its trim, that and the old temp
   files in thread "vv-housekeep" (`housekeep()`: every disk and every
   logo, never on the GUI thread); the guide's load line carries
   `memory_note()`.
@@ -983,6 +989,20 @@ screen crash or a lookup fail there, never on Python 3):
   `print()` - on images that keep Python's ASCII default codec the
   proxy stopped at its own "[✓] Ready" (`tests/test_log.py`,
   `tests/test_proxy_start.py` guard it).
+- `"...{}".format(u"Memória")` on a byte-string template raises
+  UnicodeEncodeError (the text is encoded as ASCII): a log line with a
+  channel's or a group's name is a `u"..."` template with `to_text()` /
+  `ensure_str()` arguments, or `%` formatting (`"%s" % u"..."` gives
+  unicode) - a matcher line for an accented name ended its lookup.
+- `urllib.quote(u"á")` raises KeyError: quote through
+  `vavoo_proxy.url_part()` (UTF-8 first on Python 2) - 1.95's
+  `channel_rows()` raised at the first source group with an accent
+  (`grp:arabia:tv maná argentina`) and no country of such a catalog
+  opened ("Could not load channels").
+- `parse_qs()` gives UTF-8 bytes on Python 2 and the catalog's indexes
+  are keyed by text: the proxy's `do_GET` decodes every query value
+  (an accented group's `/vavoo?channel=` answered 404). Py2 tests:
+  `tests/test_channel_rows.py`.
 
 ## Enigma2-specific conventions
 
@@ -1121,14 +1141,19 @@ Filenames don't always match their content — check behavior, not just the name
   resolution's skin XML but present in another.
 - `tests.yml` — runs `tests/run_tests.py` on push to `develop` / `main`
   and on PRs: Python 3.10 and 3.13 (with ffmpeg) and Python 2.7 (the
-  `python:2.7` container, the Python 2 list).
+  `python:2.7` container: every test but `PYTHON3_ONLY`).
 
 ## Tests (`tests/`)
 
 Every test is a plain script run in its own process (exit 1 when a
 check fails): `python3 tests/run_tests.py` (all, about 2.5 min;
-`--quick` without the ffmpeg ones), `python2.7 tests/run_tests.py` (the
-`PYTHON2` list in it), or one file (`python3 tests/test_guide.py`).
+`--quick` without the ffmpeg ones), `python2.7 tests/run_tests.py` (all
+but `PYTHON3_ONLY`: the recording tests - Python 3's http.server /
+urllib in fakehls.py, no ffmpeg in the container - and
+`test_epg_db_workflow`; a new test runs on both, so write it for both:
+`u""` for an expected text that is not ASCII, the harness's widget
+`.text` is text, no `types.SimpleNamespace` / `builtins`), or one file
+(`python3 tests/test_guide.py`).
 Needs `six` and `requests`; the recording tests need `ffmpeg` /
 `ffprobe` (skipped without them).
 - `e2env.py`: the plugin package on `sys.path`, Enigma2 faked

@@ -11,7 +11,7 @@ live channel, the lists and data files (also broken ones).
 ```
 python3 tests/run_tests.py            # everything (about 2.5 minutes)
 python3 tests/run_tests.py --quick    # without the ffmpeg tests (about 30 s)
-python2.7 tests/run_tests.py          # the Python 2 list
+python2.7 tests/run_tests.py          # all but the recording tests
 python3 tests/test_guide.py           # one test
 ```
 

@@ -138,8 +138,37 @@ plugin.clean_pause_leftovers()
 check(not os.path.exists(os.path.join(TMP, "vavoo_pause_1.ts"))
       and os.path.exists(keep), "old ones deleted, the one in use kept")
 plugin.ACTIVE["player"] = None
-check("clean_pause_leftovers()" in src.split("def main(session")[
+check("clean_pause_leftovers(" in src.split("def main(session")[
       1].split("def Plugins")[0], "cleaned each time the plugin opens")
+
+print("== the opening's tidying up runs in a thread: a fresh buffer stays")
+# (the player may start pausing while it runs: a buffer written in the
+# last minutes is not a leftover, and the player's is asked per folder)
+old = os.path.join(TMP, "vavoo_pause_old.ts")
+fresh = os.path.join(TMP, "vavoo_pause_fresh.ts")
+for path in (old, fresh):
+    open(path, "wb").close()
+then = time.time() - plugin.PAUSE_LEFTOVER_AGE - 60
+os.utime(old, (then, then))
+plugin.clean_pause_leftovers(min_age=plugin.PAUSE_LEFTOVER_AGE)
+check(not os.path.exists(old) and os.path.exists(fresh),
+      "with min_age: the old one deleted, one written just now kept")
+asked = []
+real_in_use, real_mounts = plugin._pause_paths_in_use, plugin.media_mounts
+DISK = os.path.join(TMP, "disk")
+os.mkdir(DISK)
+plugin.media_mounts = lambda: [DISK]
+plugin._pause_paths_in_use = lambda: asked.append(1) or [fresh]
+plugin.clean_pause_leftovers()
+check(os.path.exists(fresh) and len(asked) == 2,
+      "the player's buffer asked again for each folder (%d)" % len(asked))
+plugin._pause_paths_in_use, plugin.media_mounts = real_in_use, real_mounts
+plugin.clean_pause_leftovers()
+check(not os.path.exists(fresh), "no min_age, not in use: deleted")
+housekeep = src[src.index("def housekeep("):]
+housekeep = housekeep[:housekeep.index("\ndef ", 1)]
+check("clean_pause_leftovers(min_age=PAUSE_LEFTOVER_AGE)" in housekeep,
+      "housekeep() (the thread) passes PAUSE_LEFTOVER_AGE")
 
 shutil.rmtree(TMP, ignore_errors=True)
 finish()
