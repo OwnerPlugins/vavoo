@@ -114,5 +114,37 @@ for grouped in (True, False):
               screen["name"].text),
           "France opens (Group Sources %s): %d rows %r" % (
               "on" if grouped else "off", len(shown), fails))
+print("== channel_rows() fails: the same list over HTTP, the error logged")
+asked = []
+logged = []
+
+
+def broken_rows(country, grouped=True):
+    raise KeyError(u"\xe1")
+
+
+saved.channel_rows = broken_rows
+real = (plugin.getUrl, plugin.trace_error)
+plugin.getUrl = lambda url, **k: asked.append(url) or (
+    u'[{"id": "1", "name": "TF1", "country": "France", '
+    u'"url": "http://127.0.0.1:4323/vavoo?channel=1", "logo": ""}]')
+plugin.trace_error = lambda *a, **k: logged.append(1)
+plugin.cfg.group_sources = V(False)
+pend = harness.Pending().hold()
+screen = make(plugin.vavoo, Session(), plugin.to_string(u"France Sport"),
+              None, None)
+screen._preload_channel_picons = lambda: None
+screen.cat()
+fails = pend.run()
+pend.release()
+shown = [plugin.to_text(r[0][0]) for r in screen.widgets["menulist"].rows]
+check(not fails and shown == [u"TF1"] and logged,
+      "the list from /channels, the traceback in the log: %r %r" %
+      (shown, fails))
+check(asked and asked[0].endswith("/channels?country=France%20Sport"
+                                  "&grouped=0"),
+      "the address as 1.94 asked it: %r" % asked)
+(plugin.getUrl, plugin.trace_error) = real
+del saved.channel_rows
 (vp.proxy, plugin.cfg.group_sources) = saved_state
 finish()

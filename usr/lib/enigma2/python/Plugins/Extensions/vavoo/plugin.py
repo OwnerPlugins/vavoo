@@ -25,7 +25,8 @@ from .ui_base import (
     add_key_hint_labels, cfg, clock_24, favourite_channels, info_page_keys,
     info_text, list_keys, list_page_rows, load_screen_skin, m2list, named,
     open_action_menu, open_log_viewer, row_number, set_notification_theme,
-    show_keys, show_list, stop_preview, title_plug, to_string, to_text)
+    show_keys, show_list, stop_preview, title_plug, to_string, to_text,
+    url_quote)
 
 import codecs
 import time
@@ -60,6 +61,8 @@ from . import (
     _,
     __version__,
     export_lock,
+    PROXY_BASE_URL,
+    PROXY_COUNTRIES_URL,
     PROXY_REFRESH_URL,
     EPGIMPORT_CONF,
     group_separators
@@ -1326,7 +1329,13 @@ class MainVavoo(Screen, PreviewWindow):
                 if proxy is not None and proxy.initialized:
                     response = list(proxy.countries_list)
             except Exception as e:
-                exc = e
+                print("[MainVavoo] Countries in-process failed: %r - "
+                      "asking /countries" % (e,))
+                trace_error()
+                try:
+                    response = getUrl(PROXY_COUNTRIES_URL, timeout=10)
+                except Exception as http_error:
+                    exc = http_error
             if self._closed:
                 return
             # The main list's extras, worked out here and not on the
@@ -2336,13 +2345,23 @@ class vavoo(Screen, NowNextPanel, PreviewWindow):
                     # (the module's instance each try: a restart
                     # replaces it)
                     proxy = vavoo_proxy.proxy
-                    try:
-                        if proxy is not None and proxy.initialized:
+                    if proxy is not None and proxy.initialized:
+                        try:
                             channels_data = proxy.channel_rows(
                                 country, grouped)
                             break
-                    except Exception as proxy_error:
-                        debug("[cat] Proxy error: " + str(proxy_error))
+                        except Exception as proxy_error:
+                            # (in the log, not only in debug: 1.95's
+                            # failure on Python 2 was nowhere to see)
+                            print("[vavoo] Channel list in-process "
+                                  "failed: %r - asking /channels" %
+                                  (proxy_error,))
+                            trace_error()
+                        # what 1.94 always did: the same list over HTTP
+                        channels_data = channels_over_http(
+                            country, grouped)
+                        if channels_data is not None:
+                            break
                     print("[vavoo] No channel list from proxy (attempt "
                           "{}/{})".format(attempt + 1, CHANNEL_FETCH_ATTEMPTS))
                     if attempt < CHANNEL_FETCH_ATTEMPTS - 1:
@@ -5089,6 +5108,25 @@ def housekeep_in_background():
     thread = threading.Thread(target=named(housekeep, "vv-housekeep"))
     thread.daemon = True
     thread.start()
+
+
+def channels_over_http(country, grouped):
+    """A country's channels from the proxy's /channels over HTTP (what
+    1.94 always did) - when channel_rows() in this process fails. A
+    list, or None."""
+    url = PROXY_BASE_URL + "/channels?country=" + url_quote(
+        country, safe="")
+    if not grouped:
+        url += "&grouped=0"
+    try:
+        content = ensure_str(getUrl(url, timeout=5, retries=1))
+        if content and content.strip() and content != "null":
+            data = loads(content)
+            if isinstance(data, list):
+                return data
+    except Exception as e:
+        print("[vavoo] /channels over HTTP failed: %r" % (e,))
+    return None
 
 
 def retitle_bouquets_in_background():
