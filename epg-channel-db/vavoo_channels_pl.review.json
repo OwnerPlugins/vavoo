@@ -48,6 +48,10 @@
     "best_score": 0.609
   },
   {
+    "name": "JUNIOR CHANNEL",
+    "best_score": 0.6
+  },
+  {
     "name": "KSW PPV (MATCH TIME)",
     "best_score": 0.6
   },
@@ -65,10 +69,6 @@
   },
   {
     "name": "TVP 3 GORZOW",
-    "best_score": 0.588
-  },
-  {
-    "name": "TVP 3 KRAKOW",
     "best_score": 0.588
   },
   {
@@ -180,14 +180,6 @@
     "best_score": 0.333
   },
   {
-    "name": "TVN KULTOWE SERIALE",
-    "best_score": 0.273
-  },
-  {
-    "name": "TVN ZYCIE JAK W BAJCE",
-    "best_score": 0.25
-  },
-  {
     "name": "TVN SERIALE O KOBIETACH",
     "best_score": 0.231
   },
@@ -233,10 +225,6 @@
   },
   {
     "name": "CHILLIZET",
-    "best_score": 0.0
-  },
-  {
-    "name": "CRIME+ INVESTIGATION",
     "best_score": 0.0
   },
   {
@@ -292,7 +280,7 @@
     "best_score": 0.0
   },
   {
-    "name": "FIGHT KLUB",
+    "name": "FIGHT KLUB HD",
     "best_score": 0.0
   },
   {
@@ -317,10 +305,6 @@
   },
   {
     "name": "LIFETIME",
-    "best_score": 0.0
-  },
-  {
-    "name": "LUBUSKA TV HORYZONT",
     "best_score": 0.0
   },
   {
@@ -416,7 +400,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TNT",
+    "name": "TNT HD",
     "best_score": 0.0
   },
   {
@@ -425,6 +409,10 @@
   },
   {
     "name": "TVR",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIAPLAY KSW TV (MATCH TIME)",
     "best_score": 0.0
   },
   {

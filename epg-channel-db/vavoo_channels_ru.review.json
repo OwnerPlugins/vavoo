@@ -4,10 +4,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RED",
-    "best_score": 0.0
-  },
-  {
     "name": ".SCI‑FI",
     "best_score": 0.0
   },
@@ -16,19 +12,7 @@
     "best_score": 0.0
   },
   {
-    "name": "2X2 TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "360 TUNEBOX",
-    "best_score": 0.0
-  },
-  {
     "name": "360 НОВОСТИ",
-    "best_score": 0.0
-  },
-  {
-    "name": "365 DAYS",
     "best_score": 0.0
   },
   {
@@ -41,10 +25,6 @@
   },
   {
     "name": "8 КАНАЛ",
-    "best_score": 0.0
-  },
-  {
-    "name": "A 2",
     "best_score": 0.0
   },
   {
@@ -96,7 +76,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BELARUS",
+    "name": "BELARUS 1",
     "best_score": 0.0
   },
   {
@@ -109,10 +89,6 @@
   },
   {
     "name": "BOLLYWOOD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BOOMERANG",
     "best_score": 0.0
   },
   {
@@ -145,6 +121,10 @@
   },
   {
     "name": "CGTN‑РУССКИЙ",
+    "best_score": 0.0
+  },
+  {
+    "name": "CHE",
     "best_score": 0.0
   },
   {
@@ -276,19 +256,15 @@
     "best_score": 0.0
   },
   {
-    "name": "FIRST CHANNEL",
-    "best_score": 0.0
-  },
-  {
-    "name": "FLIXSNIP",
-    "best_score": 0.0
-  },
-  {
     "name": "FOOD",
     "best_score": 0.0
   },
   {
     "name": "FOOD NETWORK",
+    "best_score": 0.0
+  },
+  {
+    "name": "FOTBALL",
     "best_score": 0.0
   },
   {
@@ -301,6 +277,10 @@
   },
   {
     "name": "GULLI GIRL",
+    "best_score": 0.0
+  },
+  {
+    "name": "HAWE",
     "best_score": 0.0
   },
   {
@@ -340,6 +320,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ILLUSION",
+    "best_score": 0.0
+  },
+  {
     "name": "ISTORIYA",
     "best_score": 0.0
   },
@@ -364,6 +348,14 @@
     "best_score": 0.0
   },
   {
+    "name": "KINO CINEMA",
+    "best_score": 0.0
+  },
+  {
+    "name": "KINO FILM",
+    "best_score": 0.0
+  },
+  {
     "name": "KINO HIT",
     "best_score": 0.0
   },
@@ -376,11 +368,19 @@
     "best_score": 0.0
   },
   {
+    "name": "KINO KOMEDIJA",
+    "best_score": 0.0
+  },
+  {
     "name": "KINO MIX",
     "best_score": 0.0
   },
   {
     "name": "KINO PREMIUM",
+    "best_score": 0.0
+  },
+  {
+    "name": "KINO ROKAS 1",
     "best_score": 0.0
   },
   {
@@ -405,6 +405,10 @@
   },
   {
     "name": "KINOXIT",
+    "best_score": 0.0
+  },
+  {
+    "name": "KOMEDIJA TV",
     "best_score": 0.0
   },
   {
@@ -436,6 +440,14 @@
     "best_score": 0.0
   },
   {
+    "name": "MAMA",
+    "best_score": 0.0
+  },
+  {
+    "name": "MATCH (MAT4)",
+    "best_score": 0.0
+  },
+  {
     "name": "MATCH ARENA",
     "best_score": 0.0
   },
@@ -460,11 +472,19 @@
     "best_score": 0.0
   },
   {
+    "name": "MATCH OUR SPORTS",
+    "best_score": 0.0
+  },
+  {
     "name": "MATCH PLANET",
     "best_score": 0.0
   },
   {
     "name": "MATCH PREMIERE",
+    "best_score": 0.0
+  },
+  {
+    "name": "MATCH SPORTS [LIVE DURING EVENTS ONLY]",
     "best_score": 0.0
   },
   {
@@ -500,6 +520,10 @@
     "best_score": 0.0
   },
   {
+    "name": "MOYA PLANETA",
+    "best_score": 0.0
+  },
+  {
     "name": "MTV",
     "best_score": 0.0
   },
@@ -508,7 +532,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MTV 80S",
+    "name": "MTV LIVE",
+    "best_score": 0.0
+  },
+  {
+    "name": "MTV LIVE INTERNATIONAL HD",
     "best_score": 0.0
   },
   {
@@ -544,11 +572,11 @@
     "best_score": 0.0
   },
   {
-    "name": "NAT GEO WILD HD",
+    "name": "NAT GEO WILD",
     "best_score": 0.0
   },
   {
-    "name": "NATIONAL GEOGRAPHIC HD",
+    "name": "NATIONAL GEOGRAPHIC",
     "best_score": 0.0
   },
   {
@@ -556,7 +584,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NICKELODEON HD",
+    "name": "NICKELODEON",
     "best_score": 0.0
   },
   {
@@ -580,7 +608,11 @@
     "best_score": 0.0
   },
   {
-    "name": "PJATNICA",
+    "name": "PEH TB",
+    "best_score": 0.0
+  },
+  {
+    "name": "PETPO",
     "best_score": 0.0
   },
   {
@@ -592,15 +624,15 @@
     "best_score": 0.0
   },
   {
-    "name": "PRO100 TV",
-    "best_score": 0.0
-  },
-  {
     "name": "PYATNICA",
     "best_score": 0.0
   },
   {
     "name": "RBK TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "RED",
     "best_score": 0.0
   },
   {
@@ -740,10 +772,6 @@
     "best_score": 0.0
   },
   {
-    "name": "THT MUSIC",
-    "best_score": 0.0
-  },
-  {
     "name": "TIJI",
     "best_score": 0.0
   },
@@ -800,6 +828,14 @@
     "best_score": 0.0
   },
   {
+    "name": "TV 1000 MEGAHIT",
+    "best_score": 0.0
+  },
+  {
+    "name": "TV 1000 PREMIUM",
+    "best_score": 0.0
+  },
+  {
     "name": "TV 1000 PYCCKOE",
     "best_score": 0.0
   },
@@ -828,15 +864,11 @@
     "best_score": 0.0
   },
   {
-    "name": "VIASAT 1000 ACTION",
-    "best_score": 0.0
-  },
-  {
     "name": "VIASAT EXPLORE HD",
     "best_score": 0.0
   },
   {
-    "name": "VIASAT HISTORY HD",
+    "name": "VIASAT HISTORY",
     "best_score": 0.0
   },
   {
@@ -865,14 +897,6 @@
   },
   {
     "name": "VIJU+ MEGAHIT",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIJU+ NATURE",
-    "best_score": 0.0
-  },
-  {
-    "name": "VIJU+ PREMIUM",
     "best_score": 0.0
   },
   {
@@ -1064,10 +1088,6 @@
     "best_score": 0.0
   },
   {
-    "name": "МАТЧ!",
-    "best_score": 0.0
-  },
-  {
     "name": "МАТЧ! HD+",
     "best_score": 0.0
   },
@@ -1081,10 +1101,6 @@
   },
   {
     "name": "МАТЧ! ИГРА HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "МАТЧ! ПЛАНЕТА",
     "best_score": 0.0
   },
   {

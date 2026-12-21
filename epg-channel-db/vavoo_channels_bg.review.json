@@ -4,8 +4,16 @@
     "best_score": 0.636
   },
   {
+    "name": "BLOOMBERG",
+    "best_score": 0.6
+  },
+  {
     "name": "COMEDY PLUS",
     "best_score": 0.6
+  },
+  {
+    "name": "BTV LADY",
+    "best_score": 0.545
   },
   {
     "name": "TLC",
@@ -13,6 +21,14 @@
   },
   {
     "name": "24 KITCHEN",
+    "best_score": 0.0
+  },
+  {
+    "name": "7/8 TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "ACTION PLUS",
     "best_score": 0.0
   },
   {
@@ -48,11 +64,19 @@
     "best_score": 0.0
   },
   {
+    "name": "BBC EARTH",
+    "best_score": 0.0
+  },
+  {
     "name": "BG MUSIC",
     "best_score": 0.0
   },
   {
     "name": "BG MUSIC CHANNEL",
+    "best_score": 0.0
+  },
+  {
+    "name": "BNT 1",
     "best_score": 0.0
   },
   {
@@ -80,11 +104,19 @@
     "best_score": 0.0
   },
   {
+    "name": "CITY TV CINEMANIA",
+    "best_score": 0.0
+  },
+  {
     "name": "CODE FASHION TV",
     "best_score": 0.0
   },
   {
     "name": "CODE HEALTH TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "DIEMA FAMILY",
     "best_score": 0.0
   },
   {
@@ -136,6 +168,10 @@
     "best_score": 0.0
   },
   {
+    "name": "FILM PLUS",
+    "best_score": 0.0
+  },
+  {
     "name": "FOLKLOR",
     "best_score": 0.0
   },
@@ -157,10 +193,6 @@
   },
   {
     "name": "HOPE CHANNEL BULGARIA",
-    "best_score": 0.0
-  },
-  {
-    "name": "ICONCERTS",
     "best_score": 0.0
   },
   {
@@ -232,6 +264,10 @@
     "best_score": 0.0
   },
   {
+    "name": "STAR CHANNEL",
+    "best_score": 0.0
+  },
+  {
     "name": "STAR CRIME",
     "best_score": 0.0
   },
@@ -277,6 +313,10 @@
   },
   {
     "name": "WILD TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "WNESS TV",
     "best_score": 0.0
   },
   {

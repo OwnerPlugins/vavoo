@@ -1,7 +1,7 @@
 [
   {
-    "name": "BEIN SPORTS 1 PREMIEM",
-    "best_score": 0.688
+    "name": "AL AOULA HD TNT",
+    "best_score": 0.696
   },
   {
     "name": "BEIN SPORTS 1 PREMIUM",
@@ -28,19 +28,15 @@
     "best_score": 0.688
   },
   {
-    "name": "BEIN SPORTS PREMIUM 2 FHD",
+    "name": "BEIN SPORTS PREMIUM 3 FHD",
     "best_score": 0.688
-  },
-  {
-    "name": "[SPO] ABU DHABI SPORTS 4 HD",
-    "best_score": 0.667
   },
   {
     "name": "ABU DHABI SPORTS 1 (FHD)",
     "best_score": 0.667
   },
   {
-    "name": "AL AOULA LAYOUNE",
+    "name": "[SPO] ABU DHABI SPORTS 3 HD",
     "best_score": 0.667
   },
   {
@@ -53,30 +49,6 @@
   },
   {
     "name": "AL MAJD ILMIYA",
-    "best_score": 0.667
-  },
-  {
-    "name": "AL NAS ISLAM",
-    "best_score": 0.667
-  },
-  {
-    "name": "BEIN SPORTS 1 HD LOCAL",
-    "best_score": 0.667
-  },
-  {
-    "name": "BEIN SPORTS 2 HD LOCAL",
-    "best_score": 0.667
-  },
-  {
-    "name": "BEIN SPORTS 3 HD LOCAL",
-    "best_score": 0.667
-  },
-  {
-    "name": "BEIN SPORTS 4 HD LOCAL",
-    "best_score": 0.667
-  },
-  {
-    "name": "BEIN SPORTS 5 HD LOCAL",
     "best_score": 0.667
   },
   {
@@ -112,10 +84,6 @@
     "best_score": 0.667
   },
   {
-    "name": "BEIN SPORTS AFC 2 ULTRA 4K",
-    "best_score": 0.647
-  },
-  {
     "name": "BEIN SPORTS ENGLISH HD1",
     "best_score": 0.647
   },
@@ -128,23 +96,11 @@
     "best_score": 0.647
   },
   {
-    "name": "OUTDOOR",
-    "best_score": 0.636
-  },
-  {
     "name": "IRAQIA",
     "best_score": 0.632
   },
   {
-    "name": "BEIN SPORTS 1 PREMIUM 1MB",
-    "best_score": 0.611
-  },
-  {
     "name": "BEIN SPORTS 2 PREMIUM 1MB",
-    "best_score": 0.611
-  },
-  {
-    "name": "BEIN SPORTS 3 PREMIUM 1MB",
     "best_score": 0.611
   },
   {
@@ -157,10 +113,6 @@
   },
   {
     "name": "SAUDI SUNNAH",
-    "best_score": 0.588
-  },
-  {
-    "name": "SPORT",
     "best_score": 0.588
   },
   {
@@ -180,8 +132,8 @@
     "best_score": 0.545
   },
   {
-    "name": "UTV (FHD)",
-    "best_score": 0.545
+    "name": "BEIN SPORTS PREMIUM 1 HD LOCAL",
+    "best_score": 0.537
   },
   {
     "name": "DUBAI RACING 3",
@@ -190,10 +142,6 @@
   {
     "name": "DUBAI SPORTS 3",
     "best_score": 0.526
-  },
-  {
-    "name": "BEIN SPORTS 2 PREMIUM 1080 LOCAL",
-    "best_score": 0.512
   },
   {
     "name": "CIMA ALIBABA",
@@ -216,11 +164,11 @@
     "best_score": 0.462
   },
   {
-    "name": "NEWS",
-    "best_score": 0.462
+    "name": "[SPO] SAUDI SPORT KSA 1",
+    "best_score": 0.455
   },
   {
-    "name": "[SPO] SAUDI SPORT KSA 1",
+    "name": "[SPO] SAUDI SPORT KSA 2",
     "best_score": 0.455
   },
   {
@@ -240,6 +188,10 @@
     "best_score": 0.429
   },
   {
+    "name": "MIX HOLLYWOOD",
+    "best_score": 0.375
+  },
+  {
     "name": "DMC MASRAHEYAT",
     "best_score": 0.353
   },
@@ -256,7 +208,19 @@
     "best_score": 0.0
   },
   {
-    "name": "[KSA] KSA SSC 3",
+    "name": "[GLF] OMAN 1 TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "KSA SSC 1",
+    "best_score": 0.0
+  },
+  {
+    "name": "KSA SSC 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "KSA SSC 3",
     "best_score": 0.0
   },
   {
@@ -264,19 +228,27 @@
     "best_score": 0.0
   },
   {
-    "name": "[KSA] KSA SSC 7",
+    "name": "[KSA] KSA SSC 5",
     "best_score": 0.0
   },
   {
-    "name": "[SHM*] JORDAN AMN",
+    "name": "[KSA] KSA SSC 6",
     "best_score": 0.0
   },
   {
-    "name": "[SHM*] JORDAN KAIFA",
+    "name": "KSA SSC 7",
     "best_score": 0.0
   },
   {
-    "name": "[SHM*] JORDAN ROYA TV",
+    "name": "[SHM*] JORDAN 7 STARS",
+    "best_score": 0.0
+  },
+  {
+    "name": "[SHM*] JORDAN AGHANI",
+    "best_score": 0.0
+  },
+  {
+    "name": "[SHM*] JORDAN AL MAMLAKA",
     "best_score": 0.0
   },
   {
@@ -292,11 +264,11 @@
     "best_score": 0.0
   },
   {
-    "name": "[SPO] AL KASS SPORTS 5",
+    "name": "[SPO] AL KASS SPORTS 4",
     "best_score": 0.0
   },
   {
-    "name": "[SPO] EMIRATES DUBAI RACING 2",
+    "name": "[SPO] AL KASS SPORTS 5",
     "best_score": 0.0
   },
   {
@@ -308,7 +280,15 @@
     "best_score": 0.0
   },
   {
+    "name": "13MAX TELEVISIÓN",
+    "best_score": 0.0
+  },
+  {
     "name": "2M MAROC",
+    "best_score": 0.0
+  },
+  {
+    "name": "2M TNT",
     "best_score": 0.0
   },
   {
@@ -320,7 +300,7 @@
     "best_score": 0.0
   },
   {
-    "name": "A1 JORDAN",
+    "name": "A&E",
     "best_score": 0.0
   },
   {
@@ -329,6 +309,10 @@
   },
   {
     "name": "ABU DHAHBI TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "ACCESS SACRAMENTO CHANNEL 18",
     "best_score": 0.0
   },
   {
@@ -341,6 +325,10 @@
   },
   {
     "name": "AFGHANISTAN",
+    "best_score": 0.0
+  },
+  {
+    "name": "AFLAMTV.7.MAROC",
     "best_score": 0.0
   },
   {
@@ -364,7 +352,7 @@
     "best_score": 0.0
   },
   {
-    "name": "AL ALMAWSLEYA TV",
+    "name": "AL BASIRA TV",
     "best_score": 0.0
   },
   {
@@ -380,6 +368,10 @@
     "best_score": 0.0
   },
   {
+    "name": "AL FANN",
+    "best_score": 0.0
+  },
+  {
     "name": "AL GHADEER",
     "best_score": 0.0
   },
@@ -388,15 +380,15 @@
     "best_score": 0.0
   },
   {
+    "name": "AL INSAN TV",
+    "best_score": 0.0
+  },
+  {
     "name": "AL INSEN TV",
     "best_score": 0.0
   },
   {
     "name": "AL JADEED",
-    "best_score": 0.0
-  },
-  {
-    "name": "AL JANOUBIA TV",
     "best_score": 0.0
   },
   {
@@ -412,10 +404,6 @@
     "best_score": 0.0
   },
   {
-    "name": "AL MASREYA 2",
-    "best_score": 0.0
-  },
-  {
     "name": "AL MAWSLEYA",
     "best_score": 0.0
   },
@@ -424,11 +412,7 @@
     "best_score": 0.0
   },
   {
-    "name": "AL RAFIDAYN",
-    "best_score": 0.0
-  },
-  {
-    "name": "AL SAFWA",
+    "name": "AL SAFWA UHD",
     "best_score": 0.0
   },
   {
@@ -448,6 +432,10 @@
     "best_score": 0.0
   },
   {
+    "name": "AL TAREK TV",
+    "best_score": 0.0
+  },
+  {
     "name": "AL WATAN TV",
     "best_score": 0.0
   },
@@ -460,7 +448,11 @@
     "best_score": 0.0
   },
   {
-    "name": "AL-JAWADAIN TV (FHD) [NOT 24/7]",
+    "name": "AL-ANBAR",
+    "best_score": 0.0
+  },
+  {
+    "name": "AL-FADY TV (FHD) [NOT 24/7]",
     "best_score": 0.0
   },
   {
@@ -484,10 +476,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ALARABY 2 TV (FHD)",
-    "best_score": 0.0
-  },
-  {
     "name": "ALARABY TV",
     "best_score": 0.0
   },
@@ -508,10 +496,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ALFA MUSALSALAT 2 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "ALFA MUSALSALAT HD",
     "best_score": 0.0
   },
@@ -520,7 +504,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ALGERIA BEUR",
+    "name": "ALGERIAA",
     "best_score": 0.0
   },
   {
@@ -533,10 +517,6 @@
   },
   {
     "name": "ALGERIE 4",
-    "best_score": 0.0
-  },
-  {
-    "name": "ALGERIE 5 QURAN",
     "best_score": 0.0
   },
   {
@@ -569,6 +549,10 @@
   },
   {
     "name": "ALHIWAR TV (FHD) [NOT 24/7]",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALHURRA (720P)",
     "best_score": 0.0
   },
   {
@@ -632,7 +616,15 @@
     "best_score": 0.0
   },
   {
+    "name": "ALKASS 2 HD",
+    "best_score": 0.0
+  },
+  {
     "name": "ALKASS 3 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALKASS 4 HD",
     "best_score": 0.0
   },
   {
@@ -656,14 +648,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ALMASSAR AL OULA",
-    "best_score": 0.0
-  },
-  {
-    "name": "ALMOURABITOUNE",
-    "best_score": 0.0
-  },
-  {
     "name": "ALQANAT 9",
     "best_score": 0.0
   },
@@ -676,6 +660,14 @@
     "best_score": 0.0
   },
   {
+    "name": "ALRESALAH",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALSEHA WALJAMAL",
+    "best_score": 0.0
+  },
+  {
     "name": "ALSUMARIA",
     "best_score": 0.0
   },
@@ -684,11 +676,15 @@
     "best_score": 0.0
   },
   {
-    "name": "ALWAN SPORT 1",
+    "name": "ALWAN SPORT 2",
     "best_score": 0.0
   },
   {
     "name": "ALWAN SPORT 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALWAN SPORT 5",
     "best_score": 0.0
   },
   {
@@ -716,11 +712,19 @@
     "best_score": 0.0
   },
   {
+    "name": "AMERICA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ANB TV",
     "best_score": 0.0
   },
   {
     "name": "ANIMAL PLANET -HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "ANTENA 91",
     "best_score": 0.0
   },
   {
@@ -736,6 +740,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ARRIADIA MOURITANIA",
+    "best_score": 0.0
+  },
+  {
     "name": "ARRYADIA HD LIVE",
     "best_score": 0.0
   },
@@ -748,7 +756,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ART AFLAM 2",
+    "name": "ART AFLEM 1",
     "best_score": 0.0
   },
   {
@@ -764,11 +772,11 @@
     "best_score": 0.0
   },
   {
-    "name": "ART HEKAYAT 2",
+    "name": "ART HEKAYAT 1",
     "best_score": 0.0
   },
   {
-    "name": "ASSIRAT TV (700P)",
+    "name": "ART HEKAYAT 2",
     "best_score": 0.0
   },
   {
@@ -796,15 +804,11 @@
     "best_score": 0.0
   },
   {
-    "name": "ATTESSIA TV",
-    "best_score": 0.0
-  },
-  {
     "name": "ATVSAT (FHD) [NOT 24/7]",
     "best_score": 0.0
   },
   {
-    "name": "AUNAR",
+    "name": "AUDEH (480P)",
     "best_score": 0.0
   },
   {
@@ -840,6 +844,10 @@
     "best_score": 0.0
   },
   {
+    "name": "B**N BOOBMRANG",
+    "best_score": 0.0
+  },
+  {
     "name": "B**N BOX OFFICE 1 HD",
     "best_score": 0.0
   },
@@ -864,6 +872,14 @@
     "best_score": 0.0
   },
   {
+    "name": "B**N FOODNETWORK HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "B**N FOX CRIME",
+    "best_score": 0.0
+  },
+  {
     "name": "B**N FOX LIFE",
     "best_score": 0.0
   },
@@ -872,7 +888,19 @@
     "best_score": 0.0
   },
   {
+    "name": "B**N FOX REWAYAT",
+    "best_score": 0.0
+  },
+  {
+    "name": "B**N FX",
+    "best_score": 0.0
+  },
+  {
     "name": "B**N KASS HD3",
+    "best_score": 0.0
+  },
+  {
+    "name": "B**N SERIES 1 HD",
     "best_score": 0.0
   },
   {
@@ -884,15 +912,15 @@
     "best_score": 0.0
   },
   {
-    "name": "B**N SP0RTS 1 HD",
-    "best_score": 0.0
-  },
-  {
     "name": "B**N SP0RTS 2 HD",
     "best_score": 0.0
   },
   {
     "name": "B**N SP0RTS 3 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "B**N SP0RTS 4 HD",
     "best_score": 0.0
   },
   {
@@ -905,10 +933,6 @@
   },
   {
     "name": "B**N SP0RTS 7 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "B**N SP0RTS M*X 1 HD",
     "best_score": 0.0
   },
   {
@@ -944,7 +968,15 @@
     "best_score": 0.0
   },
   {
+    "name": "B**N SP0RTS PREMIUM 3 HD",
+    "best_score": 0.0
+  },
+  {
     "name": "B**N STAR MOVIES",
+    "best_score": 0.0
+  },
+  {
+    "name": "B**N STAR WORLD",
     "best_score": 0.0
   },
   {
@@ -965,6 +997,10 @@
   },
   {
     "name": "BARAEM",
+    "best_score": 0.0
+  },
+  {
+    "name": "BAYYINAT TV (404P)",
     "best_score": 0.0
   },
   {
@@ -1016,7 +1052,19 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN AFC2 SD",
+    "name": "BEIN AFC SOURCE FAMILY",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN AFC1 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN AFC2 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN AFC3 SD",
     "best_score": 0.0
   },
   {
@@ -1060,10 +1108,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN FOX LIFE",
-    "best_score": 0.0
-  },
-  {
     "name": "BEIN FOX MOVIES ACTION HD",
     "best_score": 0.0
   },
@@ -1092,7 +1136,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN MOVIES 1 HD",
+    "name": "BEIN MOVIES 1 HD (PREMIERE)",
     "best_score": 0.0
   },
   {
@@ -1104,7 +1148,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN MOVIES 4",
+    "name": "BEIN MOVIES 4 HD",
     "best_score": 0.0
   },
   {
@@ -1112,7 +1156,11 @@
     "best_score": 0.0
   },
   {
-    "name": "BEIN PREMUIM1 HD",
+    "name": "BEIN PREMUIM1 SD",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN PREMUIM2 HD",
     "best_score": 0.0
   },
   {
@@ -1128,35 +1176,15 @@
     "best_score": 0.0
   },
   {
-    "name": "BEINSPORT AR 1",
-    "best_score": 0.0
-  },
-  {
     "name": "BEINSPORT AR 1 PREMIUM",
     "best_score": 0.0
   },
   {
-    "name": "BEINSPORT AR 3",
+    "name": "BEINSPORT AR 2 PREMIUM",
     "best_score": 0.0
   },
   {
-    "name": "BEINSPORT AR 3 PREMIUM",
-    "best_score": 0.0
-  },
-  {
-    "name": "BEINSPORT AR 5",
-    "best_score": 0.0
-  },
-  {
-    "name": "BEINSPORT AR 6",
-    "best_score": 0.0
-  },
-  {
-    "name": "BEINSPORT AR 7",
-    "best_score": 0.0
-  },
-  {
-    "name": "BEITOLABBAS TV CHANNEL (720P)",
+    "name": "BEITY TV",
     "best_score": 0.0
   },
   {
@@ -1176,6 +1204,14 @@
     "best_score": 0.0
   },
   {
+    "name": "BK: [SHM*] JORDAN SPORT",
+    "best_score": 0.0
+  },
+  {
+    "name": "BOOMERANG",
+    "best_score": 0.0
+  },
+  {
     "name": "BOX OFFICE 1",
     "best_score": 0.0
   },
@@ -1185,10 +1221,6 @@
   },
   {
     "name": "BOX OFFICE 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "C20 ARG: CANAL 20 VILLA MARÍA",
     "best_score": 0.0
   },
   {
@@ -1228,7 +1260,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CANAL 10 NEUQU N",
+    "name": "CANAL 10 CORDOBA",
     "best_score": 0.0
   },
   {
@@ -1249,6 +1281,10 @@
   },
   {
     "name": "CANAL 13 LA RIOJA",
+    "best_score": 0.0
+  },
+  {
+    "name": "CANAL 2 DE USHUAIA",
     "best_score": 0.0
   },
   {
@@ -1273,6 +1309,10 @@
   },
   {
     "name": "CANAL 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "CANAL 3 FORMOSA",
     "best_score": 0.0
   },
   {
@@ -1325,6 +1365,10 @@
   },
   {
     "name": "CANAL 6 DIGITAL",
+    "best_score": 0.0
+  },
+  {
+    "name": "CANAL 6 MORENO",
     "best_score": 0.0
   },
   {
@@ -1388,6 +1432,14 @@
     "best_score": 0.0
   },
   {
+    "name": "CANAL 9 NORTE MISIONERO",
+    "best_score": 0.0
+  },
+  {
+    "name": "CANAL 9 RIO CUARTO",
+    "best_score": 0.0
+  },
+  {
     "name": "CANAL 9 TELEVIDA",
     "best_score": 0.0
   },
@@ -1444,6 +1496,10 @@
     "best_score": 0.0
   },
   {
+    "name": "CARTOON NETWORK",
+    "best_score": 0.0
+  },
+  {
     "name": "CATAMARCA ARG: V",
     "best_score": 0.0
   },
@@ -1453,6 +1509,10 @@
   },
   {
     "name": "CBEEBIES",
+    "best_score": 0.0
+  },
+  {
+    "name": "CBS REALITY",
     "best_score": 0.0
   },
   {
@@ -1524,7 +1584,15 @@
     "best_score": 0.0
   },
   {
+    "name": "COSMOS ARG: V",
+    "best_score": 0.0
+  },
+  {
     "name": "COSMOS TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "CPETV",
     "best_score": 0.0
   },
   {
@@ -1584,6 +1652,14 @@
     "best_score": 0.0
   },
   {
+    "name": "DISCOVERY ID HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "DISCOVERY IDX",
+    "best_score": 0.0
+  },
+  {
     "name": "DISCOVERY SC HD",
     "best_score": 0.0
   },
@@ -1592,15 +1668,7 @@
     "best_score": 0.0
   },
   {
-    "name": "DISNEY",
-    "best_score": 0.0
-  },
-  {
     "name": "DISNEY CH",
-    "best_score": 0.0
-  },
-  {
-    "name": "DISNEY JR",
     "best_score": 0.0
   },
   {
@@ -1608,7 +1676,11 @@
     "best_score": 0.0
   },
   {
-    "name": "DIYALANA",
+    "name": "DISNEY XD",
+    "best_score": 0.0
+  },
+  {
+    "name": "DUA TV",
     "best_score": 0.0
   },
   {
@@ -1617,10 +1689,6 @@
   },
   {
     "name": "DW ESPAÑOL",
-    "best_score": 0.0
-  },
-  {
-    "name": "E! HD",
     "best_score": 0.0
   },
   {
@@ -1644,6 +1712,10 @@
     "best_score": 0.0
   },
   {
+    "name": "EL TRECE",
+    "best_score": 0.0
+  },
+  {
     "name": "EL.MAHADRA",
     "best_score": 0.0
   },
@@ -1660,10 +1732,6 @@
     "best_score": 0.0
   },
   {
-    "name": "ELMOURITANIA",
-    "best_score": 0.0
-  },
-  {
     "name": "ELSHARQ TV (FHD) [NOT 24/7]",
     "best_score": 0.0
   },
@@ -1676,10 +1744,6 @@
     "best_score": 0.0
   },
   {
-    "name": "EPS ARG: V ARG: CANAL 5",
-    "best_score": 0.0
-  },
-  {
     "name": "ESPN",
     "best_score": 0.0
   },
@@ -1689,10 +1753,6 @@
   },
   {
     "name": "ESPN 3",
-    "best_score": 0.0
-  },
-  {
-    "name": "ESPORTS MAX",
     "best_score": 0.0
   },
   {
@@ -1712,19 +1772,11 @@
     "best_score": 0.0
   },
   {
-    "name": "FAMILY HD",
-    "best_score": 0.0
-  },
-  {
     "name": "FEBRUARY CHANNEL (FHD)",
     "best_score": 0.0
   },
   {
     "name": "FILM & ARTS",
-    "best_score": 0.0
-  },
-  {
-    "name": "FILMSTREAM",
     "best_score": 0.0
   },
   {
@@ -1776,6 +1828,10 @@
     "best_score": 0.0
   },
   {
+    "name": "FX",
+    "best_score": 0.0
+  },
+  {
     "name": "FX MOVIE CHANNEL",
     "best_score": 0.0
   },
@@ -1788,6 +1844,10 @@
     "best_score": 0.0
   },
   {
+    "name": "GLOBAL TV",
+    "best_score": 0.0
+  },
+  {
     "name": "GOLDEN EDGE",
     "best_score": 0.0
   },
@@ -1796,7 +1856,7 @@
     "best_score": 0.0
   },
   {
-    "name": "GOLF CHANNEL",
+    "name": "H2",
     "best_score": 0.0
   },
   {
@@ -1848,7 +1908,7 @@
     "best_score": 0.0
   },
   {
-    "name": "HBO POP",
+    "name": "HBO SIGNATURE",
     "best_score": 0.0
   },
   {
@@ -1880,6 +1940,10 @@
     "best_score": 0.0
   },
   {
+    "name": "HISTORY",
+    "best_score": 0.0
+  },
+  {
     "name": "I SAT",
     "best_score": 0.0
   },
@@ -1896,6 +1960,10 @@
     "best_score": 0.0
   },
   {
+    "name": "IP NOTICIAS",
+    "best_score": 0.0
+  },
+  {
     "name": "IQRAA",
     "best_score": 0.0
   },
@@ -1908,6 +1976,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ISHTAR TV (FHD)",
+    "best_score": 0.0
+  },
+  {
     "name": "JAMAHIRIYA TV (480P) [NOT 24/7]",
     "best_score": 0.0
   },
@@ -1917,6 +1989,10 @@
   },
   {
     "name": "JEEM EUROPA",
+    "best_score": 0.0
+  },
+  {
+    "name": "JEEM TV",
     "best_score": 0.0
   },
   {
@@ -1944,19 +2020,11 @@
     "best_score": 0.0
   },
   {
-    "name": "KSA SSC 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "KSA SSC 5",
-    "best_score": 0.0
-  },
-  {
-    "name": "KSA SSC 6",
-    "best_score": 0.0
-  },
-  {
     "name": "KSA| ALMAGD TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "KSA| KSA SPORTS +1",
     "best_score": 0.0
   },
   {
@@ -1977,10 +2045,6 @@
   },
   {
     "name": "KSA|ALWESAM TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "KSA|IEN DOROS 01",
     "best_score": 0.0
   },
   {
@@ -2100,19 +2164,11 @@
     "best_score": 0.0
   },
   {
-    "name": "LIBYAS CHANNEL",
-    "best_score": 0.0
-  },
-  {
     "name": "LIBYE| LIBYA BUSINESS FHD",
     "best_score": 0.0
   },
   {
     "name": "LIBYIH TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIKE GECKO) CHROME/92.0.4515.131 SAFARI/537.36",
     "best_score": 0.0
   },
   {
@@ -2133,10 +2189,6 @@
   },
   {
     "name": "LN+",
-    "best_score": 0.0
-  },
-  {
-    "name": "LTV (360P)",
     "best_score": 0.0
   },
   {
@@ -2172,11 +2224,15 @@
     "best_score": 0.0
   },
   {
+    "name": "MAJESTIC HOLLYWOOD 2",
+    "best_score": 0.0
+  },
+  {
     "name": "MAJESTIC HOLLYWOOD 3",
     "best_score": 0.0
   },
   {
-    "name": "MAJESTIC HOLLYWOOD BOXOFFICE 2",
+    "name": "MAJESTIC HOLLYWOOD BOXOFFICE 1",
     "best_score": 0.0
   },
   {
@@ -2192,6 +2248,10 @@
     "best_score": 0.0
   },
   {
+    "name": "MAJESTIC NETFLIX 1",
+    "best_score": 0.0
+  },
+  {
     "name": "MAJESTIC NETFLIX 2",
     "best_score": 0.0
   },
@@ -2201,6 +2261,10 @@
   },
   {
     "name": "MAKAN 33 (FHD)",
+    "best_score": 0.0
+  },
+  {
+    "name": "MALBEC PLAY",
     "best_score": 0.0
   },
   {
@@ -2216,10 +2280,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MAROCO",
-    "best_score": 0.0
-  },
-  {
     "name": "MAS FM",
     "best_score": 0.0
   },
@@ -2228,11 +2288,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MBC PLUS DRAMA (FHD)",
+    "name": "MBC 5 (FHD)",
     "best_score": 0.0
   },
   {
-    "name": "MECCA",
+    "name": "MBC PLUS DRAMA (FHD)",
     "best_score": 0.0
   },
   {
@@ -2277,6 +2337,10 @@
   },
   {
     "name": "MEZZE HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "MILENNIO ARG: V",
     "best_score": 0.0
   },
   {
@@ -2332,18 +2396,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MOVIES SHOWCASE",
-    "best_score": 0.0
-  },
-  {
-    "name": "MTA1 WORLD (720P)",
-    "best_score": 0.0
-  },
-  {
-    "name": "MTA2 EUROPE (720P)",
-    "best_score": 0.0
-  },
-  {
     "name": "MTA7 ASIA (FHD)",
     "best_score": 0.0
   },
@@ -2376,6 +2428,14 @@
     "best_score": 0.0
   },
   {
+    "name": "MUSAWA.PALESTINE",
+    "best_score": 0.0
+  },
+  {
+    "name": "MUSIC SHA3BY TV",
+    "best_score": 0.0
+  },
+  {
     "name": "MUSIC TOP",
     "best_score": 0.0
   },
@@ -2384,11 +2444,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MUSICTV ARAB",
+    "name": "MYHD-MBC 1 HD",
     "best_score": 0.0
   },
   {
-    "name": "MYHD-MBC 1 HD",
+    "name": "MYHD-MBC 2 HD",
     "best_score": 0.0
   },
   {
@@ -2396,7 +2456,7 @@
     "best_score": 0.0
   },
   {
-    "name": "MYHD-MBC BOLLYWOOD",
+    "name": "MYHD-MBC DRAMA HD",
     "best_score": 0.0
   },
   {
@@ -2409,10 +2469,6 @@
   },
   {
     "name": "NABLUS TV (720P) [NOT 24/7]",
-    "best_score": 0.0
-  },
-  {
-    "name": "NAT 1 TNT",
     "best_score": 0.0
   },
   {
@@ -2496,6 +2552,10 @@
     "best_score": 0.0
   },
   {
+    "name": "NOOR TV AFG",
+    "best_score": 0.0
+  },
+  {
     "name": "NOORSAT",
     "best_score": 0.0
   },
@@ -2505,10 +2565,6 @@
   },
   {
     "name": "NOUR ALSHAM",
-    "best_score": 0.0
-  },
-  {
-    "name": "NOUR EL SHABEB",
     "best_score": 0.0
   },
   {
@@ -2564,15 +2620,11 @@
     "best_score": 0.0
   },
   {
-    "name": "OSN ENIGMA HD",
-    "best_score": 0.0
-  },
-  {
     "name": "OSN HISTORY 1",
     "best_score": 0.0
   },
   {
-    "name": "OSN HISTORY 2",
+    "name": "OSN KIDS ZONE ARABIC",
     "best_score": 0.0
   },
   {
@@ -2585,10 +2637,6 @@
   },
   {
     "name": "OSN MOVIES HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "OSN MOVIES MIX HD",
     "best_score": 0.0
   },
   {
@@ -2605,10 +2653,6 @@
   },
   {
     "name": "OSN TRACE URBAN HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "OSN WOMEN",
     "best_score": 0.0
   },
   {
@@ -2632,11 +2676,11 @@
     "best_score": 0.0
   },
   {
-    "name": "PALESTINE.NEWS",
+    "name": "PAKAPAKA",
     "best_score": 0.0
   },
   {
-    "name": "PANORAMA FM (FHD)",
+    "name": "PALESTINE.NEWS",
     "best_score": 0.0
   },
   {
@@ -2649,10 +2693,6 @@
   },
   {
     "name": "PLATZI ARG: V",
-    "best_score": 0.0
-  },
-  {
-    "name": "PLAY ARG: ELEVISION",
     "best_score": 0.0
   },
   {
@@ -2681,10 +2721,6 @@
   },
   {
     "name": "PUBLITOOLS",
-    "best_score": 0.0
-  },
-  {
-    "name": "QAF TV (FHD)",
     "best_score": 0.0
   },
   {
@@ -2732,14 +2768,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RADIO YGUAZÚ ARG: V",
-    "best_score": 0.0
-  },
-  {
-    "name": "RADIO: ABDULBASIT ABDULSAMAD",
-    "best_score": 0.0
-  },
-  {
     "name": "RADIO: ABDULLAH ALMATTROD",
     "best_score": 0.0
   },
@@ -2753,10 +2781,6 @@
   },
   {
     "name": "RADIO: IZLAM",
-    "best_score": 0.0
-  },
-  {
-    "name": "RADIOARG: CANAL SAN FRANCISCO",
     "best_score": 0.0
   },
   {
@@ -2796,7 +2820,7 @@
     "best_score": 0.0
   },
   {
-    "name": "RESSALA HD",
+    "name": "ROTANA COMEDY",
     "best_score": 0.0
   },
   {
@@ -2820,10 +2844,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SANTA FE ARG: CANAL",
-    "best_score": 0.0
-  },
-  {
     "name": "SANTA FE CANAL",
     "best_score": 0.0
   },
@@ -2832,11 +2852,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SAUDIA 1",
+    "name": "SCARE TV",
     "best_score": 0.0
   },
   {
-    "name": "SCARE TV",
+    "name": "SEMSEM",
     "best_score": 0.0
   },
   {
@@ -2852,7 +2872,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SERIES PRIME",
+    "name": "SERIES1",
+    "best_score": 0.0
+  },
+  {
+    "name": "SERIES2",
     "best_score": 0.0
   },
   {
@@ -2916,10 +2940,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SNIPERS BOLYWOOD 1",
-    "best_score": 0.0
-  },
-  {
     "name": "SNIPERS BOLYWOOD 2",
     "best_score": 0.0
   },
@@ -2944,19 +2964,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SNIPERS BOXOFFICE HOLYWOOD 2",
-    "best_score": 0.0
-  },
-  {
     "name": "SNIPERS DRAMA",
-    "best_score": 0.0
-  },
-  {
-    "name": "SNIPERS HOLYWOOD 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "SNIPERS HOLYWOOD 2",
     "best_score": 0.0
   },
   {
@@ -2964,11 +2972,11 @@
     "best_score": 0.0
   },
   {
-    "name": "SNIPERS HORROR",
+    "name": "SNIPERS ISLAM 1",
     "best_score": 0.0
   },
   {
-    "name": "SNIPERS ISLAM 1",
+    "name": "SNIPERS ISLAM 2",
     "best_score": 0.0
   },
   {
@@ -2977,10 +2985,6 @@
   },
   {
     "name": "SNIPERS KIDS 2",
-    "best_score": 0.0
-  },
-  {
-    "name": "SNIPERS KIDS 3",
     "best_score": 0.0
   },
   {
@@ -3000,10 +3004,6 @@
     "best_score": 0.0
   },
   {
-    "name": "SNIPERS NETFLIX 2",
-    "best_score": 0.0
-  },
-  {
     "name": "SNIPERS NETFLIX 3",
     "best_score": 0.0
   },
@@ -3012,19 +3012,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SNIPERS TOM AND JERRY 2",
-    "best_score": 0.0
-  },
-  {
     "name": "SNIPERS TURKISH",
-    "best_score": 0.0
-  },
-  {
-    "name": "SNIPERS WWE 1",
-    "best_score": 0.0
-  },
-  {
-    "name": "SNIPERS WWE 2",
     "best_score": 0.0
   },
   {
@@ -3044,23 +3032,7 @@
     "best_score": 0.0
   },
   {
-    "name": "SOURCE1 : ♣♦♣♦♣♦♣--BEIN SPORT BARCA HD--♣♦♣♦♣♦♣",
-    "best_score": 0.0
-  },
-  {
-    "name": "SOURCE1 : ♣♦♣♦♣♦♣--BEIN SPORT INTER--♣♦♣♦♣♦♣",
-    "best_score": 0.0
-  },
-  {
     "name": "SOURCE1 : ♣♦♣♦♣♦♣--BEIN SPORT JUVENTUS--♣♦♣♦♣♦♣",
-    "best_score": 0.0
-  },
-  {
-    "name": "SOURCE1 : ♣♦♣♦♣♦♣--BEIN SPORT LIVERPOOL--♣♦♣♦♣♦♣",
-    "best_score": 0.0
-  },
-  {
-    "name": "SOURCE1 : ♣♦♣♦♣♦♣--BEIN SPORT LOCAL MILAN --♣♦♣♦♣♦♣",
     "best_score": 0.0
   },
   {
@@ -3080,11 +3052,15 @@
     "best_score": 0.0
   },
   {
-    "name": "STAR TVE",
+    "name": "STAR CINEMA 2",
     "best_score": 0.0
   },
   {
-    "name": "STAR. WORLD HD",
+    "name": "STAR MOVIES.HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "STAR TVE",
     "best_score": 0.0
   },
   {
@@ -3140,10 +3116,6 @@
     "best_score": 0.0
   },
   {
-    "name": "TELE MAROC",
-    "best_score": 0.0
-  },
-  {
     "name": "TELE RED",
     "best_score": 0.0
   },
@@ -3168,15 +3140,15 @@
     "best_score": 0.0
   },
   {
+    "name": "TELEDIEZ",
+    "best_score": 0.0
+  },
+  {
     "name": "TELEFE",
     "best_score": 0.0
   },
   {
     "name": "TELEMAX",
-    "best_score": 0.0
-  },
-  {
-    "name": "TELEMIX",
     "best_score": 0.0
   },
   {
@@ -3213,10 +3185,6 @@
   },
   {
     "name": "THE WAY TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "TIERRAMIA TV",
     "best_score": 0.0
   },
   {
@@ -3284,11 +3252,11 @@
     "best_score": 0.0
   },
   {
-    "name": "TRT ARABI (FHD) [NOT 24/7]",
+    "name": "TRT ARABI",
     "best_score": 0.0
   },
   {
-    "name": "TUNISNA",
+    "name": "TRU TV",
     "best_score": 0.0
   },
   {
@@ -3297,6 +3265,10 @@
   },
   {
     "name": "TV PUBLICA",
+    "best_score": 0.0
+  },
+  {
+    "name": "TV SOLIDARIA",
     "best_score": 0.0
   },
   {
@@ -3356,10 +3328,6 @@
     "best_score": 0.0
   },
   {
-    "name": "VPITV",
-    "best_score": 0.0
-  },
-  {
     "name": "WANASAH",
     "best_score": 0.0
   },
@@ -3376,6 +3344,10 @@
     "best_score": 0.0
   },
   {
+    "name": "WESAL TV",
+    "best_score": 0.0
+  },
+  {
     "name": "WOBI TV",
     "best_score": 0.0
   },
@@ -3384,15 +3356,11 @@
     "best_score": 0.0
   },
   {
-    "name": "WWE",
+    "name": "XTREMA ANIMAL",
     "best_score": 0.0
   },
   {
     "name": "YAHALA AFLAM",
-    "best_score": 0.0
-  },
-  {
-    "name": "YAHALA BL ARABI",
     "best_score": 0.0
   },
   {
@@ -3401,10 +3369,6 @@
   },
   {
     "name": "YEMEN SAMA",
-    "best_score": 0.0
-  },
-  {
-    "name": "ZHWANDOON TV AFG",
     "best_score": 0.0
   },
   {
