@@ -718,7 +718,9 @@ def get_channels_from_proxy(name, export_type):
     """Get channels from the proxy"""
     try:
         # Encode the name
-        encoded_name = quote(name)
+        # (_quote_id(): UTF-8 on Python 2, whose quote() fails on a
+        # category's "➾" in unicode)
+        encoded_name = _quote_id(vavoo_store.to_text(name))
 
         # Every source of a channel its own entry ("SIC .b", "SIC .c",
         # "SIC .d" - grouped=0), whatever "Group Sources" says for the

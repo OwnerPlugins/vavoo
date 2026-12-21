@@ -26,6 +26,7 @@ except ImportError:
 import os
 import random
 import re
+import sys
 from json import loads, load, dumps
 
 from . import (
@@ -83,6 +84,27 @@ try:
 except ImportError:
     from urllib import quote
     from urlparse import urlparse, parse_qs
+
+
+def url_part(value):
+    """`value` quoted for an address, every character but the
+    unreserved ones (safe=''). Python 2's urllib.quote() takes no
+    unicode beyond ASCII - KeyError: a group of sources whose name has
+    an accent ("RTP MEMORIA" with an O-acute, "TV MANA ARGENTINA") made
+    channel_rows() fail, so on DreamOS (Python 2) 1.95 opened no such
+    country - and str() of a unicode id raises too: text goes as
+    UTF-8, as Python 3's quote() does."""
+    if value is None:
+        value = u""
+    if sys.version_info[0] == 2:
+        if not isinstance(value, (str, type(u""))):
+            value = u"%s" % (value,)
+        if isinstance(value, type(u"")):
+            value = value.encode("utf-8")
+        return quote(value, safe='')
+    if isinstance(value, bytes):
+        value = value.decode("utf-8", "ignore")
+    return quote(u"%s" % (value,), safe='')
 
 # Python 2/3 compatibility for exception names used in handlers
 try:
@@ -2029,7 +2051,7 @@ class VavooProxy(object):
                 while page <= max_pages:
                     url = base + GEIL_LIVE_PATH + "/catalog/live/channels.json"
                     if cursor:
-                        url += "?cursor=" + quote(cursor, safe='')
+                        url += "?cursor=" + url_part(cursor)
 
                     data = None
                     # Same "give up fast on an empty page, retry harder
@@ -2846,7 +2868,7 @@ class VavooProxy(object):
                 epg_id = next((m.get("epg_id")
                                for m in members if m.get("epg_id")), "")
                 proxy_url = "http://%s:%d/vavoo?channel=%s" % (
-                    local_ip, PORT, quote(group_id, safe=''))
+                    local_ip, PORT, url_part(group_id))
                 response_channels.append({
                     "id": group_id,
                     "name": display_name,
@@ -2873,7 +2895,7 @@ class VavooProxy(object):
                 # with a "&"/"#"/space in it could still corrupt
                 # the query string.
                 proxy_url = "http://%s:%d/vavoo?channel=%s" % (
-                    local_ip, PORT, quote(str(channel_id), safe=''))
+                    local_ip, PORT, url_part(channel_id))
                 raw_name = channel.get("name", "")
                 shown_name = raw_name if not grouped else (
                     _strip_source_suffix(raw_name) or raw_name)
@@ -3127,7 +3149,7 @@ class VavooProxy(object):
         last_exception = None
         for site in sites[:max(1, max_retries)]:
             url = site.rstrip('/') + GEIL_LIVE_PATH + "/resolve?url=" + \
-                quote(channel_url, safe='')
+                url_part(channel_url)
             try:
                 r = self.session.get(url, headers=headers, timeout=15)
                 r.raise_for_status()
@@ -3515,7 +3537,7 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
                         # injection gap and a stray "&"/"#"/space
                         # corrupting the query string itself.
                         channel_url = "http://%s:%d/vavoo?channel=%s" % (
-                            local_ip, PORT, quote(str(channel_id), safe=''))
+                            local_ip, PORT, url_part(channel_id))
                         m3u_lines.append("#EXTINF:-1,%s" % channel_name)
                         m3u_lines.append(channel_url)
                 m3u_text = "\n".join(m3u_lines) + "\n"
