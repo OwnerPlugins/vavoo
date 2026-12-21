@@ -14,6 +14,14 @@ import types
 import xml.etree.ElementTree as ET
 
 import tempfile                                 # noqa: E402
+
+
+class NS(object):
+    """types.SimpleNamespace, which Python 2 has not."""
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
+
 import e2env                                    # noqa: E402
 REPO = e2env.REPO
 PLUGIN_DIR = e2env.PLUGIN_DIR
@@ -629,7 +637,7 @@ plugin.show_list = real_show_list
 # ---------------------------------------------------------------- 5
 print("5. Now / Next lines, clock, search, counts, notifications, updates")
 T = real_time.mktime((2026, 11, 15, 20, 50, 0, 0, 0, -1))
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     localtime=real_time.localtime,
     strftime=real_time.strftime,
     time=lambda: T)
@@ -667,7 +675,7 @@ s.widgets = {}
 plugin.VavooSearch.__setitem__ = lambda self, k, v: self.widgets.__setitem__(
     k, v)
 plugin.VavooSearch.__getitem__ = lambda self, k: self.widgets[k]
-plugin.NumericalTextInput = lambda **k: types.SimpleNamespace(
+plugin.NumericalTextInput = lambda **k: NS(
     nextKey=lambda: None)
 plugin.VavooSearch.__init__(
     s, None, None, [

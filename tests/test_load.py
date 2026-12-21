@@ -3,7 +3,10 @@
 guide is reused for 6 hours, thread names, slow-match log, ffmpeg at a
 lower priority."""
 from __future__ import print_function
-import builtins
+try:
+    import builtins
+except ImportError:            # Python 2
+    import __builtin__ as builtins
 import gzip
 import os
 import sys

@@ -11,6 +11,14 @@ import time as real_time
 import types
 import xml.etree.ElementTree as ET
 
+
+
+class NS(object):
+    """types.SimpleNamespace, which Python 2 has not."""
+
+    def __init__(self, **k):
+        self.__dict__.update(k)
+
 import e2env                                    # noqa: E402
 PLUGIN_DIR = e2env.PLUGIN_DIR
 PREFS = e2env.DATA
@@ -372,7 +380,7 @@ check(
             now=T)[0],
     "agrees with now_next()")
 check(g.schedule("nope") == [], "unknown channel: empty")
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     time=lambda: T,
     localtime=real_time.localtime,
     strftime=real_time.strftime)
@@ -533,14 +541,14 @@ check(W["key_green"].text == u"★ Fav", "favourite: ★ Fav")
 
 # sleep timer
 st = plugin._SleepTimer()
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     time=lambda: 1000.0,
     localtime=real_time.localtime,
     strftime=real_time.strftime)
 st.set(Session(), 30)
 check(st.minutes_left() == 30 and st.timer.running ==
       15000, "sleep 30 min: counting")
-plugin.time = types.SimpleNamespace(
+plugin.time = NS(
     time=lambda: 1000.0 + 29 * 60 + 10,
     localtime=real_time.localtime,
     strftime=real_time.strftime)
