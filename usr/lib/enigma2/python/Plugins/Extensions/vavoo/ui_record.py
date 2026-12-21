@@ -550,7 +550,8 @@ class _Recordings(object):
             return fail(_("Can't record (not enough free space?)"))
         with self.lock:
             self.active[recorder.id] = recorder
-        print("[vavoo] Recording {} -> {}".format(to_string(name), path))
+        print(u"[vavoo] Recording {} -> {}".format(to_text(name),
+                                                    to_text(path)))
         return recorder
 
     def stop(self, recorder):

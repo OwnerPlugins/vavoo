@@ -2681,7 +2681,7 @@ class VavooProxy(object):
                 return True
             return bool(self.resolve_with_retry(url, max_retries=1))
         except Exception as e:
-            debug("Prefetch of {} failed: {}".format(channel_id, e))
+            debug("Prefetch of %s failed: %r" % (channel_id, e))
             return False
         finally:
             self._prefetch_lock.release()
@@ -2729,7 +2729,7 @@ class VavooProxy(object):
                     state["member"] = member_id
                     state["failures"] = 0
             if changed:
-                print("[Proxy] {0} now playing from source {1}".format(
+                print("[Proxy] %s now playing from source %s" % (
                     group_id, member_id))
             return stream_url
         return None
@@ -2790,10 +2790,10 @@ class VavooProxy(object):
                 break
         if gave_up:
             print(
-                "[Proxy] {0}: source {1} keeps failing, trying another".format(
+                "[Proxy] %s: source %s keeps failing, trying another" % (
                     channel_id, failed_member_id))
         else:
-            print("[Proxy] {0}: source {1} failed, retrying it".format(
+            print("[Proxy] %s: source %s failed, retrying it" % (
                 channel_id, failed_member_id))
 
     def channel_rows(self, country, grouped=True):
@@ -3005,7 +3005,7 @@ class VavooProxy(object):
             self._group_pins[group_id] = member_id
             pins = dict(self._group_pins)
         self._save_source_prefs(pins)
-        print("[Proxy] {0}: source {1} picked by user".format(
+        print("[Proxy] %s: source %s picked by user" % (
             group_id, member_id))
         return True
 
@@ -3122,8 +3122,8 @@ class VavooProxy(object):
                       % (attempt + 1, tries, e))
             if attempt < tries - 1 and len(candidates) == 1:
                 select.select([], [], [], 1)
-        print("[Vavoo] Failed to resolve {0}: {1}".format(
-            channel_url, ", ".join(failed) or last_exception))
+        print("[Vavoo] Failed to resolve %s: %s" % (
+            channel_url, ", ".join(failed) or repr(last_exception)))
         return None
 
     def _resolve_geil_channel(self, channel_url, max_retries, cache=True):

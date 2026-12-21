@@ -96,6 +96,25 @@ check(saved.initialized and len(saved.all_filtered_items) == len(CATALOG),
       "started with the saved catalog (%d)" % len(saved.all_filtered_items))
 check_country(saved, "saved")
 
+print("== a group whose key is not ASCII plays, fails, moves on")
+grp = vp.make_group_id(u"arabia", vp._group_key(u"TV MANÁ ARGENTINA .b"))
+plays = vp.VavooProxy()
+plays._install_catalog([dict(c) for c in CATALOG], "geil")
+plays._do_resolve_with_retry = (
+    lambda url, retries=2, slot=None: u"http://stream/" + url[-1:])
+for what, run in (
+        ("resolved", lambda: plays.resolve_group_with_retry(grp)),
+        ("a failure reported", lambda: plays.report_stream_failure(grp)),
+        ("reported again", lambda: plays.report_stream_failure(grp)),
+        ("resolved again", lambda: plays.resolve_group_with_retry(grp))):
+    try:
+        result = run()
+        problem = None
+    except Exception:
+        result, problem = None, traceback.format_exc()
+    check(problem is None, "%s: %r%s" % (
+        what, result, "" if problem is None else "\n" + problem))
+
 print("== the channel screen")
 saved_state = (vp.proxy, plugin.cfg.group_sources)
 vp.proxy = saved

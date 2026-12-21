@@ -210,6 +210,34 @@ check(got[0] == "TVP.2.pl" and got[2] == "live",
 got = matcher().find_match("Nothing Like It", "pl", channel_id="n")
 check(got == (None, None, None), "nothing: unmatched")
 
+print("== accented names (Python 2: a byte-string format of one raised)")
+FEEDS["pt"] = [(u"RTP.Memoria.pt", u"RTP Memória"), (u"RTP1.pt", u"RTP 1")]
+names = {}
+for fid, dn in FEEDS["pt"]:
+    clean = vu.clean_name_for_similarity(dn)
+    names[clean] = (fid, vu._tokenize_for_compat(clean))
+INDEX["pt"] = (set(fid for fid, _dn in FEEDS["pt"]), names)
+CURATED.clear()
+for name, kwargs in ((u"RTP MEMÓRIA .b", {}),
+                     (u"RTP MEMÓRIA .c", {"epg_guide_id": u"RTP.Memoria.pt"}),
+                     (u"NADA PARECIDO É", {})):
+    try:
+        got = matcher().find_match(name, "pt", channel_id="m", **kwargs)
+        problem = None
+    except Exception as e:
+        got, problem = None, repr(e)
+    check(problem is None, "%s %s: no exception (%s)" % (
+        name.encode("utf-8") if str is bytes else name, kwargs, problem))
+CURATED[vu.clean_name_for_similarity(u"RTP MEMÓRIA")] = u"RTP.Memoria.pt"
+try:
+    got = matcher().find_match(u"RTP MEMÓRIA", "pt", channel_id="m")
+    problem = None
+except Exception as e:
+    got, problem = None, repr(e)
+check(problem is None and got and got[0] == u"RTP.Memoria.pt",
+      "the curated id of an accented name: %r %s" % (got, problem))
+CURATED.clear()
+
 print("== the guide: the source's id without the matcher")
 calls = []
 real_get = vu.get_epg_matcher

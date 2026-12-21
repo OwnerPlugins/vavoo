@@ -2033,10 +2033,10 @@ class VavooEPGMatcher(object):
         feed_match_id = _find_feed_id_by_name(
             channel_name, self, name_index) if name_index else None
         if not feed_match_id:
-            print("[Match] No match found for '{}'".format(channel_name))
+            print(u"[Match] No match found for '{}'".format(ensure_str(channel_name, errors="ignore")))
             return None, None
-        print("[Match] FEED NAME MATCH: '{}' -> {}".format(
-            channel_name, feed_match_id))
+        print(u"[Match] FEED NAME MATCH: '{}' -> {}".format(
+            ensure_str(channel_name, errors="ignore"), ensure_str(feed_match_id, errors="ignore")))
         if channel_id:
             return feed_match_id, unique_fallback_sref(servicetype, channel_id)
         return feed_match_id, _NO_SREF
@@ -2071,8 +2071,8 @@ class VavooEPGMatcher(object):
         if not curated_id or not channel_id:
             return None
         print(
-            "[Match] Promoting cached match to curated DB: {} -> {}".format(
-                channel_name, curated_id))
+            u"[Match] Promoting cached match to curated DB: {} -> {}".format(
+                ensure_str(channel_name, errors="ignore"), ensure_str(curated_id, errors="ignore")))
         self._cleanup_stale_unmatched(channel_name, country_code, servicetype)
         return (
             curated_id, unique_fallback_sref(servicetype, channel_id),
@@ -2092,7 +2092,7 @@ class VavooEPGMatcher(object):
         finally:
             took = time() - started
             if took >= 1.0:
-                print("[EPG] slow match: {} ({}) {:.1f}s".format(
+                print(u"[EPG] slow match: {} ({}) {:.1f}s".format(
                     ensure_str(channel_name or '', errors='ignore'),
                     country_code or '-', took))
 
@@ -2202,8 +2202,8 @@ class VavooEPGMatcher(object):
             feed_id = _feed_spelling(epg_guide_id, feed_ids)
             if feed_id:
                 print(
-                    "[Match] GUIDE ID HIT (source catalog): {} -> {}".format(
-                        channel_name, feed_id))
+                    u"[Match] GUIDE ID HIT (source catalog): {} -> {}".format(
+                        ensure_str(channel_name, errors="ignore"), ensure_str(feed_id, errors="ignore")))
                 return hit(feed_id, 'live')
 
         # 2. The alias table. self.alias_map (loaded from the on-disk
@@ -2235,8 +2235,8 @@ class VavooEPGMatcher(object):
                     feed_id = (_feed_spelling(alias_id, feed_ids)
                                if feed_ids else alias_id)
                     if feed_id:
-                        print("[Match] ALIAS HIT: {} -> {}".format(
-                            norm_name, feed_id))
+                        print(u"[Match] ALIAS HIT: {} -> {}".format(
+                            ensure_str(norm_name, errors="ignore"), ensure_str(feed_id, errors="ignore")))
                         return hit(feed_id, 'alias')
 
         search_key = self._normalize_key(channel_name, country_code or "")
@@ -2282,12 +2282,13 @@ class VavooEPGMatcher(object):
                           .format(curated_id, country_code))
                 curated_id = spelled
             if curated_id:
-                print("[Match] CURATED DB HIT: {} -> {}".format(
-                    channel_name, curated_id))
+                print(u"[Match] CURATED DB HIT: {} -> {}".format(
+                    ensure_str(channel_name, errors="ignore"), ensure_str(curated_id, errors="ignore")))
                 return hit(curated_id, 'curated')
 
         # 5. The feed's own channel names.
-        print("[Match] Doing local matching for: {}".format(channel_name))
+        print(u"[Match] Doing local matching for: {}".format(
+            ensure_str(channel_name, errors="ignore")))
         if search_key in self.new_matches:
             m = self.new_matches[search_key]
             return m['id'], m['sref'], m.get('source', 'live')
@@ -3861,7 +3862,8 @@ def _resolve_guide_channel(guide, clean_name, country_code, channel_id,
             clean_name, country_code=country_code, channel_id=channel_id,
             epg_guide_id=epg_id or None)
     except Exception as e:
-        debug("EPG match failed for {}: {}".format(clean_name, e))
+        debug(u"EPG match failed for {}: {!r}".format(
+            ensure_str(clean_name, errors="ignore"), e))
     if matched_id:
         key = guide.channel_for(matched_id) or ''
     if not key:
@@ -3884,7 +3886,8 @@ def _resolve_guide_channel(guide, clean_name, country_code, channel_id,
                     clean_name, matcher, guide.name_index)
         except Exception as e:
             feed_id = None
-            debug("EPG name match failed for {}: {}".format(clean_name, e))
+            debug(u"EPG name match failed for {}: {!r}".format(
+                ensure_str(clean_name, errors="ignore"), e))
         if feed_id:
             key = guide.channel_for(feed_id) or ''
     guide.resolved[clean_name] = key
@@ -4219,9 +4222,10 @@ def write_epg_mapping_file(epg_entries, country_code, bouquet_dir=None):
                     ch_name, matcher, feed_name_index)
                 if fallback_id:
                     debug(
-                        "EPG mapping fallback: '{}' id '{}' not "
-                        "in feed, using '{}' instead".format(
-                            ch_name, epg_id, fallback_id))
+                        u"EPG mapping fallback: '{}' id '{}' not "
+                        u"in feed, using '{}' instead".format(
+                            ensure_str(ch_name, errors="ignore"), ensure_str(epg_id, errors="ignore"),
+                            ensure_str(fallback_id, errors="ignore")))
                     epg_id = fallback_id
             unique[dvb_ref] = (epg_id, ch_name)
 

@@ -1414,9 +1414,11 @@ def remove_favorite_entry(name):
             rename(temp_path, favorite_path)
         else:
             remove(favorite_path)
-        print("[Bouquet] Removed {} from bouquet list".format(name))
+        print(u"[Bouquet] Removed {} from bouquet list".format(
+            vavoo_store.to_text(name)))
     except Exception as e:
-        print("[Bouquet] Error removing {} from bouquet list: {}".format(name, e))
+        print(u"[Bouquet] Error removing {} from bouquet list: {!r}".format(
+            vavoo_store.to_text(name), e))
 
 
 # ---------------------------------------------------------------------

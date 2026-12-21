@@ -54,7 +54,7 @@ def png_size(path):
 
 
 def jpg_size(path):
-    data = open(path, "rb").read()
+    data = bytearray(open(path, "rb").read())   # (ints on Python 2 too)
     i = 2
     while i < len(data):
         if data[i] != 0xFF:
@@ -62,9 +62,9 @@ def jpg_size(path):
             continue
         marker = data[i + 1]
         if marker in (0xC0, 0xC1, 0xC2):
-            h, w = struct.unpack(">HH", data[i + 5:i + 9])
+            h, w = struct.unpack(">HH", bytes(data[i + 5:i + 9]))
             return w, h
-        i += 2 + struct.unpack(">H", data[i + 2:i + 4])[0]
+        i += 2 + struct.unpack(">H", bytes(data[i + 2:i + 4]))[0]
     return None
 
 
@@ -349,13 +349,25 @@ print("3. Keys, MENU and the status lines")
 
 class FakeLabel(object):
     def __init__(self, text=""):
-        self.text = text
+        self.raw = text
+
+    @property
+    def text(self):
+        # what it shows, as text: on Python 2 the plugin gives Enigma2
+        # UTF-8 bytes, and the checks compare with u"..."
+        raw = self.raw
+        return raw.decode("utf-8", "replace") if isinstance(
+            raw, bytes) else raw
+
+    @text.setter
+    def text(self, value):
+        self.raw = value
 
     def setText(self, text):
-        self.text = text
+        self.raw = text
 
     def getText(self):
-        return self.text
+        return self.raw
 
 
 class FakeList(object):
@@ -723,13 +735,16 @@ fp.channels_by_country = {
                 "id": "2", "name": "SIC .c"}, {
                     "id": "3", "name": "RTP 1"}, {
                         "id": "4", "name": "!!!"}]}
-counts = vp.VavooProxy.country_counts(fp)
+# (the function itself: Python 2 takes no other instance for a method)
+country_counts = getattr(vp.VavooProxy.country_counts, "__func__",
+                         vp.VavooProxy.country_counts)
+counts = country_counts(fp)
 check(
     counts == {
         "portugal": 3},
     "country_counts(): sources of one channel counted once %r" %
     counts)
-check(vp.VavooProxy.country_counts(fp) is counts,
+check(country_counts(fp) is counts,
       "...worked out once per catalog")
 
 ns.set_notify_skin("<screen name=\"x\"/>")
