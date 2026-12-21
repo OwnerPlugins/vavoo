@@ -6,9 +6,14 @@ name: Every test on Python 2.7
 # would hit - 1.95 opened no country with an accented source group on
 # Python 2, and the test of that path was not in the list. Started by
 # hand; a test that only fails for its own Python 3 code is a test to
-# fix or to leave out, a plugin failure is a bug.
+# fix or to leave out, a plugin failure is a bug. (Runs on a push to
+# develop that changes this file: a dispatch works from main only.)
 
 on:
+  push:
+    branches: [develop]
+    paths:
+      - .github/workflows/py2_all.yml
   workflow_dispatch:
 
 permissions:
