@@ -111,6 +111,16 @@ if PY2:
                         :-1])))
         real_set(self, text)
     harness.FakeLabel.setText = checked_set
+    real_label = harness.FakeLabel.__init__
+
+    def checked_label(self, text=""):
+        # (Label(text) too: DreamOS's eLabel.setText() refused the update
+        # popup's unicode notes as the screen was built - Enigma2 down)
+        if isinstance(text, unicode):                    # noqa: F821
+            BAD_TEXT.append(("Label", text, "".join(
+                traceback.format_stack(limit=4)[:-1])))
+        real_label(self, text)
+    harness.FakeLabel.__init__ = checked_label
     real_entry = harness.Entry.__init__
 
     def checked_entry(self, **k):
@@ -215,7 +225,10 @@ SCREENS = [
                               scope="all channels"), None),
     ("menu", lambda s: make(plugin.VavooMenu, s, "Options", [("Settings", "s"), ("About", "a")]), None),
     ("Settings", lambda s: make(plugin.vavoo_config, s), None),
-    ("update popup", lambda s: make(plugin.UpdatePopup, s, "9.9", "changes"), None),
+    # (as check_remote_installer_version() gives them: text - unicode on
+    # Python 2 - with accents, more than one page)
+    ("update popup", lambda s: make(plugin.UpdatePopup, s, u"9.9",
+                                    u"- Écran plus rapide\n" * 12), None),
     ("log viewer", lambda s: make(plugin.VavooLogViewer, s, "Log", "/nonexistent.log"), None),
     ("player channel list", lambda s: make(plugin.VavooPlayerList, s, [("RAI 1", URL1), ("Canale 5", URL2)], 0,
                                            ["it", "it"], ["", ""], ["Italy", "Italy"]), None),

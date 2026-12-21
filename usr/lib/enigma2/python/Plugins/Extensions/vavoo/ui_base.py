@@ -1998,6 +1998,40 @@ def _no_answer(*args, **kwargs):
     return None
 
 
+def open_dialog(session, callback, screen, *args, **kwargs):
+    """session.openWithCallback() that never leaves Enigma2 stuck: True
+    when the screen opened. Enigma2's Session.open() sets the screen in
+    front aside (pushCurrent(): in_exec False) before it builds the new
+    one; when building it raises (a skin error, a widget given a text
+    it refuses - DreamOS's eLabel.setText() takes no unicode on Python
+    2), no screen runs any more and the next open raises "modal open
+    are allowed only from a screen which is modal!" - in a timer that
+    took Enigma2 down (a DM920, the update popup). Then the screen set
+    aside is put back (popCurrent()), the error goes to the log and
+    the caller gets False - only when this call set it aside (the
+    session ran before, has one more set aside and none running)."""
+    stack = getattr(session, "dialog_stack", None)
+    before = (len(stack) if isinstance(stack, list) else None,
+              getattr(session, "in_exec", None))
+    try:
+        session.openWithCallback(callback, screen, *args, **kwargs)
+        return True
+    except Exception as e:
+        print("[vavoo] {} did not open: {!r}".format(
+            getattr(screen, "__name__", screen), e))
+        vUtils.trace_error()
+    try:
+        stack = getattr(session, "dialog_stack", None)
+        if before[0] is not None and before[1] is True and \
+                isinstance(stack, list) and len(stack) == before[0] + 1 \
+                and getattr(session, "in_exec", None) is False:
+            session.popCurrent()
+            print("[vavoo] The screen behind it runs again")
+    except Exception as e:
+        print("[vavoo] Could not put the screen back: {!r}".format(e))
+    return False
+
+
 def favourites_in_view_order(entries):
     """The favourites in the order the Favourites list shows them: by
     country ("Favourites by country"), else the user's."""

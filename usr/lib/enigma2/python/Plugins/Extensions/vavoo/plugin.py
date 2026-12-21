@@ -25,11 +25,12 @@ from .ui_base import (
     RECENT_ROW, REMINDERS_ROW, _no_answer, add_epg_panel_labels,
     add_key_hint_labels, cfg, clock_24, favourite_channels, info_page_keys,
     info_text, list_keys, list_page_rows, load_screen_skin, m2list, named,
-    open_action_menu, open_log_viewer, row_number, set_notification_theme,
-    show_keys, show_list, stop_preview, title_plug, to_string, to_text,
-    url_quote)
+    open_action_menu, open_dialog, open_log_viewer, row_number,
+    set_notification_theme, show_keys, show_list, stop_preview, title_plug,
+    to_string, to_text, url_quote)
 
 import codecs
+import io
 import time
 import threading
 from os import remove
@@ -488,9 +489,14 @@ class UpdatePopup(Screen):
         self.skin, self._themed = load_screen_skin(
             "update", 'UpdatePopup.xml', background=False)
 
+        # (the version and the notes come from the installer as text -
+        # unicode on Python 2, which DreamOS's eLabel.setText() refuses:
+        # the popup did not open and Enigma2 went down; widgets get
+        # to_string())
         self["title"] = Label(_("Update Available"))
-        self["subtitle"] = Label(
-            _("v{} -> v{}").format(__version__, remote_version))
+        self["subtitle"] = Label(to_string(
+            to_text(_("v{} -> v{}")).format(
+                to_text(__version__), to_text(remote_version))))
         # Plain Label, not ScrollLabel: two different ScrollLabel setups
         # (setText() deferred to onLayoutFinish, then constructing it
         # with the real text directly) both rendered a completely empty
@@ -501,13 +507,14 @@ class UpdatePopup(Screen):
         # showed the changelog, truncated, before scrolling was added).
         # Do our own manual pagination instead of relying on a
         # component that isn't reliably rendering anything.
-        self._changelog_text = changelog or _("No changelog provided.")
-        changelog_lines = self._changelog_text.split('\n')
+        self._changelog_text = to_text(changelog) or to_text(
+            _("No changelog provided."))
+        changelog_lines = self._changelog_text.split(u'\n')
         lines_per_page = 8
         self._changelog_pages = [
-            '\n'.join(changelog_lines[i:i + lines_per_page])
+            to_string(u'\n'.join(changelog_lines[i:i + lines_per_page]))
             for i in range(0, len(changelog_lines), lines_per_page)
-        ] or ['']
+        ] or [to_string(u'')]
         self._changelog_page_index = 0
         self["changelog_label"] = Label(self._changelogLabelText())
         self["changelog"] = Label(self._changelog_pages[0])
@@ -530,8 +537,10 @@ class UpdatePopup(Screen):
 
     def _changelogLabelText(self):
         if len(self._changelog_pages) > 1:
-            return _("Changelog: ({}/{}, use up/down)").format(
-                self._changelog_page_index + 1, len(self._changelog_pages))
+            return to_string(to_text(_(
+                "Changelog: ({}/{}, use up/down)")).format(
+                    self._changelog_page_index + 1,
+                    len(self._changelog_pages)))
         return _("Changelog:")
 
     def _changelogPageUp(self):
@@ -695,8 +704,10 @@ def offer_update(session, remote_version, changelog, content):
             return
         installer_path = "/tmp/vavoo_installer_update.sh"
         try:
-            with open(installer_path, 'w') as f:
-                f.write(content)
+            # (text on both Pythons: Python 2's open() wrote unicode with
+            # the ASCII codec)
+            with io.open(installer_path, 'w', encoding='utf-8') as f:
+                f.write(to_text(content))
         except Exception as e:
             print("[Update] Error writing installer script: " + str(e))
             session.open(
@@ -710,22 +721,28 @@ def offer_update(session, remote_version, changelog, content):
             title=_("Updating Vavoo Stream Live..."),
             cmdlist=["chmod +x '{0}' && '{0}'".format(installer_path)])
 
-    try:
-        session.openWithCallback(confirmed, UpdatePopup, remote_version,
-                                 changelog)
-    except Exception as e:
-        # UpdatePopup's skin file may be missing/corrupt on this install
-        # (a manually-deployed copy that skipped the skin/ folder) - a
-        # plain MessageBox rather than no offer at all.
-        print("[Update] UpdatePopup failed to open ({}), falling back to "
-              "MessageBox".format(e))
-        message = _("New version available: v{}").format(remote_version)
-        message += "\n" + _("(you have v{})").format(__version__)
-        if changelog:
-            message += "\n\n" + _("Changelog:") + "\n" + changelog
-        message += "\n\n" + _("Update now?")
-        session.openWithCallback(confirmed, MessageBox, message,
-                                 MessageBox.TYPE_YESNO, default=False)
+    # (open_dialog(): a popup that fails to open leaves the screen behind
+    # it running - on DreamOS the MessageBox after it raised "modal open
+    # are allowed only..." in a timer and took Enigma2 down)
+    if open_dialog(session, confirmed, UpdatePopup, remote_version,
+                   changelog):
+        return
+    # UpdatePopup's skin file may be missing/corrupt on this install (a
+    # manually-deployed copy that skipped the skin/ folder) - a plain
+    # MessageBox rather than no offer at all. Built as text, given as
+    # to_string(): _() is UTF-8 bytes on Python 2, the notes unicode.
+    print("[Update] UpdatePopup failed to open, falling back to MessageBox")
+    message = to_text(_("New version available: v{}")).format(
+        to_text(remote_version))
+    message += u"\n" + to_text(_("(you have v{})")).format(
+        to_text(__version__))
+    if changelog:
+        message += u"\n\n" + to_text(_("Changelog:")) + u"\n" + \
+            to_text(changelog)
+    message += u"\n\n" + to_text(_("Update now?"))
+    if not open_dialog(session, confirmed, MessageBox, to_string(message),
+                       MessageBox.TYPE_YESNO, default=False):
+        print("[Update] No update offer could be shown")
 
 
 class MainVavoo(Screen, PreviewWindow):
@@ -1226,8 +1243,17 @@ class MainVavoo(Screen, PreviewWindow):
         splash screen by _start_update_check()) to finish, then show the
         popup - once per launch, and only if an actual update is found -
         now that the main menu is open. Silent otherwise: no "already
-        latest" / "check failed" noise on every plugin start.
+        latest" / "check failed" noise on every plugin start. (A timer:
+        on DreamOS an exception here takes Enigma2 down - it never
+        raises.)
         """
+        try:
+            self._update_popup_go()
+        except Exception as e:
+            print("[Update] Popup tick failed: {!r}".format(e))
+            trace_error()
+
+    def _update_popup_go(self):
         global _update_popup_shown
         if not _update_check_done:
             return

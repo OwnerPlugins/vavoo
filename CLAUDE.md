@@ -202,8 +202,16 @@ from them for the box's resolution. Rules:
   list again when the settings close); Check for update runs
   `check_remote_installer_version()` in thread "vv-update" and offers a
   newer one through plugin.py's `offer_update()` (UpdatePopup, the
-  installer in a Console - shared with the start's check), else says
-  this is the latest. Enigma2 only saves / cancels the rows in its
+  installer in a Console - shared with the start's check; both popups
+  through `open_dialog()`, the start's timer `_check_update_popup_tick()`
+  never raises), else says this is the latest. The popup's text is
+  installer.sh's `notes="..."` (`check_remote_installer_version()`,
+  `changelog=` of an older installer still read): never a line with
+  `changelog` and `=` in installer.sh again - 1.95 / 1.96 read that,
+  and on DreamOS their popup took Enigma2 down with any text (unicode);
+  with nothing found they show "No changelog provided." and update.
+  installer.sh stays ASCII (they write it with Python 2's ASCII codec;
+  `tests/test_update_popup.py` checks both). Enigma2 only saves / cancels the rows in its
   list, so `createSetup()` remembers every row it built (`_rows_seen`)
   and save / extnok / the GREEN caption use `_all_entries()` /
   `_settings_changed()` - never `self["config"].list` / `.isChanged()`
@@ -909,7 +917,9 @@ records and timeshifts only DVB, so the plugin does it itself:
   `cpu_report()`). `LAG_WATCH` (`_LagWatch`, a 1 s eTimer started by
   `_ReminderService.start()`) logs "[PERF] GUI held up 1.8 s - busy:
   vv-guide 1.2 s, ..." when a tick comes `LAG_LATE` 1 s late, at most
-  once a minute. Below
+  once a minute. Both count `vavoo_store.uptime()`, never the clock: a
+  DM920 set its clock from 2021 to 2026 after the start ("GUI held up
+  188396590.6 s", "(3139944 min)"). Below
   `MEMORY_LOW_KB` (100 MB available), at most every 10 minutes, it
   appends `vUtils.memory_report()` (memory, Shmem, Slab, the top 8
   processes by RSS from `/proc/<pid>/status`) to
@@ -1003,9 +1013,27 @@ screen crash or a lookup fail there, never on Python 3):
   are keyed by text: the proxy's `do_GET` decodes every query value
   (an accented group's `/vavoo?channel=` answered 404). Py2 tests:
   `tests/test_channel_rows.py`.
+- What comes from the network or a JSON file is unicode on Python 2
+  (`ensure_str()`), and DreamOS's `eLabel.setText()` refuses unicode
+  ("argument 2 of type 'std::string const &'"), in `Label(text)` too:
+  1.95's update popup got installer.sh's notes as they came, failed
+  while Enigma2 built it, and Enigma2 went down (below). `to_string()`
+  every text a widget gets; `test_every_key.py` (Python 2) checks
+  `setText()` and `Label()`.
 
 ## Enigma2-specific conventions
 
+- A screen that raises while Enigma2 builds it leaves no screen
+  running: `Session.open()` has set the one in front aside
+  (`pushCurrent()`, `in_exec` False), and the next `open()` raises
+  "modal open are allowed only from a screen which is modal!" - in a
+  timer on DreamOS, Enigma2 down (a DM920, at every opening while an
+  update was out). Open what may fail - a popup with outside text, a
+  fallback after it - through `ui_base.open_dialog(session, callback,
+  screen, ...)`: False when it did not open, the error logged, and the
+  screen set aside by that very call put back (`popCurrent()`). A
+  timer's callback that opens screens catches its own exceptions
+  (`_check_update_popup_tick()`).
 - `onLayoutFinish` (and `onContentChanged`) entries must be bound
   methods (`self.x`): OpenATV and OpenPLi `exec()` any other entry in
   `Screen.createGUIScreen`, so a lambda / function / partial there

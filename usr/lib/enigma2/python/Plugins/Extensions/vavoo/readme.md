@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Belfagor2005/vavoo">
-    <img src="https://img.shields.io/badge/Version-1.96-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.97-blue.svg" alt="Version">
   </a>
 
   <a href="https://www.enigma2.net">
@@ -756,6 +756,7 @@ The plugin also keeps an eye on the box's memory, whether it is open or not. Eve
 | The main list has no countries, only "No channels: Vavoo: HTTP 500 ..." (status line "✗ No channels") | The catalog source does not answer. With Settings → Catalog/Stream Source on "Vavoo/Kool only" or "Geil only", OK on that row opens the settings: choose **Auto**. On Auto both services failed: OK reloads the list |
 | Channels stutter or freeze, the box feels slow | While a stream plays the plugin's background work (reading a country's programme guide, 13 to 47 MB) gives way to it, and guides are not loaded ahead. To see what loads the box: `grep "\[PERF\]\|\[CPU\]" /tmp/vavoo.log` - "[CPU]" every 30 minutes says how much of a core Enigma2 used and in which threads (vv-guide, vv-http, vv-catalog...), "[PERF] GUI held up" when the menus were stuck and who was busy. To compare, try Settings → Look: Classic and Settings → "Now/Next in channel list": No |
 | The main list stays on "Proxy not ready" while the port answers | Another copy of the plugin held the port; since 1.91 the plugin takes it over by itself. `grep "Second copy\|held by another copy" /tmp/vavoo.log` shows what happened |
+| Enigma2 crashes as the plugin opens (DreamOS / Python 2, 1.95 or 1.96: "modal open are allowed only from a screen which is modal!" in the crash log) | Their update popup could not show the new version's notes. Update by ssh: `wget -q --no-check-certificate https://raw.githubusercontent.com/OwnerPlugins/vavoo/main/installer.sh -O - \| /bin/bash`, then restart the GUI. Since 1.97 the popup opens there too |
 | "Could not load channels - proxy not responding" | The proxy did not answer after three tries: wait for the proxy status to show OK, then open the country again. On a Python 2 image (DreamOS, older OpenPLi / OpenATV), 1.95 showed it for every country: update to 1.96 or later |
 | Bouquets don't open | Ensure proxy is running (check with curl) |
 | Stream doesn't start | Check the proxy status line; on the Vavoo source press TEXT to refresh the token |

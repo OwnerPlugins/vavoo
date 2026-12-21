@@ -5,7 +5,7 @@ __author__ = "Lululla & Qu4k3"
 __email__ = "ekekaz@gmail.com"
 __copyright__ = 'Copyright (c) 2024 Lululla'
 __license__ = "GPL-2.0-or-later"
-__version__ = "1.96"
+__version__ = "1.97"
 
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
