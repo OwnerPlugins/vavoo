@@ -12,6 +12,10 @@
     "best_score": 0.6
   },
   {
+    "name": "FILMBOX+ LOVE & CRIME",
+    "best_score": 0.56
+  },
+  {
     "name": "BTV LADY",
     "best_score": 0.545
   },
@@ -21,14 +25,6 @@
   },
   {
     "name": "24 KITCHEN",
-    "best_score": 0.0
-  },
-  {
-    "name": "7/8 TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "ACTION PLUS",
     "best_score": 0.0
   },
   {
@@ -76,10 +72,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BNT 1",
-    "best_score": 0.0
-  },
-  {
     "name": "BNT 2",
     "best_score": 0.0
   },
@@ -100,10 +92,6 @@
     "best_score": 0.0
   },
   {
-    "name": "CITY TV",
-    "best_score": 0.0
-  },
-  {
     "name": "CITY TV CINEMANIA",
     "best_score": 0.0
   },
@@ -116,11 +104,19 @@
     "best_score": 0.0
   },
   {
-    "name": "DIEMA FAMILY",
+    "name": "CRIME+ INVESTIGATION",
+    "best_score": 0.0
+  },
+  {
+    "name": "DESTINATIONS",
     "best_score": 0.0
   },
   {
     "name": "DIEMA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "DISCOVERY SCIENCE",
     "best_score": 0.0
   },
   {
@@ -141,10 +137,6 @@
   },
   {
     "name": "DUCK TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "EBS+",
     "best_score": 0.0
   },
   {
@@ -188,11 +180,19 @@
     "best_score": 0.0
   },
   {
+    "name": "HIT MIX",
+    "best_score": 0.0
+  },
+  {
     "name": "HOBBY LOV",
     "best_score": 0.0
   },
   {
     "name": "HOPE CHANNEL BULGARIA",
+    "best_score": 0.0
+  },
+  {
+    "name": "ICONCERTS",
     "best_score": 0.0
   },
   {
@@ -224,7 +224,15 @@
     "best_score": 0.0
   },
   {
+    "name": "NOSTALGIA",
+    "best_score": 0.0
+  },
+  {
     "name": "NOVA NEWS",
+    "best_score": 0.0
+  },
+  {
+    "name": "NOVA SPORT",
     "best_score": 0.0
   },
   {
@@ -233,6 +241,10 @@
   },
   {
     "name": "ON AIR",
+    "best_score": 0.0
+  },
+  {
+    "name": "PLANETA",
     "best_score": 0.0
   },
   {
@@ -261,10 +273,6 @@
   },
   {
     "name": "SKAT TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "STAR CHANNEL",
     "best_score": 0.0
   },
   {
@@ -317,10 +325,6 @@
   },
   {
     "name": "WNESS TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "WORLD FIGHT CHANNEL",
     "best_score": 0.0
   }
 ]

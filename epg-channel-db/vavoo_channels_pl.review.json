@@ -132,6 +132,10 @@
     "best_score": 0.533
   },
   {
+    "name": "DW ENG",
+    "best_score": 0.5
+  },
+  {
     "name": "TV PLUS 2",
     "best_score": 0.5
   },
@@ -160,10 +164,6 @@
     "best_score": 0.375
   },
   {
-    "name": "TVT ZGORZELEC",
-    "best_score": 0.375
-  },
-  {
     "name": "TV TORUN",
     "best_score": 0.364
   },
@@ -178,6 +178,14 @@
   {
     "name": "TVP 3 GORZOW WIELKOPOLSKI",
     "best_score": 0.333
+  },
+  {
+    "name": "TVN KULTOWE SERIALE",
+    "best_score": 0.273
+  },
+  {
+    "name": "TVN ZYCIE JAK W BAJCE",
+    "best_score": 0.25
   },
   {
     "name": "TVN SERIALE O KOBIETACH",
@@ -225,6 +233,10 @@
   },
   {
     "name": "CHILLIZET",
+    "best_score": 0.0
+  },
+  {
+    "name": "CRIME+ INVESTIGATION",
     "best_score": 0.0
   },
   {
@@ -280,7 +292,11 @@
     "best_score": 0.0
   },
   {
-    "name": "FIGHT KLUB HD",
+    "name": "FIGHT KLUB",
+    "best_score": 0.0
+  },
+  {
+    "name": "FX",
     "best_score": 0.0
   },
   {
@@ -300,6 +316,10 @@
     "best_score": 0.0
   },
   {
+    "name": "KUCHNIA HD",
+    "best_score": 0.0
+  },
+  {
     "name": "KUCHNIA+",
     "best_score": 0.0
   },
@@ -308,11 +328,23 @@
     "best_score": 0.0
   },
   {
+    "name": "LUBUSKA TV HORYZONT",
+    "best_score": 0.0
+  },
+  {
     "name": "MOCONOMY",
     "best_score": 0.0
   },
   {
     "name": "MTV ROCKS",
+    "best_score": 0.0
+  },
+  {
+    "name": "MUSIC GOLD",
+    "best_score": 0.0
+  },
+  {
+    "name": "MUSIC TV",
     "best_score": 0.0
   },
   {
@@ -349,10 +381,6 @@
   },
   {
     "name": "PARAMOUNT CHANNEL",
-    "best_score": 0.0
-  },
-  {
-    "name": "PVOD",
     "best_score": 0.0
   },
   {
@@ -400,7 +428,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TNT HD",
+    "name": "TNT",
     "best_score": 0.0
   },
   {
@@ -433,6 +461,10 @@
   },
   {
     "name": "VIASAT TRUE CRIME",
+    "best_score": 0.0
+  },
+  {
+    "name": "VIDOC TV",
     "best_score": 0.0
   },
   {

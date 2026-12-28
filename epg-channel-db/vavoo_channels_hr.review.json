@@ -16,8 +16,8 @@
     "best_score": 0.4
   },
   {
-    "name": "RTL CROATIA WORLD",
-    "best_score": 0.3
+    "name": "OTV VALENTINO",
+    "best_score": 0.375
   },
   {
     "name": "24 KITCHEN",
@@ -29,10 +29,6 @@
   },
   {
     "name": "ANIMAL PLANET",
-    "best_score": 0.0
-  },
-  {
-    "name": "CBS REALITY",
     "best_score": 0.0
   },
   {
@@ -56,11 +52,11 @@
     "best_score": 0.0
   },
   {
-    "name": "DISCOVERY WORLD",
+    "name": "EBS+",
     "best_score": 0.0
   },
   {
-    "name": "EBS+",
+    "name": "FILMBOX+ HITS",
     "best_score": 0.0
   },
   {
@@ -168,6 +164,10 @@
     "best_score": 0.0
   },
   {
+    "name": "NOVA PULA",
+    "best_score": 0.0
+  },
+  {
     "name": "NOVA WORLD",
     "best_score": 0.0
   },
@@ -180,7 +180,19 @@
     "best_score": 0.0
   },
   {
+    "name": "POLJOPRIVREDNA TV",
+    "best_score": 0.0
+  },
+  {
     "name": "POSAVINA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "SABORSKA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "SKOLSKA TV",
     "best_score": 0.0
   },
   {
@@ -224,7 +236,15 @@
     "best_score": 0.0
   },
   {
+    "name": "SPORT KLUB FIGHT",
+    "best_score": 0.0
+  },
+  {
     "name": "TV BANOVINA",
+    "best_score": 0.0
+  },
+  {
+    "name": "TV DALMACIJA",
     "best_score": 0.0
   },
   {
@@ -233,6 +253,10 @@
   },
   {
     "name": "VIASAT KINO PREMIERE",
+    "best_score": 0.0
+  },
+  {
+    "name": "VINKOVACKA TV",
     "best_score": 0.0
   },
   {

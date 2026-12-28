@@ -12,8 +12,8 @@
     "best_score": 0.625
   },
   {
-    "name": "XTRM FULL HD",
-    "best_score": 0.615
+    "name": "VAMOS BAR 2 HD",
+    "best_score": 0.625
   },
   {
     "name": "CANAL 4",
@@ -29,6 +29,10 @@
   },
   {
     "name": "FOX LIFE",
+    "best_score": 0.545
+  },
+  {
+    "name": "GOL",
     "best_score": 0.545
   },
   {
@@ -52,10 +56,6 @@
     "best_score": 0.4
   },
   {
-    "name": "TVG INFANTIL",
-    "best_score": 0.4
-  },
-  {
     "name": "FDF",
     "best_score": 0.375
   },
@@ -69,10 +69,6 @@
   },
   {
     "name": "101 TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "13 REALITIES",
     "best_score": 0.0
   },
   {
@@ -112,15 +108,7 @@
     "best_score": 0.0
   },
   {
-    "name": "ADORAM TV",
-    "best_score": 0.0
-  },
-  {
     "name": "AGUACATE TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "AHORA TV",
     "best_score": 0.0
   },
   {
@@ -129,10 +117,6 @@
   },
   {
     "name": "ALCARRIA TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "ARAGON",
     "best_score": 0.0
   },
   {
@@ -149,6 +133,10 @@
   },
   {
     "name": "BARCA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "BEIN SPORTS LA LIGA",
     "best_score": 0.0
   },
   {
@@ -173,10 +161,6 @@
   },
   {
     "name": "CANAL 1 MAR MENOR",
-    "best_score": 0.0
-  },
-  {
-    "name": "CANAL 10 EMPORDA",
     "best_score": 0.0
   },
   {
@@ -276,7 +260,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CULTURA 24 TV",
+    "name": "D KISS",
     "best_score": 0.0
   },
   {
@@ -316,6 +300,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ESPN 2",
+    "best_score": 0.0
+  },
+  {
     "name": "ETB BASQUE",
     "best_score": 0.0
   },
@@ -328,15 +316,7 @@
     "best_score": 0.0
   },
   {
-    "name": "GOIENA EUS",
-    "best_score": 0.0
-  },
-  {
-    "name": "GOL TV HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "HAMAIKA TELEBISTA",
+    "name": "GOL TV",
     "best_score": 0.0
   },
   {
@@ -360,6 +340,10 @@
     "best_score": 0.0
   },
   {
+    "name": "INVESTIGATION DISCOVERY",
+    "best_score": 0.0
+  },
+  {
     "name": "LA LIGA TV BAR HD",
     "best_score": 0.0
   },
@@ -376,6 +360,10 @@
     "best_score": 0.0
   },
   {
+    "name": "LIGA CAMPEONES HD",
+    "best_score": 0.0
+  },
+  {
     "name": "LIGA TV",
     "best_score": 0.0
   },
@@ -384,11 +372,11 @@
     "best_score": 0.0
   },
   {
-    "name": "LOGOS TV",
+    "name": "LIGA TV BAR 4 HD",
     "best_score": 0.0
   },
   {
-    "name": "LOGOS TV KIDS",
+    "name": "LOGOS TV",
     "best_score": 0.0
   },
   {
@@ -412,6 +400,10 @@
     "best_score": 0.0
   },
   {
+    "name": "M.GOLF HD",
+    "best_score": 0.0
+  },
+  {
     "name": "M.LIGA DE CAMPEONES HD",
     "best_score": 0.0
   },
@@ -421,10 +413,6 @@
   },
   {
     "name": "M95 MARBELLA",
-    "best_score": 0.0
-  },
-  {
-    "name": "MARBELLA TV",
     "best_score": 0.0
   },
   {
@@ -472,10 +460,6 @@
     "best_score": 0.0
   },
   {
-    "name": "MOVISTAR LA LIGA 3",
-    "best_score": 0.0
-  },
-  {
     "name": "MOVISTAR SERIES HD",
     "best_score": 0.0
   },
@@ -484,7 +468,7 @@
     "best_score": 0.0
   },
   {
-    "name": "MTV ESPANA",
+    "name": "MULTIDEPORTE",
     "best_score": 0.0
   },
   {
@@ -548,10 +532,6 @@
     "best_score": 0.0
   },
   {
-    "name": "RAKUTEN TV CINE ESPAÑOL",
-    "best_score": 0.0
-  },
-  {
     "name": "RAKUTEN TV COMEDY MOVIES SPAIN",
     "best_score": 0.0
   },
@@ -565,10 +545,6 @@
   },
   {
     "name": "RAKUTEN TV FAMILY MOVIES SPAIN",
-    "best_score": 0.0
-  },
-  {
-    "name": "RAKUTEN TV ROMANCE MOVIES SPAIN",
     "best_score": 0.0
   },
   {
@@ -665,10 +641,6 @@
   },
   {
     "name": "TELEVIGO",
-    "best_score": 0.0
-  },
-  {
-    "name": "TELEVISIÓN MELILLA",
     "best_score": 0.0
   },
   {

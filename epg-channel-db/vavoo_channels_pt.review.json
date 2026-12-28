@@ -28,15 +28,7 @@
     "best_score": 0.4
   },
   {
-    "name": "E!",
-    "best_score": 0.125
-  },
-  {
     "name": "24 KITCHEN",
-    "best_score": 0.0
-  },
-  {
-    "name": "A&E",
     "best_score": 0.0
   },
   {
@@ -44,7 +36,15 @@
     "best_score": 0.0
   },
   {
+    "name": "AR TV",
+    "best_score": 0.0
+  },
+  {
     "name": "BENFICA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "BIGGS",
     "best_score": 0.0
   },
   {
@@ -89,10 +89,6 @@
   },
   {
     "name": "COMBATE",
-    "best_score": 0.0
-  },
-  {
-    "name": "CONTA LA",
     "best_score": 0.0
   },
   {
@@ -144,6 +140,10 @@
     "best_score": 0.0
   },
   {
+    "name": "ELEVEN SPORT 6",
+    "best_score": 0.0
+  },
+  {
     "name": "ELEVEN SPORTS 1 HD",
     "best_score": 0.0
   },
@@ -156,11 +156,15 @@
     "best_score": 0.0
   },
   {
-    "name": "ELEVEN SPORTS 4 HD",
+    "name": "ELEVEN SPORTS 4 HD (BACKUP)",
     "best_score": 0.0
   },
   {
     "name": "ELEVEN SPORTS 5 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "ELEVEN SPORTS 6 HD",
     "best_score": 0.0
   },
   {
@@ -169,6 +173,10 @@
   },
   {
     "name": "FATIMA TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "FIREMAN SAM",
     "best_score": 0.0
   },
   {
@@ -212,7 +220,7 @@
     "best_score": 0.0
   },
   {
-    "name": "JIM JAM",
+    "name": "JIMJAM",
     "best_score": 0.0
   },
   {
@@ -244,7 +252,7 @@
     "best_score": 0.0
   },
   {
-    "name": "NAT GEO WILD HD",
+    "name": "NAT GEO WILD",
     "best_score": 0.0
   },
   {

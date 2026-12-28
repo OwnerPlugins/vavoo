@@ -28,6 +28,14 @@
     "best_score": 0.625
   },
   {
+    "name": "AUTOMOTO",
+    "best_score": 0.615
+  },
+  {
+    "name": "MCM POP",
+    "best_score": 0.6
+  },
+  {
     "name": "MCM TOP",
     "best_score": 0.6
   },
@@ -68,7 +76,7 @@
     "best_score": 0.588
   },
   {
-    "name": "CANAL PLAY 6 FHD",
+    "name": "CANAL PLAY 6",
     "best_score": 0.588
   },
   {
@@ -96,7 +104,7 @@
     "best_score": 0.588
   },
   {
-    "name": "CANAL+ DECALE FHD",
+    "name": "CANAL+ DECALE",
     "best_score": 0.588
   },
   {
@@ -112,11 +120,11 @@
     "best_score": 0.588
   },
   {
-    "name": "CANAL+ LIVE 3 HD",
+    "name": "CANAL+ LIVE 3",
     "best_score": 0.588
   },
   {
-    "name": "CANAL+ LIVE 4 HD",
+    "name": "CANAL+ LIVE 4",
     "best_score": 0.588
   },
   {
@@ -124,7 +132,7 @@
     "best_score": 0.588
   },
   {
-    "name": "CANAL+ LIVE 6 HD",
+    "name": "CANAL+ LIVE 6",
     "best_score": 0.588
   },
   {
@@ -136,11 +144,7 @@
     "best_score": 0.588
   },
   {
-    "name": "CANAL+ LIVE 9",
-    "best_score": 0.588
-  },
-  {
-    "name": "CANAL+ MOTOGP",
+    "name": "CANAL+ MOTOGP HD",
     "best_score": 0.588
   },
   {
@@ -176,10 +180,6 @@
     "best_score": 0.556
   },
   {
-    "name": "CANAL PLAY 15",
-    "best_score": 0.556
-  },
-  {
     "name": "CANAL PLAY 17",
     "best_score": 0.556
   },
@@ -192,7 +192,7 @@
     "best_score": 0.556
   },
   {
-    "name": "CANAL+ LIVE 11",
+    "name": "CANAL+ LIVE 10",
     "best_score": 0.556
   },
   {
@@ -208,6 +208,22 @@
     "best_score": 0.545
   },
   {
+    "name": "RMC LIFE",
+    "best_score": 0.545
+  },
+  {
+    "name": "TV5 MONDE MAGHREB ORIENT",
+    "best_score": 0.545
+  },
+  {
+    "name": "CANAL+ 4K ULTRA",
+    "best_score": 0.526
+  },
+  {
+    "name": "CANAL+ PREMIERE HD",
+    "best_score": 0.526
+  },
+  {
     "name": "FASHION TV FASHION MAGAZINES",
     "best_score": 0.526
   },
@@ -221,10 +237,6 @@
   },
   {
     "name": "FASHION TV TOKYO FASHION FILMS",
-    "best_score": 0.5
-  },
-  {
-    "name": "SPORT",
     "best_score": 0.5
   },
   {
@@ -288,10 +300,6 @@
     "best_score": 0.429
   },
   {
-    "name": "RMC SPORT 6",
-    "best_score": 0.429
-  },
-  {
     "name": "RMC SPORT 7",
     "best_score": 0.429
   },
@@ -300,7 +308,7 @@
     "best_score": 0.429
   },
   {
-    "name": "AB 3",
+    "name": "AB 3 HD",
     "best_score": 0.4
   },
   {
@@ -308,7 +316,7 @@
     "best_score": 0.4
   },
   {
-    "name": "RMC SPORT 10 [LIVE DURING EVENTS ONLY]",
+    "name": "RMC SPORT 11 [LIVE DURING EVENTS ONLY]",
     "best_score": 0.4
   },
   {
@@ -316,8 +324,16 @@
     "best_score": 0.4
   },
   {
+    "name": "RMC SPORT 17",
+    "best_score": 0.4
+  },
+  {
     "name": "CANAL ALPHA NEUCHATEL",
     "best_score": 0.385
+  },
+  {
+    "name": "TV5 MONDE FRANCE BELGIQUE SUISSE MONACO",
+    "best_score": 0.375
   },
   {
     "name": "RMC DECOUVERTE",
@@ -329,10 +345,6 @@
   },
   {
     "name": "OCS FRANCEBOX 1",
-    "best_score": 0.333
-  },
-  {
-    "name": "OCS FRANCEBOX 2",
     "best_score": 0.333
   },
   {
@@ -360,7 +372,15 @@
     "best_score": 0.316
   },
   {
+    "name": "RMC SPORT LIVE 8 HD",
+    "best_score": 0.316
+  },
+  {
     "name": "RMC SPORT LIVE 10 HD",
+    "best_score": 0.3
+  },
+  {
+    "name": "RMC SPORT LIVE 11 HD",
     "best_score": 0.3
   },
   {
@@ -380,20 +400,12 @@
     "best_score": 0.3
   },
   {
+    "name": "TF 1 SERIES FILMS",
+    "best_score": 0.3
+  },
+  {
     "name": "A12 TV",
     "best_score": 0.286
-  },
-  {
-    "name": "RMC SPORT 2 ACCESS HD",
-    "best_score": 0.286
-  },
-  {
-    "name": "RMC SPORT 3 ACCESS HD",
-    "best_score": 0.286
-  },
-  {
-    "name": "RMC SPORT LIVE 8 HD (BACKUP)",
-    "best_score": 0.273
   },
   {
     "name": "RMC SPORT LIVE 9 HD (BACKUP)",
@@ -460,6 +472,18 @@
     "best_score": 0.0
   },
   {
+    "name": "ADN TV+",
+    "best_score": 0.0
+  },
+  {
+    "name": "AF: NOLLYWOOD",
+    "best_score": 0.0
+  },
+  {
+    "name": "ALPE D HUEZ TV",
+    "best_score": 0.0
+  },
+  {
     "name": "ALTICE STUDIO HD",
     "best_score": 0.0
   },
@@ -484,11 +508,11 @@
     "best_score": 0.0
   },
   {
-    "name": "AMAZON PRIME 4 HD",
+    "name": "AMAZON PRIME 3 HD+",
     "best_score": 0.0
   },
   {
-    "name": "AMAZON PRIME 4 HD+",
+    "name": "AMAZON PRIME 4 HD",
     "best_score": 0.0
   },
   {
@@ -504,19 +528,11 @@
     "best_score": 0.0
   },
   {
-    "name": "AMAZON PRIME 6 HD+",
-    "best_score": 0.0
-  },
-  {
     "name": "AMAZON PRIME 7 [LIVE DURING EVENTS ONLY]",
     "best_score": 0.0
   },
   {
-    "name": "AMAZON PRIME 8 [LIVE DURING EVENTS ONLY]",
-    "best_score": 0.0
-  },
-  {
-    "name": "AMAZON PRIME 8 HD+",
+    "name": "AMAZON PRIME 8 HD",
     "best_score": 0.0
   },
   {
@@ -528,11 +544,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BABY TV FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "BBC DRAMA",
+    "name": "BABY TV",
     "best_score": 0.0
   },
   {
@@ -540,7 +552,15 @@
     "best_score": 0.0
   },
   {
+    "name": "BE: ELEVEN PRO LEAGUE 3 HD",
+    "best_score": 0.0
+  },
+  {
     "name": "BE: ELEVEN PRO LEAGUES 1 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "BE: ELEVEN PRO LEAGUES 2 HD",
     "best_score": 0.0
   },
   {
@@ -564,10 +584,6 @@
     "best_score": 0.0
   },
   {
-    "name": "BERBERE TV MUSIC",
-    "best_score": 0.0
-  },
-  {
     "name": "BFM LILLE TV",
     "best_score": 0.0
   },
@@ -584,11 +600,27 @@
     "best_score": 0.0
   },
   {
-    "name": "BOING HD",
+    "name": "BOING",
+    "best_score": 0.0
+  },
+  {
+    "name": "BOX OFFICE 1",
     "best_score": 0.0
   },
   {
     "name": "BOX OFFICE 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "BOX OFFICE 3",
+    "best_score": 0.0
+  },
+  {
+    "name": "BOX OFFICE 4",
+    "best_score": 0.0
+  },
+  {
+    "name": "BOX OFFICE 5",
     "best_score": 0.0
   },
   {
@@ -600,6 +632,10 @@
     "best_score": 0.0
   },
   {
+    "name": "BOX OFFICE 8",
+    "best_score": 0.0
+  },
+  {
     "name": "BOX OFFICE 9",
     "best_score": 0.0
   },
@@ -608,7 +644,7 @@
     "best_score": 0.0
   },
   {
-    "name": "BRAVA FR HD",
+    "name": "BRIONNAIS TV",
     "best_score": 0.0
   },
   {
@@ -628,7 +664,15 @@
     "best_score": 0.0
   },
   {
+    "name": "CA: CANAL D",
+    "best_score": 0.0
+  },
+  {
     "name": "CA: PRISE",
+    "best_score": 0.0
+  },
+  {
+    "name": "CA: SUPER ECRAN 1",
     "best_score": 0.0
   },
   {
@@ -637,14 +681,6 @@
   },
   {
     "name": "CANALPLAY 12",
-    "best_score": 0.0
-  },
-  {
-    "name": "CANALPLAY 13",
-    "best_score": 0.0
-  },
-  {
-    "name": "CANALPLAY 16",
     "best_score": 0.0
   },
   {
@@ -660,23 +696,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CHASSE & PECHE",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHASSE ET PECHE",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHASSE&PECHE HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHERI 25 4K",
-    "best_score": 0.0
-  },
-  {
-    "name": "CHERIE 25",
+    "name": "CHERIE 25 HD",
     "best_score": 0.0
   },
   {
@@ -708,11 +728,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINE FRISSON HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "CINE MAX",
+    "name": "CINE FRISSON",
     "best_score": 0.0
   },
   {
@@ -720,7 +736,7 @@
     "best_score": 0.0
   },
   {
-    "name": "CINE+",
+    "name": "CINE PREMIER HD",
     "best_score": 0.0
   },
   {
@@ -741,6 +757,10 @@
   },
   {
     "name": "CINE+ FAMIZ",
+    "best_score": 0.0
+  },
+  {
+    "name": "CINE+ FESTIVAL",
     "best_score": 0.0
   },
   {
@@ -776,6 +796,10 @@
     "best_score": 0.0
   },
   {
+    "name": "CLIQUE TV",
+    "best_score": 0.0
+  },
+  {
     "name": "CLIQUE.TV HD",
     "best_score": 0.0
   },
@@ -796,7 +820,11 @@
     "best_score": 0.0
   },
   {
-    "name": "DAZN ELEVENT1 HD",
+    "name": "DAZN 3 LEAUGE 1",
+    "best_score": 0.0
+  },
+  {
+    "name": "DAZN ELEVENT1. HD",
     "best_score": 0.0
   },
   {
@@ -816,11 +844,19 @@
     "best_score": 0.0
   },
   {
+    "name": "DAZN LIGUE 1 LIVE 5 HD",
+    "best_score": 0.0
+  },
+  {
     "name": "DAZN LIGUE 1 LIVE 6 HD",
     "best_score": 0.0
   },
   {
     "name": "DAZN LIGUE 1 LIVE 7 HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "DAZN SPORT 1 FHD",
     "best_score": 0.0
   },
   {
@@ -848,6 +884,10 @@
     "best_score": 0.0
   },
   {
+    "name": "DISNEY CINEMAGIC",
+    "best_score": 0.0
+  },
+  {
     "name": "DISNEY XD",
     "best_score": 0.0
   },
@@ -860,6 +900,10 @@
     "best_score": 0.0
   },
   {
+    "name": "EQUIPE HD",
+    "best_score": 0.0
+  },
+  {
     "name": "EURO CHANNEL",
     "best_score": 0.0
   },
@@ -868,7 +912,23 @@
     "best_score": 0.0
   },
   {
-    "name": "EUROSPORT 360 7",
+    "name": "EUROSPORT 360 5",
+    "best_score": 0.0
+  },
+  {
+    "name": "EUROSPORT 360 8",
+    "best_score": 0.0
+  },
+  {
+    "name": "FILMRISE BINGE WATCH FRANCE",
+    "best_score": 0.0
+  },
+  {
+    "name": "FILMRISE SÉRIES FRANCE",
+    "best_score": 0.0
+  },
+  {
+    "name": "FILMRISE Z NATION",
     "best_score": 0.0
   },
   {
@@ -892,11 +952,23 @@
     "best_score": 0.0
   },
   {
+    "name": "GENERATIONS TV",
+    "best_score": 0.0
+  },
+  {
     "name": "GOLF CHANNEL",
     "best_score": 0.0
   },
   {
     "name": "GOLF HD",
+    "best_score": 0.0
+  },
+  {
+    "name": "GOLF+",
+    "best_score": 0.0
+  },
+  {
+    "name": "GOLF+ CHANNEL",
     "best_score": 0.0
   },
   {
@@ -908,11 +980,11 @@
     "best_score": 0.0
   },
   {
-    "name": "INSTANT SAGA",
+    "name": "INVESTIGATION DISCOVERY",
     "best_score": 0.0
   },
   {
-    "name": "INVESTIGATION DISCOVERY",
+    "name": "ITV UN VILLAGE FRANÇAIS",
     "best_score": 0.0
   },
   {
@@ -932,11 +1004,11 @@
     "best_score": 0.0
   },
   {
-    "name": "L EQUIPE LIVE 1",
+    "name": "L EQUIPE LIVE",
     "best_score": 0.0
   },
   {
-    "name": "L EQUIPE LIVE 2",
+    "name": "L EQUIPE LIVE 1",
     "best_score": 0.0
   },
   {
@@ -948,11 +1020,11 @@
     "best_score": 0.0
   },
   {
-    "name": "LCP ASSEMBLEE NATIONALE",
+    "name": "LCP",
     "best_score": 0.0
   },
   {
-    "name": "LCP HD",
+    "name": "LCP ASSEMBLEE NATIONALE",
     "best_score": 0.0
   },
   {
@@ -960,11 +1032,31 @@
     "best_score": 0.0
   },
   {
+    "name": "LIGUE+ 1",
+    "best_score": 0.0
+  },
+  {
+    "name": "LIGUE1+ 2",
+    "best_score": 0.0
+  },
+  {
+    "name": "LIGUE1+ 3",
+    "best_score": 0.0
+  },
+  {
     "name": "LIGUE1+ 4",
     "best_score": 0.0
   },
   {
-    "name": "MANDARIN TV",
+    "name": "LN 24",
+    "best_score": 0.0
+  },
+  {
+    "name": "MAISON & TRAVAUX TV",
+    "best_score": 0.0
+  },
+  {
+    "name": "MATELE",
     "best_score": 0.0
   },
   {
@@ -1012,15 +1104,11 @@
     "best_score": 0.0
   },
   {
-    "name": "MULTISPORTS 6",
+    "name": "MULTISPORTS 6 HD",
     "best_score": 0.0
   },
   {
     "name": "MY CUISINE",
-    "best_score": 0.0
-  },
-  {
-    "name": "MYZEN TV",
     "best_score": 0.0
   },
   {
@@ -1036,6 +1124,10 @@
     "best_score": 0.0
   },
   {
+    "name": "NATURE TIME",
+    "best_score": 0.0
+  },
+  {
     "name": "NAUTICAL CHANNEL",
     "best_score": 0.0
   },
@@ -1044,15 +1136,15 @@
     "best_score": 0.0
   },
   {
+    "name": "NOTELE",
+    "best_score": 0.0
+  },
+  {
     "name": "NRJ 12",
     "best_score": 0.0
   },
   {
     "name": "OKOO TV",
-    "best_score": 0.0
-  },
-  {
-    "name": "OL TV",
     "best_score": 0.0
   },
   {
@@ -1100,6 +1192,10 @@
     "best_score": 0.0
   },
   {
+    "name": "PLANET HD",
+    "best_score": 0.0
+  },
+  {
     "name": "PLANETE",
     "best_score": 0.0
   },
@@ -1120,6 +1216,10 @@
     "best_score": 0.0
   },
   {
+    "name": "PLANETE+ CI",
+    "best_score": 0.0
+  },
+  {
     "name": "PLANETE+ CRIME",
     "best_score": 0.0
   },
@@ -1129,10 +1229,6 @@
   },
   {
     "name": "PTV",
-    "best_score": 0.0
-  },
-  {
-    "name": "PUBLIC SENAT",
     "best_score": 0.0
   },
   {
@@ -1157,10 +1253,6 @@
   },
   {
     "name": "RAKUTEN TV FILMS THRILLER",
-    "best_score": 0.0
-  },
-  {
-    "name": "RAKUTEN TV SÉRIES CRIME",
     "best_score": 0.0
   },
   {
@@ -1196,6 +1288,10 @@
     "best_score": 0.0
   },
   {
+    "name": "SCIENCE & VIE TV",
+    "best_score": 0.0
+  },
+  {
     "name": "SKWEEK - EVENT 2 FHD",
     "best_score": 0.0
   },
@@ -1220,11 +1316,15 @@
     "best_score": 0.0
   },
   {
-    "name": "TELETOON+",
+    "name": "TELEGRENOBLE ISERE",
     "best_score": 0.0
   },
   {
     "name": "TELETOON+1",
+    "best_score": 0.0
+  },
+  {
+    "name": "TELETOON+",
     "best_score": 0.0
   },
   {
@@ -1248,6 +1348,10 @@
     "best_score": 0.0
   },
   {
+    "name": "TOUTE HISTOIRE",
+    "best_score": 0.0
+  },
+  {
     "name": "TOUTE L HISTOIRE",
     "best_score": 0.0
   },
@@ -1260,7 +1364,7 @@
     "best_score": 0.0
   },
   {
-    "name": "TV FRANCOPHONIE",
+    "name": "TV PITCHOUN",
     "best_score": 0.0
   },
   {
@@ -1272,7 +1376,7 @@
     "best_score": 0.0
   },
   {
-    "name": "VIA MATELE",
+    "name": "TVR (BRETAGNE)",
     "best_score": 0.0
   },
   {
@@ -1284,11 +1388,11 @@
     "best_score": 0.0
   },
   {
-    "name": "WEO TV",
+    "name": "WASABI LA CHAÎNE ANIME",
     "best_score": 0.0
   },
   {
-    "name": "WILDSIDE TV",
+    "name": "WEO TV",
     "best_score": 0.0
   },
   {
@@ -1301,6 +1405,10 @@
   },
   {
     "name": "ZYLO CINÉ WESTERN",
+    "best_score": 0.0
+  },
+  {
+    "name": "ZYLO FRÉQUENCE NOVELAS",
     "best_score": 0.0
   },
   {
@@ -1320,11 +1428,19 @@
     "best_score": 0.0
   },
   {
+    "name": "DAZN EVENT 15",
+    "best_score": 0.0
+  },
+  {
+    "name": "DAZN EVENT 16",
+    "best_score": 0.0
+  },
+  {
     "name": "DAZN EVENT 17",
     "best_score": 0.0
   },
   {
-    "name": "DAZN EVENT 18",
+    "name": "DAZN EVENT 19",
     "best_score": 0.0
   },
   {
@@ -1360,31 +1476,7 @@
     "best_score": 0.0
   },
   {
-    "name": "LIGUE 1 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGUE 10 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGUE 11 HD",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGUE 4 FHD",
-    "best_score": 0.0
-  },
-  {
     "name": "LIGUE 5 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGUE 7 FHD",
-    "best_score": 0.0
-  },
-  {
-    "name": "LIGUE 8 FHD",
     "best_score": 0.0
   },
   {
