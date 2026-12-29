@@ -5,7 +5,7 @@ __author__ = "Lululla & Qu4k3"
 __email__ = "ekekaz@gmail.com"
 __copyright__ = 'Copyright (c) 2024 Lululla'
 __license__ = "GPL-2.0-or-later"
-__version__ = "1.98"
+__version__ = "1.99"
 
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
@@ -13,6 +13,7 @@ import gettext
 import os
 from sys import version_info
 import threading
+from .safe_text import checked
 
 # Lock to serialize exports (prevents concurrent executions)
 export_lock = threading.Lock()
@@ -173,12 +174,13 @@ def localeInit():
 
 if isDreamOS:
     def _(txt):
-        return gettext.dgettext(PluginLanguageDomain, txt) if txt else ""
+        return checked(txt, gettext.dgettext(
+            PluginLanguageDomain, txt)) if txt else ""
 else:
     def _(txt):
         translated = gettext.dgettext(PluginLanguageDomain, txt)
         if translated:
-            return translated
+            return checked(txt, translated)
         else:
             _init_log(
                 "fallback to default translation for %s" %
