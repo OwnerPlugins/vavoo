@@ -4,7 +4,7 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.97'
+version='1.98'
 # The notes the plugin's update popup shows (vUtils.
 # check_remote_installer_version() reads notes=). Never a line with
 # "changelog" and an equals sign: 1.95 / 1.96 read that, and on DreamOS

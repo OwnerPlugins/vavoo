@@ -13,7 +13,7 @@ inherit allarch gitpkgv python3-compileall
 
 # Keep in sync with __version__ in usr/lib/.../vavoo/__init__.py,
 # CONTROL/control's Version:, and installer.sh's version=.
-PV = "1.97+git${SRCPV}"
+PV = "1.98+git${SRCPV}"
 PKGV = "1.97+git${GITPKGV}"
 VER = "1.97"
 PR = "r0"
