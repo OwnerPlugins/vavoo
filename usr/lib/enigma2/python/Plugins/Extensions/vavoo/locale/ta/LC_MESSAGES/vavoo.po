@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "நாடுகள்"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "நாடுகள்: %(உருவாக்கப்பட்டது)d/%(மொத்தம்)d"
+msgstr "நாடுகள்: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "நாடு: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ப்ராக்ஸியைப் புதுப்பிக்க முடியவில்லை:"
 
 msgid "Failed: %(failed)d"
-msgstr "தோல்வி: %(தோல்வி)d"
+msgstr "தோல்வி: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "தற்காலிக சேமிப்பை சரிசெய்யவும்"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "சேமிக்கவும்"
 
 msgid "Saved in: %(path)s"
-msgstr "இதில் சேமிக்கப்பட்டது: %(பாதை)s"
+msgstr "இதில் சேமிக்கப்பட்டது: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "இதில் சேமிக்கப்பட்டது: %s"

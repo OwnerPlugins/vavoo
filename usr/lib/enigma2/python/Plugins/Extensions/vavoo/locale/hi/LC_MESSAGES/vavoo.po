@@ -386,7 +386,7 @@ msgid "Could not update favourites"
 msgstr "पसंदीदा अपडेट नहीं किया जा सका"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "देश: %(उत्पन्न)d/%(कुल)d"
+msgstr "देश: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "देश: %s"
@@ -533,7 +533,7 @@ msgid "Failed to refresh proxy:"
 msgstr "प्रॉक्सी रीफ़्रेश करने में विफल:"
 
 msgid "Failed: %(failed)d"
-msgstr "विफल: %(असफल)d"
+msgstr "विफल: %(failed)d"
 
 msgid "Fav"
 msgstr "पसंदीदा"
@@ -1303,7 +1303,7 @@ msgid "Save"
 msgstr "बचाना"
 
 msgid "Saved in: %(path)s"
-msgstr "इसमें सहेजा गया: %(पथ)s"
+msgstr "इसमें सहेजा गया: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "इसमें सहेजा गया: %s"
@@ -1794,8 +1794,8 @@ msgstr "✗ पुनः प्रारंभ विफल"
 #~ msgstr "स्ट्रीम स्रोत चुनें"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "अल्पविराम से अलग किए गए देश के नाम (उदा. \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "अल्पविराम से अलग किए गए देश के नाम (उदा. "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "मुख्य पृष्ठभूमि छवि कॉन्फ़िगर करें."

@@ -210,7 +210,7 @@ msgid "Countries"
 msgstr "země"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Země: %(generováno)d/%(celkem)d"
+msgstr "Země: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Země: %s"
@@ -319,7 +319,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Aktualizace proxy selhala:"
 
 msgid "Failed: %(failed)d"
-msgstr "Selhalo: %(selhalo)d"
+msgstr "Selhalo: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Opravit mezipaměť"
@@ -534,7 +534,7 @@ msgid "Save"
 msgstr "Uložit"
 
 msgid "Saved in: %(path)s"
-msgstr "Uloženo do: %(cesta)s"
+msgstr "Uloženo do: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Uloženo do: %s"

@@ -387,7 +387,7 @@ msgid "Could not update favourites"
 msgstr "즐겨찾기를 업데이트할 수 없습니다."
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "국가: %(생성)d/%(총)d"
+msgstr "국가: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "국가: %s"
@@ -534,7 +534,7 @@ msgid "Failed to refresh proxy:"
 msgstr "프록시를 새로 고치지 못했습니다."
 
 msgid "Failed: %(failed)d"
-msgstr "실패: %(실패)d"
+msgstr "실패: %(failed)d"
 
 msgid "Fav"
 msgstr "즐겨찾기"
@@ -1795,8 +1795,8 @@ msgstr "✗ 다시 시작 실패"
 #~ msgstr "스트림 소스 선택"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "쉼표로 구분된 국가 이름(예: \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\)"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "쉼표로 구분된 국가 이름(예: \\)"
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "기본 배경 이미지를 구성합니다."

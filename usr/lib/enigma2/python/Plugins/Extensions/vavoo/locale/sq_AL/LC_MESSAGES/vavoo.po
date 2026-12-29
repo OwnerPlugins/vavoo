@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "shtetet"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Vendet: %(gjeneruar)d/%(total)d"
+msgstr "Vendet: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Vendi: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Rifreskimi i përfaqësuesit dështoi:"
 
 msgid "Failed: %(failed)d"
-msgstr "Dështoi: %(dështoi)d"
+msgstr "Dështoi: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Rregullo cache"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "Ruaj"
 
 msgid "Saved in: %(path)s"
-msgstr "Ruajtur në: %(rrugë)s"
+msgstr "Ruajtur në: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Ruajtur në: %s"

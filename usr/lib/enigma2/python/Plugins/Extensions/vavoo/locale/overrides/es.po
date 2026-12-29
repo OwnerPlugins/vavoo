@@ -1,0 +1,20 @@
+# Reviewed translations for "es": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: es\n"
+
+msgid "Close"
+msgstr "Cerrar"
+
+msgid "Exit"
+msgstr "Salir"
+
+msgid "Live"
+msgstr "En directo"
+
+msgid "Play"
+msgstr "Reproducir"
+
+msgid "Save"
+msgstr "Guardar"

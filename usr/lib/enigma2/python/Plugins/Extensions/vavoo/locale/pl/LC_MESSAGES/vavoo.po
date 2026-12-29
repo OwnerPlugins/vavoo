@@ -139,7 +139,7 @@ msgid "A space"
 msgstr "Spacja"
 
 msgid "About"
-msgstr "O"
+msgstr "O programie"
 
 #, fuzzy
 msgid "Add / remove favourite"
@@ -362,7 +362,7 @@ msgid "Clock in the top-right corner and programme times. Not used by Classic's 
 msgstr "Zegar w prawym górnym rogu i godziny programów. Nieużywany przez własny zegar Classic."
 
 msgid "Close"
-msgstr "Zamknąć"
+msgstr "Zamknij"
 
 msgid "Close the player"
 msgstr "Zamknij odtwarzacz"
@@ -499,7 +499,7 @@ msgid "Execution progress"
 msgstr "Postęp realizacji"
 
 msgid "Exit"
-msgstr "Wyjście"
+msgstr "Wyjdź"
 
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Wyjdź i otwórz ponownie wtyczkę, aby zobaczyć nowe tło."
@@ -1056,7 +1056,7 @@ msgid "Picture: not known yet"
 msgstr "Zdjęcie: jeszcze nieznane"
 
 msgid "Play"
-msgstr "Grać"
+msgstr "Odtwórz"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Graj w oknie (znowu: pełny ekran)"
@@ -1811,8 +1811,8 @@ msgstr "✗ Ponowne uruchomienie nie powiodło się"
 #~ msgstr "Wybierz źródło strumienia"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Nazwy krajów oddzielone przecinkami (np. \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Nazwy krajów oddzielone przecinkami (np. "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Skonfiguruj główne tło."

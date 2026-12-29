@@ -391,7 +391,7 @@ msgid "Could not update favourites"
 msgstr "Não foi possível atualizar os favoritos"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Países: %(gerado)d/%(total)d"
+msgstr "Países: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "País: %s"
@@ -540,7 +540,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Falha ao atualizar o proxy:"
 
 msgid "Failed: %(failed)d"
-msgstr "Falha: %(falha)d"
+msgstr "Falha: %(failed)d"
 
 msgid "Fav"
 msgstr "Favorito"
@@ -1049,7 +1049,7 @@ msgid "Picture: not known yet"
 msgstr "Foto: ainda não conhecida"
 
 msgid "Play"
-msgstr "Jogar"
+msgstr "Reproduzir"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Jogue na janela (novamente: tela inteira)"
@@ -1311,7 +1311,7 @@ msgid "Save"
 msgstr "Guardar"
 
 msgid "Saved in: %(path)s"
-msgstr "Salvo em: %(caminho)s"
+msgstr "Salvo em: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Salvo em: %s"
@@ -1805,8 +1805,8 @@ msgstr "✗ Falha na reinicialização"
 #~ msgstr "Escolha a fonte do fluxo"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Nomes de países separados por vírgula (por exemplo, \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Nomes de países separados por vírgula (por exemplo, "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Configure a imagem de fundo principal."

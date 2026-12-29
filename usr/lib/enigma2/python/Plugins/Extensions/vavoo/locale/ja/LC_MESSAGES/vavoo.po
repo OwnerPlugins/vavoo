@@ -387,7 +387,7 @@ msgid "Could not update favourites"
 msgstr "お気に入りを更新できませんでした"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "国: %(生成)d/%(合計)d"
+msgstr "国: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "国: %s"
@@ -534,7 +534,7 @@ msgid "Failed to refresh proxy:"
 msgstr "プロキシの更新に失敗しました:"
 
 msgid "Failed: %(failed)d"
-msgstr "失敗: %(失敗)d"
+msgstr "失敗: %(failed)d"
 
 msgid "Fav"
 msgstr "お気に入り"
@@ -1795,8 +1795,8 @@ msgstr "✗ 再起動に失敗しました"
 #~ msgstr "ストリームソースの選択"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "カンマ区切りの国名 (例: \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "カンマ区切りの国名 (例: "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "メインの背景画像を設定します。"

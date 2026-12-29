@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Riigid"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Riigid: %(genereeritud)d/%(kokku)d"
+msgstr "Riigid: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Riik: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Puhverserveri värskendamine ebaõnnestus:"
 
 msgid "Failed: %(failed)d"
-msgstr "Ebaõnnestunud: %(ebaõnnestus)d"
+msgstr "Ebaõnnestunud: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Parandage vahemälu"

@@ -1,0 +1,14 @@
+# Reviewed translations for "de": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "About"
+msgstr "Über"
+
+msgid "Exit"
+msgstr "Beenden"
+
+msgid "Play"
+msgstr "Abspielen"

@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "ប្រទេស"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "ប្រទេស៖ %(បង្កើត)d/%(សរុប)d"
+msgstr "ប្រទេស៖ %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "ប្រទេស៖ %s"

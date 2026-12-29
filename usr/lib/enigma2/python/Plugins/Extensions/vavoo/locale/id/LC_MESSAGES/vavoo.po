@@ -386,7 +386,7 @@ msgid "Could not update favourites"
 msgstr "Tidak dapat memperbarui favorit"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Negara: %(dihasilkan)d/%(total)d"
+msgstr "Negara: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Negara: %s"
@@ -533,7 +533,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Gagal menyegarkan proksi:"
 
 msgid "Failed: %(failed)d"
-msgstr "Gagal: %(gagal)d"
+msgstr "Gagal: %(failed)d"
 
 msgid "Fav"
 msgstr "Favorit"
@@ -1303,7 +1303,7 @@ msgid "Save"
 msgstr "Menyimpan"
 
 msgid "Saved in: %(path)s"
-msgstr "Disimpan di: %(jalur)s"
+msgstr "Disimpan di: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Disimpan di: %s"
@@ -1794,8 +1794,8 @@ msgstr "✗ Mulai Ulang Gagal"
 #~ msgstr "Pilih Sumber Aliran"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Nama negara yang dipisahkan koma (misalnya \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Nama negara yang dipisahkan koma (misalnya "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Konfigurasikan Gambar Latar Belakang Utama."

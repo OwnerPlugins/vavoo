@@ -12,10 +12,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "(%d channels)?"
-msgstr "(%д канала)?"
+msgstr "(%d канала)?"
 
 msgid "(%s files deleted)"
-msgstr "(%с датотека је избрисано)"
+msgstr "(%s датотека је избрисано)"
 
 msgid "(you have v{})"
 msgstr "(имате в{})"
@@ -93,7 +93,7 @@ msgid "? Proxy Unknown"
 msgstr "? Прокси непознат"
 
 msgid "All countries (%d)"
-msgstr "Све земље (%д)"
+msgstr "Све земље (%d)"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "Већ је у току извоз за другу земљу. Молимо сачекајте."
@@ -169,7 +169,7 @@ msgid "Channels"
 msgstr "Канали"
 
 msgid "Channels: %d"
-msgstr "Канали: %д"
+msgstr "Канали: %d"
 
 msgid "Checking proxy..."
 msgstr "Провера проксија..."
@@ -202,10 +202,10 @@ msgid "Countries"
 msgstr "Земље"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Земље: %(генерисано)д/%(укупно)д"
+msgstr "Земље: %(generated)dд/%(total)dд"
 
 msgid "Country: %s"
-msgstr "Држава: %с"
+msgstr "Држава: %s"
 
 msgid "Create EPG source for EPGImport with Vavoo program data"
 msgstr "Креирајте ЕПГ извор за ЕПГИмпорт са подацима Вавоо програма"
@@ -279,7 +279,7 @@ msgid "Error starting channel"
 msgstr "Грешка при покретању канала"
 
 msgid "Error: %s"
-msgstr "Грешка: %с"
+msgstr "Грешка: %s"
 
 msgid "Exit"
 msgstr "Изађи"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Освежавање проксија није успело:"
 
 msgid "Failed: %(failed)d"
-msgstr "Неуспешно: %(неуспешно)д"
+msgstr "Неуспешно: %(failed)dд"
 
 msgid "Fix Cache"
 msgstr "Поправи кеш"
@@ -324,13 +324,13 @@ msgid "Generate .m3u files (Ok for Exec)"
 msgstr "Генеришите .м3у датотеке (Ок за Екец)"
 
 msgid "Generate .m3u files and save to device %s."
-msgstr "Генеришите .м3у датотеке и сачувајте их на уређају %с."
+msgstr "Генеришите .м3у датотеке и сачувајте их на уређају %s."
 
 msgid "Generate .m3u files and save to device %s?"
-msgstr "Генерисати .м3у датотеке и сачувати их на уређају %с?"
+msgstr "Генерисати .м3у датотеке и сачувати их на уређају %s?"
 
 msgid "Generate .m3u files for ALL %d countries?"
-msgstr "Генерисати .м3у датотеке за СВЕ %д земље?"
+msgstr "Генерисати .м3у датотеке за СВЕ %d земље?"
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "Колико често треба поново упарити ЕПГ и освежити букете, рачунајући од сада."
@@ -345,7 +345,7 @@ msgid "Keyboard"
 msgstr "Тастатура"
 
 msgid "Last channel update: %s"
-msgstr "Последње ажурирање канала: %с"
+msgstr "Последње ажурирање канала: %s"
 
 msgid "License:"
 msgstr "Лиценца:"
@@ -373,7 +373,7 @@ msgid "M3U generation completed!"
 msgstr "М3У генерација завршена!"
 
 msgid "M3U generation error: %s"
-msgstr "Грешка генерисања М3У: %с"
+msgstr "Грешка генерисања М3У: %s"
 
 msgid "Minimum similarity for matching channels (higher = stricter)."
 msgstr "Минимална сличност за канале који се подударају (већи = строжи)."
@@ -382,7 +382,7 @@ msgid "Movie Services Reference"
 msgstr "Референца за филмске услуге"
 
 msgid "Network (%s) - other devices on the LAN"
-msgstr "Мрежа (%с) - други уређаји на ЛАН-у"
+msgstr "Мрежа (%s) - други уређаји на ЛАН-у"
 
 #, fuzzy
 msgid "New version available: v{}"
@@ -406,7 +406,7 @@ msgid "No channels found"
 msgstr "Није пронађен ниједан канал"
 
 msgid "No channels found for: %s"
-msgstr "Није пронађен ниједан канал за: %с"
+msgstr "Није пронађен ниједан канал за: %s"
 
 msgid "No items available"
 msgstr "Нема доступних ставки"
@@ -418,13 +418,13 @@ msgid "No selection"
 msgstr "Нема избора"
 
 msgid "No valid channels for: %s"
-msgstr "Нема важећих канала за: %с"
+msgstr "Нема важећих канала за: %s"
 
 msgid "Nothing to remove for: {}"
 msgstr "Ништа за уклањање за: {}"
 
 msgid "Now %s"
-msgstr "Сада %с"
+msgstr "Сада %s"
 
 msgid "Only one specific country"
 msgstr "Само једна одређена држава"
@@ -516,10 +516,10 @@ msgid "Save"
 msgstr "Сачувај"
 
 msgid "Saved in: %(path)s"
-msgstr "Сачувано у: %(патх)с"
+msgstr "Сачувано у: %(path)sс"
 
 msgid "Saved in: %s"
-msgstr "Сачувано у: %с"
+msgstr "Сачувано у: %s"
 
 msgid "Schedule type:"
 msgstr "Тип распореда:"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "Врх"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "Укупно канала: %(тотал_цханнелс)д"
+msgstr "Укупно канала: %(total_channels)dд"
 
 msgid "UPPERCASE"
 msgstr "ВЕЛИКА СЛОВА"

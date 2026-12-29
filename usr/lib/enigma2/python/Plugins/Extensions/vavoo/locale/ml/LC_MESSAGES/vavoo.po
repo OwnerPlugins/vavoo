@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "രാജ്യങ്ങൾ"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "രാജ്യങ്ങൾ: %(ജനറേറ്റ് ചെയ്തത്)d/%(ആകെ)d"
+msgstr "രാജ്യങ്ങൾ: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "രാജ്യം: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "പ്രോക്സി പുതുക്കുന്നതിൽ പരാജയപ്പെട്ടു:"
 
 msgid "Failed: %(failed)d"
-msgstr "പരാജയപ്പെട്ടു: %(പരാജയപ്പെട്ടു)d"
+msgstr "പരാജയപ്പെട്ടു: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "കാഷെ പരിഹരിക്കുക"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "സംരക്ഷിക്കുക"
 
 msgid "Saved in: %(path)s"
-msgstr "ഇതിൽ സംരക്ഷിച്ചു: %(പാത്ത്)s"
+msgstr "ഇതിൽ സംരക്ഷിച്ചു: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "ഇതിൽ സംരക്ഷിച്ചു: %s"

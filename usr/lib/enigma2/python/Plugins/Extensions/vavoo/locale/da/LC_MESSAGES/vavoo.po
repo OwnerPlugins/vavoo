@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "lande"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Lande: %(genereret)d/%(total)d"
+msgstr "Lande: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Land: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Kunne ikke opdatere proxy:"
 
 msgid "Failed: %(failed)d"
-msgstr "Mislykkedes: %(mislykkedes)d"
+msgstr "Mislykkedes: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Ret cache"
@@ -517,7 +517,7 @@ msgid "Save"
 msgstr "Spare"
 
 msgid "Saved in: %(path)s"
-msgstr "Gemt i: %(sti)s"
+msgstr "Gemt i: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Gemt i: %s"

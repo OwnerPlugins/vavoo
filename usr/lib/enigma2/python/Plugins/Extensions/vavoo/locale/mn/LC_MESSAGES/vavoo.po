@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Улс орнууд"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Улсууд: %(үүсгэсэн)d/%(нийт)d"
+msgstr "Улсууд: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Улс: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Проксиг сэргээж чадсангүй:"
 
 msgid "Failed: %(failed)d"
-msgstr "Амжилтгүй болсон: %(бүтэлгүйтсэн)d"
+msgstr "Амжилтгүй болсон: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Кэшийг засах"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "Топ"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "Нийт суваг: %(нийт_суваг)d"
+msgstr "Нийт суваг: %(total_channels)d"
 
 msgid "UPPERCASE"
 msgstr "ТОМ үсгээр"

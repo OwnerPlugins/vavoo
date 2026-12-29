@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Welatên"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Welat: %(çêkirî)d/%(giştî)d"
+msgstr "Welat: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Welat: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Nûvekirina proxeyê bi ser neket:"
 
 msgid "Failed: %(failed)d"
-msgstr "Serneket: %(serneket)d"
+msgstr "Serneket: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Cache rast bikin"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "Rizgarkirin"
 
 msgid "Saved in: %(path)s"
-msgstr "Li: %(rêç)s hat tomarkirin"
+msgstr "Li: %(path)s hat tomarkirin"
 
 msgid "Saved in: %s"
 msgstr "Li: %s hat tomarkirin"

@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Gagal memuat semula proksi:"
 
 msgid "Failed: %(failed)d"
-msgstr "Gagal: %(gagal)d"
+msgstr "Gagal: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Betulkan Cache"

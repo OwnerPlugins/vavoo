@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Țări"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Țări: %(generat)d/%(total)d"
+msgstr "Țări: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Țara: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Nu s-a reîmprospătat proxy-ul:"
 
 msgid "Failed: %(failed)d"
-msgstr "Eșuat: %(eșuat)d"
+msgstr "Eșuat: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Remediați memoria cache"

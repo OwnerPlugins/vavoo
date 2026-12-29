@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Елдер"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Елдер: %(жасалған)d/%(жалпы)d"
+msgstr "Елдер: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Ел: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Проксиді жаңарту мүмкін болмады:"
 
 msgid "Failed: %(failed)d"
-msgstr "Сәтсіз: %(сәтсіз)d"
+msgstr "Сәтсіз: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Кэшті түзету"

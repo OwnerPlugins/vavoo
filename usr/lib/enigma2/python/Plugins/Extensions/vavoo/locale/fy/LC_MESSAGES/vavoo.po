@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Lannen"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Lannen: %(generearre)d/%(totaal)d"
+msgstr "Lannen: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Lân: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Proxy ferfarskje mislearre:"
 
 msgid "Failed: %(failed)d"
-msgstr "Mislearre: %(mislearre)d"
+msgstr "Mislearre: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Cache reparearje"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "Rêde"
 
 msgid "Saved in: %(path)s"
-msgstr "Opslein yn: %(paad)s"
+msgstr "Opslein yn: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Opslein yn: %s"

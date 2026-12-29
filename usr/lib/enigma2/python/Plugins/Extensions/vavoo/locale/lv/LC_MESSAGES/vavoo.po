@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "valstis"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Valstis: %(ģenerēts)d/%(kopā)d"
+msgstr "Valstis: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Valsts: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Neizdevās atsvaidzināt starpniekserveri:"
 
 msgid "Failed: %(failed)d"
-msgstr "Neizdevās: %(neizdevās)d"
+msgstr "Neizdevās: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Labojiet kešatmiņu"

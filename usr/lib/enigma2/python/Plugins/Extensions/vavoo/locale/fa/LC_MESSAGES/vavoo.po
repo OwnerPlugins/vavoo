@@ -386,7 +386,7 @@ msgid "Could not update favourites"
 msgstr "موارد دلخواه به‌روزرسانی نشد"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "کشورها: %(تولید شده)d/%(کل)d"
+msgstr "کشورها: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "کشور: %s"
@@ -533,7 +533,7 @@ msgid "Failed to refresh proxy:"
 msgstr "پروکسی بازخوانی نشد:"
 
 msgid "Failed: %(failed)d"
-msgstr "ناموفق: %(شکست)d"
+msgstr "ناموفق: %(failed)d"
 
 msgid "Fav"
 msgstr "مورد علاقه"
@@ -1795,8 +1795,8 @@ msgstr "✗ راه اندازی مجدد انجام نشد"
 #~ msgstr "منبع جریان را انتخاب کنید"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "نام کشورهای جدا شده با کاما (به عنوان مثال \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "نام کشورهای جدا شده با کاما (به عنوان مثال "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "پیکربندی تصویر پس زمینه اصلی"

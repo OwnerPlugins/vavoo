@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Zemlje"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Zemlje: %(generisano)d/%(ukupno)d"
+msgstr "Zemlje: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Država: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Osvježavanje proxyja nije uspjelo:"
 
 msgid "Failed: %(failed)d"
-msgstr "Nije uspjelo: %(neuspjelo)d"
+msgstr "Nije uspjelo: %(failed)d"
 
 msgid "Fix Cache"
 msgstr ""

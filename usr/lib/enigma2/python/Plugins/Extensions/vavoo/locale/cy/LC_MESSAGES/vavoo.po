@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Gwledydd"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Gwledydd: %(cynhyrchwyd)d/%(total)d"
+msgstr "Gwledydd: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Gwlad: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Wedi methu ag adnewyddu dirprwy:"
 
 msgid "Failed: %(failed)d"
-msgstr "Wedi methu: %(methed)d"
+msgstr "Wedi methu: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Atgyweiria Cache"

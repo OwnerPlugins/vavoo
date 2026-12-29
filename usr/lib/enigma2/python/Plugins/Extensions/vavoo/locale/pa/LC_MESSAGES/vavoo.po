@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "ਦੇਸ਼"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "ਦੇਸ਼: %(ਜਨਰੇਟ)d/%(ਕੁੱਲ)d"
+msgstr "ਦੇਸ਼: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "ਦੇਸ਼: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ਪ੍ਰੌਕਸੀ ਨੂੰ ਤਾਜ਼ਾ ਕਰਨ ਵਿੱਚ ਅਸਫਲ:"
 
 msgid "Failed: %(failed)d"
-msgstr "ਅਸਫਲ: % (ਅਸਫ਼ਲ) d"
+msgstr ""
 
 msgid "Fix Cache"
 msgstr "ਕੈਸ਼ ਠੀਕ ਕਰੋ"

@@ -1,0 +1,29 @@
+# Reviewed translations for "it": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: it\n"
+
+msgid "About"
+msgstr "Informazioni"
+
+msgid "Close"
+msgstr "Chiudi"
+
+msgid "Console"
+msgstr "Console"
+
+msgid "Live"
+msgstr "Diretta"
+
+msgid "Move"
+msgstr "Sposta"
+
+msgid "Play"
+msgstr "Riproduci"
+
+msgid "Record"
+msgstr "Registra"
+
+msgid "Sleep timer"
+msgstr "Spegnimento programmato"

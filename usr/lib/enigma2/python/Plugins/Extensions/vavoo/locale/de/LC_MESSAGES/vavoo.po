@@ -138,7 +138,7 @@ msgid "A space"
 msgstr "Leertaste"
 
 msgid "About"
-msgstr "Um"
+msgstr "Über"
 
 #, fuzzy
 msgid "Add / remove favourite"
@@ -490,7 +490,7 @@ msgid "Execution progress"
 msgstr "Ausführungsfortschritt"
 
 msgid "Exit"
-msgstr "Ausgang"
+msgstr "Beenden"
 
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Beenden Sie das Plugin und öffnen Sie es erneut, um den neuen Hintergrund anzuzeigen."
@@ -1047,7 +1047,7 @@ msgid "Picture: not known yet"
 msgstr "Bild: noch nicht bekannt"
 
 msgid "Play"
-msgstr "Spielen"
+msgstr "Abspielen"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Im Fenster abspielen (wieder: Vollbild)"
@@ -1797,8 +1797,8 @@ msgstr "✗ Neustart fehlgeschlagen"
 #~ msgstr "Wählen Sie Stream-Quelle"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Durch Kommas getrennte Ländernamen (z. B. \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Durch Kommas getrennte Ländernamen (z. B. "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Haupt-Hintergrundbild konfigurieren."

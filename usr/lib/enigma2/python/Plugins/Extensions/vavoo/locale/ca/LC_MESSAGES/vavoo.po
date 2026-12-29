@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Països"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Països: %(generat)d/%(total)d"
+msgstr "Països: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "País: %s"

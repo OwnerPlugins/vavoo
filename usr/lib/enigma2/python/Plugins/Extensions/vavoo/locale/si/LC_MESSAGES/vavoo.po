@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "රටවල්"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "රටවල්: %(උත්පාදනය)d/%(මුළු)d"
+msgstr "රටවල්: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "රට: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ප්‍රොක්සි නැවුම් කිරීමට අසමත් විය:"
 
 msgid "Failed: %(failed)d"
-msgstr "අසාර්ථකයි: %(අසාර්ථක)d"
+msgstr "අසාර්ථකයි: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "හැඹිලිය නිවැරදි කරන්න"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "සුරකින්න"
 
 msgid "Saved in: %(path)s"
-msgstr "සුරකින ලද්දේ: %(මාර්ග)s"
+msgstr "සුරකින ලද්දේ: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "සුරකින ලද්දේ: %s"

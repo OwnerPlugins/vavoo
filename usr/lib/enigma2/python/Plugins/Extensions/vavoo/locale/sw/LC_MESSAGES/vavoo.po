@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Nchi"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Nchi: %(zinazozalishwa)d/%(jumla)d"
+msgstr "Nchi: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Nchi: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Imeshindwa kuonyesha upya seva mbadala:"
 
 msgid "Failed: %(failed)d"
-msgstr "Imeshindwa: %(imeshindwa)d"
+msgstr "Imeshindwa: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Rekebisha Cache"
