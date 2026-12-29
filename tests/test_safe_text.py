@@ -18,7 +18,6 @@ def same(what, got, wanted):
     check(got == wanted, "%s: %r" % (what, got))
 
 
-
 e2env.load_plugin()
 from vavoo.safe_text import checked, placeholders  # noqa: E402
 

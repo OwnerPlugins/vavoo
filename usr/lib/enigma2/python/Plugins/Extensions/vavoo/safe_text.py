@@ -2,7 +2,8 @@
 """A translation that lost or changed a placeholder must not crash the plugin."""
 import re
 
-_PLACEHOLDER = re.compile(r"%(?:\((\w+)\))?[-#0+ ]*\d*(?:\.\d+)?([a-zA-Z%])|(\{\w*[^{}]*\})")
+_PLACEHOLDER = re.compile(
+    r"%(?:\((\w+)\))?[-#0+ ]*\d*(?:\.\d+)?([a-zA-Z%])|(\{\w*[^{}]*\})")
 
 
 def placeholders(txt):
@@ -29,6 +30,7 @@ def _loose(txt):
 def checked(txt, translated):
     """The translation, or the original text when its placeholders are broken."""
     if translated != txt and ("%" in txt or "{" in txt):
-        if placeholders(txt) != placeholders(translated) or _loose(translated) > _loose(txt):
+        if placeholders(txt) != placeholders(
+                translated) or _loose(translated) > _loose(txt):
             return txt
     return translated
