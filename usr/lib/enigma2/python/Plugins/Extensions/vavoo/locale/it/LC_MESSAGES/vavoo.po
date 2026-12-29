@@ -136,7 +136,7 @@ msgid "A space"
 msgstr "Spazio"
 
 msgid "About"
-msgstr "Di"
+msgstr "Informazioni"
 
 #, fuzzy
 msgid "Add / remove favourite"
@@ -356,7 +356,7 @@ msgid "Clock in the top-right corner and programme times. Not used by Classic's 
 msgstr "Orologio nell'angolo in alto a destra e orari dei programmi. Non utilizzato dall'orologio di Classic."
 
 msgid "Close"
-msgstr "Vicino"
+msgstr "Chiudi"
 
 msgid "Close the player"
 msgstr "Chiudi il lettore"
@@ -371,7 +371,7 @@ msgid "Configure service Reference Iptv-Gstreamer-Exteplayer3"
 msgstr "Impostare il Referenze per il Player. Iptv-Gstreamer-Exteplayer3"
 
 msgid "Console"
-msgstr "Consolle"
+msgstr "Console"
 
 msgid "Continuing, proxy still syncing..."
 msgstr "Continuando, il proxy è ancora in fase di sincronizzazione..."
@@ -720,7 +720,7 @@ msgid "List"
 msgstr "Lista"
 
 msgid "Live"
-msgstr "Vivere"
+msgstr "Diretta"
 
 #, fuzzy
 msgid "Loading EPG..."
@@ -771,7 +771,7 @@ msgid "Menu"
 msgstr ""
 
 msgid "Move"
-msgstr "Mossa"
+msgstr "Sposta"
 
 msgid "Move it to that place"
 msgstr "Spostalo in quel posto"
@@ -1044,7 +1044,7 @@ msgid "Picture: not known yet"
 msgstr "Immagine: non ancora nota"
 
 msgid "Play"
-msgstr "Giocare"
+msgstr "Riproduci"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Gioca nella finestra (di nuovo: a schermo intero)"
@@ -1131,7 +1131,7 @@ msgid "Recently watched"
 msgstr "Guardato di recente"
 
 msgid "Record"
-msgstr "Documentazione"
+msgstr "Registra"
 
 msgid "Record (again: stop)"
 msgstr "Registra (di nuovo: ferma)"
@@ -1408,7 +1408,7 @@ msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request
 msgstr "Mostra messaggi dettagliati a livello di DEBUG in vavoo.log (ciclo di vita dell'interfaccia utente, dettagli per richiesta). Ha effetto immediato: lasciarlo disattivato a meno che non si risolva il problema."
 
 msgid "Sleep timer"
-msgstr "Temporizzatore di sonno"
+msgstr "Spegnimento programmato"
 
 msgid "Sleep timer off"
 msgstr "Spegnimento disattivato"
@@ -1798,8 +1798,8 @@ msgstr "✗ Riavvio non riuscito"
 #~ msgstr "Scegli Sorgente streaming"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Nomi dei paesi separati da virgole (ad es. \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Nomi dei paesi separati da virgole (ad es. "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Configura Immagine di Background."

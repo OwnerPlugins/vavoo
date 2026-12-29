@@ -366,7 +366,7 @@ msgid "Clock in the top-right corner and programme times. Not used by Classic's 
 msgstr "Reloj en la esquina superior derecha y horarios del programa. No utilizado por el propio reloj de Classic."
 
 msgid "Close"
-msgstr "Cerca"
+msgstr "Cerrar"
 
 msgid "Close the player"
 msgstr "cerrar el reproductor"
@@ -503,7 +503,7 @@ msgid "Execution progress"
 msgstr "Progreso de ejecución"
 
 msgid "Exit"
-msgstr "Salida"
+msgstr "Salir"
 
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Salga y vuelva a abrir el complemento para ver el nuevo fondo."
@@ -737,7 +737,7 @@ msgid "List"
 msgstr "Lista"
 
 msgid "Live"
-msgstr "Vivir"
+msgstr "En directo"
 
 #, fuzzy
 msgid "Loading EPG..."
@@ -1062,7 +1062,7 @@ msgid "Picture: not known yet"
 msgstr "Imagen: aún no conocida"
 
 msgid "Play"
-msgstr "Jugar"
+msgstr "Reproducir"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Juega en la ventana (nuevamente: pantalla completa)"
@@ -1321,7 +1321,7 @@ msgid "SELECT YOUR CHOICE"
 msgstr "SELECCIONA TU ELECCIÓN"
 
 msgid "Save"
-msgstr "Ahorrar"
+msgstr "Guardar"
 
 msgid "Saved in: %(path)s"
 msgstr "Guardado en: %(path)s"
@@ -1821,8 +1821,8 @@ msgstr "✗ Reinicio fallido"
 #~ msgstr "Elija la fuente de la transmisión"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Nombres de países separados por comas (por ejemplo, \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Nombres de países separados por comas (por ejemplo, "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Configurar imagen de fondo principal."

@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "አገሮች"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "አገሮች፡ %(የተፈጠሩ) d/%(ጠቅላላ)d"
+msgstr "አገሮች፡ %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "ሀገር፡ %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ተኪን ማደስ አልተሳካም፦"
 
 msgid "Failed: %(failed)d"
-msgstr "አልተሳካም፡ %(አልተሳካም)d"
+msgstr "አልተሳካም፡ %(failed)d"
 
 msgid "Fix Cache"
 msgstr "መሸጎጫ አስተካክል።"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "አስቀምጥ"
 
 msgid "Saved in: %(path)s"
-msgstr "ተቀምጧል፡ %(መንገድ)s"
+msgstr "ተቀምጧል፡ %(path)s"
 
 msgid "Saved in: %s"
 msgstr "ተቀምጧል፡ %s"

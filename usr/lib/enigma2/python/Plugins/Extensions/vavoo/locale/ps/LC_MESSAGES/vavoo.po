@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "هیوادونه"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "هیوادونه: %(پیدا شوی)d/%(ټول)d"
+msgstr "هیوادونه: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "هیواد: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "د پراکسي تازه کولو کې پاتې راغلی:"
 
 msgid "Failed: %(failed)d"
-msgstr "ناکامه:٪ (ناکام)d"
+msgstr ""
 
 msgid "Fix Cache"
 msgstr "کیچ درست کړئ"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "خوندي کړئ"
 
 msgid "Saved in: %(path)s"
-msgstr "په %(لاره) کې خوندي شوی"
+msgstr "په %(path)sکې خوندي شوی"
 
 msgid "Saved in: %s"
 msgstr "په دې کې خوندي شوی: %s"

@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "ქვეყნები"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "ქვეყნები: %(გენერირებული)d/%(სულ)d"
+msgstr "ქვეყნები: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "ქვეყანა: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "პროქსის განახლება ვერ მოხერხდა:"
 
 msgid "Failed: %(failed)d"
-msgstr "ვერ მოხერხდა: %(ჩავარდა)d"
+msgstr "ვერ მოხერხდა: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "ქეშის შესწორება"

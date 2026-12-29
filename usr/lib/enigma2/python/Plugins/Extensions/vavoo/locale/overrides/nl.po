@@ -1,0 +1,20 @@
+# Reviewed translations for "nl": applied at every run of update_translations.py.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: nl\n"
+
+msgid "Back"
+msgstr "Terug"
+
+msgid "Console"
+msgstr "Console"
+
+msgid "Exit"
+msgstr "Afsluiten"
+
+msgid "Save"
+msgstr "Opslaan"
+
+msgid "Search"
+msgstr "Zoeken"

@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Païses"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Païses: %(generat)d/%(total)d"
+msgstr "Païses: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "País : %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Fracàs al moment de l'actualizacion del proxy :"
 
 msgid "Failed: %(failed)d"
-msgstr "Fracassat : %(fracassat)d"
+msgstr "Fracassat : %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Corregir l'escobilhièr"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "Salvar"
 
 msgid "Saved in: %(path)s"
-msgstr "Enregistrat dins : %(camin)s"
+msgstr "Enregistrat dins : %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Enregistrat dins : %s"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "Cima"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "Total de canals: %(total_canals)d"
+msgstr "Total de canals: %(total_channels)d"
 
 msgid "UPPERCASE"
 msgstr "MAJUSCULAS"

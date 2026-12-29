@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "દેશો"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "દેશો: %(જનરેટ)d/%(કુલ)d"
+msgstr "દેશો: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "દેશ: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "પ્રોક્સીને રિફ્રેશ કરવામાં નિષ્ફળ:"
 
 msgid "Failed: %(failed)d"
-msgstr "નિષ્ફળ: %(નિષ્ફળ)d"
+msgstr "નિષ્ફળ: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "કેશ ઠીક કરો"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "સાચવો"
 
 msgid "Saved in: %(path)s"
-msgstr "આમાં સાચવેલ: %(પાથ)s"
+msgstr "આમાં સાચવેલ: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "આમાં સાચવેલ: %s"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "ટોચ"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "કુલ ચેનલ્સ: %(કુલ_ચેનલ્સ)d"
+msgstr "કુલ ચેનલ્સ: %(total_channels)d"
 
 msgid "UPPERCASE"
 msgstr "અપરકેસ"

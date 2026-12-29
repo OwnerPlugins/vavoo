@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Държави"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Държави: %(генерирани)d/%(общо)d"
+msgstr "Държави: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Държава: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Неуспешно опресняване на проксито:"
 
 msgid "Failed: %(failed)d"
-msgstr "Неуспешно: %(неуспешно)d"
+msgstr "Неуспешно: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Поправете кеша"

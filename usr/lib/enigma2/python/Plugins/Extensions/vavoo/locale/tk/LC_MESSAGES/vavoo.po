@@ -12,10 +12,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "(%d channels)?"
-msgstr "(% d kanallar)?"
+msgstr "(%d kanallar)?"
 
 msgid "(%s files deleted)"
-msgstr "(% s faýllar öçürildi)"
+msgstr "(%s faýllar öçürildi)"
 
 msgid "(you have v{})"
 msgstr "(sizde v {} bar)"
@@ -93,7 +93,7 @@ msgid "? Proxy Unknown"
 msgstr "? Proksi näbelli"
 
 msgid "All countries (%d)"
-msgstr "Countrieshli ýurtlar (% d)"
+msgstr "Countrieshli ýurtlar (%d)"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "Başga bir ýurt üçin eksport eýýäm dowam edýär. Garaşmagyňyzy haýyş edýäris."
@@ -169,7 +169,7 @@ msgid "Channels"
 msgstr "Kanallar"
 
 msgid "Channels: %d"
-msgstr "Kanallar:% d"
+msgstr "Kanallar:%d"
 
 msgid "Checking proxy..."
 msgstr "Proksi barlamak ..."
@@ -202,10 +202,10 @@ msgid "Countries"
 msgstr "Countriesurtlar"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Countriesurtlar:% (döredilen) d /% (jemi) d"
+msgstr ""
 
 msgid "Country: %s"
-msgstr ": Urt:% s"
+msgstr ": Urt:%s"
 
 msgid "Create EPG source for EPGImport with Vavoo program data"
 msgstr "Vavoo programma maglumatlary bilen EPGImport üçin EPG çeşmesini dörediň"
@@ -279,7 +279,7 @@ msgid "Error starting channel"
 msgstr "Kanaly başlamakda säwlik"
 
 msgid "Error: %s"
-msgstr "Roralňyşlyk:% s"
+msgstr "Roralňyşlyk:%s"
 
 msgid "Exit"
 msgstr "Çyk"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Proksi täzeläp bilmedi:"
 
 msgid "Failed: %(failed)d"
-msgstr "Şowsuz:% (şowsuz) d"
+msgstr ""
 
 msgid "Fix Cache"
 msgstr "Keşi düzediň"
@@ -324,13 +324,13 @@ msgid "Generate .m3u files (Ok for Exec)"
 msgstr ".M3u faýllaryny dörediň (Exec üçin Ok)"
 
 msgid "Generate .m3u files and save to device %s."
-msgstr ".M3u faýllaryny dörediň we% s enjamyna ýazdyryň."
+msgstr ".M3u faýllaryny dörediň we%s enjamyna ýazdyryň."
 
 msgid "Generate .m3u files and save to device %s?"
-msgstr ".M3u faýllaryny dörediň we% s enjamyna ýazdyryň?"
+msgstr ".M3u faýllaryny dörediň we%s enjamyna ýazdyryň?"
 
 msgid "Generate .m3u files for ALL %d countries?"
-msgstr "ALhli% d ýurtlar üçin .m3u faýl dörediň?"
+msgstr "ALhli%d ýurtlar üçin .m3u faýl dörediň?"
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "EPG-ni näçe gezek täzeden gabat getirmeli we buketleri täzelemeli."
@@ -345,7 +345,7 @@ msgid "Keyboard"
 msgstr "Klawiatura"
 
 msgid "Last channel update: %s"
-msgstr "Kanalyň soňky täzelenişi:% s"
+msgstr "Kanalyň soňky täzelenişi:%s"
 
 msgid "License:"
 msgstr "Ygtyýarnama:"
@@ -373,7 +373,7 @@ msgid "M3U generation completed!"
 msgstr "M3U nesli tamamlandy!"
 
 msgid "M3U generation error: %s"
-msgstr "M3U öndürmek ýalňyşlygy:% s"
+msgstr "M3U öndürmek ýalňyşlygy:%s"
 
 msgid "Minimum similarity for matching channels (higher = stricter)."
 msgstr "Gabat gelýän kanallar üçin iň az meňzeşlik (has ýokary = has berk)."
@@ -382,7 +382,7 @@ msgid "Movie Services Reference"
 msgstr "Kino hyzmatlaryna salgylanma"
 
 msgid "Network (%s) - other devices on the LAN"
-msgstr "Tor (% s) - LAN-daky beýleki enjamlar"
+msgstr "Tor (%s) - LAN-daky beýleki enjamlar"
 
 #, fuzzy
 msgid "New version available: v{}"
@@ -406,7 +406,7 @@ msgid "No channels found"
 msgstr "Kanal tapylmady"
 
 msgid "No channels found for: %s"
-msgstr "Kanal tapylmady:% s"
+msgstr "Kanal tapylmady:%s"
 
 msgid "No items available"
 msgstr "Hiç zat ýok"
@@ -418,13 +418,13 @@ msgid "No selection"
 msgstr "Saýlaw ýok"
 
 msgid "No valid channels for: %s"
-msgstr "Dogry kanallar ýok:% s"
+msgstr "Dogry kanallar ýok:%s"
 
 msgid "Nothing to remove for: {}"
 msgstr "Aýyrjak zat ýok: {}"
 
 msgid "Now %s"
-msgstr "Indi% s"
+msgstr "Indi%s"
 
 msgid "Only one specific country"
 msgstr "Diňe belli bir ýurt"
@@ -516,10 +516,10 @@ msgid "Save"
 msgstr "Saklaň"
 
 msgid "Saved in: %(path)s"
-msgstr "Saklanan:% (ýol) s"
+msgstr ""
 
 msgid "Saved in: %s"
-msgstr "Saklanan:% s"
+msgstr "Saklanan:%s"
 
 msgid "Schedule type:"
 msgstr "Iş meýilnamasynyň görnüşi:"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "Topokarky"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "Jemi kanallar:% (jemi_ kanallar) d"
+msgstr ""
 
 msgid "UPPERCASE"
 msgstr "ÜPJÜNÇILIK"

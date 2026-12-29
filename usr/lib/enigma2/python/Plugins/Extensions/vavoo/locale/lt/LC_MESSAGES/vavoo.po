@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Šalys"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Šalys: %(sugeneruota)d/%(iš viso)d"
+msgstr "Šalys: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Šalis: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Nepavyko atnaujinti tarpinio serverio:"
 
 msgid "Failed: %(failed)d"
-msgstr "Nepavyko: %(nepavyko)d"
+msgstr "Nepavyko: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Pataisykite talpyklą"

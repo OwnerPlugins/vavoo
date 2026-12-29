@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Lönd"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Lönd: %(mynduð)d/%(total)d"
+msgstr "Lönd: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Land: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Mistókst að endurnýja umboð:"
 
 msgid "Failed: %(failed)d"
-msgstr "Mistókst: %(mistókst)d"
+msgstr "Mistókst: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Lagaðu skyndiminni"

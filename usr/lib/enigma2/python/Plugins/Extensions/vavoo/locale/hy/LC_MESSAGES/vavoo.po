@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Երկրներ"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Երկրներ՝ %(գեներացված)d/%(ընդհանուր)d"
+msgstr "Երկրներ՝ %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Երկիր՝ %s"

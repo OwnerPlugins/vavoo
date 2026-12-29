@@ -12,10 +12,10 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "(%d channels)?"
-msgstr "(% d channels)?"
+msgstr "(%d channels)?"
 
 msgid "(%s files deleted)"
-msgstr "(% s ھۆججەتلەر ئۆچۈرۈلدى)"
+msgstr "(%s ھۆججەتلەر ئۆچۈرۈلدى)"
 
 msgid "(you have v{})"
 msgstr "(سىزدە v {} بار)"
@@ -93,7 +93,7 @@ msgid "? Proxy Unknown"
 msgstr "؟ ۋاكالەتچى نامەلۇم"
 
 msgid "All countries (%d)"
-msgstr "بارلىق دۆلەتلەر (% d)"
+msgstr "بارلىق دۆلەتلەر (%d)"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "باشقا بىر دۆلەتكە ئېكسپورت قىلىنىۋاتىدۇ. ساقلاپ تۇرۇڭ."
@@ -169,7 +169,7 @@ msgid "Channels"
 msgstr "قاناللار"
 
 msgid "Channels: %d"
-msgstr "قاناللار:% d"
+msgstr "قاناللار:%d"
 
 msgid "Checking proxy..."
 msgstr "ۋاكالەتچى تەكشۈرۈش ..."
@@ -202,10 +202,10 @@ msgid "Countries"
 msgstr "دۆلەتلەر"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "دۆلەتلەر:% (ھاسىل قىلىنغان) d /% (ئومۇمىي) d"
+msgstr ""
 
 msgid "Country: %s"
-msgstr "دۆلەت:% s"
+msgstr "دۆلەت:%s"
 
 msgid "Create EPG source for EPGImport with Vavoo program data"
 msgstr "Vavoo پروگرامما سانلىق مەلۇماتلىرى بىلەن EPGImport ئۈچۈن EPG مەنبە قۇرۇڭ"
@@ -279,7 +279,7 @@ msgid "Error starting channel"
 msgstr "باشلاش قانىلىدا خاتالىق"
 
 msgid "Error: %s"
-msgstr "خاتالىق:% s"
+msgstr "خاتالىق:%s"
 
 msgid "Exit"
 msgstr "چىقىش"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ۋاكالەتچى يېڭىلانمىدى:"
 
 msgid "Failed: %(failed)d"
-msgstr "مەغلۇپ بولدى:% (مەغلۇپ بولدى) d"
+msgstr ""
 
 msgid "Fix Cache"
 msgstr "Cache نى ئوڭشاڭ"
@@ -324,13 +324,13 @@ msgid "Generate .m3u files (Ok for Exec)"
 msgstr ".M3u ھۆججىتىنى ھاسىل قىلىڭ (Exec for Ok)"
 
 msgid "Generate .m3u files and save to device %s."
-msgstr ".M3u ھۆججىتىنى ھاسىل قىلىڭ ۋە% s ئۈسكۈنىگە ساقلاڭ."
+msgstr ".M3u ھۆججىتىنى ھاسىل قىلىڭ ۋە%s ئۈسكۈنىگە ساقلاڭ."
 
 msgid "Generate .m3u files and save to device %s?"
-msgstr ".M3u ھۆججىتىنى ھاسىل قىلىپ ،% s ئۈسكۈنىگە ساقلىۋېلىڭ؟"
+msgstr ".M3u ھۆججىتىنى ھاسىل قىلىپ ،%s ئۈسكۈنىگە ساقلىۋېلىڭ؟"
 
 msgid "Generate .m3u files for ALL %d countries?"
-msgstr "ALL% d دۆلەتلىرى ئۈچۈن .m3u ھۆججىتى ھاسىل قىلىڭ؟"
+msgstr "ALL%d دۆلەتلىرى ئۈچۈن .m3u ھۆججىتى ھاسىل قىلىڭ؟"
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "EPG نى قايتا ماسلاشتۇرۇش ۋە گۈللەرنى يېڭىلاش ، ھازىردىن باشلاپ ھېسابلاش."
@@ -345,7 +345,7 @@ msgid "Keyboard"
 msgstr "كۇنۇپكا تاختىسى"
 
 msgid "Last channel update: %s"
-msgstr "ئاخىرقى قانالنىڭ يېڭىلىنىشى:% s"
+msgstr "ئاخىرقى قانالنىڭ يېڭىلىنىشى:%s"
 
 msgid "License:"
 msgstr "ئىجازەتنامە:"
@@ -373,7 +373,7 @@ msgid "M3U generation completed!"
 msgstr "M3U ئەۋلاد تاماملاندى!"
 
 msgid "M3U generation error: %s"
-msgstr "M3U ئەۋلاد خاتالىق:% s"
+msgstr "M3U ئەۋلاد خاتالىق:%s"
 
 msgid "Minimum similarity for matching channels (higher = stricter)."
 msgstr "ماس كېلىدىغان قاناللارنىڭ ئەڭ تۆۋەن ئوخشاشلىقى (تېخىمۇ يۇقىرى = تېخىمۇ قاتتىق)."
@@ -382,7 +382,7 @@ msgid "Movie Services Reference"
 msgstr "كىنو مۇلازىمىتى پايدىلىنىش ماتېرىيالى"
 
 msgid "Network (%s) - other devices on the LAN"
-msgstr "تور (% s) - LAN دىكى باشقا ئۈسكۈنىلەر"
+msgstr "تور (%s) - LAN دىكى باشقا ئۈسكۈنىلەر"
 
 #, fuzzy
 msgid "New version available: v{}"
@@ -406,7 +406,7 @@ msgid "No channels found"
 msgstr "ھېچقانداق قانال تېپىلمىدى"
 
 msgid "No channels found for: %s"
-msgstr "ھېچقانداق قانال تېپىلمىدى:% s"
+msgstr "ھېچقانداق قانال تېپىلمىدى:%s"
 
 msgid "No items available"
 msgstr "ھېچقانداق تۈر يوق"
@@ -418,13 +418,13 @@ msgid "No selection"
 msgstr "تاللاش يوق"
 
 msgid "No valid channels for: %s"
-msgstr "ئۈنۈملۈك قانال يوق:% s"
+msgstr "ئۈنۈملۈك قانال يوق:%s"
 
 msgid "Nothing to remove for: {}"
 msgstr "چىقىرىۋېتىدىغان ھېچ نەرسە يوق: {}"
 
 msgid "Now %s"
-msgstr "ھازىر% s"
+msgstr "ھازىر%s"
 
 msgid "Only one specific country"
 msgstr "پەقەت بىرلا ئالاھىدە دۆلەت"
@@ -516,10 +516,10 @@ msgid "Save"
 msgstr "ساقلاش"
 
 msgid "Saved in: %(path)s"
-msgstr "ساقلانغان:% (يول) s"
+msgstr ""
 
 msgid "Saved in: %s"
-msgstr "ساقلانغان:% s"
+msgstr "ساقلانغان:%s"
 
 msgid "Schedule type:"
 msgstr "ۋاقىت جەدۋىلى:"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "ئۈستى"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "ئومۇمىي قانال:% (total_channels) d"
+msgstr ""
 
 msgid "UPPERCASE"
 msgstr ""

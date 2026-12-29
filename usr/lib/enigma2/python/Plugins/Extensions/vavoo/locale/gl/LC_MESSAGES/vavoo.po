@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Países"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Países: %(xerado)d/%(total)d"
+msgstr "Países: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "País: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Produciuse un erro ao actualizar o proxy:"
 
 msgid "Failed: %(failed)d"
-msgstr "Fallou: %(fallou)d"
+msgstr "Fallou: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Corrixir caché"

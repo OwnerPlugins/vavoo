@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "देश"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "देश: %(व्युत्पन्न)d/%(एकूण)d"
+msgstr "देश: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "देश: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "प्रॉक्सी रीफ्रेश करण्यात अयशस्वी:"
 
 msgid "Failed: %(failed)d"
-msgstr "अयशस्वी: %(अयशस्वी)d"
+msgstr "अयशस्वी: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "कॅशे निश्चित करा"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "जतन करा"
 
 msgid "Saved in: %(path)s"
-msgstr "यामध्ये जतन केले: %(पथ)s"
+msgstr "यामध्ये जतन केले: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "यामध्ये जतन केले: %s"

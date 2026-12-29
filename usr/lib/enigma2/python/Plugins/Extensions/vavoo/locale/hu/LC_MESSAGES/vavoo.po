@@ -415,7 +415,7 @@ msgid "No changelog provided."
 msgstr "Nem található csatorna a következőhöz: {}"
 
 msgid "No channels found"
-msgstr "Nem található csatorna a következőhöz: {}"
+msgstr ""
 
 msgid "No channels found for: %s"
 msgstr "Nem található csatorna a következőhöz: %s"
@@ -648,10 +648,7 @@ msgid "Vavoo Stream Live Plugin"
 msgstr "Vavoo élő közvetítés bővítmény"
 
 msgid "Vavoo bouquets removed successfully!"
-msgstr "Vavoo csokrok sikeresen eltávolítva!"
-"Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!Vavoo csokrok sikeresen eltávolítva!\n"
-"\n"
-"(%s fájl törölve)"
+msgstr ""
 
 msgid "Vavoo is already running."
 msgstr "A Vavoo már fut."

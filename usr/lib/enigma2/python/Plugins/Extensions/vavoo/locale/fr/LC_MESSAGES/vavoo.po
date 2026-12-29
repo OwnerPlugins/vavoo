@@ -502,7 +502,7 @@ msgid "Execution progress"
 msgstr "Avancement de l'exécution"
 
 msgid "Exit"
-msgstr "Sortie"
+msgstr "Quitter"
 
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Quittez et rouvrez le plugin pour voir le nouvel arrière-plan."
@@ -1061,7 +1061,7 @@ msgid "Picture: not known yet"
 msgstr "Photo : pas encore connu"
 
 msgid "Play"
-msgstr "Jouer"
+msgstr "Lire"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Jouer dans la fenêtre (encore une fois : plein écran)"
@@ -1320,7 +1320,7 @@ msgid "SELECT YOUR CHOICE"
 msgstr "SÉLECTIONNEZ VOTRE CHOIX"
 
 msgid "Save"
-msgstr "Sauvegarder"
+msgstr "Enregistrer"
 
 msgid "Saved in: %(path)s"
 msgstr "Enregistré dans : %(path)s"
@@ -1820,8 +1820,8 @@ msgstr "✗ Échec du redémarrage"
 #~ msgstr "Choisissez la source du flux"
 
 #, fuzzy
-#~ msgid "Comma-separated country names (e.g. \\\\\\\\\\\\\\\\"
-#~ msgstr "Noms de pays séparés par des virgules (par exemple \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\"
+#~ msgid "Comma-separated country names (e.g. "
+#~ msgstr "Noms de pays séparés par des virgules (par exemple "
 
 #~ msgid "Configure Main Background Image."
 #~ msgstr "Configurer l'image de fond principale."

@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Lande"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Lande: %(gegenereer)d/%(totaal)d"
+msgstr "Lande: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Land: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Kon nie instaanbediener herlaai nie:"
 
 msgid "Failed: %(failed)d"
-msgstr "Misluk: %(misluk)d"
+msgstr "Misluk: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Maak Cache reg"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "Stoor"
 
 msgid "Saved in: %(path)s"
-msgstr "Gestoor in: %(pad)s"
+msgstr "Gestoor in: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Gestoor in: %s"

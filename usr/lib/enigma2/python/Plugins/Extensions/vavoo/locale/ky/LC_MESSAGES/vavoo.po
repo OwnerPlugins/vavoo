@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Өлкөлөр"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Өлкөлөр: %(түзүлгөн)d/%(жалпы)d"
+msgstr "Өлкөлөр: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Өлкө: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Прокси жаңыртылган жок:"
 
 msgid "Failed: %(failed)d"
-msgstr "Ишке ашкан жок: %(аткарылган)d"
+msgstr "Ишке ашкан жок: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Кэшти оңдоо"

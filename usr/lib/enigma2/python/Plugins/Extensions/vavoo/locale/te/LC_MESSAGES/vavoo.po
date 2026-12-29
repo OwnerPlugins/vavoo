@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "దేశాలు"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "దేశాలు: %(ఉత్పత్తి)d/%(మొత్తం)d"
+msgstr "దేశాలు: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "దేశం: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ప్రాక్సీని రిఫ్రెష్ చేయడంలో విఫలమైంది:"
 
 msgid "Failed: %(failed)d"
-msgstr "విఫలమైంది: %(విఫలమైంది)d"
+msgstr "విఫలమైంది: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "కాష్‌ని పరిష్కరించండి"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "సేవ్ చేయండి"
 
 msgid "Saved in: %(path)s"
-msgstr "ఇందులో సేవ్ చేయబడింది: %(మార్గం)s"
+msgstr "ఇందులో సేవ్ చేయబడింది: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "దీనిలో సేవ్ చేయబడింది: %s"

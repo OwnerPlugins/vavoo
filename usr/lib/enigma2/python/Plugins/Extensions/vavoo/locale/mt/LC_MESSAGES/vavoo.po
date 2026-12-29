@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Pajjiżi"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Pajjiżi: %(ġenerati)d/%(total)d"
+msgstr "Pajjiżi: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Pajjiż: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Naqas milli jġedded il-proxy:"
 
 msgid "Failed: %(failed)d"
-msgstr "Falla: %(falla)d"
+msgstr "Falla: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Waħħal il-Cache"

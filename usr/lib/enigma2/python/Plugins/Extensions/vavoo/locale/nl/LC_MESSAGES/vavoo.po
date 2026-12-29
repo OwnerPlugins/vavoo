@@ -118,7 +118,7 @@ msgid "Automatically enable the Vavoo EPG source(s) in EPGImport after each expo
 msgstr "Schakel na elke export automatisch de Vavoo EPG-bron(nen) in EPGImport in, zodat u ze daar niet zelf hoeft in te schakelen."
 
 msgid "Back"
-msgstr "Rug"
+msgstr "Terug"
 
 msgid "Backspace"
 msgstr ""
@@ -191,7 +191,7 @@ msgid "Configure service Reference Iptv-Gstreamer-Exteplayer3"
 msgstr "Service configureren Referentie Iptv-Gstreamer-Exteplayer3"
 
 msgid "Console"
-msgstr "Troosten"
+msgstr "Console"
 
 msgid "Continuing, proxy still syncing..."
 msgstr "Doorgaand, proxy synchroniseert nog steeds..."
@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Landen"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Landen: %(gegenereerd)d/%(totaal)d"
+msgstr "Landen: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Land: %s"
@@ -283,7 +283,7 @@ msgid "Error: %s"
 msgstr "Fout: %s"
 
 msgid "Exit"
-msgstr "Uitgang"
+msgstr "Afsluiten"
 
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Sluit de plug-in af en open deze opnieuw om de nieuwe achtergrond te zien."
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Kan de proxy niet vernieuwen:"
 
 msgid "Failed: %(failed)d"
-msgstr "Mislukt: %(mislukt)d"
+msgstr "Mislukt: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Cache repareren"
@@ -514,10 +514,10 @@ msgid "SELECT YOUR CHOICE"
 msgstr "SELECTEER UW KEUZE"
 
 msgid "Save"
-msgstr "Redden"
+msgstr "Opslaan"
 
 msgid "Saved in: %(path)s"
-msgstr "Opgeslagen in: %(pad)s"
+msgstr "Opgeslagen in: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "Opgeslagen in: %s"
@@ -530,7 +530,7 @@ msgid "Scheduled EPG/Bouquet Update:"
 msgstr "Schematype:"
 
 msgid "Search"
-msgstr "Zoekopdracht"
+msgstr "Zoeken"
 
 msgid "Search Channels:"
 msgstr "Kanalen zoeken:"

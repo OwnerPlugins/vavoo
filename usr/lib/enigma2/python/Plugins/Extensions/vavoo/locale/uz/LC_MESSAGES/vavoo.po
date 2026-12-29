@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Mamlakatlar"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Mamlakatlar: %(hosil qilingan)d/%(jami)d"
+msgstr "Mamlakatlar: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Mamlakat: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Proksi-serverni yangilab bo‘lmadi:"
 
 msgid "Failed: %(failed)d"
-msgstr "Muvaffaqiyatsiz: %(muvaffaqiyatsiz)d"
+msgstr "Muvaffaqiyatsiz: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Keshni tuzatish"

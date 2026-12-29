@@ -12,13 +12,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "(%d channels)?"
-msgstr "(% d ଚ୍ୟାନେଲଗୁଡିକ)?"
+msgstr "(%d ଚ୍ୟାନେଲଗୁଡିକ)?"
 
 msgid "(%s files deleted)"
-msgstr "(% s ଫାଇଲଗୁଡିକ ବିଲୋପ ହୋଇଛି)"
+msgstr "(%s ଫାଇଲଗୁଡିକ ବିଲୋପ ହୋଇଛି)"
 
 msgid "(you have v{})"
-msgstr "(ଆପଣଙ୍କର v {have ଅଛି)"
+msgstr ""
 
 msgid "- Add missing fields to all entries"
 msgstr "- ସମସ୍ତ ଏଣ୍ଟ୍ରିଗୁଡିକରେ ନିଖୋଜ କ୍ଷେତ୍ରଗୁଡିକ ଯୋଡନ୍ତୁ |"
@@ -93,7 +93,7 @@ msgid "? Proxy Unknown"
 msgstr "? ପ୍ରକ୍ସି ଅଜ୍ଞାତ |"
 
 msgid "All countries (%d)"
-msgstr "ସମସ୍ତ ଦେଶ (% d)"
+msgstr "ସମସ୍ତ ଦେଶ (%d)"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "ଅନ୍ୟ ଦେଶ ପାଇଁ ରପ୍ତାନି ପୂର୍ବରୁ ଚାଲିଛି | ଦୟାକରି ଅପେକ୍ଷା କରନ୍ତୁ |"
@@ -169,7 +169,7 @@ msgid "Channels"
 msgstr "ଚ୍ୟାନେଲଗୁଡିକ |"
 
 msgid "Channels: %d"
-msgstr "ଚ୍ୟାନେଲଗୁଡିକ:% d"
+msgstr "ଚ୍ୟାନେଲଗୁଡିକ:%d"
 
 msgid "Checking proxy..."
 msgstr "ପ୍ରକ୍ସି ଯାଞ୍ଚ କରୁଛି ..."
@@ -202,10 +202,10 @@ msgid "Countries"
 msgstr "ଦେଶଗୁଡିକ |"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "ଦେଶଗୁଡିକ:% (ଉତ୍ପାଦିତ) d /% (ସମୁଦାୟ) d"
+msgstr ""
 
 msgid "Country: %s"
-msgstr "ଦେଶ:% s"
+msgstr "ଦେଶ:%s"
 
 msgid "Create EPG source for EPGImport with Vavoo program data"
 msgstr "Vavoo ପ୍ରୋଗ୍ରାମ ତଥ୍ୟ ସହିତ EPGImport ପାଇଁ EPG ଉତ୍ସ ସୃଷ୍ଟି କରନ୍ତୁ |"
@@ -279,7 +279,7 @@ msgid "Error starting channel"
 msgstr "ଚ୍ୟାନେଲ ଆରମ୍ଭ କରିବାରେ ତ୍ରୁଟି |"
 
 msgid "Error: %s"
-msgstr "ତ୍ରୁଟି:% s"
+msgstr "ତ୍ରୁଟି:%s"
 
 msgid "Exit"
 msgstr "ପ୍ରସ୍ଥାନ"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ପ୍ରକ୍ସି ସତେଜ କରିବାରେ ବିଫଳ:"
 
 msgid "Failed: %(failed)d"
-msgstr "ବିଫଳ:% (ବିଫଳ) d"
+msgstr ""
 
 msgid "Fix Cache"
 msgstr "କ୍ୟାଚ୍ ଠିକ୍ କରନ୍ତୁ |"
@@ -324,13 +324,13 @@ msgid "Generate .m3u files (Ok for Exec)"
 msgstr ".M3u ଫାଇଲଗୁଡିକ ସୃଷ୍ଟି କରନ୍ତୁ (Exec ପାଇଁ ଠିକ ଅଛି)"
 
 msgid "Generate .m3u files and save to device %s."
-msgstr ".M3u ଫାଇଲଗୁଡିକ ସୃଷ୍ଟି କରନ୍ତୁ ଏବଂ ଉପକରଣ% s କୁ ସେଭ୍ କରନ୍ତୁ |"
+msgstr ".M3u ଫାଇଲଗୁଡିକ ସୃଷ୍ଟି କରନ୍ତୁ ଏବଂ ଉପକରଣ%s କୁ ସେଭ୍ କରନ୍ତୁ |"
 
 msgid "Generate .m3u files and save to device %s?"
-msgstr ".M3u ଫାଇଲଗୁଡିକ ସୃଷ୍ଟି କରନ୍ତୁ ଏବଂ% s ଉପକରଣରେ ସଂରକ୍ଷଣ କରନ୍ତୁ?"
+msgstr ".M3u ଫାଇଲଗୁଡିକ ସୃଷ୍ଟି କରନ୍ତୁ ଏବଂ%s ଉପକରଣରେ ସଂରକ୍ଷଣ କରନ୍ତୁ?"
 
 msgid "Generate .m3u files for ALL %d countries?"
-msgstr "ସମସ୍ତ% d ଦେଶ ପାଇଁ .m3u ଫାଇଲ ସୃଷ୍ଟି କରନ୍ତୁ?"
+msgstr "ସମସ୍ତ%d ଦେଶ ପାଇଁ .m3u ଫାଇଲ ସୃଷ୍ଟି କରନ୍ତୁ?"
 
 msgid "How often to re-match EPG and refresh bouquets, counting from now."
 msgstr "କେତେଥର EPG କୁ ପୁନ match ମେଳାଇବା ଏବଂ ପୁଷ୍ପଗୁଡ଼ିକୁ ସତେଜ କରିବା, ବର୍ତ୍ତମାନଠାରୁ ଗଣନା କରିବା |"
@@ -345,7 +345,7 @@ msgid "Keyboard"
 msgstr "କୀବୋର୍ଡ୍ |"
 
 msgid "Last channel update: %s"
-msgstr "ଶେଷ ଚ୍ୟାନେଲ ଅଦ୍ୟତନ:% s"
+msgstr "ଶେଷ ଚ୍ୟାନେଲ ଅଦ୍ୟତନ:%s"
 
 msgid "License:"
 msgstr "ଲାଇସେନ୍ସ:"
@@ -373,7 +373,7 @@ msgid "M3U generation completed!"
 msgstr "M3U ପି generation ଼ି ସମାପ୍ତ!"
 
 msgid "M3U generation error: %s"
-msgstr "M3U ଉତ୍ପାଦନ ତ୍ରୁଟି:% s"
+msgstr "M3U ଉତ୍ପାଦନ ତ୍ରୁଟି:%s"
 
 msgid "Minimum similarity for matching channels (higher = stricter)."
 msgstr "ମେଳ ଖାଉଥିବା ଚ୍ୟାନେଲଗୁଡ଼ିକ ପାଇଁ ସର୍ବନିମ୍ନ ସମାନତା (ଉଚ୍ଚ = କଠିନ) |"
@@ -382,7 +382,7 @@ msgid "Movie Services Reference"
 msgstr "ଚଳଚ୍ଚିତ୍ର ସେବା ସନ୍ଦର୍ଭ"
 
 msgid "Network (%s) - other devices on the LAN"
-msgstr "ନେଟୱାର୍କ (% s) - LAN ରେ ଥିବା ଅନ୍ୟ ଉପକରଣଗୁଡ଼ିକ |"
+msgstr "ନେଟୱାର୍କ (%s) - LAN ରେ ଥିବା ଅନ୍ୟ ଉପକରଣଗୁଡ଼ିକ |"
 
 #, fuzzy
 msgid "New version available: v{}"
@@ -406,7 +406,7 @@ msgid "No channels found"
 msgstr "କ channels ଣସି ଚ୍ୟାନେଲ ମିଳିଲା ନାହିଁ |"
 
 msgid "No channels found for: %s"
-msgstr "କ% ଣସି ଚ୍ୟାନେଲ ମିଳିଲା ନାହିଁ:% s |"
+msgstr ""
 
 msgid "No items available"
 msgstr "କ items ଣସି ଆଇଟମ୍ ଉପଲବ୍ଧ ନାହିଁ |"
@@ -418,13 +418,13 @@ msgid "No selection"
 msgstr "କ selection ଣସି ଚୟନ ନାହିଁ |"
 
 msgid "No valid channels for: %s"
-msgstr ":% S ପାଇଁ କ valid ଣସି ବ valid ଧ ଚ୍ୟାନେଲ ନାହିଁ |"
+msgstr ":%s ପାଇଁ କ valid ଣସି ବ valid ଧ ଚ୍ୟାନେଲ ନାହିଁ |"
 
 msgid "Nothing to remove for: {}"
 msgstr "ଅପସାରଣ କରିବାକୁ କିଛି ନାହିଁ: {}"
 
 msgid "Now %s"
-msgstr "ବର୍ତ୍ତମାନ% s"
+msgstr "ବର୍ତ୍ତମାନ%s"
 
 msgid "Only one specific country"
 msgstr "କେବଳ ଗୋଟିଏ ନିର୍ଦ୍ଦିଷ୍ଟ ଦେଶ |"
@@ -516,10 +516,10 @@ msgid "Save"
 msgstr "ସଞ୍ଚୟ କରନ୍ତୁ |"
 
 msgid "Saved in: %(path)s"
-msgstr "ସେଭ୍ ହୋଇଛି:% (ପଥ) s"
+msgstr ""
 
 msgid "Saved in: %s"
-msgstr "ସେଭ୍ ହୋଇଛି:% s"
+msgstr "ସେଭ୍ ହୋଇଛି:%s"
 
 msgid "Schedule type:"
 msgstr "କାର୍ଯ୍ୟସୂଚୀ ପ୍ରକାର:"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr "ଶୀର୍ଷ"
 
 msgid "Total channels: %(total_channels)d"
-msgstr "ସମୁଦାୟ ଚ୍ୟାନେଲଗୁଡିକ:% (ସମୁଦାୟ_ ଚ୍ୟାନେଲଗୁଡିକ) d"
+msgstr ""
 
 msgid "UPPERCASE"
 msgstr "UPPERCASE |"

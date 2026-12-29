@@ -203,7 +203,7 @@ msgid "Countries"
 msgstr "Tíortha"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Tíortha: %(ghinte)d/%(total)d"
+msgstr "Tíortha: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Tír: %s"
@@ -304,7 +304,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Theip ar an seachfhreastalaí a athnuachan:"
 
 msgid "Failed: %(failed)d"
-msgstr "Theip ar: %(theip)d"
+msgstr "Theip ar: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Deisigh Taisce"

@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Кишварҳо"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Кишварҳо: %(тавлидшуда)d/%(ҳамагӣ)d"
+msgstr "Кишварҳо: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Кишвар: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Проксиро навсозӣ карда натавонист:"
 
 msgid "Failed: %(failed)d"
-msgstr "Муваффақ нашуд: %(ноком)d"
+msgstr "Муваффақ нашуд: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Ислоҳи кэш"

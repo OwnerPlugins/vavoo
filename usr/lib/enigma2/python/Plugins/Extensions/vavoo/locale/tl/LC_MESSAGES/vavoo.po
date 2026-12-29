@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "Mga bansa"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "Mga Bansa: %(binuo)d/%(kabuuan)d"
+msgstr "Mga Bansa: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "Bansa: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "Nabigong i-refresh ang proxy:"
 
 msgid "Failed: %(failed)d"
-msgstr "Nabigo: %(nabigo)d"
+msgstr "Nabigo: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "Ayusin ang Cache"

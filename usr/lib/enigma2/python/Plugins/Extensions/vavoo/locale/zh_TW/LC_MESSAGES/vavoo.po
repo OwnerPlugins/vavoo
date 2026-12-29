@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "國家"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "國家：%（生成）d/%（總計）d"
+msgstr ""
 
 msgid "Country: %s"
 msgstr "國家：%s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "刷新代理失敗："
 
 msgid "Failed: %(failed)d"
-msgstr "失敗：%（失敗）d"
+msgstr ""
 
 msgid "Fix Cache"
 msgstr "修復快取"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "節省"
 
 msgid "Saved in: %(path)s"
-msgstr "儲存在：%(路徑)s"
+msgstr "儲存在：%(path)s"
 
 msgid "Saved in: %s"
 msgstr "保存於：%s"

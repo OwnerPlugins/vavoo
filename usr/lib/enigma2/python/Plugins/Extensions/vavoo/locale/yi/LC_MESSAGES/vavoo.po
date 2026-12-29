@@ -12,7 +12,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 msgid "(%d channels)?"
-msgstr "(% ד טשאַנאַלז)?"
+msgstr ""
 
 msgid "(%s files deleted)"
 msgstr "(%s טעקעס אויסגעמעקט)"
@@ -93,7 +93,7 @@ msgid "? Proxy Unknown"
 msgstr "? פּראָקסי אומבאַקאַנט"
 
 msgid "All countries (%d)"
-msgstr "אַלע לענדער (%ד)"
+msgstr ""
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "אַן עקספּאָרט פֿאַר אן אנדער לאַנד איז שוין אין פּראָגרעס. ביטע וואַרטן."
@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "לענדער"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "לענדער: %(דזשענערייטאַד)ד/%(גאַנץ)ד"
+msgstr "לענדער: %(generated)dד/%(total)dד"
 
 msgid "Country: %s"
 msgstr "לאַנד: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ניט געקענט דערפרישן פראקסי:"
 
 msgid "Failed: %(failed)d"
-msgstr "ניט אַנדערש: %(ניט אַנדערש) ד"
+msgstr "ניט אַנדערש: %(failed)dד"
 
 msgid "Fix Cache"
 msgstr "פאַרריכטן קאַש"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "היט"
 
 msgid "Saved in: %(path)s"
-msgstr "געראטעוועט אין: %(דרך)s"
+msgstr "געראטעוועט אין: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "געראטעוועט אין: %s"
@@ -596,7 +596,7 @@ msgid "Top"
 msgstr ""
 
 msgid "Total channels: %(total_channels)d"
-msgstr "גאַנץ טשאַנאַלז: %(טאָטאַל_טשאַננעלס)ד"
+msgstr "גאַנץ טשאַנאַלז: %(total_channels)dד"
 
 msgid "UPPERCASE"
 msgstr "קאַפּיטאַל"

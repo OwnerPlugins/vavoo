@@ -415,7 +415,7 @@ msgid "No changelog provided."
 msgstr "Nenašli sa žiadne kanály: {}"
 
 msgid "No channels found"
-msgstr "Nenašli sa žiadne kanály: {}"
+msgstr ""
 
 msgid "No channels found for: %s"
 msgstr "Nenašli sa žiadne kanály pre: %s"
@@ -647,9 +647,7 @@ msgid "Vavoo Stream Live Plugin"
 msgstr "Doplnok Vavoo Stream Live"
 
 msgid "Vavoo bouquets removed successfully!"
-msgstr "Vavoo kytice boli úspešne odstránené!"
-"Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Vavoo kytice boli úspešne odstránené!Kytice Vavoo boli úspešne odstránené!\n"
-"(Odstránených súborov: %s)"
+msgstr ""
 
 msgid "Vavoo is already running."
 msgstr "Vavoo už beží."

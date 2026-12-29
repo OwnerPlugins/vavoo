@@ -202,7 +202,7 @@ msgid "Countries"
 msgstr "ದೇಶಗಳು"
 
 msgid "Countries: %(generated)d/%(total)d"
-msgstr "ದೇಶಗಳು: %(ಉತ್ಪಾದಿತ)d/%(ಒಟ್ಟು)d"
+msgstr "ದೇಶಗಳು: %(generated)d/%(total)d"
 
 msgid "Country: %s"
 msgstr "ದೇಶ: %s"
@@ -303,7 +303,7 @@ msgid "Failed to refresh proxy:"
 msgstr "ಪ್ರಾಕ್ಸಿಯನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ:"
 
 msgid "Failed: %(failed)d"
-msgstr "ವಿಫಲವಾಗಿದೆ: %(ವಿಫಲವಾಗಿದೆ)d"
+msgstr "ವಿಫಲವಾಗಿದೆ: %(failed)d"
 
 msgid "Fix Cache"
 msgstr "ಸಂಗ್ರಹವನ್ನು ಸರಿಪಡಿಸಿ"
@@ -516,7 +516,7 @@ msgid "Save"
 msgstr "ಉಳಿಸಿ"
 
 msgid "Saved in: %(path)s"
-msgstr "ಇದರಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ: %(ಮಾರ್ಗ)s"
+msgstr "ಇದರಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ: %(path)s"
 
 msgid "Saved in: %s"
 msgstr "ಇದರಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ: %s"
