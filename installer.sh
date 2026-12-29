@@ -4,18 +4,14 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.98'
+version='1.99'
 # The notes the plugin's update popup shows (vUtils.
 # check_remote_installer_version() reads notes=). Never a line with
 # "changelog" and an equals sign: 1.95 / 1.96 read that, and on DreamOS
 # (Python 2) their popup took Enigma2 down with its text - with nothing
 # found they show "No changelog provided." and update. ASCII only: they
 # write this file with Python 2's ASCII codec.
-notes="- DreamOS / Python 2: Enigma2 no longer goes down when the plugin
-  offers an update (1.95 and 1.96 crashed at every opening once a newer
-  version was out)
-- The log's [PERF] and [CPU] lines no longer count a clock that was
-  set after the box started"
+notes="- Fixed crash in some languages caused by broken translations"
 
 LOGFILE=/tmp/vavoo_install.log
 
