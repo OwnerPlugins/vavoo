@@ -415,8 +415,10 @@ check(
         k in entries] == [
             "remind",
             "record",
-            "watch"] and entries[0][0] == "Remind me" and entries[1][0] == "Record",
-    "OK on it: Remind me / Record / Watch")
+            "series",
+            "watch"] and entries[0][0] == "Remind me" and entries[1][0] == "Record"
+    and entries[2][0] == "Record every episode",
+    "OK on it: Remind me / Record / Record every episode / Watch")
 started = []
 plugin.REMINDERS.start = lambda session=None: started.append(session)
 choose("remind")

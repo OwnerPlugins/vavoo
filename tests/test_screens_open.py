@@ -123,6 +123,7 @@ SCREENS = [
     ("guide over the player", lambda s: make(plugin.VavooGuide, s, CH, 0, "Italy", over_player=True,
                                              on_zap=lambda d: None)),
     ("Recordings", lambda s: make(plugin.VavooRecordings, s)),
+    ("On now", lambda s: make(plugin.VavooOnNow, s)),
     ("Choose countries", lambda s: make(plugin.VavooCountries, s, ["Albania", "Italy"])),
     ("first run countries", lambda s: make(plugin.VavooCountries, s, ["Albania", "Italy"], True)),
     ("Parental Control", lambda s: make(plugin.VavooParental, s, ["Italy", "Albania"])),

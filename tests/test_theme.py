@@ -478,6 +478,7 @@ keys = [k for _l, k in entries]
 check(
     set(keys) == {
         "settings",
+        "on_now",
         "reload_bouquets",
         "remove_all",
         "epg_import",
@@ -619,6 +620,24 @@ check(
         "Portugal") and len(
             mv.widgets["menulist"].rows) == 2,
     "no favourites: no row; the highlight stays on Portugal")
+plugin.cfg.list_epg = V(True)
+mv._on_countries_response(
+    '["Portugal", "France"]', None, {
+        "portugal": 174, "france": 90}, 3, [{"name": "x"}], 2)
+check([r[0][1] for r in mv.widgets["menulist"].rows] == [
+    plugin.FAVOURITES_ROW, plugin.RECENT_ROW, plugin.ONNOW_ROW,
+    plugin.REMINDERS_ROW, "France", "Portugal"],
+    "the guide on (Now/Next): On now after the recently watched, before "
+    "Recordings, as the app")
+on_now = []
+mv.open_on_now = lambda: on_now.append(1)
+mv.widgets["menulist"].moveToIndex(2)
+mv.ok()
+check(on_now == [1], "OK on it: On now")
+mv._on_countries_response("[]", None, {}, 0)
+check(plugin.ONNOW_ROW not in [r[0][1] for r in mv.widgets["menulist"].rows],
+      "no countries: no On now row")
+plugin.cfg.list_epg = V(False)
 plugin.cfg.show_counts = V(True)
 opened = []
 mv.open_favourites = lambda: opened.append("fav")

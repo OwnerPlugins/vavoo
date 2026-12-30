@@ -208,6 +208,16 @@ def fill_favourites(scr):
     scr._build_list()
 
 
+def fill_onnow(scr):
+    now = time.time()
+    scr._all = [(dict(c, country_name="Italy", country_code="it"),
+                 (now - 600, now + 1200, u"Calcio: Inter – Milán", u"Dé",
+                  u"Sport / Calcio"), "sport") for c in CHANNELS]
+    scr.countries = [(u"Italy", "it"), (u"France", "fr")]
+    scr._loading = False
+    scr.refresh(0)
+
+
 SCREENS = [
     ("MainVavoo", lambda s: make(plugin.MainVavoo, s), fill_main),
     ("channel list", lambda s: make(plugin.vavoo, s, "Italy", None), fill_channels),
@@ -218,6 +228,7 @@ SCREENS = [
     ("guide over the player", lambda s: make(plugin.VavooGuide, s, GUIDE_CH, 0, "Italy", over_player=True,
                                              on_zap=lambda d: None), None),
     ("Recordings", lambda s: make(plugin.VavooRecordings, s), None),
+    ("On now", lambda s: make(plugin.VavooOnNow, s), fill_onnow),
     ("Choose countries", lambda s: make(
         plugin.VavooCountries, s, ["Albania", "Italy"]), None),
     ("Parental Control", lambda s: make(

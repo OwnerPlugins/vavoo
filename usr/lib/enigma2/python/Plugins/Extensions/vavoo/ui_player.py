@@ -2520,7 +2520,7 @@ class Playstream2(
             if current is None:
                 return "No programme found"
 
-            start, stop, title, description = current
+            start, stop, title, description = current[:4]
             return "{}-{} {} - {}".format(
                 vUtils.epg_clock(start), vUtils.epg_clock(stop),
                 to_string(title), to_string(description))

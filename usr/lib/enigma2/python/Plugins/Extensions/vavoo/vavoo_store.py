@@ -955,6 +955,147 @@ def next_alarm(kind=None):
     return min(times) if times else None
 
 
+# ------------------------------------------------------------------ rules
+#
+# vavoo_rules.json: {"format": "vavoo_rules", "version": 1,
+#   "rules": [{"id", "kind": "alert" | "series", "text",
+#              "action": "remind" | "record", "url" (a series: its
+#              channel's address), "name", "country", "country_code",
+#              "logo"}],
+#   "done": {key: stop}}
+# (the app's Rules.kt). An alert: a word looked for in every programme
+# title of the guides; a series: every episode of a title on one
+# channel, recorded. vavoo_rules.scan() turns them into timers; "done"
+# holds the programmes it has set a timer for already (until a day
+# after their end), so a timer the user cancelled is not set again.
+
+RULES_FORMAT = "vavoo_rules"
+RULE_ALERT = "alert"
+RULE_SERIES = "series"
+_rules_lock = threading.RLock()
+
+
+def rules_file():
+    return data_file("vavoo_rules.json")
+
+
+def _clean_rule(entry):
+    if not isinstance(entry, dict):
+        return None
+    kind = to_text(entry.get("kind"))
+    text = u" ".join(to_text(entry.get("text")).split())[:80]
+    if kind not in (RULE_ALERT, RULE_SERIES) or not text:
+        return None
+    url = to_text(entry.get("url")).strip()
+    if kind == RULE_SERIES and not url:
+        return None
+    try:
+        rule_id = int(entry.get("id") or 0)
+    except Exception:
+        rule_id = 0
+    # (a series is always recorded, as in the app)
+    action = KIND_RECORD if kind == RULE_SERIES or \
+        to_text(entry.get("action")) == KIND_RECORD else KIND_REMIND
+    out = {"id": rule_id, "kind": kind, "text": text, "action": action,
+           "url": url}
+    for key in ("name", "country", "country_code", "logo"):
+        out[key] = to_text(entry.get(key) or u"")
+    return out
+
+
+def _load_rules_data():
+    data = _read_json(rules_file(), {})
+    if not isinstance(data, dict):
+        data = {}
+    raw = data.get("rules")
+    rules = [r for r in (_clean_rule(e) for e in raw or ()) if r] \
+        if isinstance(raw, list) else []
+    seen = set()
+    for rule in rules:
+        # (ids made unique: a hand-edited file may repeat one)
+        while not rule["id"] or rule["id"] in seen:
+            rule["id"] = max(seen or [0]) + 1
+        seen.add(rule["id"])
+    done = {}
+    raw_done = data.get("done")
+    if isinstance(raw_done, dict):
+        for key, stop in raw_done.items():
+            stop = _number(stop, None)
+            if stop is not None:
+                done[to_text(key)] = int(stop)
+    return rules, done
+
+
+def _save_rules_data(rules, done):
+    return _write_json(rules_file(), {"format": RULES_FORMAT, "version": 1,
+                                      "rules": rules, "done": done})
+
+
+def load_rules(kind=None):
+    """[rule] in the order they were made (copies)."""
+    with _rules_lock:
+        rules = _load_rules_data()[0]
+    return [r for r in rules if kind is None or r["kind"] == kind]
+
+
+def add_rule(kind, text, action=KIND_REMIND, url=u"", name=u"",
+             country=u"", country_code=u"", logo=u""):
+    """A new alert / series (it replaces the one with the same text -
+    a series: on the same channel). Returns it, or None."""
+    rule = _clean_rule({
+        "id": int(time.time() * 1000), "kind": kind, "text": text,
+        "action": action, "url": url, "name": name, "country": country,
+        "country_code": country_code, "logo": logo})
+    if rule is None:
+        return None
+    key = normalize(rule["text"])
+    with _rules_lock:
+        rules, done = _load_rules_data()
+        rules = [r for r in rules
+                 if not (r["kind"] == kind and normalize(r["text"]) == key
+                         and (kind == RULE_ALERT or r["url"] == rule["url"]))]
+        if any(r["id"] >= rule["id"] for r in rules):
+            rule["id"] = max(r["id"] for r in rules) + 1
+        rules.append(rule)
+        return dict(rule) if _save_rules_data(rules, done) else None
+
+
+def remove_rule(rule_id):
+    with _rules_lock:
+        rules, done = _load_rules_data()
+        kept = [r for r in rules if r["id"] != rule_id]
+        if len(kept) == len(rules):
+            return False
+        return _save_rules_data(kept, done)
+
+
+def series_rule(url, title):
+    """The series rule of this channel's programme title, or None."""
+    url = to_text(url)
+    key = normalize(title)
+    for rule in load_rules(RULE_SERIES):
+        if rule["url"] == url and normalize(rule["text"]) == key:
+            return rule
+    return None
+
+
+def rules_done(now=None):
+    """{key: stop} of the programmes the rules set timers for (the
+    ones that ended over a day ago left out)."""
+    now = time.time() if now is None else now
+    with _rules_lock:
+        done = _load_rules_data()[1]
+    return dict((k, v) for k, v in done.items() if v > now - 86400)
+
+
+def save_rules_done(done, now=None):
+    now = time.time() if now is None else now
+    with _rules_lock:
+        rules = _load_rules_data()[0]
+        return _save_rules_data(rules, dict(
+            (k, int(v)) for k, v in done.items() if v > now - 86400))
+
+
 # ----------------------------------------------------------------- backup
 
 BACKUP_FORMAT = "vavoo_e2_backup"
@@ -991,6 +1132,7 @@ def build_backup(settings, version=""):
         "source_prefs": prefs if isinstance(prefs, dict) else {},
         "hidden_countries": sorted(hidden_countries()),
         "timers": load_timers(),
+        "rules": load_rules(),
     }
 
 
@@ -1053,6 +1195,12 @@ def restore_backup(data):
         timers = []
     with _timer_lock:
         _save_timers([t for t in (_clean_timer(e) for e in timers) if t])
+    rules = data.get("rules")
+    with _rules_lock:
+        # (an older backup has none: the rules are left as they are)
+        if isinstance(rules, list):
+            _save_rules_data(
+                [r for r in (_clean_rule(e) for e in rules) if r], {})
     settings = data.get("settings")
     if not isinstance(settings, dict):
         return {}
@@ -1073,6 +1221,7 @@ RESET_FILES = (
     "vavoo_source_prefs.json", "vavoo_bouquet_list.txt", "vavoo_memory.log",
     "vavoo_epg_cache.json", "vavoo_epg_unmatched_cache.json",
     "vavoo_catalog.json.gz", "vavoo_catalog.json.gz.tmp",
+    "vavoo_rules.json",
     # older versions'
     "vavoo_sref_map.json", "channel_alias.json",
 )

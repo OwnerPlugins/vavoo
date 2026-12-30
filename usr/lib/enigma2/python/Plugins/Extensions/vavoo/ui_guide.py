@@ -7,12 +7,12 @@ from .ui_settings import (
 from .ui_record import (
     LAG_WATCH, MEMORY_WATCH, RECORDINGS, VavooRecordings, recording_text)
 from .ui_pick import (
-    ask_pin)
+    VavooPickScreen, ask_pin)
 from .ui_base import (
     ACTIVE, THEME_WIDTH, _epg_channel_id, _in_standby, build_theme_skin,
     cfg, clock_text, current_theme, floor_half_hour, info_page_keys,
     large_text, list_keys, named, open_action_menu, programme_time,
-    row_number, scaled_icon, show_keys, to_string, to_text)
+    row_number, scaled_icon, show_keys, show_list, to_string, to_text)
 
 import time
 import threading
@@ -33,6 +33,7 @@ from Screens.Screen import Screen
 from . import _
 from . import vUtils
 from . import vavoo_theme
+from . import vavoo_rules
 from . import vavoo_store
 from .vUtils import debug, make_print, timer_connect
 try:
@@ -142,6 +143,12 @@ class _ReminderService(object):
         except Exception as e:
             debug("Memory watch: {}".format(e))
         try:
+            # the alerts and series: the guides looked through every
+            # few hours (RULES, below)
+            RULES.tick()
+        except Exception as e:
+            debug("Rules: {}".format(e))
+        try:
             due = vavoo_store.due_timers(kind=vavoo_store.KIND_REMIND)
             records = vavoo_store.due_timers(kind=vavoo_store.KIND_RECORD)
         except Exception as e:
@@ -201,6 +208,495 @@ class _ReminderService(object):
 
 
 REMINDERS = _ReminderService()
+
+
+# ---------------------------------------------------------------------
+# The guide that works for you (the app's Rules / OnNowActivity):
+# alerts and series turned into timers, "On now" by theme
+# ---------------------------------------------------------------------
+def guide_country_names(max_count=vavoo_rules.MAX_COUNTRIES):
+    """[(name, code)]: the countries "On now" shows and the alerts look
+    through - the favourites' and recently watched ones first, then the
+    list's own when they are few (vavoo_rules.rank_countries())."""
+    countries = []
+    try:
+        from . import vavoo_proxy
+        proxy = vavoo_proxy.proxy
+        if proxy is not None and proxy.initialized:
+            countries = list(proxy.countries_list)
+    except Exception as e:
+        debug("Guide countries: no list ({})".format(e))
+    return vavoo_rules.rank_countries(
+        vUtils.load_favourites() or [], vUtils.load_recent() or [],
+        vavoo_store.visible_countries(countries), vUtils.get_country_code,
+        vavoo_store.is_country_locked, max_count)
+
+
+def country_channels(name, code, locked=None):
+    """A country's channels as the guide takes them ({name, url, logo,
+    country_name, country_code, category, epg_id}), from the proxy in
+    this process, sources grouped as the lists show them; locked(name,
+    country, category) True leaves one out (the PIN)."""
+    from . import vavoo_proxy
+    proxy = vavoo_proxy.proxy
+    if proxy is None or not proxy.initialized:
+        return []
+    out = []
+    for row in proxy.channel_rows(name, cfg.group_sources.value) or ():
+        if not isinstance(row, dict) or not row.get("url"):
+            continue
+        channel_name = to_text(row.get("name"))
+        category = to_text(row.get("category"))
+        if locked is not None and locked(channel_name, name, category):
+            continue
+        out.append({"name": channel_name, "url": row.get("url"),
+                    "logo": row.get("logo") or "", "country_name": name,
+                    "country_code": code, "category": category,
+                    "epg_id": row.get("epg_id") or ""})
+    return out
+
+
+def channel_programmes(channel, start, stop):
+    """The channel's programmes between start and stop (the guide
+    downloaded when needed, the matcher): background threads only."""
+    _status, programmes = vUtils.lookup_programmes(
+        channel.get("name"), channel.get("country_code"), start, stop,
+        channel_id=_epg_channel_id(channel.get("url")),
+        epg_id=channel.get("epg_id") or None)
+    return programmes or []
+
+
+def rule_timer(action, channel, programme):
+    """A timer a rule asks for (vavoo_store, as the guide sets one)."""
+    kind = vavoo_store.KIND_RECORD if action == vavoo_store.KIND_RECORD \
+        else vavoo_store.KIND_REMIND
+    return vavoo_store.add_timer(
+        kind, channel.get("url"), channel.get("name"), programme[2],
+        programme[0], programme[1], channel.get("country_name"),
+        channel.get("country_code"), channel.get("logo")) is not None
+
+
+def rule_has_timer(channel, start):
+    url = channel.get("url")
+    return bool(vavoo_store.find_timer(url, start) or vavoo_store.find_timer(
+        url, start, vavoo_store.KIND_RECORD))
+
+
+class _RulesScan(object):
+    """Looks through the guides for the alerts and series (the app's
+    Rules.scan) every SCAN_EVERY (6 h) of uptime while there are rules,
+    and at once after a rule is made (now()): ticked by the reminders
+    service, so also with the plugin closed. One look at a time, thread
+    "vv-rules", resting for the rest (vUtils._Breather); never while a
+    stream plays or with little memory (it waits for the next tick) -
+    a look asked for (now()) only waits for the memory."""
+
+    FIRST_AFTER = 120          # s of uptime before the first look
+
+    def __init__(self):
+        self.last = None
+        self.busy = False
+        self.asked = False
+        self.on_done = None
+
+    def now(self, on_done=None):
+        """A look as soon as possible (a rule made); on_done(count) on
+        the GUI thread once it is over."""
+        self.asked = True
+        if on_done is not None:
+            self.on_done = on_done
+        self.tick()
+
+    def tick(self):
+        if self.busy:
+            return
+        up = vavoo_store.uptime()
+        if not self.asked:
+            if up < self.FIRST_AFTER or (
+                    self.last is not None and
+                    up - self.last < vavoo_rules.SCAN_EVERY):
+                return
+            if vUtils.stream_playing():
+                return
+        if not vavoo_store.load_rules():
+            self.last = up
+            self.asked = False
+            return
+        available = vUtils.read_meminfo().get("MemAvailable")
+        if available is not None and available < vUtils.PRELOAD_MIN_FREE_KB:
+            return
+        if not vUtils.is_proxy_ready():
+            return
+        self.busy = True
+        self.asked = False
+        self.last = up
+        on_done, self.on_done = self.on_done, None
+        thread = threading.Thread(target=named(
+            lambda: self._work(on_done), "vv-rules"))
+        thread.daemon = True
+        thread.start()
+
+    def _work(self, on_done):
+        count = 0
+        try:
+            count = self.scan()
+        except Exception as e:
+            print("[Rules] Guides not looked through: %r" % (e,))
+        finally:
+            self.busy = False
+        if on_done is not None:
+            reactor.callFromThread(on_done, count)
+
+    def scan(self, now=None):
+        """One look (blocking): the timers set. Also the tests'."""
+        now = time.time() if now is None else now
+        rules = vavoo_store.load_rules()
+        if not rules:
+            return 0
+        done = vavoo_store.rules_done(now)
+        breather = vUtils._Breather()
+        countries = guide_country_names() if any(
+            r["kind"] == vavoo_store.RULE_ALERT for r in rules) else []
+        count = vavoo_rules.scan(
+            rules, countries,
+            lambda name, code: country_channels(
+                name, code, vavoo_store.is_channel_locked),
+            lambda channel: channel_programmes(
+                channel, now, now + vavoo_rules.SCAN_AHEAD),
+            rule_timer, rule_has_timer, done, now, breather.tick)
+        vavoo_store.save_rules_done(done, now)
+        if count:
+            print("[Rules] {} timers set from the guides".format(count))
+            REMINDERS.start()
+        return count
+
+
+RULES = _RulesScan()
+
+
+def add_alert(session, text, record=False, on_done=None):
+    """An alert for `text` (the search, Recordings' YELLOW): its timers
+    are set at once (RULES.now()) and every few hours after."""
+    rule = vavoo_store.add_rule(
+        vavoo_store.RULE_ALERT, text,
+        vavoo_store.KIND_RECORD if record else vavoo_store.KIND_REMIND)
+    if rule is None:
+        return None
+    REMINDERS.start(session)
+
+    def scanned(count):
+        if NOTIFICATION_AVAILABLE:
+            quick_notify(_("Alert \"{}\": {} programmes found").format(
+                to_string(rule["text"]), count), 4)
+        if on_done is not None:
+            on_done()
+    if NOTIFICATION_AVAILABLE:
+        quick_notify(_("Alert set: {}").format(to_string(rule["text"])), 3)
+    RULES.now(scanned)
+    return rule
+
+
+def ask_alert(session, text, on_done=None):
+    """Remind me / Record for an alert on `text`."""
+    text = u" ".join(to_text(text).split())
+    if not text:
+        return
+
+    def chosen(key):
+        if key in ("remind", "record"):
+            add_alert(session, text, key == "record", on_done)
+    open_action_menu(
+        session, to_string(to_text(_("Alert for \"{}\"")).format(text)),
+        [(_("Remind me of every programme with it"), "remind"),
+         (_("Record every programme with it"), "record")], chosen)
+
+
+def theme_name(theme):
+    return {
+        None: _("All"), vavoo_rules.SPORT: _("Sport"),
+        vavoo_rules.MOVIES: _("Movies"), vavoo_rules.SERIES: _("Series"),
+        vavoo_rules.NEWS: _("News"), vavoo_rules.KIDS: _("Kids"),
+        vavoo_rules.DOCS: _("Documentaries")}.get(theme, _("All"))
+
+
+class VavooOnNow(VavooPickScreen):
+    """On now (the app's OnNowActivity): what every channel of your
+    countries shows now (guide_country_names(): 3 at most, each guide
+    in memory), by theme - from the guide's categories, else the
+    channel (vavoo_rules.theme_of()). LEFT / RIGHT the theme, GREEN
+    the theme by a menu (with counts), YELLOW the country, OK plays the
+    channel (the list shown as the player's), INFO / EPG the guide of
+    the channels shown. The guides load in thread "vv-onnow", the list
+    growing country by country."""
+
+    THEMES = (None,) + vavoo_rules.THEMES
+    REFRESH_MS = 60000
+    last_theme = None          # (kept while Enigma2 runs, as the app's)
+
+    def __init__(self, session):
+        self._closed = False
+        self.theme = VavooOnNow.last_theme
+        self.country = None
+        self.countries = guide_country_names()
+        self._all = []         # (channel, programme, theme)
+        self._shown = []
+        self._loading = True
+        self._selected_url = None
+        VavooPickScreen.__init__(
+            self, session, _("What your countries' channels show now."),
+            (_("Back"), _("Theme"), _("Country"), ""))
+        self._timer = eTimer()
+        self._timer_conn = timer_connect(self._timer, self.refresh)
+        self.onLayoutFinish.append(self._load)
+        self.onClose.append(self._on_close)
+
+    def _on_close(self):
+        self._closed = True
+        self._timer.stop()
+
+    def key_actions(self):
+        return {"ok": self.ok, "green": self.choose_theme,
+                "yellow": self.choose_country,
+                "left": lambda: self.step_theme(-1),
+                "right": lambda: self.step_theme(1),
+                "info": self.open_guide, "epg": self.open_guide}
+
+    def direct_keys(self):
+        return {"play": self.ok}
+
+    def help_rows(self):
+        return [
+            ("OK / PLAY", _("Watch the channel")),
+            (_("LEFT / RIGHT"), _("Previous / next theme")),
+            (_("GREEN"), _("Choose the theme")),
+            (_("YELLOW"), _("Choose the country")),
+            ("INFO / EPG", _("Programme guide")),
+            (_("RED / EXIT"), _("Back")),
+        ]
+
+    def _load(self):
+        if self._closed:
+            return
+        if not self.countries:
+            self._loading = False
+            self.refresh()
+            return
+        self.refresh()
+        countries = list(self.countries)
+
+        def work():
+            for name, code in countries:
+                for rows in self._collect(name, code):
+                    if self._closed:
+                        return
+                    reactor.callFromThread(self._add_rows, rows)
+            if not self._closed:
+                reactor.callFromThread(self._loaded)
+        thread = threading.Thread(target=named(work, "vv-onnow"))
+        thread.daemon = True
+        thread.start()
+
+    BATCH = 40
+
+    def _collect(self, name, code):
+        """One country's rows, a few at a time (blocking: the guide,
+        the matcher - the first look at a channel is the slow one)."""
+        rows = []
+        try:
+            channels = country_channels(
+                name, code, vavoo_store.needs_pin_for_channel)
+            breather = vUtils._Breather()
+            now = time.time()
+            for number, channel in enumerate(channels):
+                breather.tick()
+                if self._closed:
+                    return
+                if rows and number % self.BATCH == 0:
+                    yield rows
+                    rows = []
+                status, current, _following = vUtils.lookup_now_next(
+                    channel["name"], code,
+                    channel_id=_epg_channel_id(channel["url"]))
+                if status == "no_guide":
+                    break
+                if current is None or not to_text(current[2]).strip() or \
+                        not current[0] <= now < current[1]:
+                    continue
+                category = vUtils.programme_category(current)
+                if vavoo_rules.is_adult(category):
+                    continue
+                rows.append((channel, current, vavoo_rules.theme_of(
+                    category, channel["name"], channel.get("category"))))
+        except Exception as e:
+            print(u"[OnNow] %s: %r" % (to_text(name), e))
+        if rows:
+            yield rows
+
+    def _add_rows(self, rows):
+        if self._closed:
+            return
+        self._all = self._all + rows
+        self.refresh()
+
+    def _loaded(self):
+        if self._closed:
+            return
+        self._loading = False
+        self.refresh()
+
+    def refresh(self, select=None):
+        if self._closed:
+            return
+        now = time.time()
+        self._shown = [
+            r for r in self._all
+            if (self.theme is None or r[2] == self.theme) and
+            (self.country is None or r[0]["country_name"] == self.country)
+            and r[1][1] > now]
+        rows = []
+        for channel, programme, _theme in self._shown:
+            left = max(1, int((programme[1] - now) // 60))
+            rows.append(show_list(
+                channel["name"], channel["url"], is_channel=True,
+                logo_url=channel.get("logo"), kind="big",
+                themed=self._themed, value=to_string(to_text(
+                    _("{} min left")).format(left)),
+                display=to_string(u"{}  ·  {}".format(
+                    to_text(programme[2]), to_text(channel["name"])))))
+        index = 0
+        for i, (channel, _p, _t) in enumerate(self._shown):
+            if channel["url"] == self._selected_url:
+                index = i
+                break
+        self._show(rows, index if select is None else select)
+        if not self.countries:
+            status = _("Add favourites (or watch some channels) to see "
+                       "what is on in their countries.")
+        else:
+            names = [self.country] if self.country else \
+                [c[0] for c in self.countries]
+            status = to_text(_("{}  ·  {} programmes in {}")).format(
+                to_text(theme_name(self.theme)), len(self._shown),
+                u", ".join(to_text(n) for n in names))
+            if self._loading:
+                status += u"  ·  " + to_text(_("Loading the guides..."))
+            elif not self._shown:
+                status += u"  ·  " + to_text(_("Nothing found"))
+        self['statusbar'].setText(to_string(status))
+        self._describe()
+        self._timer.start(self.REFRESH_MS, True)
+
+    def _selected(self):
+        index = self._index()
+        if 0 <= index < len(self._shown):
+            return self._shown[index]
+        return None
+
+    def _describe(self):
+        row = self._selected()
+        if row is None:
+            self['description'].setText(
+                _("What your countries' channels show now."))
+            return
+        channel, programme, _theme = row
+        self._selected_url = channel["url"]
+        text = u"{} – {}  {}".format(
+            to_text(clock_text(programme[0])),
+            to_text(clock_text(programme[1])), to_text(programme[2]))
+        category = vavoo_rules.first_category(
+            vUtils.programme_category(programme))
+        if category:
+            text += u"  ({})".format(category)
+        if programme[3]:
+            text += u"\n" + to_text(programme[3])
+        self['description'].setText(to_string(text))
+
+    def move_up(self):
+        VavooPickScreen.move_up(self)
+        self._describe()
+
+    def move_down(self):
+        VavooPickScreen.move_down(self)
+        self._describe()
+
+    def page_up(self):
+        VavooPickScreen.page_up(self)
+        self._describe()
+
+    def page_down(self):
+        VavooPickScreen.page_down(self)
+        self._describe()
+
+    def _set_theme(self, theme):
+        self.theme = VavooOnNow.last_theme = theme
+        self.refresh(0)
+
+    def step_theme(self, direction):
+        i = self.THEMES.index(self.theme) if self.theme in self.THEMES else 0
+        self._set_theme(self.THEMES[(i + direction) % len(self.THEMES)])
+        if NOTIFICATION_AVAILABLE:
+            quick_notify(theme_name(self.theme), 1)
+
+    def choose_theme(self):
+        counts = {}
+        for channel, _p, theme in self._all:
+            if self.country is None or channel["country_name"] == self.country:
+                counts[theme] = counts.get(theme, 0) + 1
+        entries = []
+        for theme in self.THEMES:
+            n = sum(counts.values()) if theme is None else counts.get(theme, 0)
+            label = u"{} ({})".format(to_text(theme_name(theme)), n)
+            if theme == self.theme:
+                label += u"  ✓"
+            entries.append((to_string(label), theme or "all"))
+        open_action_menu(
+            self.session, _("Theme"), entries,
+            lambda key: self._set_theme(None if key == "all" else key)
+            if not self._closed else None)
+
+    def choose_country(self):
+        if len(self.countries) < 2:
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(_("The countries of your favourites and of the "
+                               "channels you watch are shown here."), 4)
+            return
+        entries = [(to_string(to_text(_("All")) + (
+            u"  ✓" if self.country is None else u"")), "")]
+        for name, _code in self.countries:
+            entries.append((to_string(to_text(name) + (
+                u"  ✓" if name == self.country else u"")), to_string(name)))
+
+        def chosen(key):
+            if self._closed or key is None:
+                return
+            self.country = None
+            for name, _code in self.countries:
+                if to_string(name) == key:
+                    self.country = name
+            self.refresh(0)
+        open_action_menu(self.session, _("Country"), entries, chosen)
+
+    def _channels(self):
+        return [r[0] for r in self._shown]
+
+    def ok(self):
+        if self._selected() is None:
+            return
+        from .plugin import play_entries     # (plugin.py imports this module)
+        play_entries(self.session, self, self._channels(), self._index())
+
+    def open_guide(self):
+        if self._selected() is None:
+            return
+
+        def closed(result=None):
+            if self._closed or not result or result[0] != "watch":
+                return
+            from .plugin import play_entries
+            play_entries(self.session, self, self._channels(), result[1])
+        self.session.openWithCallback(
+            closed, VavooGuide, self._channels(), self._index(),
+            _("On now"))
 
 
 # ---------------------------------------------------------------------
@@ -340,7 +836,8 @@ class VavooGuide(Screen):
 
     def help_rows(self):
         rows = [
-            ("OK", _("A programme to come: remind / record / watch")),
+            ("OK", _("A programme to come: remind / record / record "
+                     "every episode / watch")),
             (_("RED / REC"), _("Record the programme (again: cancel / stop)")),
             (_("GREEN / PLAY"), _("Watch the channel")),
             (_("UP / DOWN"), _("Channel")),
@@ -817,6 +1314,11 @@ class VavooGuide(Screen):
                 out.append((_("Stop recording"), "record"))
             else:
                 out.append((_("Record"), "record"))
+        if programme[1] > now and to_text(programme[2]).strip():
+            # (the app's "Record every episode": a series rule)
+            out.append((_("Stop recording every episode")
+                        if vavoo_store.series_rule(url, programme[2])
+                        else _("Record every episode"), "series"))
         return out
 
     def _recording_now(self, channel, programme):
@@ -827,7 +1329,7 @@ class VavooGuide(Screen):
     def _on_action(self, key, channel, programme):
         if self._closed or key is None:
             return
-        if key in ("remind", "record") and (channel is None or
+        if key in ("remind", "record", "series") and (channel is None or
                                             programme is None):
             return
         if key == "watch":
@@ -836,6 +1338,8 @@ class VavooGuide(Screen):
             self.toggle_reminder(channel, programme)
         elif key == "record":
             self.toggle_record(channel, programme)
+        elif key == "series":
+            self.toggle_series(channel, programme)
         elif key == "now":
             self.go_now()
         elif key == "settings":
@@ -889,6 +1393,39 @@ class VavooGuide(Screen):
                 quick_notify(_("Recording set: {}").format(
                     to_string(programme[2])), 3)
         self.draw()
+
+    def toggle_series(self, channel, programme):
+        """Record every episode (a series rule: the same title on this
+        channel, its timers set at once and every few hours after) /
+        stop it (the timers already set stay)."""
+        rule = vavoo_store.series_rule(channel.get("url"), programme[2])
+        if rule is not None:
+            vavoo_store.remove_rule(rule["id"])
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(_("Episodes no longer recorded: {}").format(
+                    to_string(programme[2])), 3)
+            self.draw()
+            return
+
+        def add():
+            if self._closed:
+                return
+            if vavoo_store.add_rule(
+                    vavoo_store.RULE_SERIES, programme[2],
+                    vavoo_store.KIND_RECORD, channel.get("url"),
+                    channel.get("name"), channel.get("country_name"),
+                    channel.get("country_code"), channel.get("logo")) is None:
+                return
+            REMINDERS.start(self.session)
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(_("Every episode recorded: {}").format(
+                    to_string(programme[2])), 3)
+            RULES.now(lambda count: None if self._closed else self.draw())
+        if vavoo_store.needs_pin_for_channel(
+                channel.get("name"), channel.get("country_name")):
+            ask_pin(self.session, self, add)
+            return
+        add()
 
     def toggle_reminder(self, channel, programme):
         existing = vavoo_store.find_timer(channel.get("url"), programme[0])

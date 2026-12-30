@@ -793,6 +793,7 @@ def programme_time(timestamp):
 FAVOURITES_ROW = "__vavoo_favourites__"
 RECENT_ROW = "__vavoo_recent__"
 REMINDERS_ROW = "__vavoo_reminders__"
+ONNOW_ROW = "__vavoo_on_now__"
 # the row that says why there are no countries at all (OK: the settings
 # or Reload List - MainVavoo._no_channels_ok())
 NO_CHANNELS_ROW = "__vavoo_no_channels__"

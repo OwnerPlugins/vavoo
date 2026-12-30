@@ -31,6 +31,7 @@ from Screens.InfoBarGenerics import (
     InfoBarShowHide
 )
 from Screens.Screen import Screen
+from Screens.VirtualKeyBoard import VirtualKeyBoard
 from . import vavoo_proxy
 from .vavoo_proxy import run_proxy_in_background
 from . import _, PROXY_BASE_URL
@@ -612,14 +613,28 @@ def timer_when(timestamp):
         to_text(clock_text(timestamp))
 
 
+def rule_text(rule):
+    """A rule as its row in Recordings: "🔔 Alert: benfica" (● when it
+    records), "● Series: Telejornal  ·  RTP 1"."""
+    if rule["kind"] == vavoo_store.RULE_SERIES:
+        return u"● {}  ·  {}".format(
+            to_text(_("Series: {}")).format(rule["text"]),
+            to_text(rule.get("name")))
+    sign = u"● " if rule.get("action") == vavoo_store.KIND_RECORD \
+        else u"\U0001F514 "
+    return sign + to_text(_("Alert: {}")).format(rule["text"])
+
+
 class VavooRecordings(VavooPickScreen):
     """Settings → Recordings and the main list's row (the app's
-    RecordingsActivity): the timers set in the guide ("● " a
-    recording, else a reminder) with their day and time, then the
-    recordings on the disk, the newest first, with their start and
-    length ("● REC · 12 min" while recording). OK: play a recording
-    (the PIN for a locked channel's) / cancel a timer; GREEN Delete
-    (press twice; a running recording stops first); RED Back."""
+    RecordingsActivity): the alerts and series (rule_text(), the
+    timers they set come with the next look), the timers set in the
+    guide ("● " a recording, else a reminder) with their day and time,
+    then the recordings on the disk, the newest first, with their start
+    and length ("● REC · 12 min" while recording). OK: play a recording
+    (the PIN for a locked channel's) / cancel a timer / delete a rule;
+    GREEN Delete (press twice; a running recording stops first);
+    YELLOW a new alert; RED Back."""
 
     REFRESH_MS = 30000
     REFRESH_RECORDING_MS = 5000
@@ -633,10 +648,10 @@ class VavooRecordings(VavooPickScreen):
         self._delete_armed = None
         VavooPickScreen.__init__(
             self, session,
-            _("Reminders and recordings (●) set in the guide, and the "
-              "recordings on the disk. OK: play (or cancel a timer) - "
-              "GREEN: delete."),
-            (_("Back"), _("Delete"), "", ""))
+            _("Alerts, reminders and recordings (●) set in the guide, "
+              "and the recordings on the disk. OK: play (or cancel) - "
+              "GREEN: delete - YELLOW: a new alert."),
+            (_("Back"), _("Delete"), _("New alert"), ""))
         self._timer = eTimer()
         self._timer_conn = timer_connect(self._timer, self._tick)
         self.onClose.append(self._on_close)
@@ -646,19 +661,36 @@ class VavooRecordings(VavooPickScreen):
         self._timer.stop()
 
     def key_actions(self):
-        return {"ok": self.ok, "green": self.delete}
+        return {"ok": self.ok, "green": self.delete,
+                "yellow": self.new_alert}
 
     def direct_keys(self):
         return {"play": self.play_selected, "stop": self.stop_selected}
 
     def help_rows(self):
         return [
-            ("OK", _("Play the recording / cancel the timer")),
+            ("OK", _("Play the recording / cancel the timer / delete "
+                     "the alert")),
             ("PLAY", _("Play the recording")),
             ("STOP", _("Stop a recording that is running")),
             (_("GREEN"), _("Delete (press twice)")),
+            (_("YELLOW"), _("A new alert: a word, every programme with "
+                            "it reminded or recorded")),
             (_("RED / EXIT"), _("Back")),
         ]
+
+    def new_alert(self):
+        """YELLOW: a word, then Remind me / Record (ui_guide's
+        ask_alert(): its timers are set at once, the list shows them)."""
+        def typed(text=None):
+            if self._closed or not text:
+                return
+            from .ui_guide import ask_alert     # (it imports this module)
+            ask_alert(self.session, text,
+                      lambda: None if self._closed else self.refresh())
+            self.refresh()
+        self.session.openWithCallback(typed, VirtualKeyBoard,
+                                      title=_("Alert for a word"))
 
     def play_selected(self):
         """PLAY: the highlighted recording (a timer: nothing)."""
@@ -694,7 +726,7 @@ class VavooRecordings(VavooPickScreen):
         if item is None:
             return None
         kind, data = item
-        return (kind, data["id"] if kind == "timer" else data["path"])
+        return (kind, data["path"] if kind == "rec" else data["id"])
 
     def refresh(self, select=None):
         keep = self._key(self._selected()) if select is None else None
@@ -702,11 +734,18 @@ class VavooRecordings(VavooPickScreen):
         running = dict((r.path, r) for r in RECORDINGS.running())
         recordings = vavoo_record.list_recordings(recordings_folder(),
                                                   list(running))
-        items = [("timer", t) for t in timers] + \
+        rules = vavoo_store.load_rules()
+        items = [("rule", r) for r in rules] + \
+            [("timer", t) for t in timers] + \
             [("rec", r) for r in recordings]
         rows = []
         for kind, data in items:
-            if kind == "timer":
+            if kind == "rule":
+                text = rule_text(data)
+                value = _("Record") if data.get("action") == \
+                    vavoo_store.KIND_RECORD else _("Remind me")
+                key = "rule:{}".format(data["id"])
+            elif kind == "timer":
                 sign = u"● " if data["kind"] == vavoo_store.KIND_RECORD \
                     else u""
                 text = u"{}{}  ·  {}".format(
@@ -747,14 +786,17 @@ class VavooRecordings(VavooPickScreen):
         self._show(rows, select)
         if items:
             free = vavoo_record.free_bytes(recordings_folder())
-            self['statusbar'].setText(to_string(to_text(
-                _("{} recordings · {} timers · {} free")).format(
+            text = to_text(_("{} recordings · {} timers · {} free")).format(
                 len(recordings), len(timers),
-                size_text(free) if free is not None else "?")))
+                size_text(free) if free is not None else "?")
+            if rules:
+                text = to_text(_("{} alerts")).format(len(rules)) + \
+                    u" · " + text
+            self['statusbar'].setText(to_string(text))
         else:
             self['statusbar'].setText(
-                _("Nothing yet: record from the player's options, or set a "
-                  "recording in the guide."))
+                _("Nothing yet: record from the player's options, set a "
+                  "recording in the guide, or YELLOW: an alert."))
         self._timer.start(self.REFRESH_RECORDING_MS if running
                           else self.REFRESH_MS, True)
 
@@ -770,11 +812,26 @@ class VavooRecordings(VavooPickScreen):
             quick_notify(_("Cancelled"), 2)
         self.refresh()
 
+    def _remove_rule(self, rule):
+        vavoo_store.remove_rule(rule["id"])
+        if NOTIFICATION_AVAILABLE:
+            quick_notify(_("Deleted"), 2)
+        self.refresh()
+
     def ok(self):
         item = self._selected()
         if item is None:
             return
         kind, data = item
+        if kind == "rule":
+            open_action_menu(
+                self.session, to_string(rule_text(data)),
+                [(_("Delete the alert") if data["kind"] ==
+                  vavoo_store.RULE_ALERT else _("Stop recording every "
+                                                "episode"), "delete")],
+                lambda key: self._remove_rule(data)
+                if key == "delete" and not self._closed else None)
+            return
         if kind == "timer":
             label = _("Cancel recording") \
                 if data["kind"] == vavoo_store.KIND_RECORD \
@@ -808,6 +865,9 @@ class VavooRecordings(VavooPickScreen):
             return
         self._delete_armed = None
         kind, data = item
+        if kind == "rule":
+            self._remove_rule(data)
+            return
         if kind == "timer":
             self._remove_timer(data)
             return
