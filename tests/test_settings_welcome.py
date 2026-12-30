@@ -102,6 +102,8 @@ for label, section in (
         ("Recordings", "PARENTAL CONTROL & RECORDINGS"),
         ("Catalog/Stream Source", "CONNECTION"),
         ("Reload List", "CONNECTION"),
+        ("Remote in the browser", "CONNECTION"),
+        ("Favourites from the phone", "BACKUP & HELP"),
         ("Enable Vavoo EPG", "BOUQUETS & EPG"),
         ("Link in Main Menu", "BOUQUETS & EPG"),
         ("Backup Settings & Favourites", "BACKUP & HELP"),
@@ -120,8 +122,19 @@ for name in ("theme", "text_size", "clock_format", "show_counts",
              "stats_enabled", "debug_logging", "choose_countries",
              "parental", "recordings", "record_folder", "backup",
              "restore", "show_log", "view_favourites", "clear_favourites",
-             "licences", "about", "reload_list", "check_update"):
+             "licences", "about", "reload_list", "check_update",
+             "phone_favourites", "web_remote"):
     check(id(getattr(cfg, name)) in elements, "%s has its row" % name)
+check(id(cfg.web_remote_qr) not in elements,
+      "the remote off: no row for its QR code")
+real_remote = cfg.web_remote
+cfg.web_remote = El(True)
+scr.createSetup()
+items = [r[1] for r in scr["config"].list]
+check(items.index(cfg.web_remote_qr) == items.index(cfg.web_remote) + 1,
+      "the remote on: its QR code's row under it")
+cfg.web_remote = real_remote
+scr.createSetup()
 
 print("== UP / DOWN step over the titles, CH+ / CH- jump")
 general = [i for i, r in enumerate(rows) if r[1] is cfg.section]

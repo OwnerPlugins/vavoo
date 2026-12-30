@@ -367,6 +367,20 @@ class vavoo_config(Screen, ConfigListScreen):
               "?key=<this value> - leave empty for no key. "
               "URL: http://%s:%d/playlist.m3u") % (PROXY_HOST, PORT)))
         add(getConfigListEntry(
+            _("Remote in the browser"),
+            cfg.web_remote,
+            _("A page on the phone (same home network): your favourites, "
+              "the countries, a search, On now and the recordings - a "
+              "tap plays the channel on the TV. Nothing that needs the "
+              "PIN is shown.")))
+        if cfg.web_remote.value:
+            add(getConfigListEntry(
+                _("Show the remote's QR code"),
+                cfg.web_remote_qr,
+                _("Open it with the phone's camera; keep the page as a "
+                  "bookmark. GREEN there: a new address (the old one "
+                  "stops working).")))
+        add(getConfigListEntry(
             _("Reload List"),
             cfg.reload_list,
             _("Download the channel list again: the proxy restarts. A "
@@ -737,6 +751,8 @@ class vavoo_config(Screen, ConfigListScreen):
             self.choose_record_folder()
         elif sel and sel == cfg.phone_favourites:
             open_phone_favourites(self.session)
+        elif sel and sel == cfg.web_remote_qr:
+            open_remote_qr(self.session)
         elif sel and sel == cfg.backup:
             ask_pin(self.session, self, self.backup)
         elif sel and sel == cfg.restore:
@@ -1515,7 +1531,7 @@ BACKUP_SETTINGS = (
     "autobouquetupdate",
     "timetype", "updateinterval", "fixedtime", "services",
     "list_position", "stmain", "stats_enabled", "debug_logging",
-    "timeshift", "record_path",
+    "timeshift", "record_path", "web_remote",
 )
 
 
@@ -1916,6 +1932,47 @@ def open_phone_favourites(session):
               "The phone must be on the same home network as the box."),
             status=transfer_status, on_close=closed):
         closed()
+
+
+def remote_status():
+    if not cfg.web_remote.value:
+        return _("The remote is off (Settings -> Connection).")
+    if not vUtils.is_proxy_ready():
+        return _("Waiting for the proxy...")
+    return _("Ready: the page works while this setting is on.")
+
+
+def open_remote_qr(session):
+    """Settings → Show the remote's QR code (vavoo_web's remote)."""
+    host = vavoo_web.lan_address()
+    if not host:
+        session.open(MessageBox, _("The box is on no local network: the "
+                                   "phone cannot reach it."),
+                     MessageBox.TYPE_ERROR, timeout=8)
+        return
+    try:
+        # (with the plugin's screens open, REMINDERS ran its start())
+        from .ui_guide import register_web_remote
+        register_web_remote()
+    except Exception as e:
+        print("[Remote] not registered: {!r}".format(e))
+
+    def renew():
+        url = vavoo_web.remote_url(host, PORT, vavoo_web.new_remote_key())
+        print("[Remote] new key")
+        return url
+
+    open_dialog(
+        session, None, VavooQr,
+        vavoo_web.remote_url(host, PORT, vavoo_web.remote_key()),
+        _("Remote in the browser"),
+        _("1. Open the camera on the phone and point it at the code.\n"
+          "2. Open the address it shows, and keep it as a bookmark (or "
+          "add it to the home screen).\n"
+          "3. Tap a channel: it plays on the TV.\n\n"
+          "Favourites, countries, search, On now, recordings and alerts. "
+          "The phone must be on the same home network as the box."),
+        status=remote_status, renew=renew, renew_caption=_("New key"))
 
 
 def show_licences(session):

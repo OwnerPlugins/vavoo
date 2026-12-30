@@ -8,6 +8,7 @@
   POST /<key>/favourites ({"format": "vavoo_favourites", "favourites":
   [channel], "folders": {id: folder}}) and gets {"added", "received"}.
   The key is new each time and works while the screen is open.
+- The remote in the browser (below): http://<box>:4323/remote/<key>.
 
 The proxy's handler (vavoo_proxy.VavooHTTPHandler) asks handle() before
 its 404, for GET and POST: None = not ours. Every path carries a random
@@ -322,17 +323,535 @@ def receive_favourites(channels, folders, store, country_code=None,
     return store.merge_favourites(batch)
 
 
+# ------------------------------------------------------------- the remote
+#
+# The remote in the phone's browser (Settings -> Connection -> Remote in
+# the browser, off by default): http://<box>:4323/remote/<key>, the key
+# kept in vavoo_web.json until "New key". The page (web/remote.html)
+# lists the favourites, the countries' channels, a search, On now and
+# the recordings; OK plays a channel on the TV, and it adds / removes
+# favourites, sets alerts, deletes timers, alerts and recordings. What
+# needs the PIN is never listed nor played (is_channel_locked(): also
+# while the box is unlocked). Only from the home network (private
+# addresses), every change a POST with the X-Vavoo-Remote header (a
+# page elsewhere cannot send it without asking first - CORS).
+
+REMOTE_FORMAT = "vavoo_web"
+REMOTE_FILE = "vavoo_web.json"
+REMOTE_HEADER = "x-vavoo-remote"
+# a search gives at most this many channels; a list this many
+SEARCH_MAX = 150
+LIST_MAX = 3000
+_remote_lock = threading.Lock()
+_hooks = {}
+
+
+def set_actions(**hooks):
+    """What the screens give the remote (ui_guide.register_web_remote()):
+    enabled(), grouped(), play(channel), stop(), zap(step), playing(),
+    on_now(theme), recordings(), delete_recording(id), alert(text, record),
+    standby()."""
+    _hooks.update(hooks)
+
+
+def _hook(name, *args):
+    fn = _hooks.get(name)
+    if fn is None:
+        raise LookupError(name)
+    return fn(*args)
+
+
+def remote_enabled():
+    try:
+        return bool(_hook("enabled"))
+    except Exception:
+        return False
+
+
+def _remote_path():
+    from . import vavoo_store
+    return os.path.join(vavoo_store.DATA_DIR, REMOTE_FILE)
+
+
+def _write_remote(key):
+    path = _remote_path()
+    temp = path + ".tmp"
+    try:
+        with open(temp, "w") as f:
+            f.write(json.dumps({"format": REMOTE_FORMAT, "remote_key": key}))
+        os.rename(temp, path)
+        return True
+    except Exception as e:
+        print("[Remote] key not saved: %r" % (e,))
+        return False
+
+
+def remote_key():
+    """The remote's key: the one kept, else a new one (kept)."""
+    with _remote_lock:
+        try:
+            with open(_remote_path()) as f:
+                data = json.loads(f.read())
+            key = to_text(data.get("remote_key")) if isinstance(
+                data, dict) else u""
+            if _KEY_RE.match(key):
+                return str(key)
+        except Exception:
+            pass
+        key = new_key()
+        _write_remote(key)
+        return key
+
+
+def new_remote_key():
+    """A new key: the old address stops working at once."""
+    with _remote_lock:
+        key = new_key()
+        _write_remote(key)
+        return key
+
+
+def remote_url(host, port, key):
+    return "http://%s:%d/remote/%s" % (host, port, key)
+
+
+def is_private_address(address):
+    """The box itself or the home network: loopback, 10/8, 172.16/12,
+    192.168/16, link-local, IPv6 unique-local / link-local (also as an
+    IPv4 address in IPv6)."""
+    address = to_text(address).strip().lower()
+    if address.startswith(u"::ffff:"):
+        address = address[7:]
+    if address in (u"::1", u"localhost"):
+        return True
+    if u":" in address:
+        return address.startswith((u"fc", u"fd", u"fe8", u"fe9", u"fea",
+                                   u"feb"))
+    try:
+        parts = [int(x) for x in address.split(u".")]
+    except ValueError:
+        return False
+    if len(parts) != 4 or any(not 0 <= x <= 255 for x in parts):
+        return False
+    a, b = parts[0], parts[1]
+    return a in (10, 127) or (a == 172 and 16 <= b <= 31) or \
+        (a == 192 and b == 168) or (a == 169 and b == 254)
+
+
+def _country_code(country):
+    try:
+        from .vUtils import get_country_code
+        return to_text(get_country_code(country) or u"")
+    except Exception:
+        return u""
+
+
+def _peek_now(name, code):
+    """What is on now, from the guides in memory (never a download)."""
+    if not code:
+        return None
+    try:
+        from .vUtils import peek_now_next
+        answer = peek_now_next(name, code)
+    except Exception:
+        return None
+    if not answer or answer[0] != "ok" or answer[1] is None:
+        return None
+    current = answer[1]
+    if not current[0] <= time.time() < current[1]:
+        return None
+    return {"title": to_text(current[2]), "start": int(current[0]),
+            "stop": int(current[1])}
+
+
+def channel_json(name, url, country, code=None, logo=u"", category=u"",
+                 fav=None, now=True):
+    name = to_text(name)
+    country = to_text(country)
+    code = to_text(code) if code else _country_code(country)
+    url = to_text(url)
+    if fav is None:
+        from . import vavoo_store
+        fav = vavoo_store.is_favourite(url)
+    out = {"name": name, "url": url, "country": country, "code": code,
+           "logo": to_text(logo) if to_text(logo).startswith(
+               (u"http://", u"https://")) else u"",
+           "category": to_text(category), "fav": bool(fav)}
+    if now:
+        out["now"] = _peek_now(name, code)
+    return out
+
+
+def _locked(name, country=None, group=None):
+    from . import vavoo_store
+    try:
+        return vavoo_store.is_channel_locked(name, country or None,
+                                             group or None)
+    except Exception:
+        return True
+
+
+def _visible_countries(proxy):
+    from . import vavoo_store
+    if proxy is None or not getattr(proxy, "initialized", False):
+        return []
+    return [c for c in vavoo_store.visible_countries(
+        list(proxy.countries_list)) if not _locked(u"", c)]
+
+
+def _rows_of(proxy, country, grouped=True):
+    try:
+        return proxy.channel_rows(country, grouped) or []
+    except Exception as e:
+        print(u"[Remote] %s: %r" % (to_text(country), e))
+        return []
+
+
+def _grouped():
+    """Group Sources (the lists' setting), from the screens."""
+    try:
+        return bool(_hook("grouped"))
+    except Exception:
+        return True
+
+
+def api_countries(proxy):
+    counts = {}
+    try:
+        counts = proxy.country_counts(_grouped()) or {}
+    except Exception:
+        pass
+    return {"countries": [
+        {"name": to_text(c), "code": _country_code(c),
+         "count": counts.get(to_text(c).lower(), 0)}
+        for c in _visible_countries(proxy)]}
+
+
+def api_channels(proxy, country):
+    country = to_text(country)
+    if not any(c == country for c in _visible_countries(proxy)):
+        return None
+    code = _country_code(country)
+    from . import vavoo_store
+    favs = set(vavoo_store.favourite_urls())
+    out = []
+    for row in _rows_of(proxy, country, _grouped())[:LIST_MAX]:
+        if not isinstance(row, dict) or not row.get("url"):
+            continue
+        name = to_text(row.get("name"))
+        category = to_text(row.get("category"))
+        if _locked(name, country, category):
+            continue
+        out.append(channel_json(name, row["url"], country, code,
+                                row.get("logo"), category,
+                                to_text(row["url"]) in favs))
+    return {"channels": out}
+
+
+def api_search(proxy, query):
+    from . import vavoo_store
+    query = to_text(query).strip()
+    if len(query) < 2:
+        return {"channels": [], "short": True}
+    favs = set(vavoo_store.favourite_urls())
+    items = []
+    grouped = _grouped()
+    for country in _visible_countries(proxy):
+        for row in _rows_of(proxy, country, grouped):
+            if isinstance(row, dict) and row.get("url") and row.get("name"):
+                items.append((country, row))
+    found = vavoo_store.search(items, query,
+                               lambda item: to_text(item[1].get("name")))
+    out = []
+    for country, row in found:
+        name = to_text(row.get("name"))
+        category = to_text(row.get("category"))
+        if _locked(name, country, category):
+            continue
+        out.append(channel_json(name, row["url"], country, None,
+                                row.get("logo"), category,
+                                to_text(row["url"]) in favs))
+        if len(out) >= SEARCH_MAX:
+            break
+    return {"channels": out}
+
+
+def api_favourites():
+    from . import vavoo_store
+    out = []
+    for entry in vavoo_store.load_favourites():
+        name = entry.get("name")
+        country = entry.get("country_name")
+        if _locked(name, country):
+            continue
+        item = channel_json(name, entry.get("url"), country,
+                            entry.get("country_code"), entry.get("logo"),
+                            u"", True)
+        item["folder"] = to_text(entry.get("folder"))
+        out.append(item)
+    return {"channels": out}
+
+
+def _channel_facts(proxy, url):
+    """(name, country, group, logo) of a proxy address, from the catalog
+    (the first source of a group), else from the favourites; None when
+    it is no channel of the box."""
+    channel_id = channel_id_of(url)
+    if not channel_id:
+        return None
+    candidates = []
+    if proxy is not None:
+        try:
+            candidates = proxy._channel_candidates(channel_id) or []
+        except Exception:
+            candidates = []
+    if candidates and isinstance(candidates[0], dict):
+        c = candidates[0]
+        return (to_text(c.get("name")), to_text(c.get("country")),
+                to_text(c.get("group")), to_text(c.get("logo")))
+    from . import vavoo_store
+    entry = vavoo_store.find_favourite(url)
+    if entry is None:
+        for e in vavoo_store.load_favourites():
+            if channel_id_of(e.get("url")) == channel_id:
+                entry = e
+                break
+    if entry is None:
+        return None
+    return (to_text(entry.get("name")), to_text(entry.get("country_name")),
+            u"", to_text(entry.get("logo")))
+
+
+def _body_json(request):
+    try:
+        data = json.loads(to_text(request.body or b"{}"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _channel_from(proxy, data):
+    """The channel a POST names ({"url", "name"}), checked: a channel
+    of the box, not one that needs the PIN. (channel, None) or (None,
+    the error Response)."""
+    url = to_text(data.get("url"))
+    facts = _channel_facts(proxy, url)
+    if facts is None:
+        return None, json_response({"error": "unknown channel"}, 404)
+    name, country, group, logo = facts
+    if _locked(name, country, group) or _locked(
+            to_text(data.get("name")), country, group):
+        return None, json_response({"error": "locked"}, 403)
+    shown = to_text(data.get("name")).strip()[:80] or name
+    channel = {"name": shown, "url": proxy_channel_url(channel_id_of(url)),
+               "country_name": country or None,
+               "country_code": _country_code(country) or None,
+               "logo": to_text(data.get("logo")) or logo or u""}
+    return channel, None
+
+
+def _remote_texts():
+    try:
+        from . import _
+    except Exception:
+        def _(text):
+            return text
+    words = (
+        ("title", "Vavoo remote"),
+        ("favourites", "Favourites"), ("countries", "Countries"),
+        ("search", "Search"), ("onnow", "On now"),
+        ("recordings", "Recordings"),
+        ("play", "Play on the TV"), ("stop", "Stop"),
+        ("prev", "CH -"), ("next", "CH +"),
+        ("playing", "On the TV"), ("nothing", "Nothing plays in the plugin"),
+        ("search_hint", "Channel name (2 letters or more)"),
+        ("none", "Nothing here"), ("loading", "Loading..."),
+        ("error", "The box did not answer"),
+        ("added", "Added to the favourites"),
+        ("removed", "Removed from the favourites"),
+        ("sent", "Sent to the TV"),
+        ("standby", "The box is in standby"),
+        ("all", "All"), ("sport", "Sport"), ("movies", "Movies"),
+        ("series", "Series"), ("news", "News"), ("kids", "Kids"),
+        ("docs", "Documentaries"),
+        ("missing", "No guide in memory yet for: {}"),
+        ("alert", "New alert"),
+        ("alert_hint", "A word: a team, a series, a name"),
+        ("remind", "Remind me"), ("record", "Record"),
+        ("alert_set", "Alert set: {}"),
+        ("rules", "Alerts"), ("timers", "Timers"),
+        ("recs", "Recordings"), ("delete", "Delete"),
+        ("confirm", "Delete \"{}\"?"), ("deleted", "Deleted"),
+        ("rec_now", "Recording"), ("min", "{} min"),
+        ("back", "Back"), ("left", "{} min left"),
+    )
+    return dict((key, to_text(_(value))) for key, value in words)
+
+
+def _web_dir():
+    return os.path.join(os.path.dirname(os.path.abspath(__file__)), "web")
+
+
+def remote_page():
+    """web/remote.html with the texts in the box's language."""
+    with open(os.path.join(_web_dir(), "remote.html"), "rb") as f:
+        page = f.read().decode("utf-8")
+    texts = json.dumps(_remote_texts(), ensure_ascii=False)
+    # (no "</script>" can end the block early)
+    texts = texts.replace(u"<", u"\\u003c").replace(u">", u"\\u003e")
+    try:
+        from . import __version__
+    except Exception:
+        __version__ = u""
+    return page.replace(u"/*TEXTS*/{}", texts).replace(
+        u"{{VERSION}}", html_escape(__version__))
+
+
+def _remote_get(name, request, proxy):
+    if name == "state":
+        state = {"playing": None, "standby": False}
+        try:
+            state["playing"] = _hook("playing")
+        except Exception:
+            pass
+        try:
+            state["standby"] = bool(_hook("standby"))
+        except Exception:
+            pass
+        return json_response(state)
+    if name == "countries":
+        return json_response(api_countries(proxy))
+    if name == "channels":
+        answer = api_channels(proxy, request.arg("country"))
+        if answer is None:
+            return json_response({"error": "unknown country"}, 404)
+        return json_response(answer)
+    if name == "search":
+        return json_response(api_search(proxy, request.arg("q")))
+    if name == "favourites":
+        return json_response(api_favourites())
+    if name == "onnow":
+        theme = request.arg("theme") or None
+        return json_response(_hook("on_now", theme))
+    if name == "recordings":
+        return json_response(_hook("recordings"))
+    return None
+
+
+def _remote_post(name, request, proxy):
+    data = _body_json(request)
+    if data is None:
+        return json_response({"error": "not JSON"}, 400)
+    if name in ("play", "fav"):
+        channel, error = _channel_from(proxy, data)
+        if error is not None:
+            return error
+        if name == "play":
+            if _hooks.get("standby") is not None and _hook("standby"):
+                return json_response({"error": "standby"}, 409)
+            _hook("play", channel)
+            print(u"[Remote] play %s" % to_text(channel["name"]))
+            return json_response({"ok": True})
+        from . import vavoo_store
+        if data.get("on"):
+            vavoo_store.add_favourite(
+                channel["name"], channel["url"], channel["country_name"],
+                channel["country_code"], channel["logo"] or None)
+        else:
+            vavoo_store.remove_favourite(channel["url"])
+        return json_response({"ok": True,
+                              "fav": vavoo_store.is_favourite(
+                                  channel["url"])})
+    if name == "stop":
+        return json_response({"ok": bool(_hook("stop"))})
+    if name == "zap":
+        try:
+            step = 1 if int(data.get("step", 1)) > 0 else -1
+        except (TypeError, ValueError):
+            step = 1
+        return json_response({"ok": bool(_hook("zap", step))})
+    if name == "alert":
+        text = u" ".join(to_text(data.get("text")).split())[:80]
+        if len(text) < 2:
+            return json_response({"error": "too short"}, 400)
+        _hook("alert", text, bool(data.get("record")))
+        return json_response({"ok": True, "text": text})
+    if name == "delete":
+        return _remote_delete(to_text(data.get("kind")), data.get("id"))
+    return None
+
+
+def _remote_delete(kind, item_id):
+    from . import vavoo_store
+    if kind == "timer":
+        for timer in vavoo_store.load_timers():
+            if to_text(timer.get("id")) == to_text(item_id):
+                if _locked(timer.get("name"), timer.get("country")):
+                    break
+                vavoo_store.remove_timer(timer["id"])
+                return json_response({"ok": True})
+    elif kind == "rule":
+        for rule in vavoo_store.load_rules():
+            if to_text(rule.get("id")) == to_text(item_id):
+                if _locked(rule.get("name"), rule.get("country")):
+                    break
+                vavoo_store.remove_rule(rule["id"])
+                return json_response({"ok": True})
+    elif kind == "recording":
+        if _hook("delete_recording", to_text(item_id)):
+            return json_response({"ok": True})
+    return json_response({"error": "not found"}, 404)
+
+
+def _remote(request, parts, proxy, port):
+    if not remote_enabled():
+        return Response(404, "Not found")
+    if not is_private_address(request.client):
+        return Response(403, "Only from the home network")
+    if not parts or not same_key(parts[0], remote_key()):
+        return Response(404, "Not found")
+    if len(parts) == 1 and request.method == "GET":
+        try:
+            return Response(200, remote_page(), "text/html; charset=utf-8",
+                            {"Cache-Control": "no-store",
+                             "X-Frame-Options": "DENY",
+                             "Referrer-Policy": "no-referrer"})
+        except Exception as e:
+            print("[Remote] no page: %r" % (e,))
+            return Response(500, "No page")
+    if len(parts) != 3 or parts[1] != "api":
+        return Response(404, "Not found")
+    try:
+        if request.method == "GET":
+            answer = _remote_get(parts[2], request, proxy)
+        elif request.method == "POST":
+            if to_text(request.headers.get(REMOTE_HEADER)) != u"1":
+                return Response(403, "Not from the remote's page")
+            answer = _remote_post(parts[2], request, proxy)
+        else:
+            answer = None
+    except LookupError:
+        return json_response({"error": "not ready"}, 503)
+    return answer if answer is not None else Response(404, "Not found")
+
+
 # --------------------------------------------------------------- requests
 
 def handle(request, proxy=None, port=4323):
     """The proxy's request, if it is one of ours: a Response, else None
     (the proxy goes on to its 404)."""
     parts = [p for p in request.path.split("/") if p]
-    if not parts or not _KEY_RE.match(parts[0]):
+    if not parts:
+        return None
+    if parts[0] == "remote":
+        return _remote(request, parts[1:], proxy, port)
+    if not _KEY_RE.match(parts[0]):
         return None
     key = TRANSFER.key
     if not same_key(parts[0], key):
         return Response(404, "Not found")
+    if not is_private_address(request.client):
+        return Response(403, "Only from the home network")
     if request.method == "GET" and len(parts) == 1:
         host = lan_address() or "127.0.0.1"
         return Response(200, transfer_page(host, port, key),

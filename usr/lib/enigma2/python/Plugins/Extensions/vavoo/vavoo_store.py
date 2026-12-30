@@ -1259,7 +1259,7 @@ RESET_FILES = (
     "vavoo_source_prefs.json", "vavoo_bouquet_list.txt", "vavoo_memory.log",
     "vavoo_epg_cache.json", "vavoo_epg_unmatched_cache.json",
     "vavoo_catalog.json.gz", "vavoo_catalog.json.gz.tmp",
-    "vavoo_rules.json",
+    "vavoo_rules.json", "vavoo_web.json",
     # older versions'
     "vavoo_sref_map.json", "channel_alias.json",
 )

@@ -5,15 +5,17 @@ from __future__ import absolute_import, print_function
 from .ui_settings import (
     open_settings)
 from .ui_record import (
-    LAG_WATCH, MEMORY_WATCH, RECORDINGS, VavooRecordings, recording_text)
+    LAG_WATCH, MEMORY_WATCH, RECORDINGS, VavooRecordings, recording_text,
+    recordings_folder, rule_text)
 from .ui_pick import (
     VavooPickScreen, ask_pin)
 from .ui_base import (
-    ACTIVE, THEME_WIDTH, _epg_channel_id, _in_standby, build_theme_skin,
+    ACTIVE, NOW_PLAYING, THEME_WIDTH, _epg_channel_id, _in_standby, build_theme_skin,
     cfg, clock_text, current_theme, floor_half_hour, info_page_keys,
     large_text, list_keys, named, open_action_menu, programme_time,
     row_number, scaled_icon, show_keys, show_list, to_string, to_text)
 
+import os
 import time
 import threading
 from twisted.internet import reactor
@@ -33,8 +35,10 @@ from Screens.Screen import Screen
 from . import _
 from . import vUtils
 from . import vavoo_theme
+from . import vavoo_record
 from . import vavoo_rules
 from . import vavoo_store
+from . import vavoo_web
 from .vUtils import debug, make_print, timer_connect
 try:
     # blends a picture's soft edges (the initials tiles' round corners)
@@ -131,6 +135,11 @@ class _ReminderService(object):
             debug("Reminders not pruned: {}".format(e))
         if not self.timer.isActive():
             self.timer.start(self.TICK_MS, False)
+        try:
+            # the remote in the browser reaches the screens through here
+            register_web_remote()
+        except Exception as e:
+            debug("Remote not registered: {}".format(e))
         try:
             # "[PERF] GUI held up ..." lines (ui_record's _LagWatch)
             LAG_WATCH.start()
@@ -419,6 +428,222 @@ def theme_name(theme):
         vavoo_rules.DOCS: _("Documentaries")}.get(theme, _("All"))
 
 
+# ---------------------------------------------- the remote in the browser
+#
+# vavoo_web serves the page and the lists; what needs the screens comes
+# from here (vavoo_web.set_actions(), at each REMINDERS.start()). A
+# request runs in the proxy's thread: anything that touches a screen or
+# Enigma2's player goes to the GUI thread (reactor.callFromThread()).
+
+def _open_player():
+    player = ACTIVE.get("player")
+    if player is not None and not getattr(player, "_closed", True):
+        return player
+    return None
+
+
+def web_playing():
+    """{"name", "url", "where"} of what the plugin plays, or None."""
+    player = _open_player()
+    if player is not None:
+        return {"name": to_text(getattr(player, "name", u"")),
+                "url": to_text(getattr(player, "url", u"")),
+                "where": "player"}
+    channel = NOW_PLAYING.channel
+    if NOW_PLAYING.owner == NOW_PLAYING.PREVIEW and channel:
+        return {"name": to_text(channel.get("name")),
+                "url": to_text(channel.get("url")), "where": "preview"}
+    return None
+
+
+def web_play(channel):
+    """The phone's "play on the TV": a reminder's "watch it" (the
+    player zaps, else the main list plays it, else the plugin opens)."""
+    def go():
+        session = REMINDERS.session
+        if session is None:
+            return
+        play_reminder(session, {
+            "name": channel.get("name"), "url": channel.get("url"),
+            "country": channel.get("country_name"),
+            "country_code": channel.get("country_code"),
+            "logo": channel.get("logo")})
+    reactor.callFromThread(go)
+    return True
+
+
+def web_stop():
+    """Stop: the player closes (it hands the stream back to the list's
+    window, as EXIT does), else the window's stream stops."""
+    if _open_player() is None and web_playing() is None:
+        return False
+
+    def go():
+        player = _open_player()
+        if player is not None:
+            player.cancel()
+        elif REMINDERS.session is not None:
+            NOW_PLAYING.preview_halt(REMINDERS.session)
+    reactor.callFromThread(go)
+    return True
+
+
+def web_zap(step):
+    if _open_player() is None:
+        return False
+
+    def go():
+        player = _open_player()
+        if player is not None:
+            if step > 0:
+                player.nextitem()
+            else:
+                player.previousitem()
+    reactor.callFromThread(go)
+    return True
+
+
+def web_on_now(theme=None):
+    """On now for the remote: the guides in memory only."""
+    out = []
+    missing = []
+    themes = {}
+    for name, code in guide_country_names():
+        if vUtils.peek_epg_guide(code) is None:
+            missing.append(to_text(name))
+            continue
+        for rows in on_now_rows(name, code, loaded_only=True):
+            for channel, programme, row_theme in rows:
+                themes[row_theme] = themes.get(row_theme, 0) + 1
+                if theme and row_theme != theme:
+                    continue
+                item = vavoo_web.channel_json(
+                    channel["name"], channel["url"], channel["country_name"],
+                    channel["country_code"], channel.get("logo"),
+                    channel.get("category"), None, now=False)
+                item["now"] = {"title": to_text(programme[2]),
+                               "start": int(programme[0]),
+                               "stop": int(programme[1])}
+                item["theme"] = row_theme or u""
+                out.append(item)
+    return {"channels": out, "missing": missing,
+            "themes": dict((k or u"", v) for k, v in themes.items())}
+
+
+def _recording_locked(name, country):
+    if vavoo_store.is_channel_locked(name, country or None):
+        return True
+    return not country and bool(vavoo_store.locked_countries()) and \
+        vavoo_store.has_pin()
+
+
+def web_recordings():
+    """Alerts, timers and recordings, none that needs the PIN."""
+    rules = [{"id": r["id"], "text": to_text(rule_text(r)),
+              "record": r.get("action") == vavoo_store.KIND_RECORD}
+             for r in vavoo_store.load_rules()
+             if not vavoo_store.is_channel_locked(r.get("name"),
+                                                  r.get("country") or None)]
+    timers = [{"id": t["id"], "title": to_text(t.get("title")),
+               "name": to_text(t.get("name")), "start": int(t["start"]),
+               "record": t["kind"] == vavoo_store.KIND_RECORD}
+              for t in vavoo_store.load_timers()
+              if not vavoo_store.is_channel_locked(
+                  t.get("name"), t.get("country") or None)]
+    running = dict((r.path, r) for r in RECORDINGS.running())
+    recordings = []
+    for rec in vavoo_record.list_recordings(recordings_folder(),
+                                            list(running)):
+        if _recording_locked(rec.get("name"), rec.get("country")):
+            continue
+        recorder = running.get(rec["path"])
+        seconds = recorder.duration if recorder is not None else \
+            rec.get("duration") or 0
+        recordings.append({
+            "id": to_text(os.path.basename(rec["path"])),
+            "title": to_text(rec.get("title")),
+            "name": to_text(rec.get("name")),
+            "start": int(rec.get("start") or 0),
+            "minutes": int(seconds // 60), "running": recorder is not None})
+    return {"rules": rules, "timers": timers, "recordings": recordings}
+
+
+def web_delete_recording(name):
+    """A finished recording, by its file name in the recordings folder
+    (never a path from the phone)."""
+    running = set(r.path for r in RECORDINGS.running())
+    for rec in vavoo_record.list_recordings(recordings_folder(),
+                                            list(running)):
+        if to_text(os.path.basename(rec["path"])) != to_text(name):
+            continue
+        if rec["path"] in running or _recording_locked(
+                rec.get("name"), rec.get("country")):
+            return False
+        vavoo_record.delete_recording(rec["path"])
+        print(u"[Remote] deleted %s" % to_text(name))
+        return True
+    return False
+
+
+def web_alert(text, record):
+    def go():
+        if REMINDERS.session is not None:
+            add_alert(REMINDERS.session, text, record)
+    reactor.callFromThread(go)
+    return True
+
+
+def register_web_remote():
+    vavoo_web.set_actions(
+        enabled=lambda: bool(cfg.web_remote.value),
+        grouped=lambda: bool(cfg.group_sources.value),
+        standby=_in_standby, playing=web_playing, play=web_play,
+        stop=web_stop, zap=web_zap, on_now=web_on_now,
+        recordings=web_recordings, delete_recording=web_delete_recording,
+        alert=web_alert)
+
+
+def on_now_rows(name, code, stopped=None, batch=40, loaded_only=False):
+    """A country's channels with what is on now: lists of (channel,
+    programme, theme), `batch` at a time (blocking: the guide, the
+    matcher - background threads only). No locked channel (the PIN) nor
+    adult programme; loaded_only: nothing unless the country's guide is
+    in memory already (the remote never starts a download)."""
+    rows = []
+    try:
+        if loaded_only and vUtils.peek_epg_guide(code) is None:
+            return
+        locked = vavoo_store.is_channel_locked if loaded_only else \
+            vavoo_store.needs_pin_for_channel
+        channels = country_channels(name, code, locked)
+        breather = vUtils._Breather()
+        now = time.time()
+        for number, channel in enumerate(channels):
+            breather.tick()
+            if stopped is not None and stopped():
+                return
+            if rows and number % batch == 0:
+                yield rows
+                rows = []
+            status, current, _following = vUtils.lookup_now_next(
+                channel["name"], code,
+                channel_id=_epg_channel_id(channel["url"]))
+            if status == "no_guide":
+                break
+            if current is None or not to_text(current[2]).strip() or \
+                    not current[0] <= now < current[1]:
+                continue
+            category = vUtils.programme_category(current)
+            if vavoo_rules.is_adult(category):
+                continue
+            rows.append((channel, current, vavoo_rules.theme_of(
+                category, channel["name"], channel.get("category"))))
+    except Exception as e:
+        print(u"[OnNow] %s: %r" % (to_text(name), e))
+    if rows:
+        yield rows
+
+
 class VavooOnNow(VavooPickScreen):
     """On now (the app's OnNowActivity): what every channel of your
     countries shows now (guide_country_names(): 3 at most, each guide
@@ -501,35 +726,8 @@ class VavooOnNow(VavooPickScreen):
     def _collect(self, name, code):
         """One country's rows, a few at a time (blocking: the guide,
         the matcher - the first look at a channel is the slow one)."""
-        rows = []
-        try:
-            channels = country_channels(
-                name, code, vavoo_store.needs_pin_for_channel)
-            breather = vUtils._Breather()
-            now = time.time()
-            for number, channel in enumerate(channels):
-                breather.tick()
-                if self._closed:
-                    return
-                if rows and number % self.BATCH == 0:
-                    yield rows
-                    rows = []
-                status, current, _following = vUtils.lookup_now_next(
-                    channel["name"], code,
-                    channel_id=_epg_channel_id(channel["url"]))
-                if status == "no_guide":
-                    break
-                if current is None or not to_text(current[2]).strip() or \
-                        not current[0] <= now < current[1]:
-                    continue
-                category = vUtils.programme_category(current)
-                if vavoo_rules.is_adult(category):
-                    continue
-                rows.append((channel, current, vavoo_rules.theme_of(
-                    category, channel["name"], channel.get("category"))))
-        except Exception as e:
-            print(u"[OnNow] %s: %r" % (to_text(name), e))
-        if rows:
+        for rows in on_now_rows(name, code, lambda: self._closed,
+                                self.BATCH):
             yield rows
 
     def _add_rows(self, rows):

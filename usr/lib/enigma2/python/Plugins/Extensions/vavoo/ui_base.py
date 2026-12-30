@@ -498,6 +498,9 @@ cfg.about = NoSave(ConfigAction())
 cfg.reload_list = NoSave(ConfigAction())
 cfg.check_update = NoSave(ConfigAction())
 cfg.phone_favourites = NoSave(ConfigAction())
+# The remote in the phone's browser (vavoo_web): off until asked for
+cfg.web_remote = ConfigYesNo(default=False)
+cfg.web_remote_qr = NoSave(ConfigAction())
 # Settings: every section's title row (one element for all of them)
 cfg.section = NoSave(ConfigSection())
 # A new install's welcome (ui_pick.run_welcome()) has run, or was not

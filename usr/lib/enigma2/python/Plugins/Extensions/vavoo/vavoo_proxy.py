@@ -3784,9 +3784,14 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
         from the phone, the remote): False when the path is not one of
         its own (the caller's 404)."""
         try:
+            headers = {}
+            for name in (vavoo_web.REMOTE_HEADER, "content-type"):
+                value = self.headers.get(name) if self.headers else None
+                if value is not None:
+                    headers[name] = value
             answer = vavoo_web.handle(vavoo_web.Request(
-                method, path, query, self.client_address[0], body),
-                proxy, PORT)
+                method, path, query, self.client_address[0], body,
+                headers), proxy, PORT)
         except Exception as e:
             print("[Web] %s %s: %r" % (method, path, e))
             answer = vavoo_web.Response(500, "Internal error")
