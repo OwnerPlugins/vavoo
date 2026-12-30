@@ -8,12 +8,14 @@ from .ui_record import (
 from .ui_pick import (
     VavooCountries, VavooParental, ask_pin)
 from .ui_base import (
-    ENIGMA_PATH, PLUGIN_PATH, VavooLogViewer, _icon_cache, _theme_skin_cache,
-    cfg, clock_24, current_theme, downloadfree, list_keys,
-    info_page_keys, load_screen_skin, named, open_action_menu,
-    open_log_viewer, show_keys, to_string, to_text, url_quote)
+    ENIGMA_PATH, PLUGIN_PATH, THEME_WIDTH, VavooLogViewer, _icon_cache,
+    _theme_skin_cache, cfg, clock_24, current_theme, downloadfree, list_keys,
+    info_page_keys, load_screen_skin, named, open_action_menu, open_dialog,
+    open_log_viewer, show_keys, theme_active, timer_connect, to_string,
+    to_text, url_quote)
 
 import codecs
+import os
 import threading
 from os import listdir, remove
 from os.path import (
@@ -25,10 +27,12 @@ from os.path import (
 )
 from shutil import rmtree
 from json import loads
+from enigma import eTimer
 from twisted.internet import reactor
 from Components.ActionMap import ActionMap
 from Components.ConfigList import ConfigListScreen
 from Components.Label import Label
+from Components.Pixmap import Pixmap
 from Components.config import (
     getConfigListEntry,
     configfile,
@@ -56,6 +60,9 @@ from . import (
 )
 from . import vavoo_store
 from . import vavoo_record
+from . import vavoo_qr
+from . import vavoo_theme
+from . import vavoo_web
 from . import vUtils
 from .bouquet_manager import (
     get_local_ip, remove_bouquets_by_name, reorganize_all_bouquets_position)
@@ -439,6 +446,12 @@ class vavoo_config(Screen, ConfigListScreen):
             _("Choose a backup: its settings and favourites replace the "
               "ones here.")))
         add(getConfigListEntry(
+            _("Favourites from the phone"),
+            cfg.phone_favourites,
+            _("Shows a QR code: open it with the phone's camera and Vavoo "
+              "Stream (the Android app) sends its favourites and their "
+              "folders to the box, over the home network.")))
+        add(getConfigListEntry(
             _("Check for update"),
             cfg.check_update,
             _("Looks for a newer version of the plugin and offers to "
@@ -722,6 +735,8 @@ class vavoo_config(Screen, ConfigListScreen):
             self.session.open(VavooRecordings)
         elif sel and sel == cfg.record_folder:
             self.choose_record_folder()
+        elif sel and sel == cfg.phone_favourites:
+            open_phone_favourites(self.session)
         elif sel and sel == cfg.backup:
             ask_pin(self.session, self, self.backup)
         elif sel and sel == cfg.restore:
@@ -1722,6 +1737,185 @@ def licences_text():
         parts.append(text.rstrip())
         parts.append(u"")
     return u"\n".join(parts)
+
+
+class VavooQr(Screen):
+    """A QR code for the phone (2.00): the address on the left as a
+    code, what to do and the address in text beside it, a status line
+    that `status()` fills every second. EXIT / OK close; GREEN, with
+    `renew` (returns the new address), makes a new one. The skin is
+    built (vavoo_theme.qr_screen(), the theme's colours or Classic's),
+    the picture drawn into TILE_DIR (a name of its own each time:
+    Enigma2 keeps pictures by path) and deleted at the close."""
+    _closed = True
+
+    def __init__(self, session, url, title, text, status=None, renew=None,
+                 renew_caption=None, on_close=None):
+        self._closed = False
+        self.session = session
+        self.url = url
+        self.status_fn = status
+        self.renew_fn = renew
+        self.on_close_fn = on_close
+        self.picture = None
+        side = 0
+        modules = vavoo_qr.modules_for(url) if url else None
+        if modules:
+            self.scale, side = vavoo_theme.qr_metrics(THEME_WIDTH, modules)
+            self.picture = self._draw(url)
+            if self.picture is None:
+                side = 0
+        theme = current_theme() if theme_active() else "classic"
+        self.skin = vavoo_theme.qr_screen(THEME_WIDTH, theme, self.picture,
+                                          side)
+        Screen.__init__(self, session)
+        self.skinName = "VavooQr"
+        self.setTitle(to_string(title))
+        self["title"] = Label(to_string(title))
+        self["text"] = Label(to_string(text))
+        self["address"] = Label(to_string(url or u""))
+        self["status"] = Label("")
+        hint = _("EXIT: close")
+        if renew:
+            hint = u"{}   ·   {}".format(
+                to_text(_("GREEN: {}")).format(to_text(
+                    renew_caption or _("New address"))), to_text(hint))
+        self["hint"] = Label(to_string(hint))
+        self["qr"] = Pixmap()
+        self["actions"] = ActionMap(
+            ["OkCancelActions", "ColorActions", "HelpActions"], {
+                "ok": self.close_qr,
+                "cancel": self.close_qr,
+                "green": self.renew,
+                "red": self.close_qr,
+                "displayHelp": self.show_help,
+            }, -1)
+        self["list_keys"] = list_keys({"back": self.close_qr,
+                                       "help": self.show_help})
+        self.timer = eTimer()
+        self.timer_conn = timer_connect(self.timer, self.tick)
+        self.onClose.append(self._on_close)
+        self.onLayoutFinish.append(self.tick)
+
+    def _draw(self, url):
+        folder = vavoo_store.TILE_DIR
+        path = os.path.join(folder, "qr_%s.png" % vavoo_web.new_key())
+        try:
+            if not os.path.isdir(folder):
+                os.makedirs(folder)
+            vavoo_qr.png(url, path, scale=self.scale)
+            return path
+        except Exception as e:
+            print("[QR] not drawn: {!r}".format(e))
+            return None
+
+    def _forget_picture(self):
+        if self.picture:
+            try:
+                os.remove(self.picture)
+            except Exception:
+                pass
+            self.picture = None
+
+    def tick(self):
+        if self._closed:
+            return
+        text = u""
+        if self.status_fn is not None:
+            try:
+                text = self.status_fn()
+            except Exception as e:
+                print("[QR] status: {!r}".format(e))
+        self["status"].setText(to_string(text or u""))
+        self.timer.start(1000, True)
+
+    def renew(self):
+        if self.renew_fn is None or self._closed:
+            return
+        url = self.renew_fn()
+        if not url or vavoo_qr.modules_for(url) != vavoo_qr.modules_for(
+                self.url):
+            return
+        picture = self._draw(url)
+        if picture is None:
+            return
+        try:
+            self["qr"].instance.setPixmapFromFile(picture)
+        except Exception as e:
+            print("[QR] not shown: {!r}".format(e))
+            try:
+                os.remove(picture)
+            except Exception:
+                pass
+            return
+        self._forget_picture()
+        self.picture = picture
+        self.url = url
+        self["address"].setText(to_string(url))
+
+    def help_rows(self):
+        rows = [("OK / EXIT", _("Close"))]
+        if self.renew_fn is not None:
+            rows.append(("GREEN", _("New address (the old one stops "
+                                    "working)")))
+        return rows
+
+    def show_help(self):
+        show_keys(self.session, self.help_rows())
+
+    def close_qr(self):
+        self.close()
+
+    def _on_close(self):
+        self._closed = True
+        try:
+            self.timer.stop()
+        except Exception:
+            pass
+        self._forget_picture()
+        if self.on_close_fn is not None:
+            try:
+                self.on_close_fn()
+            except Exception as e:
+                print("[QR] on close: {!r}".format(e))
+
+
+def transfer_status():
+    """The phone screen's status line: waiting, or what came."""
+    sends, received, added, _when = vavoo_web.transfer_state()
+    if not vUtils.is_proxy_ready():
+        return _("Waiting for the proxy...")
+    if not sends:
+        return _("Waiting for the phone...")
+    return to_text(_("{} favourites received ({} new) - send again from "
+                     "another phone, or EXIT")).format(received, added)
+
+
+def open_phone_favourites(session):
+    """Settings → Favourites from the phone: the app's transfer, this
+    box getting them (vavoo_web)."""
+    host = vavoo_web.lan_address()
+    if not host:
+        session.open(MessageBox, _("The box is on no local network: the "
+                                   "phone cannot reach it."),
+                     MessageBox.TYPE_ERROR, timeout=8)
+        return
+    key = vavoo_web.open_transfer()
+    url = vavoo_web.transfer_url(host, PORT, key)
+    print("[Transfer] waiting for favourites at %s:%d" % (host, PORT))
+
+    def closed():
+        vavoo_web.close_transfer(key)
+
+    if not open_dialog(
+            session, None, VavooQr, url, _("Favourites from the phone"),
+            _("1. Open the camera on the phone and point it at the code.\n"
+              "2. Open the address it shows.\n"
+              "3. The page opens Vavoo Stream: it sends its favourites and "
+              "their folders here.\n\n"
+              "The phone must be on the same home network as the box."),
+            status=transfer_status, on_close=closed):
+        closed()
 
 
 def show_licences(session):

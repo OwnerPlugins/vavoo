@@ -248,6 +248,15 @@ SCREENS = [
                                     u"- Écran plus rapide\n" * 12), None),
     ("log viewer", lambda s: make(
         plugin.VavooLogViewer, s, "Log", "/nonexistent.log"), None),
+    ("phone QR", lambda s: make(
+        plugin.VavooQr, s, "http://192.168.1.23:4323/0123456789abcdef",
+        u"Favoritos do telemóvel", u"Abra a câmara", status=lambda: u"À espera",
+        on_close=lambda: None), None),
+    ("remote QR", lambda s: make(
+        plugin.VavooQr, s, "http://192.168.1.23:4323/remote/0123456789abcdef",
+        "Remote", "Open it", renew=lambda: (
+            "http://192.168.1.23:4323/remote/fedcba9876543210"),
+        renew_caption="New key"), None),
     ("player channel list", lambda s: make(plugin.VavooPlayerList, s, [("RAI 1", URL1), ("Canale 5", URL2)], 0,
                                            ["it", "it"], ["", ""], ["Italy", "Italy"]), None),
     ("player", lambda s: make(plugin.Playstream2, s, "RAI 1", URL1, 0, None,

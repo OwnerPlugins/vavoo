@@ -1219,6 +1219,83 @@ def player_list_classic(width):
 
 
 # ---------------------------------------------------------------------
+# A QR code for the phone (Favourites from the phone, the remote)
+# ---------------------------------------------------------------------
+# The QR code's box, Full HD: the picture is drawn to fit in it (its
+# side a whole number of pixels per module - vavoo_qr.png()).
+QR_BOX = 600
+
+
+def qr_metrics(width, modules):
+    """(pixels per module, side of the picture) for a QR code of
+    `modules` on a desktop `width` wide, 4 modules of quiet zone round
+    it."""
+    scale = max(2, scaled(QR_BOX, width) // (modules + 8))
+    return scale, (modules + 8) * scale
+
+
+def qr_screen(width, theme, picture, side):
+    """The QR screen: the code on the left (`picture`, `side` pixels -
+    no pixmap when picture is None), the title above, what to do, the
+    address and what happened on the right. The theme's colours and
+    fonts, or Classic's. Widgets: title, text, address, status, hint, qr
+    (a Pixmap)."""
+    def px(value):
+        return scaled(value, width)
+
+    look = LOOKS.get(normalize_theme(theme)) if is_modern(theme) else None
+    if look is not None:
+        bg = e2_color(look["bg"])
+        panel = e2_color(look["card"])
+        title_color = e2_color(look["title"])
+        text_color = e2_color(look["text"])
+        accent = e2_color(look["accent"])
+        dim = e2_color(look["text_dim"])
+        font, bold = look["font"][0], look["font_bold"][0]
+    else:
+        bg = "#0e0f1a"
+        panel = CLASSIC_COLORS["panel"]
+        title_color = text_color = "#ffffff"
+        accent = "#ffc94f"
+        dim = "#b0b0c0"
+        font = bold = CLASSIC_COLORS["font"]
+    height = int(round(width * BASE_HEIGHT / float(BASE_WIDTH)))
+    lines = [
+        '    <eLabel position="0,0" size="%d,%d" backgroundColor="%s" '
+        'zPosition="-2" />' % (width, height, bg),
+        '    <eLabel position="%d,%d" size="%d,%d" backgroundColor="%s" '
+        'zPosition="-1" />' % (px(100), px(170), px(1720), px(760), panel),
+    ]
+
+    def label(name, x, y, w, h, size, color, face, valign="top"):
+        lines.append(
+            '    <widget name="%s" position="%d,%d" size="%d,%d" '
+            'font="%s;%d" foregroundColor="%s" backgroundColor="%s" '
+            'transparent="1" halign="left" valign="%s" zPosition="1" />'
+            % (name, px(x), px(y), px(w), px(h), face, max(8, px(size)),
+               color, bg, valign))
+
+    label("title", 100, 70, 1720, 80, 46, title_color, bold, "center")
+    box_x, box_y = px(160), px(250)
+    box = px(QR_BOX)
+    lines.append(
+        '    <eLabel position="%d,%d" size="%d,%d" backgroundColor="#ffffff" '
+        'zPosition="0" />' % (box_x, box_y, box, box))
+    lines.append(
+        '    <widget name="qr" position="%d,%d" size="%d,%d" %szPosition="1" '
+        'alphatest="off" />' % (
+            box_x + (box - side) // 2, box_y + (box - side) // 2, side, side,
+            'pixmap="%s" ' % _esc(picture) if picture else ""))
+    label("text", 860, 230, 900, 400, 32, text_color, font)
+    label("address", 860, 650, 900, 60, 30, accent, bold)
+    label("status", 860, 730, 900, 170, 32, title_color, font)
+    label("hint", 100, 960, 1720, 50, 28, dim, font, "center")
+    return ('<screen name="VavooQr" position="0,0" size="%d,%d" '
+            'backgroundColor="%s" flags="wfNoBorder">\n%s\n</screen>\n'
+            % (width, height, bg, "\n".join(lines)))
+
+
+# ---------------------------------------------------------------------
 # The programme guide grid (the app's EpgGuideActivity / EpgGrid)
 # ---------------------------------------------------------------------
 # Classic's guide colours (the app's Classic Look).

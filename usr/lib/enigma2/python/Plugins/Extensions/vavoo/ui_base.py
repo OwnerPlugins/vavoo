@@ -497,6 +497,7 @@ cfg.licences = NoSave(ConfigAction())
 cfg.about = NoSave(ConfigAction())
 cfg.reload_list = NoSave(ConfigAction())
 cfg.check_update = NoSave(ConfigAction())
+cfg.phone_favourites = NoSave(ConfigAction())
 # Settings: every section's title row (one element for all of them)
 cfg.section = NoSave(ConfigSection())
 # A new install's welcome (ui_pick.run_welcome()) has run, or was not

@@ -366,6 +366,44 @@ def add_favourite(name, url, country_name=None, country_code=None,
         return True if _save_favourites(entries) else None
 
 
+def merge_favourites(new_entries):
+    """Many favourites at once, one write (the favourites a phone
+    sends): each [{name, url, country_name, country_code, logo,
+    folder}] new one at the end, in their order, in its folder; one the
+    list has already keeps its place and gets the folder when it has
+    none. Returns how many were new."""
+    with _fav_lock:
+        entries = [dict(entry) for entry in _load_entries()]
+        by_url = dict((entry["url"], entry) for entry in entries)
+        added = 0
+        changed = False
+        for new in new_entries:
+            folder = to_text(new.get("folder")).strip()
+            url = to_text(new.get("url"))
+            existing = by_url.get(url)
+            if existing is not None:
+                if folder and not existing.get("folder"):
+                    existing["folder"] = folder
+                    changed = True
+                continue
+            entry = _clean_entry({"name": new.get("name"), "url": url,
+                                  "country_name": new.get("country_name"),
+                                  "country_code": new.get("country_code"),
+                                  "logo": new.get("logo"),
+                                  "timestamp": _now_text()})
+            if entry is None:
+                continue
+            if folder:
+                entry["folder"] = folder
+            entries.append(entry)
+            by_url[url] = entry
+            added += 1
+            changed = True
+        if changed and not _save_favourites(entries):
+            return 0
+        return added
+
+
 def remove_favourite(url):
     """Removed with its folder (added again, it starts in none)."""
     with _fav_lock:

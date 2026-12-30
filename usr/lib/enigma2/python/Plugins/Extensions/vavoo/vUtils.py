@@ -468,7 +468,11 @@ def _note_second_copy():
           "({3}) - loaded from:".format(
               __name__, __file__, first[0],
               getattr(other, "__file__", "?")))
-    for frame in traceback.extract_stack()[:-1][-20:]:
+    # (the import machinery's own frames left out: what loaded it is
+    # the rest, which they pushed out of the last 20)
+    frames = [frame for frame in traceback.extract_stack()[:-1]
+              if not str(frame[0]).startswith("<frozen")]
+    for frame in frames[-20:]:
         print("  {0}:{1} {2}".format(frame[0], frame[1], frame[2]))
     return True
 
