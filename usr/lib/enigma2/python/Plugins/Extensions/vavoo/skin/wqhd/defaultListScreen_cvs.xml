@@ -1,5 +1,5 @@
 <screen name="MainVavoo" position="0,0" size="2560,1440" backgroundColor="#181b2e" flags="wfNoBorder">
-    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/vavoo/skin/images_new/default_2560x1440.jpg" position="0,0" size="2560,1440" alphatest="off" zPosition="-1" scale="1"/>
+    <ePixmap pixmap="/usr/lib/enigma2/python/Plugins/Extensions/vavoo/skin/images_new/oktus_2560x1440.jpg" position="0,0" size="2560,1440" alphatest="off" zPosition="-1" scale="1"/>
     <widget name="menulist" position="203,227" size="854,867" zPosition="1" scrollbarMode="showNever" transparent="1" backgroundColor="#ffffff" foregroundColor="#ffccff" backgroundColorSelected="#743554" foregroundColorSelected="#ffffcc" />
     <widget name="name" position="155,1152" size="943,72" zPosition="1" backgroundColor="#181b2e" foregroundColor="#ffffff" transparent="1" font="cvfont; 56" halign="center" valign="center" />
     <widget name="version" position="2325,57" size="211,38" zPosition="1" backgroundColor="#181b2e" foregroundColor="#ffff00" transparent="1" font="cvfont; 32" halign="center" valign="center" />

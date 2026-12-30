@@ -224,27 +224,12 @@ rc, out = run_postinst({"python3": "exit 0", "ffmpeg": "exit 0",
 check(rc == 0 and "Required" not in out and "Optional: ffmpeg" not in out,
       "everything there: no warning")
 
-print("== the background copied without a shell")
+print("== no shell, nothing written into the plugin's skin")
 src = harness.plugin_source()
-check(
-    "os_system" not in src and "shutil.copyfile(baknew" in src,
-    "add_skin_back(): shutil")
-back = os.path.join(TMP, "back")
-os.makedirs(back)
-open(os.path.join(back, "my back.png"), "wb").write(b"PNG")
-real_back = plugin.BackPath
-plugin.BackPath = back
-harness.REAL_ADD_SKIN_BACK("my back.png")
-check(
-    open(
-        os.path.join(
-            back,
-            "default.png"),
-        "rb").read() == b"PNG",
-    "a name with a space: copied")
-harness.REAL_ADD_SKIN_BACK("missing.png")
-check(True, "a missing one: nothing, no error")
-plugin.BackPath = real_back
+check("os_system" not in src, "no os_system() in the screens")
+check("add_skin_back" not in src and 'BackPath, "default.png"' not in src,
+      "the background is not copied onto a file of the plugin (a flash "
+      "write at every save: the skins name each choice's own picture)")
 
 print("== no screen attribute hides a dict method (Enigma2's Screen is a dict)")
 import re                                       # noqa: E402

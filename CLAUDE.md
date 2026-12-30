@@ -70,7 +70,9 @@ usr/lib/enigma2/python/Plugins/Extensions/vavoo/   # the actual plugin (deployed
   skin/{hd,fhd,wqhd}/*.xml   # per-resolution skin layouts (HD, FullHD, WQHD/4K) = the Classic theme
                             #   (vavoo_pick.xml: Choose countries / Parental; vavoo_pin.xml: PIN pad)
   skin/themes/<theme>/      # theme backgrounds (bg*_hd/fhd.jpg, the app's) + drawn PNGs per resolution
-  skin/cowntry/*.png, skin/pics/*.png, skin/images*/*.png  # flags/backgrounds
+  skin/cowntry/*.png, skin/pics/*.png    # flags, icons
+  skin/images*/<choice>.png + <choice>_<W>x<H>.jpg  # Classic's backgrounds (images = HD,
+                          #   images_new = Full HD / WQHD; the .jpg from tests/make_backgrounds.py)
   fonts/*.ttf               # cvfont (MavenPro-Medium = Liberation Sans) + the themes' Lexend,
                             #   Manrope, Sora, Oxanium (SIL OFL, licence texts beside them)
   keymap.xml             # the plugin's own keys (VavooPlayerActions, VavooListActions,
@@ -1125,6 +1127,20 @@ screen crash or a lookup fail there, never on Python 3):
   Full HD, which WQHD scales by 4/3) - a user's screenshot may show
   the GUI scaled into the TV's safe area, so its pixels are not skin
   coordinates.
+- Classic's backgrounds (Settings → Background, `cfg.back`: a
+  `<choice>.png` in `skin/images*` is a choice, `BakP`): every
+  background `<ePixmap>` of a Classic skin (list, Settings, pick, their
+  `_cvs` twins) points at `<choice>_<W>x<H>.jpg` - opaque, of exactly
+  the declared size (an alpha channel, or a picture Enigma2 cuts or
+  scales, made the screens flicker on OpenPLi: 1.98) - drawn by
+  `tests/make_backgrounds.py` for every choice and size. The skin
+  files name Oktus's (the default); `apply_selected_background()`
+  (`read_classic_skin()`) puts the chosen one in by the widget's size
+  (`background_file()`: that .jpg, else `<choice>.png`, else the skin
+  as it is) - a file per choice, as Enigma2 caches pictures by path.
+  Nothing is copied into the plugin folder (the old `default.png`). A
+  new background size or choice → run the tool again and commit
+  the .jpg (`tests/test_background.py` checks every skin and choice).
 
 ## Translations
 
@@ -1222,6 +1238,9 @@ Needs `six` and `requests`; the recording tests need `ffmpeg` /
   "OK", a title its line) - a setting with no sample stops it with its
   name. Run it again when Settings' rows change (`--theme`,
   `--select`, `--clock`, `--out`).
+- `make_backgrounds.py` (a tool; needs Pillow) draws Classic's
+  backgrounds, `skin/images*/<choice>_<W>x<H>.jpg`, for each size a
+  Classic skin declares (only the missing ones; `--force`: all).
 - `probe_sites.py` (a tool) asks every Vavoo domain (vavoo.to, kool.to
   and the mirrors others name: huhu.to, oha.to, voltop.net, vavoo.net,
   kool.ws) and each Geil mirror what it answers today, with the
@@ -1244,8 +1263,7 @@ Needs `six` and `requests`; the recording tests need `ffmpeg` /
   the screens (`run_proxy_in_background` / `restart_proxy_in_background`
   replaced in the screen modules and bouquet_manager; the proxy's own
   tests start it themselves - `test_proxy_start.py`, on a free port),
-  no write to the plugin's skin (`add_skin_back` replaced;
-  `REAL_ADD_SKIN_BACK` for `test_audit`), the saved catalog in the
+  nothing written into the plugin's skin, the saved catalog in the
   temp folder, `vUtils.EPGIMPORT_DIR` there too (never
   /etc/epgimport). `run_tests.py` fails when the tests leave any file of
   the checkout changed. Tests end with `e2env.exit_now()` (no Python

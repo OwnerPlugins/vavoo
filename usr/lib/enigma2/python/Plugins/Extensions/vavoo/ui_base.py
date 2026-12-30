@@ -11,8 +11,9 @@ from collections import OrderedDict
 import time
 import threading
 from os import listdir, unlink
-import shutil
 from os.path import (
+    basename,
+    dirname,
     exists as file_exists,
     join,
     isfile,
@@ -2077,35 +2078,63 @@ PLAYER_BAR_LABELS = (
     "key_red", "key_green", "key_yellow", "key_blue")
 
 
-def add_skin_back(bakk):
-    """The chosen background copied onto default.png (in Python: no
-    shell with an unquoted path, no `sync` holding up the GUI)."""
-    baknew = join(BackPath, str(bakk))
-    if isfile(baknew):
-        try:
-            shutil.copyfile(baknew, join(BackPath, "default.png"))
-        except Exception as e:
-            print("[vavoo] Background not copied: {}".format(e))
+# Classic's backgrounds: every <ePixmap> of a Classic skin whose picture
+# is in skin/images (HD) or skin/images_new (Full HD, WQHD). Each choice
+# (cfg.back: <name>.png there) has a picture of its own for each size a
+# skin declares, <name>_<W>x<H>.jpg: opaque and of exactly that size
+# (tests/make_backgrounds.py draws them), so Enigma2 neither blends, cuts
+# nor scales it - an alpha channel and pictures 2 px taller than the
+# widget made the screens flicker on OpenPLi (1.98).
+_BACK_PIXMAP_RE = re.compile(r'<ePixmap\b[^>]*>')
+_BACK_ATTR_RE = re.compile(r'\b(pixmap|size)="([^"]*)"')
+_BACK_FOLDERS = ("images", "images_new")
+
+
+def background_file(back, width, height):
+    """The picture of background `back` for a widget of width x height:
+    its own of that size, else <back>.png (a picture the user put in the
+    folder), else None."""
+    for name in ("%s_%dx%d.jpg" % (back, width, height), back + ".png"):
+        path = join(BackPath, name)
+        if isfile(path):
+            return path
+    return None
 
 
 def apply_selected_background(skin_text):
-    """Point a skin's hardcoded default.png background reference at the
-    actually-selected background file instead.
+    """The chosen background (cfg.back) put into a Classic skin: each
+    background <ePixmap> gets background_file() for its size.
 
-    add_skin_back() copies the selected image's content onto default.png
-    on disk, but Enigma2 caches pixmaps by file path - re-showing a
-    skin that references that same "default.png" path just returns the
-    previously-cached bitmap (e.g. selecting "oktus" still visually
-    shows "kiddac") until the whole GUI process restarts and re-reads
-    it fresh. Referencing the real, distinctly-named file instead (e.g.
-    "oktus.png") means a newly-selected background is a cache miss and
-    gets loaded fresh immediately, no restart needed.
-    """
+    The files have a name per choice: Enigma2 caches pictures by path,
+    so the same path for every choice (the old default.png the choice
+    was copied onto) kept showing the old picture until Enigma2 was
+    restarted. The folder is told by its name, not the whole path (the
+    skins write /usr/lib/...; BackPath is where the plugin really is).
+    A skin with no such picture, or a choice with no file, is left as it
+    is."""
     try:
-        selected = join(BackPath, str(cfg.back.value) + '.png')
-        if isfile(selected):
-            default_path = join(BackPath, 'default.png')
-            skin_text = skin_text.replace(default_path, selected)
+        back = str(cfg.back.value)
+    except Exception as e:
+        print("[Background] No background chosen: " + str(e))
+        return skin_text
+
+    def put(match):
+        element = match.group(0)
+        attrs = dict(_BACK_ATTR_RE.findall(element))
+        old = attrs.get("pixmap", "")
+        if basename(dirname(old)) not in _BACK_FOLDERS:
+            return element
+        try:
+            width, height = [int(n) for n in attrs.get("size", "").split(",")]
+        except ValueError:
+            return element
+        new = background_file(back, width, height)
+        if not new:
+            return element
+        return element.replace('pixmap="%s"' % old, 'pixmap="%s"' % new)
+
+    try:
+        return _BACK_PIXMAP_RE.sub(put, skin_text)
     except Exception as e:
         print("[Background] Error applying selected background: " + str(e))
-    return skin_text
+        return skin_text

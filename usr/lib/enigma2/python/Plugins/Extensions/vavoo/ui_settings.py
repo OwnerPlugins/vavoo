@@ -9,7 +9,7 @@ from .ui_pick import (
     VavooCountries, VavooParental, ask_pin)
 from .ui_base import (
     ENIGMA_PATH, PLUGIN_PATH, VavooLogViewer, _icon_cache, _theme_skin_cache,
-    add_skin_back, cfg, clock_24, current_theme, downloadfree, list_keys,
+    cfg, clock_24, current_theme, downloadfree, list_keys,
     info_page_keys, load_screen_skin, named, open_action_menu,
     open_log_viewer, show_keys, to_string, to_text, url_quote)
 
@@ -1404,8 +1404,6 @@ class vavoo_config(Screen, ConfigListScreen):
                 self._safe_config_reload()
 
             back_changed = self.old_back != cfg.back.value
-            bakk = str(cfg.back.getValue()) + '.png'
-            add_skin_back(bakk)
 
             look_changed = self.old_look != self._look_settings()
             message = _("Configuration saved successfully!")
@@ -1630,11 +1628,6 @@ def _finish_factory_reset(removed, on_done):
     bouquets reloaded, a fresh proxy (a new catalog from the network,
     the default sources), then `on_done()`."""
     count = reset_settings()
-    try:
-        # the Classic background is a copy of the chosen picture
-        add_skin_back(str(cfg.back.getValue()) + '.png')
-    except Exception as e:
-        debug("Background not put back: {}".format(e))
     _theme_skin_cache.clear()
     _icon_cache.clear()
     vUtils.ReloadBouquets(500)
