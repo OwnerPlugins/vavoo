@@ -54,6 +54,12 @@ usr/lib/enigma2/python/Plugins/Extensions/vavoo/   # the actual plugin (deployed
                           #   into a pipe, whole TS packets into a .ts, re-resolve and go on in
                           #   the same file, "seconds -> byte" index), the pause buffer, list /
                           #   delete recordings, the ids vavoo_proxy's /file may serve
+  vavoo_rules.py         # 2.00, no Enigma2 imports: a programme's theme (the app's Themes.kt),
+                          #   alerts / series turned into timers (Rules.kt's scan)
+  vavoo_qr.py            # 2.00: QR codes in plain Python (byte mode, level M, v1-10) -> PNG
+  vavoo_web.py           # 2.00, what the proxy serves the phone: favourites from the Android
+                          #   app (FavTransfer), the remote in the browser (/remote/<key>)
+  web/remote.html        # the remote's page (no libraries; texts via textContent)
   vavoo_theme.py         # the themes (Prism/Halo/Orbit = the Android app's Look/Geo tables):
                           #   builds every screen's skin XML for hd/fhd/wqhd - no Enigma2 imports
   make_theme_assets.py   # dev-time script: draws skin/themes/<theme>/<hd|fhd|wqhd>/*.png
@@ -91,7 +97,9 @@ tests/                     # the tests: Enigma2 faked, the real plugin code run 
 screen/                    # README screenshots: <theme>_<screen>.jpg = the Full HD skins drawn
                           #   with sample data (README links them as /screen/..., so the plugin
                           #   folder's identical readme.md works too); screen1-9 = old (1.61);
-                          #   <theme>_settings.jpg comes from tests/draw_settings.py
+                          #   <theme>_settings.jpg comes from tests/draw_settings.py;
+                          #   remote_phone.jpg = the remote's page (Chromium at a phone's
+                          #   size, against a fake box with sample data)
 ```
 
 There is exactly one plugin in this repo (`vavoo`); `update_all_plugins.py`
@@ -351,7 +359,8 @@ on `127.0.0.1:4323`. It:
 - Serves `/channels`, `/catalog`, `/countries`, `/status`, `/health`,
   `/refresh_token`, `/group_sources`, `/epg/<country>.xml` (the
   country's guide: `_serve_epg()`, see "EPG sources" below), `/file`,
-  and `/shutdown`.
+  and `/shutdown`; before its 404 (GET, and `do_POST`, which serves
+  nothing else) it asks `vavoo_web.handle()` - "The phone" below.
 - Recordings get a token of their own (`own_signature(slot)`, one slot
   per recording, renewed at `TOKEN_REFRESH_AGE` by the recorder's
   keep-alive; `drop_own_signature()` at its end): Vavoo plays one
@@ -669,7 +678,11 @@ the real files (measured, see the comment block above
   `_parse_epg_guide()` keeps only the programmes from 3 hours before
   load time to 24 hours after it (`_EPG_GUIDE_BEHIND` /
   `_EPG_GUIDE_AHEAD`, for the guide grid; measured: pl 11 MB, fr 6 MB),
-  as tuples. One `EpgGuide` per country, reused for 6 hours
+  as tuples `(start, stop, title, description, category)` (the
+  `<category>` texts joined by " / ", 60 characters at most, shared
+  through a dict; read it with `vUtils.programme_category(p)`, which
+  takes a tuple of four too - never unpack all five). One `EpgGuide`
+  per country, reused for 6 hours
   (`_EPG_GUIDE_TTL`; a box paid 10-30 s of a core every hour before),
   three countries at most (`_EPG_GUIDE_KEEP`), one download at a time
   per country.
@@ -809,6 +822,77 @@ programme to come offers Remind me / Record / Watch; MENU is the app's key menu
 (Now, `_programme_actions()` while the programme is not over,
 Settings when not over the player). A locked row has no programmes,
 so no actions.
+
+**On now, alerts and series (2.00: `vavoo_rules.py`, `ui_guide.py`'s
+`VavooOnNow`, `RULES`)** — the app's OnNowActivity / Themes.kt /
+Rules.kt:
+- `vavoo_rules.theme_of(category, channel, sub_category)`: sport,
+  movies, series, news, kids, docs or None, from the guide's category
+  words (`CATEGORY_WORDS`, any language, `fold()`ed), else the
+  channel's (`CHANNEL_WORDS`); `is_adult()` keeps adult programmes
+  out of On now. `rank_countries()` = `ui_guide.guide_country_names()`
+  (favourites' and recently watched countries first, 3 at most, no
+  hidden or locked one).
+- Rules live in `vavoo_store` (`vavoo_rules.json`, `add_rule()` /
+  `remove_rule()` / `series_rule()`, in the backup and `RESET_FILES`):
+  "alert" (a text, action remind / record) or "series" (a channel's
+  title, always record). `vavoo_rules.scan()` turns them into timers:
+  the next 24 h, at most 12 per look, `done` keeps each programme
+  given one (a cancelled timer is not set again).
+- `RULES` (`_RulesScan`), ticked by `_ReminderService.tick()`: the
+  first look `FIRST_AFTER` 120 s of uptime, then every 6 h, thread
+  "vv-rules"; never while a stream plays, under `PRELOAD_MIN_FREE_KB`
+  or with the proxy not ready (it waits for the next tick); `now()`
+  (a new rule) looks at once. Rules are made in the search (MENU,
+  `ask_alert()`), the guide (`_programme_actions()` "series") and
+  Recordings (YELLOW; the rules listed first, OK / GREEN delete).
+- `VavooOnNow` (a `VavooPickScreen`): the main list's `ONNOW_ROW` (with
+  `cfg.list_epg` on) and MENU → On now; `on_now_rows()` (shared with
+  the remote) collects in thread "vv-onnow", 40 rows at a time.
+
+**The phone (2.00: `vavoo_web.py`, `vavoo_qr.py`, `ui_settings.py`'s
+`VavooQr`)** — the proxy's handler asks `vavoo_web.handle(Request)`
+(None = not its path):
+- Favourites from the phone = the Android app's `FavTransfer` with the
+  box as the receiver (the app needs no change): `open_transfer()`
+  (Settings → Backup & help → Favourites from the phone, while the QR
+  screen is open) gives a key of 16 hex characters; `GET /<key>` is the
+  app's page (`intent://send?h=&p=&k=#Intent;scheme=vavoostream;
+  package=com.qu4k3.vavoo;end`, `vavoostream://send?...`), `POST
+  /<key>/favourites` its JSON (`parse_transfer()`, 4 MB at most): new
+  favourites at the end, in the phone's order, with their folders, in
+  one write (`vavoo_store.merge_favourites()`), answered `{"added",
+  "received"}`; 404 / 413 / 400.
+- The remote in the browser (`cfg.web_remote`, off by default;
+  Settings → Connection → Show the remote's QR code): `/remote/<key>`
+  (`web/remote.html`, texts from `_remote_texts()` put in as JSON with
+  `<` / `>` escaped) and `/remote/<key>/api/<name>`; the key is in
+  `vavoo_web.json` (`RESET_FILES`) until `new_remote_key()` (GREEN on
+  the QR screen). What needs the screens comes from
+  `ui_guide.register_web_remote()` (`vavoo_web.set_actions()`, at each
+  `REMINDERS.start()`): play = `play_reminder()`, stop / zap the
+  player, all on the GUI thread (`reactor.callFromThread()`); On now
+  from the guides in memory only (`loaded_only`: never a download from
+  the phone).
+- Rules for a new route: the key on every path (`same_key()`), only
+  from `is_private_address()` (403), every change a POST with the
+  `X-Vavoo-Remote: 1` header (a page elsewhere cannot send it without
+  a CORS preflight, which the proxy never answers); a channel is
+  checked by its catalog entry (`_channel_facts()`: name, country,
+  group), never the phone's words; nothing `is_channel_locked()` is
+  listed or played - also while the box is unlocked; a recording is
+  named by its file name in the folder, never a path; the page puts
+  text in with `textContent` only (`test_web_remote.py` checks no
+  `innerHTML`). Untested on a box: a real camera reading the code, the
+  app sending.
+- `vavoo_qr.matrix(text)` / `png(text, path, scale)`: byte mode, level
+  M, versions 1-10 (213 bytes), the mask by its penalty; checked against
+  zxing-cpp, OpenCV and segno when written (`test_qr.py` reads codes
+  back as a phone does, no library). `VavooQr`'s skin is built
+  (`vavoo_theme.qr_screen()` / `qr_metrics()`: the picture's side a
+  whole number of pixels per module, in the theme's colours or
+  Classic's), its picture drawn in `TILE_DIR` under a new name each
+  time (Enigma2 keeps pictures by path) and deleted at the close.
 
 **Recordings and Pause Live TV (`vavoo_record.py`, `ui_record.py`'s
 `RECORDINGS`, `VavooRecordings`, `VavooRecordingPlayer`, `ui_player.py`'s
