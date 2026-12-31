@@ -385,9 +385,8 @@ msgstr "Filmaj Servoj Referenco"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Reto (%s) - aliaj aparatoj sur la LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Neniuj eroj haveblaj"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Neniu kromaĵo IMDb/TMDB trovita"

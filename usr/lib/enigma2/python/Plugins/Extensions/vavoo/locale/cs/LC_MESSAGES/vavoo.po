@@ -249,13 +249,11 @@ msgstr "Import EPG byl zahájen"
 msgid "EPG is disabled. Please enable it in Vavoo settings first."
 msgstr "EPG je zakázáno. Nejprve jej povolte v nastavení Vavoo."
 
-#, fuzzy
 msgid "EPG processing completed (no matches)"
-msgstr "Zpracování EPG dokončeno pro %d kanálů"
+msgstr ""
 
-#, fuzzy
 msgid "EPG processing completed for {} channels"
-msgstr "Zpracování EPG dokončeno pro %d kanálů"
+msgstr ""
 
 #, fuzzy
 msgid "EPG/Bouquet update interval (minutes):"
@@ -273,28 +271,24 @@ msgstr "Povolit nebo zakázat proxy."
 msgid "Enter text to search..."
 msgstr "Zadejte text pro vyhledávání..."
 
-#, fuzzy
 msgid "Error"
-msgstr "Chyba: {}"
+msgstr ""
 
 #, fuzzy
 msgid "Error fixing cache: {}"
 msgstr "Chyba při spouštění aktualizace EPG: {}"
 
-#, fuzzy
 msgid "Error parsing data"
-msgstr "Chyba při spouštění aktualizace EPG: {}"
+msgstr ""
 
 msgid "Error starting EPG update: {}"
 msgstr "Chyba při spouštění aktualizace EPG: {}"
 
-#, fuzzy
 msgid "Error starting channel"
-msgstr "Chyba při spouštění aktualizace EPG: {}"
+msgstr ""
 
-#, fuzzy
 msgid "Error: %s"
-msgstr "Chyba: {}"
+msgstr ""
 
 msgid "Exit"
 msgstr "Výstup"
@@ -305,9 +299,8 @@ msgstr "Ukončete a znovu otevřete plugin, abyste viděli nové pozadí."
 msgid "Export"
 msgstr "Vývozní"
 
-#, fuzzy
 msgid "Export failed: {}"
-msgstr "Export selhal: %s"
+msgstr ""
 
 msgid "Export started. Bouquet will be available shortly."
 msgstr "Export spuštěn. Kytice bude brzy k dispozici."
@@ -401,9 +394,8 @@ msgstr "Reference filmových služeb"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Síť (%s) – ostatní zařízení v síti LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Nejsou k dispozici žádné položky"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Nebyl nalezen žádný plugin IMDb/TMDB"
@@ -511,9 +503,8 @@ msgstr "Odstranit"
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "Odstranit VŠECHNY kytice Vavoo?"
 
-#, fuzzy
 msgid "Remove failed: {}"
-msgstr "Export selhal: %s"
+msgstr ""
 
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "Odebrat exportovanou kytici pro tuto zemi/kategorii?"
@@ -607,9 +598,8 @@ msgstr "Tím se odstraní:"
 msgid "This will:"
 msgstr "Toto bude:"
 
-#, fuzzy
 msgid "Time to start EPG/bouquet update:"
-msgstr "Chyba při spouštění aktualizace EPG: {}"
+msgstr ""
 
 msgid "Top"
 msgstr "Nahoru"

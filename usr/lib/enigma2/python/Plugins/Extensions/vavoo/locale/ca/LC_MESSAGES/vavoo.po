@@ -385,9 +385,8 @@ msgstr "Referència de serveis de pel·lícules"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Xarxa (%s): altres dispositius a la LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "No hi ha articles disponibles"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "No s'ha trobat cap connector IMDb/TMDB"

@@ -384,9 +384,8 @@ msgstr "Ֆիլմի ծառայությունների տեղեկանք"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Ցանց (%s) - այլ սարքեր LAN-ում"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Նյութեր չկան"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB հավելված չի գտնվել"

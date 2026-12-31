@@ -131,9 +131,8 @@ msgstr "Alul"
 msgid "Bouquet Position in List"
 msgstr "Csokor pozíciója a listában"
 
-#, fuzzy
 msgid "Bouquet creation error: {}"
-msgstr "Csokor létrehozási hiba: %s"
+msgstr ""
 
 #, fuzzy
 msgid "Bouquet ready with {} channels"
@@ -164,16 +163,14 @@ msgstr "Végrehajtás megszakítva?"
 msgid "Case: {}"
 msgstr "Ügy: {}"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Csatornák: %d"
+msgstr ""
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Változásnapló: ({}/{}, használja fel/le)"
 
-#, fuzzy
 msgid "Channels"
-msgstr "Csatornák: %d"
+msgstr ""
 
 msgid "Channels: %d"
 msgstr "Csatornák: %d"
@@ -271,21 +268,18 @@ msgstr "Proxy engedélyezése vagy letiltása."
 msgid "Enter text to search..."
 msgstr "Írjon be szöveget a kereséshez..."
 
-#, fuzzy
 msgid "Error"
-msgstr "Hiba: %s"
+msgstr ""
 
-#, fuzzy
 msgid "Error fixing cache: {}"
-msgstr "Hiba a csatorna indításakor"
+msgstr ""
 
 #, fuzzy
 msgid "Error parsing data"
 msgstr "Hiba a csatorna indításakor"
 
-#, fuzzy
 msgid "Error starting EPG update: {}"
-msgstr "Hiba a csatorna indításakor"
+msgstr ""
 
 msgid "Error starting channel"
 msgstr "Hiba a csatorna indításakor"
@@ -396,9 +390,8 @@ msgstr "Filmszolgáltatások referencia"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Hálózat (%s) – egyéb eszközök a LAN-on"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Új verzió ({version}) érhető el."
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Nem található IMDb/TMDB bővítmény"
@@ -410,9 +403,8 @@ msgstr "Nem észlelhető internetkapcsolat. Kérjük, ellenőrizze a hálózatá
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
 msgstr "A Vavoo EPG forrás nincs engedélyezve az EPGImportban. Kérjük, engedélyezze az EPGImport beállításainál."
 
-#, fuzzy
 msgid "No changelog provided."
-msgstr "Nem található csatorna a következőhöz: {}"
+msgstr ""
 
 msgid "No channels found"
 msgstr ""
@@ -478,12 +470,8 @@ msgstr "Proxy online – {} csatorna ✓"
 msgid "Proxy startup timeout (seconds)"
 msgstr "Proxy indítási időtúllépése (másodperc)"
 
-#, fuzzy
 msgid "Proxy token refreshed successfully"
-msgstr "A proxy token sikeresen frissítve"
-"A proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveA proxy token sikeresen frissítveVavoo csokrok sikeresen eltávolítva!\n"
-"\n"
-"(%s fájl törölve)"
+msgstr ""
 
 msgid "Really close without saving settings?"
 msgstr "Tényleg bezárja a beállítások mentése nélkül?"

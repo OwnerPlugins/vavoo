@@ -384,9 +384,8 @@ msgstr "የፊልም አገልግሎቶች ማጣቀሻ"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "አውታረ መረብ (%s) - ሌሎች መሳሪያዎች በ LAN ላይ"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "ምንም እቃዎች አይገኙም።"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "ምንም IMDb/TMDB ተሰኪ አልተገኘም።"

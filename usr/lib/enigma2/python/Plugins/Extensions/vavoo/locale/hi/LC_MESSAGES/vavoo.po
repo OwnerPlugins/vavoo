@@ -11,6 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "  - Add missing fields to all entries"
+msgstr "  - सभी प्रविष्टियों में लुप्त फ़ील्ड जोड़ें"
+
+msgid "  - Clean up the cache file"
+msgstr "  - कैश फ़ाइल साफ़ करें"
+
+msgid "  - Remove duplicate entries"
+msgstr "  - डुप्लिकेट प्रविष्टियाँ हटाएँ"
+
+msgid "  - {} duplicate entries removed"
+msgstr "  - {} डुप्लिकेट प्रविष्टियाँ हटा दी गईं"
+
+msgid "  - {} entries updated"
+msgstr "  - {} प्रविष्टियाँ अद्यतन की गईं"
+
 msgid "(%d channels)?"
 msgstr "(%d चैनल)?"
 
@@ -26,9 +41,6 @@ msgstr "(टोकन समाप्त हो रहा है)"
 msgid "(you have v{})"
 msgstr "(आपके पास v{} है)"
 
-msgid "- Add missing fields to all entries"
-msgstr "- सभी प्रविष्टियों में लुप्त फ़ील्ड जोड़ें"
-
 msgid "- Auto token refresh every 9 minutes"
 msgstr "- ऑटो टोकन हर 9 मिनट में रिफ्रेश होता है"
 
@@ -40,12 +52,6 @@ msgstr "- स्वचालित गुलदस्ता पीढ़ी"
 
 msgid "- Category bouquets"
 msgstr "- श्रेणी गुलदस्ते"
-
-msgid "- Clean up the cache file"
-msgstr "- कैश फ़ाइल साफ़ करें"
-
-msgid "- Commercial use is strictly prohibited"
-msgstr "- व्यावसायिक इस्तेमाल पूरी तरह प्रतिबंधित है"
 
 msgid "- Community: Linuxsat-support.com, Corvoboys.org Forum"
 msgstr "- समुदाय: Linuxsat-support.com, Corvoboys.org फोरम"
@@ -71,11 +77,8 @@ msgstr "- एकीकृत प्रॉक्सी प्रणाली"
 msgid "- No direct server hosting"
 msgstr "- कोई प्रत्यक्ष सर्वर होस्टिंग नहीं"
 
-msgid "- Redistribution must maintain attribution"
-msgstr "- पुनर्वितरण को एट्रिब्यूशन बनाए रखना चाहिए"
-
-msgid "- Remove duplicate entries"
-msgstr "- डुप्लिकेट प्रविष्टियाँ हटाएँ"
+msgid "- Please keep the credit header when redistributing or modifying"
+msgstr "- पुनर्वितरण या संशोधन करते समय कृपया क्रेडिट हेडर रखें"
 
 msgid "- Service references: 4097, 5001, 5002"
 msgstr "- सेवा संदर्भ: 4097, 5001, 5002"
@@ -89,14 +92,24 @@ msgstr "- टीएस/एम3यू8 प्रारूप"
 msgid "- Technical support: Qu4k3, @KiddaC, @giorbak"
 msgstr "- तकनीकी सहायता: Qu4k3, @KiddaC, @giorbak"
 
-msgid "- {} duplicate entries removed"
-msgstr "- {} डुप्लिकेट प्रविष्टियाँ हटा दी गईं"
-
-msgid "- {} entries updated"
-msgstr "- {} प्रविष्टियाँ अद्यतन की गईं"
-
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
 msgstr "0-9: पिन · ◄ हटाएं · बाहर निकलें रद्द करें"
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows, and keep it as a bookmark (or add it to the home screen).\n"
+"3. Tap a channel: it plays on the TV.\n"
+"\n"
+"Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
+msgstr "1. फ़ोन का कैमरा खोलें और उसे कोड की ओर इंगित करें।\n2. इसमें दिखाए गए पते को खोलें, और इसे बुकमार्क के रूप में रखें (या इसे होम स्क्रीन पर जोड़ें)।\n3. किसी चैनल पर टैप करें: यह टीवी पर चलता है।\n\nपसंदीदा, देश, खोज, अभी चालू, रिकॉर्डिंग और अलर्ट। फ़ोन बॉक्स के समान होम नेटवर्क पर होना चाहिए।"
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows.\n"
+"3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
+"\n"
+"The phone must be on the same home network as the box."
+msgstr "1. फ़ोन का कैमरा खोलें और उसे कोड की ओर इंगित करें।\n2. जो पता दिख रहा है उसे खोलें।\n3. वावू स्ट्रीम पेज खुलता है: यह अपने पसंदीदा और उनके फ़ोल्डर यहां भेजता है।\n\nफ़ोन बॉक्स के समान होम नेटवर्क पर होना चाहिए।"
 
 msgid "10 seconds back / on"
 msgstr "10 सेकंड पीछे/चालू"
@@ -125,43 +138,68 @@ msgstr "वयस्क चैनलों, चुने गए देशों 
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
 msgstr "एक देश जिसके चैनल श्रेणियों (खेल, समाचार...) में आते हैं, उन्हें पहले सूचीबद्ध करता है: सभी चैनल, श्रेणियां, सामान्य।"
 
-msgid "A programme to come: remind / record / watch"
-msgstr "आने वाला एक कार्यक्रम: याद दिलाना/रिकॉर्ड करना/देखना"
+msgid "A new alert: a word, every programme with it reminded or recorded"
+msgstr "एक नया अलर्ट: एक शब्द, उसके साथ प्रत्येक प्रोग्राम को याद दिलाया या रिकॉर्ड किया गया"
 
-#, fuzzy
+msgid "A page on the phone (same home network): your favourites, the countries, a search, On now and the recordings - a tap plays the channel on the TV. Nothing that needs the PIN is shown."
+msgstr "फ़ोन पर एक पेज (वही होम नेटवर्क): आपका पसंदीदा, देश, एक खोज, अभी चालू और रिकॉर्डिंग - एक टैप टीवी पर चैनल चलाता है। ऐसा कुछ भी नहीं दिखाया गया है जिसके लिए पिन की आवश्यकता हो।"
+
+msgid "A programme to come: remind / record / record every episode / watch"
+msgstr "आने वाला एक कार्यक्रम: हर एपिसोड को याद दिलाना/रिकॉर्ड करना/देखना"
+
 msgid "A space"
-msgstr "अंतरिक्ष"
+msgstr "एक जगह"
 
 msgid "About"
 msgstr "के बारे में"
 
-#, fuzzy
 msgid "Add / remove favourite"
-msgstr "पसंदीदा में जोड़ा गया: {}"
+msgstr "पसंदीदा जोड़ें/निकालें"
 
 msgid "Add Fav"
 msgstr "पसंदीदा जोड़ें"
 
-#, fuzzy
-msgid "Add to favourites"
-msgstr "पसंदीदा में जोड़ा गया: {}"
+msgid "Add favourites (or watch some channels) to see what is on in their countries."
+msgstr "यह देखने के लिए कि उनके देशों में क्या चल रहा है, पसंदीदा जोड़ें (या कुछ चैनल देखें)।"
 
-#, fuzzy
+msgid "Add to favourites"
+msgstr "पसंदीदा में जोड़ें"
+
 msgid "Added to favourites"
-msgstr "पसंदीदा में जोड़ा गया: {}"
+msgstr "पसंदीदा में जोड़ा गया"
 
 msgid "Added to favourites: {}"
 msgstr "पसंदीदा में जोड़ा गया: {}"
 
-#, fuzzy
+msgid "Alert \"{}\": {} programmes found"
+msgstr "चेतावनी \"{}\": {} प्रोग्राम मिले"
+
+msgid "Alert for \"{}\""
+msgstr "\"{}\" के लिए चेतावनी"
+
+msgid "Alert for a word"
+msgstr "एक शब्द के लिए चेतावनी"
+
+msgid "Alert set: {}"
+msgstr "चेतावनी सेट: {}"
+
+msgid "Alert: {}"
+msgstr "चेतावनी: {}"
+
+msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
+msgstr "गाइड में सेट अलर्ट, रिमाइंडर और रिकॉर्डिंग (●), और डिस्क पर रिकॉर्डिंग। ठीक है: चलाएं (या रद्द करें) - हरा: हटाएं - पीला: एक नया अलर्ट।"
+
+msgid "All"
+msgstr "सब"
+
 msgid "All channels"
-msgstr "चैनल"
+msgstr "सभी चैनल"
 
 msgid "All countries (%d)"
 msgstr "सभी देश (%d)"
 
-msgid "All settings ({} more)"
-msgstr "सभी सेटिंग्स ({} अधिक)"
+msgid "An alert for the text: every programme with it"
+msgstr "पाठ के लिए एक चेतावनी: इसके साथ प्रत्येक कार्यक्रम"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "दूसरे देश के लिए निर्यात पहले से ही प्रगति पर है। कृपया प्रतीक्षा करें।"
@@ -187,8 +225,8 @@ msgstr "ऑडियो ट्रैक"
 msgid "Audio track / subtitles"
 msgstr "ऑडियो ट्रैक/उपशीर्षक"
 
-msgid "Author:"
-msgstr "लेखक:"
+msgid "Author: "
+msgstr "लेखक: "
 
 msgid "Auto"
 msgstr "ऑटो"
@@ -208,15 +246,14 @@ msgstr "वापस (रुका हुआ: पहले जीने के �
 msgid "Back (without saving)"
 msgstr "वापस (बिना सहेजे)"
 
-msgid "Back to the settings most people change."
-msgstr "उन सेटिंग्स पर वापस जाएँ जिन्हें अधिकांश लोग बदलते हैं।"
-
-#, fuzzy
 msgid "Background"
-msgstr "पृष्ठभूमि का चयन करें"
+msgstr "पृष्ठभूमि"
 
 msgid "Backspace"
 msgstr "बैकस्पेस"
+
+msgid "Backup & help"
+msgstr "बैकअप और सहायता"
 
 msgid "Backup Settings & Favourites"
 msgstr "बैकअप सेटिंग्स और पसंदीदा"
@@ -233,15 +270,20 @@ msgstr "गुलदस्ता निर्माण त्रुटि: {}"
 msgid "Bouquet ready with {} channels"
 msgstr "{} चैनलों के साथ गुलदस्ता तैयार"
 
+msgid "Bouquets & EPG"
+msgstr "गुलदस्ते और EPG"
+
 msgid "Bouquets reload scheduled."
 msgstr "गुलदस्ते पुनः लोड शेड्यूल किए गए।"
 
 msgid "Bouquets reorganized successfully!"
 msgstr "गुलदस्ते सफलतापूर्वक पुनर्गठित हुए!"
 
-#, fuzzy
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
-msgstr "अपने तारांकित चैनल ब्राउज़ करें और चलाएं। ब्राउज़ करते समय INFO कुंजी के साथ किसी चैनल को तारांकित/अनतारांकित करें।"
+msgstr "अपने तारांकित चैनल ब्राउज़ करें और चलाएं। ब्राउज़ करते समय हरी कुंजी से चैनल जोड़ें या हटाएं।"
+
+msgid "CH+ / CH-"
+msgstr "सीएच+ / सीएच-"
 
 msgid "Cache format fix completed:"
 msgstr "कैश प्रारूप सुधार पूरा हुआ:"
@@ -261,24 +303,20 @@ msgstr "रद्द करना"
 msgid "Cancel execution?"
 msgstr "निष्पादन रद्द करें?"
 
-#, fuzzy
 msgid "Cancel recording"
-msgstr "निष्पादन रद्द करें?"
+msgstr "रिकॉर्डिंग रद्द करें"
 
-#, fuzzy
 msgid "Cancel reminder"
-msgstr "निष्पादन रद्द करें?"
+msgstr "अनुस्मारक रद्द करें"
 
-#, fuzzy
 msgid "Cancelled"
-msgstr "रद्द करना"
+msgstr "रद्द कर दिया गया"
 
 msgid "Catalog/Stream Source"
 msgstr "कैटलॉग/स्ट्रीम स्रोत"
 
-#, fuzzy
 msgid "Change it"
-msgstr "चैनल"
+msgstr "इसे बदलो"
 
 msgid "Change the PIN"
 msgstr "पिन बदलें"
@@ -286,9 +324,8 @@ msgstr "पिन बदलें"
 msgid "Change the setting / lock the country"
 msgstr "सेटिंग बदलें/देश को लॉक करें"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "चैनल"
+msgstr "चेंजलॉग:"
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "चेंजलॉग: ({}/{}, ऊपर/नीचे उपयोग करें)"
@@ -296,22 +333,29 @@ msgstr "चेंजलॉग: ({}/{}, ऊपर/नीचे उपयोग �
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
 msgstr "परिवर्तन सहेजे नहीं गए: हरा सहेजता है, बिना सहेजे जाने के लिए फिर से दबाएँ"
 
-#, fuzzy
 msgid "Channel"
 msgstr "चैनल"
 
-#, fuzzy
 msgid "Channel Logos"
-msgstr "चैनल"
+msgstr "चैनल लोगो"
 
 msgid "Channel list updated: {} channels"
 msgstr "चैनल सूची अपडेट की गई: {} चैनल"
 
+msgid "Channel lists"
+msgstr "चैनल सूचियाँ"
+
 msgid "Channels: %d"
 msgstr "चैनल: %d"
 
+msgid "Check for update"
+msgstr "अद्यतन के लिए जाँच करें"
+
 msgid "Check it"
 msgstr "यह जाँचें"
+
+msgid "Checking for updates..."
+msgstr "अपडेट की जांच की जा रही है..."
 
 msgid "Checking proxy..."
 msgstr "प्रॉक्सी की जाँच की जा रही है..."
@@ -319,9 +363,14 @@ msgstr "प्रॉक्सी की जाँच की जा रही ह
 msgid "Choose a backup: its settings and favourites replace the ones here."
 msgstr "एक बैकअप चुनें: इसकी सेटिंग्स और पसंदीदा यहां मौजूद सेटिंग्स और पसंदीदा को बदल देते हैं।"
 
-#, fuzzy
 msgid "Choose countries"
-msgstr "देशों"
+msgstr "देश चुनें"
+
+msgid "Choose the country"
+msgstr "देश चुनें"
+
+msgid "Choose the theme"
+msgstr "थीम चुनें"
 
 msgid "Classic"
 msgstr "क्लासिक"
@@ -332,16 +381,14 @@ msgstr "क्लासिक - मूल रूप"
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
 msgstr "क्लासिक की पृष्ठभूमि (ऑक्टस या किडैक)। प्लगइन दोबारा खोलने पर प्रभावी होता है।"
 
-#, fuzzy
 msgid "Clear"
-msgstr "सभी साफ करें"
+msgstr "स्पष्ट"
 
 msgid "Clear All"
 msgstr "सभी साफ करें"
 
-#, fuzzy
 msgid "Clear Favourites"
-msgstr "पसंदीदा"
+msgstr "पसंदीदा साफ़ करें"
 
 msgid "Clear recently watched"
 msgstr "साफ़ हाल ही में देखा गया"
@@ -367,11 +414,17 @@ msgstr "एक निश्चित समय पर कॉन्फ़िग�
 msgid "Configure service Reference Iptv-Gstreamer-Exteplayer3"
 msgstr "सेवा संदर्भ Iptv-Gstreamer-Exteplayer3 कॉन्फ़िगर करें"
 
+msgid "Connection"
+msgstr "कनेक्शन"
+
 msgid "Console"
 msgstr "सांत्वना देना"
 
 msgid "Continuing, proxy still syncing..."
 msgstr "जारी है, प्रॉक्सी अभी भी सिंक हो रही है..."
+
+msgid "Could not check for updates"
+msgstr "अद्यतनों की जाँच नहीं की जा सकी"
 
 msgid "Could not load channels - proxy not responding"
 msgstr "चैनल लोड नहीं हो सका - प्रॉक्सी प्रतिक्रिया नहीं दे रहा है"
@@ -388,12 +441,14 @@ msgstr "पसंदीदा अपडेट नहीं किया जा �
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "देश: %(generated)d/%(total)d"
 
+msgid "Country"
+msgstr "देश"
+
 msgid "Country: %s"
 msgstr "देश: %s"
 
-#, fuzzy
 msgid "Create the EPG source for EPGImport with Vavoo program data and enable it there after each export."
-msgstr "Vavoo प्रोग्राम डेटा के साथ EPGImport के लिए EPG स्रोत बनाएं"
+msgstr "Vavoo प्रोग्राम डेटा के साथ EPGImport के लिए EPG स्रोत बनाएं और प्रत्येक निर्यात के बाद इसे वहां सक्षम करें।"
 
 msgid "Credits:"
 msgstr "श्रेय:"
@@ -413,6 +468,9 @@ msgstr "एक अंक हटाएँ"
 msgid "Delete a letter"
 msgstr "एक पत्र हटाएँ"
 
+msgid "Delete the alert"
+msgstr "चेतावनी हटाएँ"
+
 msgid "Deleted"
 msgstr "हटाए गए"
 
@@ -422,12 +480,17 @@ msgstr "क्या आप यह गुलदस्ता निर्या�
 msgid "Do you want to fix the cache format?"
 msgstr "क्या आप कैश प्रारूप को ठीक करना चाहते हैं?"
 
+msgid "Documentaries"
+msgstr "वृत्तचित्र"
+
 msgid "Done"
 msgstr "हो गया"
 
-#, fuzzy
+msgid "Download the channel list again: the proxy restarts. A channel playing now stops for a moment."
+msgstr "चैनल सूची फिर से डाउनलोड करें: प्रॉक्सी पुनरारंभ होता है। अभी चल रहा एक चैनल एक पल के लिए रुक जाता है।"
+
 msgid "EPG import already running"
-msgstr "वावू पहले से ही चल रहा है।"
+msgstr "EPG आयात पहले से ही चल रहा है"
 
 msgid "EPG import started"
 msgstr "ईपीजी आयात शुरू हुआ"
@@ -441,9 +504,8 @@ msgstr "ईपीजी प्रसंस्करण पूरा हुआ (�
 msgid "EPG processing completed for {} channels"
 msgstr "{} चैनलों के लिए ईपीजी प्रोसेसिंग पूरी हो गई"
 
-#, fuzzy
 msgid "EPG/Bouquet update interval (minutes):"
-msgstr "अद्यतन अंतराल (मिनट):"
+msgstr "EPG/गुलदस्ता अद्यतन अंतराल (मिनट):"
 
 msgid "EPGImport plugin not found: {}"
 msgstr "EPGImport प्लगइन नहीं मिला: {}"
@@ -453,6 +515,9 @@ msgstr "बाहर निकलना"
 
 msgid "EXIT / BACK"
 msgstr "बाहर निकलें/वापस जाएँ"
+
+msgid "EXIT: close"
+msgstr "बाहर निकलें: बंद करें"
 
 msgid "Earlier"
 msgstr "पहले"
@@ -465,6 +530,9 @@ msgstr "खोजने के लिए पाठ दर्ज करें..."
 
 msgid "Enter the PIN"
 msgstr "पिन दर्ज करें"
+
+msgid "Episodes no longer recorded: {}"
+msgstr "एपिसोड अब रिकॉर्ड नहीं किए जाते: {}"
 
 msgid "Error"
 msgstr "गलती"
@@ -481,8 +549,13 @@ msgstr "चैनल प्रारंभ करने में त्रु�
 msgid "Error: %s"
 msgstr "त्रुटि: %s"
 
-msgid "Execution progress"
-msgstr "निष्पादन की प्रगति"
+msgid "Every episode recorded: {}"
+msgstr "रिकॉर्ड किया गया प्रत्येक एपिसोड: {}"
+
+msgid ""
+"Execution progress\n"
+"\n"
+msgstr "निष्पादन की प्रगति\n\n"
 
 msgid "Exit"
 msgstr "बाहर निकलना"
@@ -490,23 +563,20 @@ msgstr "बाहर निकलना"
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "नई पृष्ठभूमि देखने के लिए प्लगइन से बाहर निकलें और पुनः खोलें।"
 
-#, fuzzy
 msgid "Exit and reopen the plugin to see the new look."
-msgstr "नई पृष्ठभूमि देखने के लिए प्लगइन से बाहर निकलें और पुनः खोलें।"
+msgstr "नया रूप देखने के लिए प्लगइन से बाहर निकलें और पुनः खोलें।"
 
 msgid "Export failed: {}"
 msgstr "निर्यात विफल: {}"
 
-#, fuzzy
 msgid "Export favourites as a bouquet"
-msgstr "- देशी गुलदस्ते"
+msgstr "पसंदीदा को गुलदस्ते के रूप में निर्यात करें"
 
 msgid "Export started. Bouquet will be available shortly."
 msgstr "निर्यात शुरू हुआ. गुलदस्ता शीघ्र ही उपलब्ध होगा."
 
-#, fuzzy
 msgid "Export this country as a bouquet"
-msgstr "- देशी गुलदस्ते"
+msgstr "इस देश को एक गुलदस्ते के रूप में निर्यात करें"
 
 msgid "Factory reset"
 msgstr "नए यंत्र जैसी सेटिंग"
@@ -524,13 +594,16 @@ msgid ""
 "Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
 "\n"
 "Your recordings and backups stay."
-msgstr "फ़ैक्टरी रीसेट: पसंदीदा, हाल ही में देखे गए, टाइमर, पैरेंटल कंट्रोल और उसका पिन, हर सेटिंग, वावू बुके, ईपीजी फ़ाइलें और कैश हटाएं, और स्वागत से फिर से शुरू करें?\n\nआपकी रिकॉर्डिंग और बैकअप रहते हैं।"
+msgstr ""
+"फ़ैक्टरी रीसेट: पसंदीदा, हाल ही में देखे गए, टाइमर, पैरेंटल कंट्रोल और उसका पिन, हर सेटिंग, वावू बुके, ईपीजी फ़ाइलें और कैश हटाएं, और स्वागत से फिर से शुरू करें?\n"
+"\n"
+"आपकी रिकॉर्डिंग और बैकअप रहते हैं।"
 
 msgid "Failed to refresh proxy token"
 msgstr "प्रॉक्सी टोकन रीफ़्रेश करने में विफल"
 
-msgid "Failed to refresh proxy:"
-msgstr "प्रॉक्सी रीफ़्रेश करने में विफल:"
+msgid "Failed to refresh proxy: "
+msgstr "प्रॉक्सी रीफ़्रेश करने में विफल: "
 
 msgid "Failed: %(failed)d"
 msgstr "विफल: %(failed)d"
@@ -541,28 +614,23 @@ msgstr "पसंदीदा"
 msgid "Favourites"
 msgstr "पसंदीदा"
 
-#, fuzzy
 msgid "Favourites bouquet removed"
-msgstr "पसंदीदा"
+msgstr "पसंदीदा गुलदस्ता हटा दिया गया"
 
-#, fuzzy
 msgid "Favourites bouquet: {} channels"
-msgstr "मिला: {} चैनल"
+msgstr "पसंदीदा गुलदस्ता: {} चैनल"
 
-#, fuzzy
 msgid "Favourites by country"
-msgstr "पसंदीदा"
+msgstr "देशानुसार पसंदीदा"
 
-#, fuzzy
 msgid "Favourites cleared"
-msgstr "पसंदीदा"
+msgstr "पसंदीदा साफ़ कर दिया गया"
 
-msgid "Fewer settings"
-msgstr "कम सेटिंग्स"
+msgid "Favourites from the phone"
+msgstr "फ़ोन से पसंदीदा"
 
-#, fuzzy
 msgid "Fix EPG cache"
-msgstr "कैश ठीक करें"
+msgstr "EPG कैश ठीक करें"
 
 msgid "Fixing cache format..."
 msgstr "कैश प्रारूप ठीक किया जा रहा है..."
@@ -585,6 +653,9 @@ msgstr "फ़ोल्डर {} हटा दिया गया - इसके
 msgid "Force proxy refresh?"
 msgstr "बलपूर्वक प्रॉक्सी रीफ्रेश करें?"
 
+msgid "Free software under the GNU General Public License version 2 or later."
+msgstr "जीएनयू जनरल पब्लिक लाइसेंस संस्करण 2 या बाद के संस्करण के तहत मुफ्त सॉफ्टवेयर।"
+
 msgid "Full Screen"
 msgstr "पूर्ण स्क्रीन"
 
@@ -602,6 +673,9 @@ msgstr "हरा / खेलें"
 
 msgid "GREEN / TEXT"
 msgstr "हरा/पाठ"
+
+msgid "GREEN: {}"
+msgstr "हरा: {}"
 
 msgid "Geil only"
 msgstr "केवल गिल"
@@ -624,9 +698,8 @@ msgstr ".m3u फ़ाइलें बनाएं और डिवाइस %s 
 msgid "Generate .m3u files for ALL %d countries?"
 msgstr "सभी %d देशों के लिए .m3u फ़ाइलें जेनरेट करें?"
 
-#, fuzzy
 msgid "Go to that channel"
-msgstr "चैनल प्रारंभ करने में त्रुटि"
+msgstr "उस चैनल पर जाएँ"
 
 msgid "Go to that row"
 msgstr "उस पंक्ति पर जाएँ"
@@ -673,6 +746,9 @@ msgstr "कीबोर्ड"
 msgid "Keys"
 msgstr "कुंजियाँ"
 
+msgid "Kids"
+msgstr "बच्चे"
+
 msgid "LEFT"
 msgstr "बाएं"
 
@@ -700,15 +776,11 @@ msgstr "अंतिम चैनल अद्यतन: %s"
 msgid "Later"
 msgstr "बाद में"
 
-#, fuzzy
 msgid "Licences"
-msgstr "लाइसेंस:"
+msgstr "लाइसेंस"
 
-msgid "License:"
-msgstr "लाइसेंस:"
-
-msgid "License: CC BY-NC-SA 4.0"
-msgstr "लाइसेंस: CC BY-NC-SA 4.0"
+msgid "License: "
+msgstr "लाइसेंस: "
 
 msgid "Link in Main Menu"
 msgstr "मुख्य मेनू में लिंक करें"
@@ -719,20 +791,20 @@ msgstr "सूची"
 msgid "Live"
 msgstr "रहना"
 
-#, fuzzy
 msgid "Loading EPG..."
-msgstr "ईपीजी अपडेट हो रहा है..."
+msgstr "लोड हो रहा है EPG..."
 
-#, fuzzy
 msgid "Loading channels..."
-msgstr "ईपीजी अपडेट हो रहा है..."
+msgstr "चैनल लोड हो रहे हैं..."
 
 msgid "Loading programme guide..."
 msgstr "प्रोग्राम गाइड लोड हो रहा है..."
 
-#, fuzzy
+msgid "Loading the guides..."
+msgstr "गाइड लोड हो रहे हैं..."
+
 msgid "Loading..."
-msgstr "ईपीजी अपडेट हो रहा है..."
+msgstr "लोड हो रहा है..."
 
 msgid "Loading…"
 msgstr "लोड हो रहा है..."
@@ -740,20 +812,24 @@ msgstr "लोड हो रहा है..."
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "केवल स्थानीय (127.0.0.1) - केवल यह उपकरण"
 
-#, fuzzy
 msgid "Lock adult channels"
-msgstr "(%d चैनल)?"
+msgstr "वयस्क चैनल लॉक करें"
 
 msgid ""
 "Lock the adult channels with a PIN?\n"
 "(Settings → Parental Control can change it later.)"
-msgstr "वयस्क चैनलों को पिन से लॉक करें?\n(सेटिंग्स → पैरेंटल कंट्रोल इसे बाद में बदल सकता है।)"
+msgstr ""
+"वयस्क चैनलों को पिन से लॉक करें?\n"
+"(सेटिंग्स → पैरेंटल कंट्रोल इसे बाद में बदल सकता है।)"
 
 msgid "Lock the settings"
 msgstr "सेटिंग्स लॉक करें"
 
 msgid "Locked"
 msgstr "बंद"
+
+msgid "Looks for a newer version of the plugin and offers to install it."
+msgstr "प्लगइन के एक नए संस्करण की तलाश करता है और इसे इंस्टॉल करने की पेशकश करता है।"
 
 msgid "M3U file generated successfully!"
 msgstr "M3U फ़ाइल सफलतापूर्वक जनरेट हुई!"
@@ -773,23 +849,23 @@ msgstr "कदम"
 msgid "Move it to that place"
 msgstr "इसे उस स्थान पर ले जाएँ"
 
-#, fuzzy
 msgid "Move the channel"
-msgstr "कृपया कोई अन्य चैनल आज़माएँ."
+msgstr "चैनल हिलाओ"
 
-#, fuzzy
 msgid "Move the country"
-msgstr "कृपया कोई अन्य चैनल आज़माएँ."
+msgstr "देश को हिलाओ"
 
-#, fuzzy
 msgid "Move this country"
-msgstr "- देशी गुलदस्ते"
+msgstr "इस देश को हिलाओ"
 
 msgid "Movie Services Reference"
 msgstr "मूवी सेवाएँ संदर्भ"
 
 msgid "Movie folder ({})"
 msgstr "मूवी फ़ोल्डर ({})"
+
+msgid "Movies"
+msgstr "चलचित्र"
 
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
 msgstr "चल रहा है {}: ▲▼, ◄► एक पृष्ठ, एक संख्या; ख़त्म करना ठीक है"
@@ -803,18 +879,35 @@ msgstr "नेटवर्क (%s) - LAN पर अन्य डिवाइस"
 msgid "New PIN (4 digits)"
 msgstr "नया पिन (4 अंक)"
 
+msgid "New address"
+msgstr "नया पता"
+
+msgid "New address (the old one stops working)"
+msgstr "नया पता (पुराना काम करना बंद कर देता है)"
+
+msgid "New alert"
+msgstr "नया अलर्ट"
+
 msgid "New folder…"
 msgstr "नया फ़ोल्डर…"
 
-#, fuzzy
+msgid "New key"
+msgstr "नई कुंजी"
+
 msgid "New version available: v{}"
-msgstr "कोई आइटम उपलब्ध नहीं है"
+msgstr "नया संस्करण उपलब्ध: v{}"
+
+msgid "News"
+msgstr "समाचार"
 
 msgid "Next"
 msgstr "अगला"
 
 msgid "Next / previous channel"
 msgstr "अगला/पिछला चैनल"
+
+msgid "Next / previous section"
+msgstr "अगला/पिछला अनुभाग"
 
 msgid "No"
 msgstr "नहीं"
@@ -828,21 +921,17 @@ msgstr "कोई इंटरनेट कनेक्शन नहीं म�
 msgid "No PIN yet: nothing is locked until one is set."
 msgstr "अभी तक कोई पिन नहीं: जब तक कोई सेट न हो जाए तब तक कुछ भी लॉक नहीं होता।"
 
-#, fuzzy
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
-msgstr "EPGImport में Vavoo EPG स्रोत सक्षम नहीं है। कृपया इसे EPGImport सेटिंग्स में सक्षम करें।"
+msgstr "EPGImport में कोई सक्रिय EPG स्रोत नहीं मिला। कृपया EPGImport सेटिंग्स में Vavoo स्रोत को सक्षम करें।"
 
-#, fuzzy
 msgid "No backup found"
-msgstr "कोई चैनल नहीं मिला"
+msgstr "कोई बैकअप नहीं मिला"
 
-#, fuzzy
 msgid "No changelog provided."
-msgstr "कोई चैनल नहीं मिला"
+msgstr "कोई चेंजलॉग उपलब्ध नहीं कराया गया."
 
-#, fuzzy
 msgid "No channels"
-msgstr "मिला: {} चैनल"
+msgstr "कोई चैनल नहीं"
 
 msgid "No channels found"
 msgstr "कोई चैनल नहीं मिला"
@@ -850,17 +939,14 @@ msgstr "कोई चैनल नहीं मिला"
 msgid "No channels found for: %s"
 msgstr "%s के लिए कोई चैनल नहीं मिला"
 
-#, fuzzy
 msgid "No channels watched yet"
-msgstr "कोई चैनल नहीं मिला"
+msgstr "अभी तक कोई चैनल नहीं देखा"
 
-#, fuzzy
 msgid "No channels: {}"
-msgstr "कोई चैनल नहीं मिला"
+msgstr "कोई चैनल नहीं: {}"
 
-#, fuzzy
 msgid "No favourites"
-msgstr "अभी तक कोई पसंदीदा नहीं"
+msgstr "कोई पसंदीदा नहीं"
 
 msgid "No favourites yet"
 msgstr "अभी तक कोई पसंदीदा नहीं"
@@ -877,9 +963,8 @@ msgstr "कोई आइटम उपलब्ध नहीं है"
 msgid "No programme info available"
 msgstr "कार्यक्रम की कोई जानकारी उपलब्ध नहीं है"
 
-#, fuzzy
 msgid "No programme information"
-msgstr "कार्यक्रम की कोई जानकारी उपलब्ध नहीं है"
+msgstr "कार्यक्रम की कोई जानकारी नहीं"
 
 msgid "No programme to record here"
 msgstr "यहां रिकॉर्ड करने के लिए कोई कार्यक्रम नहीं है"
@@ -890,9 +975,6 @@ msgstr "कोई चयन नहीं"
 msgid "No valid channels for: %s"
 msgstr "%s के लिए कोई मान्य चैनल नहीं"
 
-msgid "Non-commercial use only, with attribution; changes shared under the same licence."
-msgstr "केवल गैर-व्यावसायिक उपयोग, श्रेय सहित; परिवर्तन एक ही लाइसेंस के तहत साझा किए गए।"
-
 msgid "Normal"
 msgstr "सामान्य"
 
@@ -902,12 +984,14 @@ msgstr "इस रिसीवर पर उपलब्ध नहीं है"
 msgid "Not now: a recording is running"
 msgstr "अभी नहीं: एक रिकॉर्डिंग चल रही है"
 
+msgid "Nothing found"
+msgstr "कुछ नहीं मिला"
+
 msgid "Nothing is playing in the window"
 msgstr "विंडो में कुछ भी नहीं चल रहा है"
 
-#, fuzzy
 msgid "Nothing to remove"
-msgstr "हटाने के लिए कुछ भी नहीं: {}"
+msgstr "हटाने के लिए कुछ भी नहीं"
 
 msgid "Nothing to remove for: {}"
 msgstr "हटाने के लिए कुछ भी नहीं: {}"
@@ -915,19 +999,17 @@ msgstr "हटाने के लिए कुछ भी नहीं: {}"
 msgid "Nothing watched yet"
 msgstr "अभी तक कुछ भी नहीं देखा"
 
-msgid "Nothing yet: record from the player's options, or set a recording in the guide."
-msgstr "अभी तक कुछ नहीं: प्लेयर के विकल्पों में से रिकॉर्ड करें, या गाइड में रिकॉर्डिंग सेट करें।"
+msgid "Nothing yet: record from the player's options, set a recording in the guide, or YELLOW: an alert."
+msgstr "अभी तक कुछ नहीं: प्लेयर के विकल्पों में से रिकॉर्ड करें, गाइड में रिकॉर्डिंग सेट करें, या पीला: एक अलर्ट।"
 
-#, fuzzy
 msgid "Now"
-msgstr "अब %s"
+msgstr "अभी"
 
 msgid "Now, the programme's actions"
 msgstr "अब, प्रोग्राम की गतिविधियाँ"
 
-#, fuzzy
 msgid "Now/Next in channel list"
-msgstr "चैनल सूची पर वापस लौट रहे हैं."
+msgstr "चैनल सूची में अभी/अगला"
 
 msgid "OK"
 msgstr "ठीक है"
@@ -950,19 +1032,17 @@ msgstr "ओके बार · सीएच± जैप · हरा पसं�
 msgid "OK plays the channel in the small window beside the list; OK again on it opens full screen (BLUE goes straight to full screen). Off: OK opens full screen at once."
 msgstr "ओके सूची के बगल में छोटी विंडो में चैनल चलाता है; ठीक है फिर से यह पूर्ण स्क्रीन खोलता है (नीला सीधे पूर्ण स्क्रीन पर जाता है)। बंद: ओके एक ही बार में पूर्ण स्क्रीन खोलता है।"
 
-#, fuzzy
 msgid "OK: Reload List"
-msgstr "गुलदस्ता पुनः लोड करें"
+msgstr "ठीक: सूची पुनः लोड करें"
 
-#, fuzzy
 msgid "OK: Settings (Catalog/Stream Source: Auto)"
-msgstr "कैटलॉग/स्ट्रीम स्रोत"
+msgstr "ठीक: सेटिंग्स (कैटलॉग/स्ट्रीम स्रोत: ऑटो)"
 
 msgid "Off"
 msgstr "बंद"
 
-msgid "On the last row: all settings / fewer"
-msgstr "अंतिम पंक्ति पर: सभी सेटिंग्स / कम"
+msgid "On now"
+msgstr "अभी पर"
 
 msgid "On {} - watch it?"
 msgstr "{} पर - इसे देखें?"
@@ -975,6 +1055,9 @@ msgstr "केवल एक विशिष्ट देश"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "खोलें (एक पंक्ति जो किसी सूची को खोलती है या कुछ करती है)"
+
+msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
+msgstr "इसे फ़ोन के कैमरे से खोलें; पृष्ठ को बुकमार्क के रूप में रखें. वहां हरा: एक नया पता (पुराना काम करना बंद कर देता है)।"
 
 msgid "Open the category"
 msgstr "श्रेणी खोलें"
@@ -1015,9 +1098,11 @@ msgstr "पीवीआर/फ़ाइल"
 msgid "Page up / down"
 msgstr "पेज ऊपर/नीचे"
 
-#, fuzzy
 msgid "Parental Control"
-msgstr "अभिभावकीय नियंत्रण पिन"
+msgstr "माता-पिता का नियंत्रण"
+
+msgid "Parental control & recordings"
+msgstr "माता-पिता का नियंत्रण और रिकॉर्डिंग"
 
 msgid "Pause"
 msgstr "विराम"
@@ -1046,15 +1131,17 @@ msgstr "खेल"
 msgid "Play in the window (again: full screen)"
 msgstr "विंडो में चलाएं (फिर से: पूर्ण स्क्रीन)"
 
-#, fuzzy
 msgid "Play the channel"
-msgstr "कृपया कोई अन्य चैनल आज़माएँ."
+msgstr "चैनल चलाओ"
 
 msgid "Play the recording"
 msgstr "रिकॉर्डिंग चलायें"
 
-msgid "Play the recording / cancel the timer"
-msgstr "रिकॉर्डिंग चलाएं/टाइमर रद्द करें"
+msgid "Play the recording / cancel the timer / delete the alert"
+msgstr "रिकॉर्डिंग चलाएं/टाइमर रद्द करें/अलर्ट हटाएं"
+
+msgid "Player"
+msgstr "खिलाड़ी"
 
 msgid "Playlist Access Key (optional)"
 msgstr "प्लेलिस्ट एक्सेस कुंजी (वैकल्पिक)"
@@ -1062,9 +1149,8 @@ msgstr "प्लेलिस्ट एक्सेस कुंजी (वै�
 msgid "Position of Vavoo bouquets in the main list"
 msgstr "मुख्य सूची में वावू गुलदस्तों की स्थिति"
 
-#, fuzzy
 msgid "Press GREEN to type, YELLOW to delete"
-msgstr "टाइप करने के लिए टेक्स्ट बटन दबाएँ, हटाने के लिए बैकस्पेस दबाएँ"
+msgstr "टाइप करने के लिए हरा दबाएँ, हटाने के लिए पीला दबाएँ"
 
 msgid "Press again to confirm"
 msgstr "पुष्टि करने के लिए फिर से दबाएँ"
@@ -1074,6 +1160,9 @@ msgstr "हटाने के लिए पुनः दबाएँ"
 
 msgid "Preview Window"
 msgstr "पूर्वावलोकन विंडो"
+
+msgid "Previous / next theme"
+msgstr "पिछला/अगला विषय"
 
 msgid "Prism - Vavoo's violet"
 msgstr "प्रिज्म - वावू का बैंगनी"
@@ -1087,9 +1176,8 @@ msgstr "program'"
 msgid "Programme guide"
 msgstr "कार्यक्रम मार्गदर्शिका"
 
-#, fuzzy
 msgid "Programme guide of the favourites"
-msgstr "पसंदीदा अपडेट नहीं किया जा सका"
+msgstr "पसंदीदा की प्रोग्राम गाइड"
 
 msgid "Proxy is not running. Please start the proxy first."
 msgstr "प्रॉक्सी नहीं चल रही है. कृपया पहले प्रॉक्सी प्रारंभ करें."
@@ -1121,6 +1209,9 @@ msgstr "लाल/आरईसी"
 msgid "RED / STOP / EXIT / BACK"
 msgstr "लाल / रोकें / बाहर निकलें / वापस जाएँ"
 
+msgid "Ready: the page works while this setting is on."
+msgstr "तैयार: यह सेटिंग चालू रहने पर पेज काम करता है।"
+
 msgid "Really close without saving settings?"
 msgstr "सेटिंग्स सहेजे बिना वास्तव में बंद करें?"
 
@@ -1132,6 +1223,12 @@ msgstr "अभिलेख"
 
 msgid "Record (again: stop)"
 msgstr "रिकॉर्ड (फिर से: रुकें)"
+
+msgid "Record every episode"
+msgstr "हर एपिसोड रिकॉर्ड करें"
+
+msgid "Record every programme with it"
+msgstr "इसके साथ हर प्रोग्राम को रिकॉर्ड करें"
 
 msgid "Record the highlighted channel (again: stop)"
 msgstr "हाइलाइट किए गए चैनल को रिकॉर्ड करें (फिर से: रोकें)"
@@ -1175,79 +1272,68 @@ msgstr "रिकॉर्डिंग फ़ोल्डर: {}"
 msgid "Refresh token"
 msgstr "टोकन ताज़ा करें"
 
-#, fuzzy
 msgid "Reload List"
-msgstr "गुलदस्ता पुनः लोड करें"
+msgstr "सूची पुनः लोड करें"
 
-#, fuzzy
 msgid "Reload bouquets"
-msgstr "गुलदस्ता पुनः लोड करें"
+msgstr "गुलदस्ते पुनः लोड करें"
 
 msgid "Reload bouquets and service list?"
 msgstr "गुलदस्ते और सेवा सूची पुनः लोड करें?"
 
-#, fuzzy
 msgid "Reload failed: {}"
-msgstr "निर्यात विफल: {}"
+msgstr "पुनः लोड विफल: {}"
 
-#, fuzzy
 msgid "Reload the channel list?"
-msgstr "चैनल सूची पर वापस लौट रहे हैं."
+msgstr "चैनल सूची पुनः लोड करें?"
 
-#, fuzzy
 msgid "Reloading channel list..."
-msgstr "चैनल सूची पर वापस लौट रहे हैं."
+msgstr "चैनल सूची पुनः लोड हो रही है..."
 
 msgid "Remind me"
 msgstr "मुझे याद दिलाएं"
 
-#, fuzzy
-msgid "Reminder set: {}"
-msgstr "निर्यात विफल: {}"
+msgid "Remind me of every programme with it"
+msgstr "इसके साथ मुझे हर कार्यक्रम की याद दिलाएं"
 
-msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr "अनुस्मारक और रिकॉर्डिंग (●) गाइड में सेट हैं, और रिकॉर्डिंग डिस्क पर हैं। ठीक है: चलाएं (या टाइमर रद्द करें) - हरा: हटाएं।"
+msgid "Reminder set: {}"
+msgstr "अनुस्मारक सेट: {}"
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
 msgstr "गाइड में सेट अनुस्मारक और रिकॉर्डिंग, और डिस्क पर रिकॉर्डिंग। ठीक है: चलाएं (या टाइमर रद्द करें) - हरा: हटाएं।"
 
+msgid "Remote in the browser"
+msgstr "ब्राउज़र में रिमोट"
+
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "सभी वावू गुलदस्ते हटाएँ?"
 
-#, fuzzy
 msgid "Remove Fav"
-msgstr "निकालना"
+msgstr "पसंदीदा हटाएँ"
 
-#, fuzzy
 msgid "Remove all Vavoo bouquets"
-msgstr "सभी वावू गुलदस्ते हटाएँ?"
+msgstr "सभी वावु गुलदस्ते हटा दें"
 
 msgid "Remove all favourite channels (asks to confirm)."
 msgstr "सभी पसंदीदा चैनल हटाएं (पुष्टि करने के लिए कहता है)।"
 
-#, fuzzy
 msgid "Remove all favourite channels?"
-msgstr "निर्यात विफल: {}"
+msgstr "सभी पसंदीदा चैनल हटाएं?"
 
-#, fuzzy
 msgid "Remove failed: {}"
-msgstr "निर्यात विफल: {}"
+msgstr "हटाना विफल: {}"
 
-#, fuzzy
 msgid "Remove favourite"
-msgstr "निर्यात विफल: {}"
+msgstr "पसंदीदा हटाएँ"
 
-#, fuzzy
 msgid "Remove folder"
-msgstr "निर्यात विफल: {}"
+msgstr "फ़ोल्डर हटाएँ"
 
-#, fuzzy
 msgid "Remove from favourites"
-msgstr "निर्यात विफल: {}"
+msgstr "पसंदीदा से हटाएँ"
 
-#, fuzzy
 msgid "Remove from the list"
-msgstr "निर्यात विफल: {}"
+msgstr "सूची से हटाएँ"
 
 msgid "Remove the PIN (unlock everything)"
 msgstr "पिन निकालें (सबकुछ अनलॉक करें)"
@@ -1255,28 +1341,23 @@ msgstr "पिन निकालें (सबकुछ अनलॉक कर�
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "इस देश/श्रेणी के लिए निर्यातित गुलदस्ता हटाएं?"
 
-#, fuzzy
 msgid "Remove the favourites bouquet"
-msgstr "- देशी गुलदस्ते"
+msgstr "पसंदीदा गुलदस्ता निकालें"
 
-#, fuzzy
 msgid "Remove the favourites bouquet from the channel list?"
-msgstr "निर्यात विफल: {}"
+msgstr "चैनल सूची से पसंदीदा गुलदस्ता हटाएं?"
 
-#, fuzzy
 msgid "Remove this country's bouquet"
-msgstr "- देशी गुलदस्ते"
+msgstr "हटाओ इस देश का गुलदस्ता"
 
 msgid "Removed exported bouquet: {}"
 msgstr "हटाया गया निर्यातित गुलदस्ता: {}"
 
-#, fuzzy
 msgid "Removed from favourites"
-msgstr "निर्यात विफल: {}"
+msgstr "पसंदीदा से हटाया गया"
 
-#, fuzzy
 msgid "Removed from favourites: {}"
-msgstr "निर्यात विफल: {}"
+msgstr "पसंदीदा से हटाया गया: {}"
 
 msgid "Rename / delete the folder"
 msgstr "फ़ोल्डर का नाम बदलें/हटाएं"
@@ -1308,9 +1389,8 @@ msgstr "इसमें सहेजा गया: %(path)s"
 msgid "Saved in: %s"
 msgstr "इसमें सहेजा गया: %s"
 
-#, fuzzy
 msgid "Saved: {}"
-msgstr "मामला: {}"
+msgstr "सहेजा गया: {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
 msgstr "सेटिंग्स, पसंदीदा (फ़ोल्डरों और ऑर्डर के साथ), हाल ही में देखे गए, चुने गए स्रोतों और देशों को /मीडिया/एचडीडी, /मीडिया/यूएसबी या /मीडिया/एमएमसी (अन्यथा %s) में सहेजता है - माता-पिता का नियंत्रण नहीं।"
@@ -1318,9 +1398,8 @@ msgstr "सेटिंग्स, पसंदीदा (फ़ोल्डर�
 msgid "Schedule type:"
 msgstr "शेड्यूल प्रकार:"
 
-#, fuzzy
 msgid "Scheduled EPG/Bouquet Update:"
-msgstr "शेड्यूल प्रकार:"
+msgstr "अनुसूचित EPG/गुलदस्ता अद्यतन:"
 
 msgid "Scheduled recording not started: {}"
 msgstr "शेड्यूल की गई रिकॉर्डिंग प्रारंभ नहीं हुई: {}"
@@ -1334,13 +1413,11 @@ msgstr "खोज"
 msgid "Search Channels:"
 msgstr "चैनल खोजें:"
 
-#, fuzzy
 msgid "Search all channels"
-msgstr "चैनल खोजें:"
+msgstr "सभी चैनल खोजें"
 
-#, fuzzy
 msgid "Search {}"
-msgstr "खोज"
+msgstr "खोजें {}"
 
 msgid "Search..."
 msgstr "खोज..."
@@ -1357,12 +1434,17 @@ msgstr "M3U लिंक में उपयोग करने के लिए
 msgid "Send Anonymous Statistics"
 msgstr "अनाम सांख्यिकी भेजें"
 
+msgid "Series"
+msgstr "शृंखला"
+
+msgid "Series: {}"
+msgstr "शृंखला: {}"
+
 msgid "Set a PIN"
 msgstr "एक पिन सेट करें"
 
-#, fuzzy
 msgid "Setting"
-msgstr "पुनः प्रारंभ हो रहा है..."
+msgstr "सेटिंग"
 
 msgid "Settings"
 msgstr "सेटिंग्स"
@@ -1388,9 +1470,6 @@ msgstr "लॉग दिखाएँ (देखने के लिए ठीक
 msgid "Show all"
 msgstr "सब दिखाएं"
 
-msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr "प्रत्येक सेटिंग दिखाएं: चैनल स्रोत, प्रॉक्सी, ईपीजी आयात, बुके, प्लेलिस्ट, लॉग..."
-
 msgid "Show how many channels each country has, and how many favourites, in the main list."
 msgstr "मुख्य सूची में दिखाएँ कि प्रत्येक देश में कितने चैनल हैं और कितने पसंदीदा हैं।"
 
@@ -1400,8 +1479,14 @@ msgstr "सूचियों और प्लेयर में चैनल �
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
 msgstr "चैनल सूची के बगल में वर्तमान और अगला कार्यक्रम दिखाएँ। जब आप कोई देश खोलते हैं तो उस देश की प्रोग्राम गाइड डाउनलोड हो जाती है।"
 
+msgid "Show the remote's QR code"
+msgstr "रिमोट का क्यूआर कोड दिखाएं"
+
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Vavoo.log (यूआई जीवनचक्र, प्रति-अनुरोध विवरण) में वर्बोज़ डिबग-स्तरीय संदेश दिखाएं। तुरंत प्रभाव डालता है - समस्या निवारण न होने तक छोड़ दें।"
+
+msgid "Shows a QR code: open it with the phone's camera and Vavoo Stream (the Android app) sends its favourites and their folders to the box, over the home network."
+msgstr "एक क्यूआर कोड दिखाता है: इसे फोन के कैमरे से खोलें और वावू स्ट्रीम (एंड्रॉइड ऐप) अपने पसंदीदा और उनके फ़ोल्डर्स को होम नेटवर्क पर बॉक्स में भेजता है।"
 
 msgid "Sleep timer"
 msgstr "सोने का टाइमर"
@@ -1418,32 +1503,35 @@ msgstr "स्लीप टाइमर: {} मिनट"
 msgid "Source"
 msgstr "स्रोत"
 
-#, fuzzy
 msgid "Source: {}"
-msgstr "गलती: {}"
+msgstr "स्रोत: {}"
 
 msgid "Space"
 msgstr "अंतरिक्ष"
 
+msgid "Sport"
+msgstr "खेल"
+
 msgid "Start EPG update now?"
 msgstr "अभी ईपीजी अपडेट शुरू करें?"
 
-#, fuzzy
 msgid "Start with last channel"
-msgstr "{} चैनलों के साथ गुलदस्ता तैयार"
+msgstr "अंतिम चैनल से प्रारंभ करें"
 
 msgid "Starting now: {}"
 msgstr "अभी शुरू हो रहा है: {}"
 
-#, fuzzy
 msgid "Starting the proxy..."
-msgstr "प्रॉक्सी की प्रतीक्षा में..."
+msgstr "प्रॉक्सी प्रारंभ कर रहा है..."
 
 msgid "Stop a recording that is running"
 msgstr "चल रही रिकॉर्डिंग बंद करें"
 
 msgid "Stop recording"
 msgstr "रिकॉर्डिंग बंद करें"
+
+msgid "Stop recording every episode"
+msgstr "हर एपिसोड की रिकॉर्डिंग बंद करें"
 
 msgid "Stop the window"
 msgstr "खिड़की बंद करो"
@@ -1475,22 +1563,24 @@ msgstr "पिन"
 msgid "The backup could not be saved"
 msgstr "बैकअप सहेजा नहीं जा सका"
 
-#, fuzzy
-msgid "The channel before"
-msgstr "कोई चैनल नहीं मिला"
+msgid "The box is on no local network: the phone cannot reach it."
+msgstr "बॉक्स किसी स्थानीय नेटवर्क पर नहीं है: फ़ोन उस तक नहीं पहुंच सकता।"
 
-#, fuzzy
+msgid "The channel before"
+msgstr "चैनल पहले"
+
 msgid "The channel list"
-msgstr "चैनल सूची पर वापस लौट रहे हैं."
+msgstr "चैनल सूची"
 
 msgid "The channel list is still loading..."
 msgstr "चैनल सूची अभी भी लोड हो रही है..."
 
-#, fuzzy
 msgid "The channel watched last"
-msgstr "यह चैनल नहीं चलाया जा सकता"
+msgstr "चैनल आखिरी बार देखा"
 
-#, fuzzy
+msgid "The countries of your favourites and of the channels you watch are shown here."
+msgstr "आपके पसंदीदा देश और आपके द्वारा देखे जाने वाले चैनल यहां दिखाए गए हैं।"
+
 msgid "The favourites"
 msgstr "पसंदीदा"
 
@@ -1500,7 +1590,6 @@ msgstr "पसंदीदा गुलदस्ता नहीं लिखा
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
 msgstr "प्रति देश एक शीर्षक के अंतर्गत पसंदीदा, जैसे पसंदीदा गुलदस्ते में। बंद: आपके आदेश में एक सूची."
 
-#, fuzzy
 msgid "The keyboard"
 msgstr "कीबोर्ड"
 
@@ -1509,6 +1598,9 @@ msgstr "प्लगइन का लाइसेंस और फ़ॉन्�
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
 msgstr "प्रॉक्सी पुनरारंभ होती है और सूची को फिर से डाउनलोड करती है। अभी चल रहा एक चैनल एक पल के लिए रुक जाता है।"
+
+msgid "The remote is off (Settings -> Connection)."
+msgstr "रिमोट बंद है (सेटिंग्स -> कनेक्शन)।"
 
 msgid "The same PIN again"
 msgstr "फिर वही पिन"
@@ -1540,9 +1632,8 @@ msgstr "यह हटा देगा:"
 msgid "This will:"
 msgstr "यह करेगा:"
 
-#, fuzzy
 msgid "Time to start EPG/bouquet update:"
-msgstr "अद्यतन शुरू करने का समय:"
+msgstr "EPG/गुलदस्ता अपडेट शुरू करने का समय:"
 
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "बहुत सारे ग़लत पिन - {} सेकंड में पुनः प्रयास करें"
@@ -1556,27 +1647,26 @@ msgstr "कुल चैनल: %(total_channels)d"
 msgid "Type (as on a phone)"
 msgstr "टाइप करें (जैसे फ़ोन पर)"
 
+msgid "Type a word (3 letters or more) for an alert"
+msgstr "अलर्ट के लिए एक शब्द (3 अक्षर या अधिक) टाइप करें"
+
 msgid "UP / DOWN"
 msgstr "ऊपर/नीचे"
 
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "ऊपर/नीचे, सीएच+/सीएच-"
 
-#, fuzzy
 msgid "Update Available"
-msgstr "कोई आइटम उपलब्ध नहीं है"
+msgstr "अद्यतन उपलब्ध है"
 
-#, fuzzy
 msgid "Update now?"
-msgstr "अभी ईपीजी अपडेट शुरू करें?"
+msgstr "अभी अपडेट करें?"
 
-#, fuzzy
 msgid "Update the favourites bouquet"
-msgstr "पसंदीदा में जोड़ा गया: {}"
+msgstr "पसंदीदा गुलदस्ता अद्यतन करें"
 
-#, fuzzy
 msgid "Updating Vavoo Stream Live..."
-msgstr "वावू स्ट्रीम लाइव"
+msgstr "वावू स्ट्रीम लाइव अपडेट हो रहा है..."
 
 msgid "Vavoo EPG source is not enabled in EPGImport. Please enable it in EPGImport settings."
 msgstr "EPGImport में Vavoo EPG स्रोत सक्षम नहीं है। कृपया इसे EPGImport सेटिंग्स में सक्षम करें।"
@@ -1590,8 +1680,8 @@ msgstr "वावू लॉग"
 msgid "Vavoo Stream Live"
 msgstr "वावू स्ट्रीम लाइव"
 
-msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr "लुलुल्ला और Qu4k3 द्वारा वावू स्ट्रीम लाइव %s - लाइसेंस CC BY-NC-SA 4.0।"
+msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License GNU GPL v2 or later."
+msgstr "वावू स्ट्रीम लाइव %s Lululla और Qu4k3 द्वारा - लाइसेंस GNU GPL v2 या बाद का।"
 
 msgid "Vavoo Stream Live - Information"
 msgstr "वावू स्ट्रीम लाइव - सूचना"
@@ -1608,12 +1698,11 @@ msgstr "वावू पहले से ही चल रहा है।"
 msgid "Vavoo/Kool only"
 msgstr "केवल वावू/कूल"
 
-#, fuzzy
 msgid "Version and channels"
-msgstr "मिला: {} चैनल"
+msgstr "संस्करण और चैनल"
 
-msgid "Version:"
-msgstr "संस्करण:"
+msgid "Version: "
+msgstr "संस्करण: "
 
 msgid "View Favourites (Ok to open)"
 msgstr "पसंदीदा देखें (खोलने के लिए ठीक है)"
@@ -1621,12 +1710,17 @@ msgstr "पसंदीदा देखें (खोलने के लिए 
 msgid "View the last 200 lines of %s."
 msgstr "%s की अंतिम 200 पंक्तियाँ देखें।"
 
+msgid "Waiting for the phone..."
+msgstr "फ़ोन का इंतज़ार कर रहा हूँ..."
+
+msgid "Waiting for the proxy..."
+msgstr "प्रॉक्सी की प्रतीक्षा में..."
+
 msgid "Watch"
 msgstr "घड़ी"
 
-#, fuzzy
 msgid "Watch the channel"
-msgstr "कृपया कोई अन्य चैनल आज़माएँ."
+msgstr "चैनल देखें"
 
 msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "ईपीजी समर्थन के साथ वावू प्रॉक्सी में आपका स्वागत है"
@@ -1637,12 +1731,14 @@ msgstr "स्वागत! एक लुक चुनें"
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
 msgstr "स्वागत! मुख्य सूची के लिए देश चुनें (ओके एक दिखाता है या छुपाता है), फिर ग्रीन सेव करता है। सेटिंग्स → देश चुनें इसे बाद में बदलें।"
 
+msgid "What your countries' channels show now."
+msgstr "आपके देशों के चैनल अब क्या दिखाते हैं."
+
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
 msgstr "रिकॉर्डिंग कहाँ जाती हैं: Enigma2 का मूवी फ़ोल्डर, या कोई अन्य डिस्क। वे बॉक्स की अपनी मूवी सूची में भी दिखाते हैं।"
 
-#, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
-msgstr "किस सेवा से चैनल और स्ट्रीम लोड करना है. ऑटो पहले गील की कोशिश करता है और अनुपलब्ध होने पर वावू में वापस आ जाता है; अन्य दो विकल्प इसे बिल्कुल उसी स्रोत पर पिन करते हैं। सेव पर प्रभाव पड़ता है (यदि प्रॉक्सी चल रही है तो उसे पुनः आरंभ करता है)।"
+msgstr "किस सेवा से चैनल और स्ट्रीम लोड करना है. ऑटो पहले गील की कोशिश करता है और अनुपलब्ध होने पर वावू में वापस आ जाता है; अन्य दो विकल्प इसे बिल्कुल उसी स्रोत पर पिन करते हैं - जबकि यह कोई सूची नहीं देता है, इस बीच सहेजे गए स्रोत (या अन्य सेवा) का उपयोग किया जाता है। सेव पर प्रभाव पड़ता है (यदि प्रॉक्सी चल रही है तो उसे पुनः आरंभ करता है)।"
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
 msgstr "जब कोई चैनल रुका होता है तो उसे डिस्क पर रिकॉर्ड किया जाता है: जहां आपने रोका था वहां से प्ले चलता रहता है, बाएं/दाएं आगे-पीछे चलता रहता है, EXIT लाइव पर वापस आ जाता है (2 घंटे तक)।"
@@ -1665,16 +1761,17 @@ msgstr "पीला / पाठ"
 msgid "Yes"
 msgstr "हाँ"
 
-#, fuzzy
 msgid "Yes, update now"
-msgstr "अभी ईपीजी अपडेट शुरू करें?"
+msgstr "हां, अभी अपडेट करें"
 
 msgid "You can start it from the menu or by pressing the TEXT button."
 msgstr "आप इसे मेनू से या टेक्स्ट बटन दबाकर शुरू कर सकते हैं।"
 
-#, fuzzy
+msgid "You have the latest version (v{})"
+msgstr "आपके पास नवीनतम संस्करण है (v{})"
+
 msgid "all channels"
-msgstr "चैनल"
+msgstr "सभी चैनल"
 
 msgid "fixed time"
 msgstr "निश्चित समय"
@@ -1703,13 +1800,20 @@ msgstr "रिकॉर्डिंग - आगे बढ़ने के लि
 msgid "v{} -> v{}"
 msgstr "वी{} -> वी{}"
 
-#, fuzzy
-msgid "{} channels"
-msgstr "मिला: {} चैनल"
+msgid "{}  ·  {} programmes in {}"
+msgstr "{} · {} कार्यक्रम {} में"
 
-#, fuzzy
+msgid "{} alerts"
+msgstr "{} अलर्ट"
+
+msgid "{} channels"
+msgstr "{} चैनल"
+
 msgid "{} countries"
-msgstr "सभी देश (%d)"
+msgstr "{} देश"
+
+msgid "{} favourites received ({} new) - send again from another phone, or EXIT"
+msgstr "{} पसंदीदा प्राप्त हुए ({} नए) - दूसरे फ़ोन से दोबारा भेजें, या बाहर निकलें"
 
 msgid "{} found"
 msgstr "{} मिला"
@@ -1717,9 +1821,8 @@ msgstr "{} मिला"
 msgid "{} free"
 msgstr "{} मुक्त"
 
-#, fuzzy
 msgid "{} left out (Parental Control)"
-msgstr "अभिभावकीय नियंत्रण पिन"
+msgstr "{} छोड़ दिया गया (अभिभावकीय नियंत्रण)"
 
 msgid "{} min"
 msgstr "{} मि"
@@ -1742,16 +1845,14 @@ msgstr "{}स्रोत"
 msgid "● REC · {} min"
 msgstr "● आरईसी · {} मि"
 
-#, fuzzy
 msgid "★ Favourites"
-msgstr "पसंदीदा"
+msgstr "★ पसंदीदा"
 
 msgid "✗ Error"
 msgstr "✗त्रुटि"
 
-#, fuzzy
 msgid "✗ No channels"
-msgstr "मिला: {} चैनल"
+msgstr "✗ कोई चैनल नहीं"
 
 msgid "✗ Proxy Error"
 msgstr "✗ प्रॉक्सी त्रुटि"
@@ -1764,6 +1865,33 @@ msgstr "✗ प्रॉक्सी ऑफ़लाइन"
 
 msgid "✗ Restart Failed"
 msgstr "✗ पुनः प्रारंभ विफल"
+
+#~ msgid "- Commercial use is strictly prohibited"
+#~ msgstr "- व्यावसायिक इस्तेमाल पूरी तरह प्रतिबंधित है"
+
+#~ msgid "- Redistribution must maintain attribution"
+#~ msgstr "- पुनर्वितरण को एट्रिब्यूशन बनाए रखना चाहिए"
+
+#~ msgid "All settings ({} more)"
+#~ msgstr "सभी सेटिंग्स ({} अधिक)"
+
+#~ msgid "Back to the settings most people change."
+#~ msgstr "उन सेटिंग्स पर वापस जाएँ जिन्हें अधिकांश लोग बदलते हैं।"
+
+#~ msgid "Fewer settings"
+#~ msgstr "कम सेटिंग्स"
+
+#~ msgid "License: CC BY-NC-SA 4.0"
+#~ msgstr "लाइसेंस: CC BY-NC-SA 4.0"
+
+#~ msgid "Non-commercial use only, with attribution; changes shared under the same licence."
+#~ msgstr "केवल गैर-व्यावसायिक उपयोग, श्रेय सहित; परिवर्तन एक ही लाइसेंस के तहत साझा किए गए।"
+
+#~ msgid "On the last row: all settings / fewer"
+#~ msgstr "अंतिम पंक्ति पर: सभी सेटिंग्स / कम"
+
+#~ msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
+#~ msgstr "प्रत्येक सेटिंग दिखाएं: चैनल स्रोत, प्रॉक्सी, ईपीजी आयात, बुके, प्लेलिस्ट, लॉग..."
 
 #~ msgid "Case: {}"
 #~ msgstr "मामला: {}"
@@ -1802,9 +1930,6 @@ msgstr "✗ पुनः प्रारंभ विफल"
 
 #~ msgid "Enter parental control PIN"
 #~ msgstr "अभिभावकीय नियंत्रण पिन दर्ज करें"
-
-#~ msgid "Export"
-#~ msgstr "निर्यात"
 
 #~ msgid "Incorrect PIN"
 #~ msgstr "ग़लत पिन"

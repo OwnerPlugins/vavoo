@@ -384,9 +384,8 @@ msgstr "Rejea ya Huduma za Filamu"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Mtandao (%s) - vifaa vingine kwenye LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Hakuna vipengee vinavyopatikana"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Hakuna programu-jalizi ya IMDb/TMDB iliyopatikana"

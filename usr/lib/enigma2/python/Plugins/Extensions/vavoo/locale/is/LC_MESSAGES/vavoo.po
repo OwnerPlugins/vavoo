@@ -384,9 +384,8 @@ msgstr "Tilvísun í kvikmyndaþjónustu"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Net (%s) - önnur tæki á staðarnetinu"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Engir hlutir í boði"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Engin IMDb/TMDB viðbót fannst"

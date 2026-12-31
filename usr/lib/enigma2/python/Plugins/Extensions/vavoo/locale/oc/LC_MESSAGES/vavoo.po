@@ -384,9 +384,8 @@ msgstr "Referéncia dels servicis de cinèma"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Ret (%s) - autres periferics sus la LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Cap d'article disponible"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Cap d'ensamblador IMDb/TMDB pas trobat"

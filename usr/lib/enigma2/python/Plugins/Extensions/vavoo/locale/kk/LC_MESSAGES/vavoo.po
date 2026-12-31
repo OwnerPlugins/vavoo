@@ -384,9 +384,8 @@ msgstr "Фильм қызметтерінің анықтамасы"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Желі (%s) – жергілікті желідегі басқа құрылғылар"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Ешқандай элемент жоқ"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB плагині табылмады"

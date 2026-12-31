@@ -158,9 +158,8 @@ msgstr "îdamê betal bike?"
 msgid "Case: {}"
 msgstr "Mesele: {}"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Kanal: %d"
+msgstr ""
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Guhertin: ({}/{}, jor/xwarê bikar bîne)"
@@ -384,9 +383,8 @@ msgstr "Çavkanî Xizmetên Movie"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Tora (%s) - cîhazên din ên li ser LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Tiştek tune"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Pêveka IMDb/TMDB nehat dîtin"

@@ -384,9 +384,8 @@ msgstr "चलचित्र सेवा सन्दर्भ"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "नेटवर्क (%s) - LAN मा अन्य उपकरणहरू"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "कुनै वस्तुहरू उपलब्ध छैनन्"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "कुनै IMDb/TMDB प्लगइन फेला परेन"

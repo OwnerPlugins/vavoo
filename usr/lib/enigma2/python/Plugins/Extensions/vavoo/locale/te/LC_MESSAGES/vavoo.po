@@ -384,9 +384,8 @@ msgstr "సినిమా సేవల సూచన"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "నెట్‌వర్క్ (%s) - LANలోని ఇతర పరికరాలు"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "ఏ వస్తువులు అందుబాటులో లేవు"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB ప్లగిన్ కనుగొనబడలేదు"

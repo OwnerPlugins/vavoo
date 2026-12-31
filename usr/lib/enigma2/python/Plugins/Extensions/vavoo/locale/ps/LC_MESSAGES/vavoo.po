@@ -384,9 +384,8 @@ msgstr "د فلم خدماتو حواله"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "شبکه (%s) - په LAN کې نور وسایل"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "هیڅ توکي شتون نلري"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "هیڅ IMDb/TMDB پلگ ان ونه موندل شو"

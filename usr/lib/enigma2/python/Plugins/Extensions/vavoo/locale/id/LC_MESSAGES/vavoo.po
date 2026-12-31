@@ -11,6 +11,21 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+msgid "  - Add missing fields to all entries"
+msgstr "  - Tambahkan bidang yang hilang ke semua entri"
+
+msgid "  - Clean up the cache file"
+msgstr "  - Bersihkan file cache"
+
+msgid "  - Remove duplicate entries"
+msgstr "  - Hapus entri duplikat"
+
+msgid "  - {} duplicate entries removed"
+msgstr "  - {} entri duplikat dihapus"
+
+msgid "  - {} entries updated"
+msgstr "  - {} entri diperbarui"
+
 msgid "(%d channels)?"
 msgstr "(%d saluran)?"
 
@@ -26,9 +41,6 @@ msgstr "(token habis masa berlakunya)"
 msgid "(you have v{})"
 msgstr "(kamu punya v{})"
 
-msgid "- Add missing fields to all entries"
-msgstr "- Tambahkan bidang yang hilang ke semua entri"
-
 msgid "- Auto token refresh every 9 minutes"
 msgstr "- Penyegaran token otomatis setiap 9 menit"
 
@@ -40,12 +52,6 @@ msgstr "- Pembuatan buket otomatis"
 
 msgid "- Category bouquets"
 msgstr "- Kategori karangan bunga"
-
-msgid "- Clean up the cache file"
-msgstr "- Bersihkan file cache"
-
-msgid "- Commercial use is strictly prohibited"
-msgstr "- Penggunaan komersial dilarang keras"
 
 msgid "- Community: Linuxsat-support.com, Corvoboys.org Forum"
 msgstr "- Komunitas: Linuxsat-support.com, Forum Corvoboys.org"
@@ -71,11 +77,8 @@ msgstr "- Sistem proksi terintegrasi"
 msgid "- No direct server hosting"
 msgstr "- Tidak ada hosting server langsung"
 
-msgid "- Redistribution must maintain attribution"
-msgstr "- Redistribusi harus mempertahankan atribusi"
-
-msgid "- Remove duplicate entries"
-msgstr "- Hapus entri duplikat"
+msgid "- Please keep the credit header when redistributing or modifying"
+msgstr "- Harap simpan header kredit saat mendistribusikan ulang atau memodifikasi"
 
 msgid "- Service references: 4097, 5001, 5002"
 msgstr "- Referensi layanan: 4097, 5001, 5002"
@@ -89,14 +92,24 @@ msgstr "- Format TS/M3U8"
 msgid "- Technical support: Qu4k3, @KiddaC, @giorbak"
 msgstr "- Dukungan teknis: Qu4k3, @KiddaC, @giorbak"
 
-msgid "- {} duplicate entries removed"
-msgstr "- {} entri duplikat dihapus"
-
-msgid "- {} entries updated"
-msgstr "- Entri {} diperbarui"
-
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
 msgstr "0-9: PIN · ◄ hapus · KELUAR batal"
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows, and keep it as a bookmark (or add it to the home screen).\n"
+"3. Tap a channel: it plays on the TV.\n"
+"\n"
+"Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
+msgstr "1. Buka kamera di ponsel dan arahkan ke kode.\n2. Buka alamat yang ditampilkan, dan simpan sebagai penanda (atau tambahkan ke layar beranda).\n3. Ketuk saluran: saluran tersebut diputar di TV.\n\nFavorit, negara, pencarian, Saat ini, rekaman dan peringatan. Ponsel harus berada di jaringan rumah yang sama dengan kotaknya."
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows.\n"
+"3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
+"\n"
+"The phone must be on the same home network as the box."
+msgstr "1. Buka kamera di ponsel dan arahkan ke kode.\n2. Buka alamat yang ditampilkan.\n3. Halaman Vavoo Stream terbuka: ia mengirimkan favorit dan foldernya ke sini.\n\nPonsel harus berada di jaringan rumah yang sama dengan kotaknya."
 
 msgid "10 seconds back / on"
 msgstr "10 detik mundur / hidup"
@@ -125,43 +138,68 @@ msgstr "PIN 4 digit untuk saluran dewasa, negara pilihan, dan (opsional) pengatu
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
 msgstr "Negara yang salurannya masuk dalam kategori (Olahraga, Berita...) mencantumkannya terlebih dahulu: Semua saluran, kategori, Umum."
 
-msgid "A programme to come: remind / record / watch"
-msgstr "Sebuah program yang akan datang: ingatkan / rekam / tonton"
+msgid "A new alert: a word, every programme with it reminded or recorded"
+msgstr "Peringatan baru: sebuah kata, setiap program yang diingatkan atau direkam"
 
-#, fuzzy
+msgid "A page on the phone (same home network): your favourites, the countries, a search, On now and the recordings - a tap plays the channel on the TV. Nothing that needs the PIN is shown."
+msgstr "Halaman di telepon (jaringan rumah yang sama): favorit Anda, negara, pencarian, Aktif sekarang dan rekaman - satu ketukan memutar saluran di TV. Tidak ada yang memerlukan PIN yang ditampilkan."
+
+msgid "A programme to come: remind / record / record every episode / watch"
+msgstr "Sebuah program yang akan datang: ingatkan / rekam / rekam setiap episode / tontonan"
+
 msgid "A space"
-msgstr "Ruang angkasa"
+msgstr "Sebuah ruang"
 
 msgid "About"
 msgstr "Tentang"
 
-#, fuzzy
 msgid "Add / remove favourite"
-msgstr "Ditambahkan ke favorit: {}"
+msgstr "Tambah / hapus favorit"
 
 msgid "Add Fav"
 msgstr "Tambahkan Favorit"
 
-#, fuzzy
-msgid "Add to favourites"
-msgstr "Ditambahkan ke favorit: {}"
+msgid "Add favourites (or watch some channels) to see what is on in their countries."
+msgstr "Tambahkan favorit (atau tonton beberapa saluran) untuk melihat acara di negara mereka."
 
-#, fuzzy
+msgid "Add to favourites"
+msgstr "Tambahkan ke favorit"
+
 msgid "Added to favourites"
-msgstr "Ditambahkan ke favorit: {}"
+msgstr "Ditambahkan ke favorit"
 
 msgid "Added to favourites: {}"
 msgstr "Ditambahkan ke favorit: {}"
 
-#, fuzzy
+msgid "Alert \"{}\": {} programmes found"
+msgstr "Peringatan \"{}\": {} program ditemukan"
+
+msgid "Alert for \"{}\""
+msgstr "Peringatan untuk \"{}\""
+
+msgid "Alert for a word"
+msgstr "Peringatan untuk sebuah kata"
+
+msgid "Alert set: {}"
+msgstr "Peringatan disetel: {}"
+
+msgid "Alert: {}"
+msgstr "Peringatan: {}"
+
+msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
+msgstr "Peringatan, pengingat dan rekaman (●) diatur dalam panduan, dan rekaman pada disk. OK: putar (atau batalkan) - HIJAU: hapus - KUNING: peringatan baru."
+
+msgid "All"
+msgstr "Semua"
+
 msgid "All channels"
-msgstr "Saluran"
+msgstr "Semua saluran"
 
 msgid "All countries (%d)"
 msgstr "Semua negara (%d)"
 
-msgid "All settings ({} more)"
-msgstr "Semua setelan ({} selengkapnya)"
+msgid "An alert for the text: every programme with it"
+msgstr "Peringatan untuk teks: setiap program bersamanya"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "Ekspor untuk negara lain sedang berlangsung. Harap tunggu."
@@ -187,8 +225,8 @@ msgstr "trek audio"
 msgid "Audio track / subtitles"
 msgstr "Trek audio / subtitle"
 
-msgid "Author:"
-msgstr "Pengarang:"
+msgid "Author: "
+msgstr "Penulis: "
 
 msgid "Auto"
 msgstr "Mobil"
@@ -208,15 +246,14 @@ msgstr "Kembali (dijeda: untuk hidup dulu)"
 msgid "Back (without saving)"
 msgstr "Kembali (tanpa menyimpan)"
 
-msgid "Back to the settings most people change."
-msgstr "Kembali ke pengaturan yang diubah kebanyakan orang."
-
-#, fuzzy
 msgid "Background"
-msgstr "Pilih Latar Belakang"
+msgstr "Latar Belakang"
 
 msgid "Backspace"
 msgstr "Ruang belakang"
+
+msgid "Backup & help"
+msgstr "Cadangan & bantuan"
 
 msgid "Backup Settings & Favourites"
 msgstr "Pengaturan Cadangan & Favorit"
@@ -233,15 +270,20 @@ msgstr "Kesalahan pembuatan karangan bunga: {}"
 msgid "Bouquet ready with {} channels"
 msgstr "Buket siap dengan {} saluran"
 
+msgid "Bouquets & EPG"
+msgstr "Karangan bunga & EPG"
+
 msgid "Bouquets reload scheduled."
 msgstr "Isi ulang karangan bunga dijadwalkan."
 
 msgid "Bouquets reorganized successfully!"
 msgstr "Karangan bunga berhasil ditata ulang!"
 
-#, fuzzy
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
-msgstr "Telusuri dan putar saluran berbintang Anda. Bintangi/hapus bintang saluran dengan tombol INFO saat menjelajah."
+msgstr "Telusuri dan putar saluran berbintang Anda. Tambah atau hapus saluran dengan tombol HIJAU saat menjelajah."
+
+msgid "CH+ / CH-"
+msgstr ""
 
 msgid "Cache format fix completed:"
 msgstr "Perbaikan format cache selesai:"
@@ -261,24 +303,20 @@ msgstr "Membatalkan"
 msgid "Cancel execution?"
 msgstr "Batalkan eksekusi?"
 
-#, fuzzy
 msgid "Cancel recording"
-msgstr "Batalkan eksekusi?"
+msgstr "Batalkan perekaman"
 
-#, fuzzy
 msgid "Cancel reminder"
-msgstr "Batalkan eksekusi?"
+msgstr "Batalkan pengingat"
 
-#, fuzzy
 msgid "Cancelled"
-msgstr "Membatalkan"
+msgstr "Dibatalkan"
 
 msgid "Catalog/Stream Source"
 msgstr "Katalog/Sumber Aliran"
 
-#, fuzzy
 msgid "Change it"
-msgstr "Saluran"
+msgstr "Ubah itu"
 
 msgid "Change the PIN"
 msgstr "Ubah PINnya"
@@ -286,9 +324,8 @@ msgstr "Ubah PINnya"
 msgid "Change the setting / lock the country"
 msgstr "Ubah pengaturan/kunci negara"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Saluran"
+msgstr "Catatan Perubahan:"
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Changelog: ({}/{}, gunakan atas/bawah)"
@@ -296,22 +333,29 @@ msgstr "Changelog: ({}/{}, gunakan atas/bawah)"
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
 msgstr "Perubahan tidak disimpan: HIJAU menyimpan, tekan lagi untuk keluar tanpa menyimpan"
 
-#, fuzzy
 msgid "Channel"
 msgstr "Saluran"
 
-#, fuzzy
 msgid "Channel Logos"
-msgstr "Saluran"
+msgstr "Logo Saluran"
 
 msgid "Channel list updated: {} channels"
 msgstr "Daftar saluran diperbarui: {} saluran"
 
+msgid "Channel lists"
+msgstr "Daftar saluran"
+
 msgid "Channels: %d"
 msgstr "Saluran: %d"
 
+msgid "Check for update"
+msgstr "Periksa pembaruan"
+
 msgid "Check it"
 msgstr "Periksa itu"
+
+msgid "Checking for updates..."
+msgstr "Memeriksa pembaruan..."
 
 msgid "Checking proxy..."
 msgstr "Memeriksa proksi..."
@@ -319,9 +363,14 @@ msgstr "Memeriksa proksi..."
 msgid "Choose a backup: its settings and favourites replace the ones here."
 msgstr "Pilih cadangan: pengaturan dan favoritnya menggantikan yang ada di sini."
 
-#, fuzzy
 msgid "Choose countries"
-msgstr "Negara"
+msgstr "Pilih negara"
+
+msgid "Choose the country"
+msgstr "Pilih negaranya"
+
+msgid "Choose the theme"
+msgstr "Pilih temanya"
 
 msgid "Classic"
 msgstr "Klasik"
@@ -332,16 +381,14 @@ msgstr "Klasik - tampilan aslinya"
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
 msgstr "Latar belakang klasik (Oktus atau Kiddac). Berlaku ketika plugin dibuka kembali."
 
-#, fuzzy
 msgid "Clear"
-msgstr "Hapus Semua"
+msgstr "Jelas"
 
 msgid "Clear All"
 msgstr "Hapus Semua"
 
-#, fuzzy
 msgid "Clear Favourites"
-msgstr "Favorit"
+msgstr "Hapus Favorit"
 
 msgid "Clear recently watched"
 msgstr "Hapus yang baru saja ditonton"
@@ -367,11 +414,17 @@ msgstr "Konfigurasikan pada waktu yang tetap"
 msgid "Configure service Reference Iptv-Gstreamer-Exteplayer3"
 msgstr "Konfigurasikan layanan Referensi Iptv-Gstreamer-Exteplayer3"
 
+msgid "Connection"
+msgstr "Koneksi"
+
 msgid "Console"
 msgstr "Menghibur"
 
 msgid "Continuing, proxy still syncing..."
 msgstr "Melanjutkan, proxy masih disinkronkan..."
+
+msgid "Could not check for updates"
+msgstr "Tidak dapat memeriksa pembaruan"
 
 msgid "Could not load channels - proxy not responding"
 msgstr "Tidak dapat memuat saluran - proxy tidak merespons"
@@ -388,12 +441,14 @@ msgstr "Tidak dapat memperbarui favorit"
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "Negara: %(generated)d/%(total)d"
 
+msgid "Country"
+msgstr "Negara"
+
 msgid "Country: %s"
 msgstr "Negara: %s"
 
-#, fuzzy
 msgid "Create the EPG source for EPGImport with Vavoo program data and enable it there after each export."
-msgstr "Buat sumber EPG untuk EPGImport dengan data program Vavoo"
+msgstr "Buat sumber EPG untuk EPGImport dengan data program Vavoo dan aktifkan di sana setelah setiap ekspor."
 
 msgid "Credits:"
 msgstr "Kredit:"
@@ -413,6 +468,9 @@ msgstr "Hapus satu digit"
 msgid "Delete a letter"
 msgstr "Hapus surat"
 
+msgid "Delete the alert"
+msgstr "Hapus peringatan tersebut"
+
 msgid "Deleted"
 msgstr "Dihapus"
 
@@ -422,12 +480,17 @@ msgstr "Apakah Anda ingin mengekspor buket ini?"
 msgid "Do you want to fix the cache format?"
 msgstr "Apakah Anda ingin memperbaiki format cache?"
 
+msgid "Documentaries"
+msgstr "Dokumenter"
+
 msgid "Done"
 msgstr "Selesai"
 
-#, fuzzy
+msgid "Download the channel list again: the proxy restarts. A channel playing now stops for a moment."
+msgstr "Unduh lagi daftar saluran: proxy dimulai ulang. Pemutaran saluran sekarang berhenti sejenak."
+
 msgid "EPG import already running"
-msgstr "Vavoo sudah berjalan."
+msgstr "EPG impor sudah berjalan"
 
 msgid "EPG import started"
 msgstr "Impor EPG dimulai"
@@ -441,9 +504,8 @@ msgstr "Pemrosesan EPG selesai (tidak ada kecocokan)"
 msgid "EPG processing completed for {} channels"
 msgstr "Pemrosesan EPG selesai untuk {} saluran"
 
-#, fuzzy
 msgid "EPG/Bouquet update interval (minutes):"
-msgstr "Interval pembaruan (menit):"
+msgstr "EPG/Interval pembaruan buket (menit):"
 
 msgid "EPGImport plugin not found: {}"
 msgstr "Plugin EPGImport tidak ditemukan: {}"
@@ -453,6 +515,9 @@ msgstr "KELUAR"
 
 msgid "EXIT / BACK"
 msgstr "KELUAR / KEMBALI"
+
+msgid "EXIT: close"
+msgstr "KELUAR: tutup"
 
 msgid "Earlier"
 msgstr "Lebih awal"
@@ -465,6 +530,9 @@ msgstr "Masukkan teks untuk mencari..."
 
 msgid "Enter the PIN"
 msgstr "Masukkan PINnya"
+
+msgid "Episodes no longer recorded: {}"
+msgstr "Episode tidak lagi direkam: {}"
 
 msgid "Error"
 msgstr "Kesalahan"
@@ -481,8 +549,13 @@ msgstr "Kesalahan memulai saluran"
 msgid "Error: %s"
 msgstr "Kesalahan: %s"
 
-msgid "Execution progress"
-msgstr "Kemajuan eksekusi"
+msgid "Every episode recorded: {}"
+msgstr "Setiap episode direkam: {}"
+
+msgid ""
+"Execution progress\n"
+"\n"
+msgstr "Kemajuan eksekusi\n\n"
 
 msgid "Exit"
 msgstr "KELUAR"
@@ -490,23 +563,20 @@ msgstr "KELUAR"
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Keluar dan buka kembali plugin untuk melihat latar belakang baru."
 
-#, fuzzy
 msgid "Exit and reopen the plugin to see the new look."
-msgstr "Keluar dan buka kembali plugin untuk melihat latar belakang baru."
+msgstr "Keluar dan buka kembali plugin untuk melihat tampilan baru."
 
 msgid "Export failed: {}"
 msgstr "Ekspor gagal: {}"
 
-#, fuzzy
 msgid "Export favourites as a bouquet"
-msgstr "- Karangan bunga pedesaan"
+msgstr "Ekspor favorit sebagai karangan bunga"
 
 msgid "Export started. Bouquet will be available shortly."
 msgstr "Ekspor dimulai. Buket akan segera tersedia."
 
-#, fuzzy
 msgid "Export this country as a bouquet"
-msgstr "- Karangan bunga pedesaan"
+msgstr "Ekspor negara ini sebagai karangan bunga"
 
 msgid "Factory reset"
 msgstr "Reset pabrik"
@@ -524,13 +594,16 @@ msgid ""
 "Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
 "\n"
 "Your recordings and backups stay."
-msgstr "Reset pabrik: hapus favorit, yang baru-baru ini ditonton, pengatur waktu, Kontrol Orang Tua dan PIN-nya, setiap pengaturan, karangan bunga Vavoo, file EPG dan cache, dan mulai lagi dari selamat datang?\n\nRekaman dan cadangan Anda tetap ada."
+msgstr ""
+"Reset pabrik: hapus favorit, yang baru-baru ini ditonton, pengatur waktu, Kontrol Orang Tua dan PIN-nya, setiap pengaturan, karangan bunga Vavoo, file EPG dan cache, dan mulai lagi dari selamat datang?\n"
+"\n"
+"Rekaman dan cadangan Anda tetap ada."
 
 msgid "Failed to refresh proxy token"
 msgstr "Gagal menyegarkan token proksi"
 
-msgid "Failed to refresh proxy:"
-msgstr "Gagal menyegarkan proksi:"
+msgid "Failed to refresh proxy: "
+msgstr "Gagal menyegarkan proksi: "
 
 msgid "Failed: %(failed)d"
 msgstr "Gagal: %(failed)d"
@@ -541,28 +614,23 @@ msgstr "Favorit"
 msgid "Favourites"
 msgstr "Favorit"
 
-#, fuzzy
 msgid "Favourites bouquet removed"
-msgstr "Favorit"
+msgstr "Buket favorit dihapus"
 
-#, fuzzy
 msgid "Favourites bouquet: {} channels"
-msgstr "Ditemukan: {} saluran"
+msgstr "Buket favorit: {} saluran"
 
-#, fuzzy
 msgid "Favourites by country"
-msgstr "Favorit"
+msgstr "Favorit menurut negara"
 
-#, fuzzy
 msgid "Favourites cleared"
-msgstr "Favorit"
+msgstr "Favorit dihapus"
 
-msgid "Fewer settings"
-msgstr "Lebih sedikit pengaturan"
+msgid "Favourites from the phone"
+msgstr "Favorit dari telepon"
 
-#, fuzzy
 msgid "Fix EPG cache"
-msgstr "Perbaiki Tembolok"
+msgstr "Perbaiki cache EPG"
 
 msgid "Fixing cache format..."
 msgstr "Memperbaiki format cache..."
@@ -585,6 +653,9 @@ msgstr "Folder {} dihapus - salurannya tetap menjadi favorit"
 msgid "Force proxy refresh?"
 msgstr "Paksa penyegaran proxy?"
 
+msgid "Free software under the GNU General Public License version 2 or later."
+msgstr "Perangkat lunak bebas di bawah GNU General Public License versi 2 atau lebih baru."
+
 msgid "Full Screen"
 msgstr "Layar Penuh"
 
@@ -602,6 +673,9 @@ msgstr "HIJAU / BERMAIN"
 
 msgid "GREEN / TEXT"
 msgstr "HIJAU / TEKS"
+
+msgid "GREEN: {}"
+msgstr "HIJAU: {}"
 
 msgid "Geil only"
 msgstr "Hanya Geil"
@@ -624,9 +698,8 @@ msgstr "Hasilkan file .m3u dan simpan ke perangkat %s?"
 msgid "Generate .m3u files for ALL %d countries?"
 msgstr "Hasilkan file .m3u untuk SEMUA %d negara?"
 
-#, fuzzy
 msgid "Go to that channel"
-msgstr "Kesalahan memulai saluran"
+msgstr "Pergi ke saluran itu"
 
 msgid "Go to that row"
 msgstr "Pergi ke baris itu"
@@ -673,6 +746,9 @@ msgstr "papan ketik"
 msgid "Keys"
 msgstr "Kunci"
 
+msgid "Kids"
+msgstr "Anak-anak"
+
 msgid "LEFT"
 msgstr "KIRI"
 
@@ -700,15 +776,11 @@ msgstr "Pembaruan saluran terakhir: %s"
 msgid "Later"
 msgstr "Nanti"
 
-#, fuzzy
 msgid "Licences"
-msgstr "Lisensi:"
+msgstr "Lisensi"
 
-msgid "License:"
-msgstr "Lisensi:"
-
-msgid "License: CC BY-NC-SA 4.0"
-msgstr "Lisensi: CC BY-NC-SA 4.0"
+msgid "License: "
+msgstr "Lisensi: "
 
 msgid "Link in Main Menu"
 msgstr "Tautan di Menu Utama"
@@ -719,20 +791,20 @@ msgstr "Daftar"
 msgid "Live"
 msgstr "Hidup"
 
-#, fuzzy
 msgid "Loading EPG..."
-msgstr "Memperbarui EPG..."
+msgstr "Memuat EPG..."
 
-#, fuzzy
 msgid "Loading channels..."
-msgstr "Memperbarui EPG..."
+msgstr "Memuat saluran..."
 
 msgid "Loading programme guide..."
 msgstr "Memuat panduan program..."
 
-#, fuzzy
+msgid "Loading the guides..."
+msgstr "Memuat panduan..."
+
 msgid "Loading..."
-msgstr "Memperbarui EPG..."
+msgstr "Memuat..."
 
 msgid "Loading…"
 msgstr "Memuat…"
@@ -740,20 +812,24 @@ msgstr "Memuat…"
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "Hanya lokal (127.0.0.1) - hanya perangkat ini"
 
-#, fuzzy
 msgid "Lock adult channels"
-msgstr "(%d saluran)?"
+msgstr "Kunci saluran dewasa"
 
 msgid ""
 "Lock the adult channels with a PIN?\n"
 "(Settings → Parental Control can change it later.)"
-msgstr "Kunci saluran dewasa dengan PIN?\n(Pengaturan → Kontrol Orang Tua dapat mengubahnya nanti.)"
+msgstr ""
+"Kunci saluran dewasa dengan PIN?\n"
+"(Pengaturan → Kontrol Orang Tua dapat mengubahnya nanti.)"
 
 msgid "Lock the settings"
 msgstr "Kunci pengaturannya"
 
 msgid "Locked"
 msgstr "Terkunci"
+
+msgid "Looks for a newer version of the plugin and offers to install it."
+msgstr "Mencari versi plugin yang lebih baru dan menawarkan untuk menginstalnya."
 
 msgid "M3U file generated successfully!"
 msgstr "File M3U berhasil dibuat!"
@@ -765,7 +841,7 @@ msgid "M3U generation error: %s"
 msgstr "Kesalahan pembuatan M3U: %s"
 
 msgid "Menu"
-msgstr ""
+msgstr "Tidak bisa"
 
 msgid "Move"
 msgstr "Bergerak"
@@ -773,23 +849,23 @@ msgstr "Bergerak"
 msgid "Move it to that place"
 msgstr "Pindahkan ke tempat itu"
 
-#, fuzzy
 msgid "Move the channel"
-msgstr "Silakan coba saluran lain."
+msgstr "Pindahkan saluran"
 
-#, fuzzy
 msgid "Move the country"
-msgstr "Silakan coba saluran lain."
+msgstr "Pindahkan negara"
 
-#, fuzzy
 msgid "Move this country"
-msgstr "- Karangan bunga pedesaan"
+msgstr "Pindahkan negara ini"
 
 msgid "Movie Services Reference"
 msgstr "Referensi Layanan Film"
 
 msgid "Movie folder ({})"
 msgstr "Folder film ({})"
+
+msgid "Movies"
+msgstr "Film"
 
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
 msgstr "Memindahkan {}: ▲▼, ◄► halaman, nomor; Oke untuk menyelesaikan"
@@ -803,18 +879,35 @@ msgstr "Jaringan (%s) - perangkat lain di LAN"
 msgid "New PIN (4 digits)"
 msgstr "PIN baru (4 digit)"
 
+msgid "New address"
+msgstr "Alamat baru"
+
+msgid "New address (the old one stops working)"
+msgstr "Alamat baru (alamat lama berhenti berfungsi)"
+
+msgid "New alert"
+msgstr "Peringatan baru"
+
 msgid "New folder…"
 msgstr "Folder baru…"
 
-#, fuzzy
+msgid "New key"
+msgstr "Kunci baru"
+
 msgid "New version available: v{}"
-msgstr "Tidak ada item yang tersedia"
+msgstr "Versi baru tersedia: v{}"
+
+msgid "News"
+msgstr "Berita"
 
 msgid "Next"
 msgstr "Berikutnya"
 
 msgid "Next / previous channel"
 msgstr "Saluran berikutnya / sebelumnya"
+
+msgid "Next / previous section"
+msgstr "Bagian selanjutnya/sebelumnya"
 
 msgid "No"
 msgstr "TIDAK"
@@ -828,21 +921,17 @@ msgstr "Tidak ada koneksi Internet yang terdeteksi. Silakan periksa jaringan And
 msgid "No PIN yet: nothing is locked until one is set."
 msgstr "Belum ada PIN: tidak ada yang terkunci sampai PIN disetel."
 
-#, fuzzy
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
-msgstr "Sumber Vavoo EPG tidak diaktifkan di EPGImport. Silakan aktifkan di pengaturan EPGImport."
+msgstr "Tidak ada sumber EPG aktif yang ditemukan di EPGImport. Harap aktifkan sumber Vavoo di pengaturan EPGImport."
 
-#, fuzzy
 msgid "No backup found"
-msgstr "Tidak ada saluran yang ditemukan"
+msgstr "Tidak ada cadangan yang ditemukan"
 
-#, fuzzy
 msgid "No changelog provided."
-msgstr "Tidak ada saluran yang ditemukan"
+msgstr "Tidak ada log perubahan yang disediakan."
 
-#, fuzzy
 msgid "No channels"
-msgstr "Ditemukan: {} saluran"
+msgstr "Tidak ada saluran"
 
 msgid "No channels found"
 msgstr "Tidak ada saluran yang ditemukan"
@@ -850,17 +939,14 @@ msgstr "Tidak ada saluran yang ditemukan"
 msgid "No channels found for: %s"
 msgstr "Tidak ada saluran ditemukan untuk: %s"
 
-#, fuzzy
 msgid "No channels watched yet"
-msgstr "Tidak ada saluran yang ditemukan"
+msgstr "Belum ada saluran yang ditonton"
 
-#, fuzzy
 msgid "No channels: {}"
-msgstr "Tidak ada saluran yang ditemukan"
+msgstr "Tidak ada saluran: {}"
 
-#, fuzzy
 msgid "No favourites"
-msgstr "Belum ada favorit"
+msgstr "Tidak ada favorit"
 
 msgid "No favourites yet"
 msgstr "Belum ada favorit"
@@ -877,9 +963,8 @@ msgstr "Tidak ada item yang tersedia"
 msgid "No programme info available"
 msgstr "Tidak ada info program yang tersedia"
 
-#, fuzzy
 msgid "No programme information"
-msgstr "Tidak ada info program yang tersedia"
+msgstr "Tidak ada informasi program"
 
 msgid "No programme to record here"
 msgstr "Tidak ada program untuk direkam di sini"
@@ -890,11 +975,8 @@ msgstr "Tidak ada pilihan"
 msgid "No valid channels for: %s"
 msgstr "Tidak ada saluran yang valid untuk: %s"
 
-msgid "Non-commercial use only, with attribution; changes shared under the same licence."
-msgstr "Hanya untuk penggunaan non-komersial, dengan atribusi; perubahan yang dibagikan di bawah lisensi yang sama."
-
 msgid "Normal"
-msgstr ""
+msgstr "Biasa"
 
 msgid "Not available on this receiver"
 msgstr "Tidak tersedia pada receiver ini"
@@ -902,12 +984,14 @@ msgstr "Tidak tersedia pada receiver ini"
 msgid "Not now: a recording is running"
 msgstr "Jangan sekarang: rekaman sedang berjalan"
 
+msgid "Nothing found"
+msgstr "Tidak ada yang ditemukan"
+
 msgid "Nothing is playing in the window"
 msgstr "Tidak ada yang diputar di jendela"
 
-#, fuzzy
 msgid "Nothing to remove"
-msgstr "Tidak ada yang perlu dihapus: {}"
+msgstr "Tidak ada yang perlu dihapus"
 
 msgid "Nothing to remove for: {}"
 msgstr "Tidak ada yang perlu dihapus: {}"
@@ -915,19 +999,17 @@ msgstr "Tidak ada yang perlu dihapus: {}"
 msgid "Nothing watched yet"
 msgstr "Belum ada yang ditonton"
 
-msgid "Nothing yet: record from the player's options, or set a recording in the guide."
-msgstr "Belum ada: rekam dari opsi pemutar, atau atur rekaman di panduan."
+msgid "Nothing yet: record from the player's options, set a recording in the guide, or YELLOW: an alert."
+msgstr "Belum ada: rekam dari opsi pemutar, atur rekaman di panduan, atau KUNING: peringatan."
 
-#, fuzzy
 msgid "Now"
-msgstr "Sekarang %s"
+msgstr "Sekarang"
 
 msgid "Now, the programme's actions"
 msgstr "Sekarang, tindakan programnya"
 
-#, fuzzy
 msgid "Now/Next in channel list"
-msgstr "Kembali ke daftar saluran."
+msgstr "Sekarang/Berikutnya dalam daftar saluran"
 
 msgid "OK"
 msgstr "OKE"
@@ -950,19 +1032,17 @@ msgstr "Bilah OK · CH± zap · HIJAU favorit · Sumber KUNING · Daftar BIRU ·
 msgid "OK plays the channel in the small window beside the list; OK again on it opens full screen (BLUE goes straight to full screen). Off: OK opens full screen at once."
 msgstr "OK memutar saluran di jendela kecil di samping daftar; OK lagi di atasnya terbuka layar penuh (BIRU langsung ke layar penuh). Mati: OK membuka layar penuh sekaligus."
 
-#, fuzzy
 msgid "OK: Reload List"
-msgstr "Muat ulang Buket"
+msgstr "Oke: Muat Ulang Daftar"
 
-#, fuzzy
 msgid "OK: Settings (Catalog/Stream Source: Auto)"
-msgstr "Katalog/Sumber Aliran"
+msgstr "OK: Pengaturan (Katalog/Sumber Aliran: Otomatis)"
 
 msgid "Off"
 msgstr "Mati"
 
-msgid "On the last row: all settings / fewer"
-msgstr "Di baris terakhir: semua pengaturan / lebih sedikit"
+msgid "On now"
+msgstr "Sekarang"
 
 msgid "On {} - watch it?"
 msgstr "Di {} - tonton?"
@@ -975,6 +1055,9 @@ msgstr "Hanya satu negara tertentu"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "Buka (baris yang membuka daftar atau melakukan sesuatu)"
+
+msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
+msgstr "Buka dengan kamera ponsel; simpan halaman itu sebagai penanda. HIJAU di sana: alamat baru (yang lama berhenti berfungsi)."
 
 msgid "Open the category"
 msgstr "Buka kategori"
@@ -1015,9 +1098,11 @@ msgstr ""
 msgid "Page up / down"
 msgstr "Halaman atas/bawah"
 
-#, fuzzy
 msgid "Parental Control"
-msgstr "PIN Kontrol Orang Tua"
+msgstr "Kontrol Orang Tua"
+
+msgid "Parental control & recordings"
+msgstr "Kontrol & rekaman orang tua"
 
 msgid "Pause"
 msgstr "Berhenti sebentar"
@@ -1046,15 +1131,17 @@ msgstr "Bermain"
 msgid "Play in the window (again: full screen)"
 msgstr "Putar di jendela (sekali lagi: layar penuh)"
 
-#, fuzzy
 msgid "Play the channel"
-msgstr "Silakan coba saluran lain."
+msgstr "Putar salurannya"
 
 msgid "Play the recording"
 msgstr "Putar rekamannya"
 
-msgid "Play the recording / cancel the timer"
-msgstr "Putar rekaman / batalkan pengatur waktu"
+msgid "Play the recording / cancel the timer / delete the alert"
+msgstr "Putar rekaman / batalkan pengatur waktu / hapus peringatan"
+
+msgid "Player"
+msgstr "Pemain"
 
 msgid "Playlist Access Key (optional)"
 msgstr "Kunci Akses Daftar Putar (opsional)"
@@ -1062,9 +1149,8 @@ msgstr "Kunci Akses Daftar Putar (opsional)"
 msgid "Position of Vavoo bouquets in the main list"
 msgstr "Posisi karangan bunga Vavoo di daftar utama"
 
-#, fuzzy
 msgid "Press GREEN to type, YELLOW to delete"
-msgstr "Tekan tombol TEXT untuk mengetik, BACKSPACE untuk menghapus"
+msgstr "Tekan HIJAU untuk mengetik, KUNING untuk menghapus"
 
 msgid "Press again to confirm"
 msgstr "Tekan lagi untuk konfirmasi"
@@ -1074,6 +1160,9 @@ msgstr "Tekan lagi untuk menghapus"
 
 msgid "Preview Window"
 msgstr "Jendela Pratinjau"
+
+msgid "Previous / next theme"
+msgstr "Tema sebelumnya/berikutnya"
 
 msgid "Prism - Vavoo's violet"
 msgstr "Prisma - ungu Vavoo"
@@ -1087,9 +1176,8 @@ msgstr "Program"
 msgid "Programme guide"
 msgstr "Panduan program"
 
-#, fuzzy
 msgid "Programme guide of the favourites"
-msgstr "Tidak dapat memperbarui favorit"
+msgstr "Panduan program favorit"
 
 msgid "Proxy is not running. Please start the proxy first."
 msgstr "Proksi tidak berjalan. Silakan mulai proxy terlebih dahulu."
@@ -1121,6 +1209,9 @@ msgstr "MERAH / REKAM"
 msgid "RED / STOP / EXIT / BACK"
 msgstr "MERAH / BERHENTI / KELUAR / KEMBALI"
 
+msgid "Ready: the page works while this setting is on."
+msgstr "Siap: halaman berfungsi saat pengaturan ini aktif."
+
 msgid "Really close without saving settings?"
 msgstr "Benar-benar dekat tanpa menyimpan pengaturan?"
 
@@ -1132,6 +1223,12 @@ msgstr "Catatan"
 
 msgid "Record (again: stop)"
 msgstr "Rekam (sekali lagi: berhenti)"
+
+msgid "Record every episode"
+msgstr "Rekam setiap episode"
+
+msgid "Record every programme with it"
+msgstr "Rekam setiap program dengan itu"
 
 msgid "Record the highlighted channel (again: stop)"
 msgstr "Rekam saluran yang disorot (sekali lagi: berhenti)"
@@ -1175,79 +1272,68 @@ msgstr "Folder rekaman: {}"
 msgid "Refresh token"
 msgstr "Segarkan token"
 
-#, fuzzy
 msgid "Reload List"
-msgstr "Muat ulang Buket"
+msgstr "Muat Ulang Daftar"
 
-#, fuzzy
 msgid "Reload bouquets"
-msgstr "Muat ulang Buket"
+msgstr "Isi ulang karangan bunga"
 
 msgid "Reload bouquets and service list?"
 msgstr "Muat ulang karangan bunga dan daftar layanan?"
 
-#, fuzzy
 msgid "Reload failed: {}"
-msgstr "Ekspor gagal: {}"
+msgstr "Gagal memuat ulang: {}"
 
-#, fuzzy
 msgid "Reload the channel list?"
-msgstr "Kembali ke daftar saluran."
+msgstr "Muat ulang daftar saluran?"
 
-#, fuzzy
 msgid "Reloading channel list..."
-msgstr "Kembali ke daftar saluran."
+msgstr "Memuat ulang daftar saluran..."
 
 msgid "Remind me"
 msgstr "Ingatkan saya"
 
-#, fuzzy
-msgid "Reminder set: {}"
-msgstr "Ekspor gagal: {}"
+msgid "Remind me of every programme with it"
+msgstr "Ingatkan saya pada setiap program yang bersamanya"
 
-msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr "Pengingat dan rekaman (●) diatur dalam panduan, dan rekaman pada disk. OK: putar (atau batalkan pengatur waktu) - HIJAU: hapus."
+msgid "Reminder set: {}"
+msgstr "Kumpulan pengingat: {}"
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
 msgstr "Pengingat dan rekaman diatur dalam panduan, dan rekaman pada disk. OK: putar (atau batalkan pengatur waktu) - HIJAU: hapus."
 
+msgid "Remote in the browser"
+msgstr "Jarak jauh di browser"
+
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "Hapus SEMUA karangan bunga Vavoo?"
 
-#, fuzzy
 msgid "Remove Fav"
-msgstr "Menghapus"
+msgstr "Hapus Favorit"
 
-#, fuzzy
 msgid "Remove all Vavoo bouquets"
-msgstr "Hapus SEMUA karangan bunga Vavoo?"
+msgstr "Hapus semua karangan bunga Vavoo"
 
 msgid "Remove all favourite channels (asks to confirm)."
 msgstr "Hapus semua saluran favorit (meminta konfirmasi)."
 
-#, fuzzy
 msgid "Remove all favourite channels?"
-msgstr "Ekspor gagal: {}"
+msgstr "Hapus semua saluran favorit?"
 
-#, fuzzy
 msgid "Remove failed: {}"
-msgstr "Ekspor gagal: {}"
+msgstr "Gagal menghapus: {}"
 
-#, fuzzy
 msgid "Remove favourite"
-msgstr "Ekspor gagal: {}"
+msgstr "Hapus favorit"
 
-#, fuzzy
 msgid "Remove folder"
-msgstr "Ekspor gagal: {}"
+msgstr "Hapus map"
 
-#, fuzzy
 msgid "Remove from favourites"
-msgstr "Ekspor gagal: {}"
+msgstr "Hapus dari favorit"
 
-#, fuzzy
 msgid "Remove from the list"
-msgstr "Ekspor gagal: {}"
+msgstr "Hapus dari daftar"
 
 msgid "Remove the PIN (unlock everything)"
 msgstr "Hapus PIN (buka semuanya)"
@@ -1255,28 +1341,23 @@ msgstr "Hapus PIN (buka semuanya)"
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "Hapus buket yang diekspor untuk negara/kategori ini?"
 
-#, fuzzy
 msgid "Remove the favourites bouquet"
-msgstr "- Karangan bunga pedesaan"
+msgstr "Hapus buket favorit"
 
-#, fuzzy
 msgid "Remove the favourites bouquet from the channel list?"
-msgstr "Ekspor gagal: {}"
+msgstr "Hapus buket favorit dari daftar saluran?"
 
-#, fuzzy
 msgid "Remove this country's bouquet"
-msgstr "- Karangan bunga pedesaan"
+msgstr "Hapus buket negara ini"
 
 msgid "Removed exported bouquet: {}"
 msgstr "Buket yang diekspor dihapus: {}"
 
-#, fuzzy
 msgid "Removed from favourites"
-msgstr "Ekspor gagal: {}"
+msgstr "Dihapus dari favorit"
 
-#, fuzzy
 msgid "Removed from favourites: {}"
-msgstr "Ekspor gagal: {}"
+msgstr "Dihapus dari favorit: {}"
 
 msgid "Rename / delete the folder"
 msgstr "Ganti nama/hapus folder tersebut"
@@ -1308,9 +1389,8 @@ msgstr "Disimpan di: %(path)s"
 msgid "Saved in: %s"
 msgstr "Disimpan di: %s"
 
-#, fuzzy
 msgid "Saved: {}"
-msgstr "Kasus: {}"
+msgstr "Disimpan: {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
 msgstr "Menyimpan pengaturan, favorit (dengan folder dan urutan), baru-baru ini ditonton, sumber dan negara yang dipilih di /media/hdd, /media/usb atau /media/mmc (lainnya %s) - bukan kontrol orang tua."
@@ -1318,9 +1398,8 @@ msgstr "Menyimpan pengaturan, favorit (dengan folder dan urutan), baru-baru ini 
 msgid "Schedule type:"
 msgstr "Jenis jadwal:"
 
-#, fuzzy
 msgid "Scheduled EPG/Bouquet Update:"
-msgstr "Jenis jadwal:"
+msgstr "Pembaruan EPG/Buket Terjadwal:"
 
 msgid "Scheduled recording not started: {}"
 msgstr "Perekaman terjadwal tidak dimulai: {}"
@@ -1334,13 +1413,11 @@ msgstr "Mencari"
 msgid "Search Channels:"
 msgstr "Saluran Pencarian:"
 
-#, fuzzy
 msgid "Search all channels"
-msgstr "Saluran Pencarian:"
+msgstr "Cari semua saluran"
 
-#, fuzzy
 msgid "Search {}"
-msgstr "Mencari"
+msgstr "Telusuri {}"
 
 msgid "Search..."
 msgstr "Mencari..."
@@ -1357,12 +1434,17 @@ msgstr "Pilih alamat IP yang akan digunakan dalam tautan M3U:"
 msgid "Send Anonymous Statistics"
 msgstr "Kirim Statistik Anonim"
 
+msgid "Series"
+msgstr "Seri"
+
+msgid "Series: {}"
+msgstr "Seri: {}"
+
 msgid "Set a PIN"
 msgstr "Tetapkan PIN"
 
-#, fuzzy
 msgid "Setting"
-msgstr "Memulai ulang..."
+msgstr "Pengaturan"
 
 msgid "Settings"
 msgstr "Pengaturan"
@@ -1388,9 +1470,6 @@ msgstr "Tampilkan Log (Oke untuk melihat)"
 msgid "Show all"
 msgstr "Tunjukkan semuanya"
 
-msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr "Tampilkan setiap pengaturan: sumber saluran, proksi, impor EPG, karangan bunga, daftar putar, log..."
-
 msgid "Show how many channels each country has, and how many favourites, in the main list."
 msgstr "Tunjukkan berapa banyak saluran yang dimiliki masing-masing negara, dan berapa banyak favorit, di daftar utama."
 
@@ -1400,8 +1479,14 @@ msgstr "Tampilkan logo saluran di daftar dan pemutar. Mati: inisial setiap salur
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
 msgstr "Tampilkan program saat ini dan berikutnya di samping daftar saluran. Panduan program negara diunduh saat Anda membuka suatu negara."
 
+msgid "Show the remote's QR code"
+msgstr "Tampilkan kode QR remote"
+
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Tampilkan pesan tingkat DEBUG verbose di vavoo.log (siklus hidup UI, detail per permintaan). Berlaku segera - hentikan kecuali ada pemecahan masalah."
+
+msgid "Shows a QR code: open it with the phone's camera and Vavoo Stream (the Android app) sends its favourites and their folders to the box, over the home network."
+msgstr "Menampilkan kode QR: buka dengan kamera ponsel dan Vavoo Stream (aplikasi Android) mengirimkan favorit dan foldernya ke kotak, melalui jaringan rumah."
 
 msgid "Sleep timer"
 msgstr "Pengatur waktu tidur"
@@ -1418,32 +1503,35 @@ msgstr "Pengatur waktu tidur: {} mnt"
 msgid "Source"
 msgstr "Sumber"
 
-#, fuzzy
 msgid "Source: {}"
-msgstr "Kesalahan: {}"
+msgstr "Sumber: {}"
 
 msgid "Space"
 msgstr "Ruang angkasa"
 
+msgid "Sport"
+msgstr "Olahraga"
+
 msgid "Start EPG update now?"
 msgstr "Mulai pembaruan EPG sekarang?"
 
-#, fuzzy
 msgid "Start with last channel"
-msgstr "Buket siap dengan {} saluran"
+msgstr "Mulailah dengan saluran terakhir"
 
 msgid "Starting now: {}"
 msgstr "Mulai sekarang: {}"
 
-#, fuzzy
 msgid "Starting the proxy..."
-msgstr "Menunggu proksi..."
+msgstr "Memulai proksi..."
 
 msgid "Stop a recording that is running"
 msgstr "Hentikan rekaman yang sedang berjalan"
 
 msgid "Stop recording"
 msgstr "Berhenti merekam"
+
+msgid "Stop recording every episode"
+msgstr "Berhenti merekam setiap episode"
 
 msgid "Stop the window"
 msgstr "Hentikan jendelanya"
@@ -1475,22 +1563,24 @@ msgstr "PINnya"
 msgid "The backup could not be saved"
 msgstr "Cadangan tidak dapat disimpan"
 
-#, fuzzy
-msgid "The channel before"
-msgstr "Tidak ada saluran yang ditemukan"
+msgid "The box is on no local network: the phone cannot reach it."
+msgstr "Kotak tersebut tidak ada di jaringan lokal: telepon tidak dapat menjangkaunya."
 
-#, fuzzy
+msgid "The channel before"
+msgstr "Saluran sebelumnya"
+
 msgid "The channel list"
-msgstr "Kembali ke daftar saluran."
+msgstr "Daftar saluran"
 
 msgid "The channel list is still loading..."
 msgstr "Daftar saluran masih dimuat..."
 
-#, fuzzy
 msgid "The channel watched last"
-msgstr "Saluran ini tidak dapat diputar"
+msgstr "Saluran terakhir ditonton"
 
-#, fuzzy
+msgid "The countries of your favourites and of the channels you watch are shown here."
+msgstr "Negara favorit Anda dan saluran yang Anda tonton ditampilkan di sini."
+
 msgid "The favourites"
 msgstr "Favorit"
 
@@ -1500,15 +1590,17 @@ msgstr "Buket favorit tidak dapat ditulis"
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
 msgstr "Favorit di bawah judul per negara, seperti dalam buket favorit. Off: satu daftar dalam pesanan Anda."
 
-#, fuzzy
 msgid "The keyboard"
-msgstr "papan ketik"
+msgstr "Papan ketik"
 
 msgid "The plugin's licence and the fonts' (SIL OFL)."
 msgstr "Lisensi plugin dan font (SIL OFL)."
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
 msgstr "Proksi memulai ulang dan mengunduh daftarnya lagi. Pemutaran saluran sekarang berhenti sejenak."
+
+msgid "The remote is off (Settings -> Connection)."
+msgstr "Remote mati (Pengaturan -> Koneksi)."
 
 msgid "The same PIN again"
 msgstr "PIN yang sama lagi"
@@ -1540,9 +1632,8 @@ msgstr "Ini akan menghapus:"
 msgid "This will:"
 msgstr "Ini akan:"
 
-#, fuzzy
 msgid "Time to start EPG/bouquet update:"
-msgstr "Saatnya memulai pembaruan:"
+msgstr "Saatnya memulai pembaruan EPG/buket:"
 
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "Terlalu banyak PIN yang salah - coba lagi dalam {} detik"
@@ -1556,27 +1647,26 @@ msgstr "Total saluran: %(total_channels)d"
 msgid "Type (as on a phone)"
 msgstr "Ketik (seperti di telepon)"
 
+msgid "Type a word (3 letters or more) for an alert"
+msgstr "Ketikkan sebuah kata (3 huruf atau lebih) untuk peringatan"
+
 msgid "UP / DOWN"
 msgstr "ATAS / BAWAH"
 
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "ATAS / BAWAH, CH+ / CH-"
 
-#, fuzzy
 msgid "Update Available"
-msgstr "Tidak ada item yang tersedia"
+msgstr "Pembaruan Tersedia"
 
-#, fuzzy
 msgid "Update now?"
-msgstr "Mulai pembaruan EPG sekarang?"
+msgstr "Perbarui sekarang?"
 
-#, fuzzy
 msgid "Update the favourites bouquet"
-msgstr "Ditambahkan ke favorit: {}"
+msgstr "Perbarui buket favorit"
 
-#, fuzzy
 msgid "Updating Vavoo Stream Live..."
-msgstr "Aliran Vavoo Langsung"
+msgstr "Memperbarui Vavoo Streaming Langsung..."
 
 msgid "Vavoo EPG source is not enabled in EPGImport. Please enable it in EPGImport settings."
 msgstr "Sumber Vavoo EPG tidak diaktifkan di EPGImport. Silakan aktifkan di pengaturan EPGImport."
@@ -1590,8 +1680,8 @@ msgstr "Catatan Vavoo"
 msgid "Vavoo Stream Live"
 msgstr "Aliran Vavoo Langsung"
 
-msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr "Vavoo Streaming Langsung %s oleh Lululla & Qu4k3 - Lisensi CC BY-NC-SA 4.0."
+msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License GNU GPL v2 or later."
+msgstr "Vavoo Stream Live %s oleh Lululla & Qu4k3 - Lisensi GNU GPL v2 atau lebih baru."
 
 msgid "Vavoo Stream Live - Information"
 msgstr "Vavoo Streaming Langsung - Informasi"
@@ -1608,12 +1698,11 @@ msgstr "Vavoo sudah berjalan."
 msgid "Vavoo/Kool only"
 msgstr "Hanya Vavoo/Kool"
 
-#, fuzzy
 msgid "Version and channels"
-msgstr "Ditemukan: {} saluran"
+msgstr "Versi dan saluran"
 
-msgid "Version:"
-msgstr "Versi:"
+msgid "Version: "
+msgstr "Versi: "
 
 msgid "View Favourites (Ok to open)"
 msgstr "Lihat Favorit (Ok untuk membuka)"
@@ -1621,12 +1710,17 @@ msgstr "Lihat Favorit (Ok untuk membuka)"
 msgid "View the last 200 lines of %s."
 msgstr "Lihat 200 baris terakhir %s."
 
+msgid "Waiting for the phone..."
+msgstr "Menunggu telepon..."
+
+msgid "Waiting for the proxy..."
+msgstr "Menunggu proksi..."
+
 msgid "Watch"
 msgstr "Jam tangan"
 
-#, fuzzy
 msgid "Watch the channel"
-msgstr "Silakan coba saluran lain."
+msgstr "Tonton salurannya"
 
 msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "Selamat datang di Vavoo Proxy dengan dukungan EPG"
@@ -1637,12 +1731,14 @@ msgstr "Selamat datang! Pilih tampilan"
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
 msgstr "Selamat datang! Pilih negara untuk daftar utama (OK tampilkan atau sembunyikan), lalu HIJAU simpan. Pengaturan → Pilih negara, ubah nanti."
 
+msgid "What your countries' channels show now."
+msgstr "Apa yang ditayangkan saluran di negara Anda sekarang."
+
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
 msgstr "Tempat penyimpanan rekaman: folder film Enigma2, atau disk lain. Mereka juga ditampilkan di daftar film kotak itu sendiri."
 
-#, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
-msgstr "Layanan mana yang memuat saluran dan streaming. Otomatis mencoba Geil terlebih dahulu dan kembali ke Vavoo jika tidak tersedia; dua opsi lainnya menyematkannya ke satu sumber tersebut. Berlaku saat penyimpanan (memulai ulang proksi jika sedang berjalan)."
+msgstr "Layanan mana yang memuat saluran dan streaming. Otomatis mencoba Geil terlebih dahulu dan kembali ke Vavoo jika tidak tersedia; dua opsi lainnya menyematkannya ke satu sumber itu - meskipun tidak memberikan daftar, yang disimpan (atau layanan lain) digunakan sementara itu. Berlaku saat penyimpanan (memulai ulang proksi jika sedang berjalan)."
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
 msgstr "Saat saluran dijeda, saluran tersebut direkam pada disk: pemutaran dilanjutkan dari tempat Anda menjeda, KIRI / KANAN bergerak maju mundur, EXIT kembali ditayangkan (hingga 2 jam)."
@@ -1665,16 +1761,17 @@ msgstr "KUNING / TEKS"
 msgid "Yes"
 msgstr "Ya"
 
-#, fuzzy
 msgid "Yes, update now"
-msgstr "Mulai pembaruan EPG sekarang?"
+msgstr "Ya, perbarui sekarang"
 
 msgid "You can start it from the menu or by pressing the TEXT button."
 msgstr "Anda dapat memulainya dari menu atau dengan menekan tombol TEXT."
 
-#, fuzzy
+msgid "You have the latest version (v{})"
+msgstr "Anda memiliki versi terbaru (v{})"
+
 msgid "all channels"
-msgstr "Saluran"
+msgstr "semua saluran"
 
 msgid "fixed time"
 msgstr "waktu tetap"
@@ -1703,13 +1800,20 @@ msgstr "rekaman - tekan putar untuk melanjutkan"
 msgid "v{} -> v{}"
 msgstr ""
 
-#, fuzzy
-msgid "{} channels"
-msgstr "Ditemukan: {} saluran"
+msgid "{}  ·  {} programmes in {}"
+msgstr "{} · {} program di {}"
 
-#, fuzzy
+msgid "{} alerts"
+msgstr "{} peringatan"
+
+msgid "{} channels"
+msgstr "{} saluran"
+
 msgid "{} countries"
-msgstr "Semua negara (%d)"
+msgstr "{} negara"
+
+msgid "{} favourites received ({} new) - send again from another phone, or EXIT"
+msgstr "{} favorit diterima ({} baru) - kirim lagi dari ponsel lain, atau KELUAR"
 
 msgid "{} found"
 msgstr "{} ditemukan"
@@ -1717,9 +1821,8 @@ msgstr "{} ditemukan"
 msgid "{} free"
 msgstr "{} bebas"
 
-#, fuzzy
 msgid "{} left out (Parental Control)"
-msgstr "PIN Kontrol Orang Tua"
+msgstr "{} ditinggalkan (Kontrol Orang Tua)"
 
 msgid "{} min"
 msgstr "{} menit"
@@ -1742,16 +1845,14 @@ msgstr "{} sumber"
 msgid "● REC · {} min"
 msgstr "● REKAM · {} mnt"
 
-#, fuzzy
 msgid "★ Favourites"
-msgstr "Favorit"
+msgstr "★ Favorit"
 
 msgid "✗ Error"
 msgstr "✗ Kesalahan"
 
-#, fuzzy
 msgid "✗ No channels"
-msgstr "Ditemukan: {} saluran"
+msgstr "✗ Tidak ada saluran"
 
 msgid "✗ Proxy Error"
 msgstr "✗ Kesalahan Proksi"
@@ -1764,6 +1865,33 @@ msgstr "✗ Proksi Offline"
 
 msgid "✗ Restart Failed"
 msgstr "✗ Mulai Ulang Gagal"
+
+#~ msgid "- Commercial use is strictly prohibited"
+#~ msgstr "- Penggunaan komersial dilarang keras"
+
+#~ msgid "- Redistribution must maintain attribution"
+#~ msgstr "- Redistribusi harus mempertahankan atribusi"
+
+#~ msgid "All settings ({} more)"
+#~ msgstr "Semua setelan ({} selengkapnya)"
+
+#~ msgid "Back to the settings most people change."
+#~ msgstr "Kembali ke pengaturan yang diubah kebanyakan orang."
+
+#~ msgid "Fewer settings"
+#~ msgstr "Lebih sedikit pengaturan"
+
+#~ msgid "License: CC BY-NC-SA 4.0"
+#~ msgstr "Lisensi: CC BY-NC-SA 4.0"
+
+#~ msgid "Non-commercial use only, with attribution; changes shared under the same licence."
+#~ msgstr "Hanya untuk penggunaan non-komersial, dengan atribusi; perubahan yang dibagikan di bawah lisensi yang sama."
+
+#~ msgid "On the last row: all settings / fewer"
+#~ msgstr "Di baris terakhir: semua pengaturan / lebih sedikit"
+
+#~ msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
+#~ msgstr "Tampilkan setiap pengaturan: sumber saluran, proksi, impor EPG, karangan bunga, daftar putar, log..."
 
 #~ msgid "Case: {}"
 #~ msgstr "Kasus: {}"
@@ -1802,9 +1930,6 @@ msgstr "✗ Mulai Ulang Gagal"
 
 #~ msgid "Enter parental control PIN"
 #~ msgstr "Masukkan PIN kontrol orang tua"
-
-#~ msgid "Export"
-#~ msgstr "Ekspor"
 
 #~ msgid "Incorrect PIN"
 #~ msgstr "PIN salah"

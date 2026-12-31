@@ -384,9 +384,8 @@ msgstr "Rujukan Perkhidmatan Filem"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Rangkaian (%s) - peranti lain pada LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Tiada item tersedia"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Tiada pemalam IMDb/TMDB ditemui"

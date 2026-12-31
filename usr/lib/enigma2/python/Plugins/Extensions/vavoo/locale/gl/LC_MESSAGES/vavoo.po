@@ -384,9 +384,8 @@ msgstr "Referencia de servizos de películas"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Rede (%s): outros dispositivos na LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Non hai elementos dispoñibles"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Non se atopou ningún complemento IMDb/TMDB"

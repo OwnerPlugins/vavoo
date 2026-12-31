@@ -385,9 +385,8 @@ msgstr "Filmtjänster referens"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Nätverk (%s) - andra enheter på LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Inga artiklar tillgängliga"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Ingen IMDb/TMDB-plugin hittades"

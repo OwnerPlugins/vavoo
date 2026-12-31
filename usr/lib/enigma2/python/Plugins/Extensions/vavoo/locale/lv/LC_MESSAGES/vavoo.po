@@ -385,9 +385,8 @@ msgstr "Filmu pakalpojumu uzziņa"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Tīkls (%s) — citas LAN ierīces"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Nav pieejams neviens vienums"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB spraudnis nav atrasts"

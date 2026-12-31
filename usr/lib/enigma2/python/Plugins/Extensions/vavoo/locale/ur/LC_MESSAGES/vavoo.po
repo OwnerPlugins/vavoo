@@ -384,9 +384,8 @@ msgstr "مووی سروسز کا حوالہ"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "نیٹ ورک (%s) - LAN پر دیگر آلات"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "کوئی آئٹمز دستیاب نہیں ہیں۔"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "کوئی IMDb/TMDB پلگ ان نہیں ملا"

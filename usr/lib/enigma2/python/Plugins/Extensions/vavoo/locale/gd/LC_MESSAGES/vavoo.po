@@ -384,9 +384,8 @@ msgstr "Iomradh air seirbheisean film"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Lìonra (%s) - uidheaman eile air an LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Chan eil stuthan ri fhaighinn"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Cha deach plugan IMDb/TMDB a lorg"

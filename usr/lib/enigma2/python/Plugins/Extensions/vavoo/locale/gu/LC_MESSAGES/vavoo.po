@@ -384,9 +384,8 @@ msgstr "મૂવી સેવાઓ સંદર્ભ"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "નેટવર્ક (%s) - LAN પરના અન્ય ઉપકરણો"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "કોઈ આઇટમ ઉપલબ્ધ નથી"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "કોઈ IMDb/TMDB પ્લગઇન મળ્યું નથી"

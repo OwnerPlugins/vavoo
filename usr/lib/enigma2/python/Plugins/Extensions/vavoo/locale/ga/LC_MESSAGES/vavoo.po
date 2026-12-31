@@ -385,9 +385,8 @@ msgstr "Tagairt Seirbhísí Scannán"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Líonra (%s) - gléasanna eile ar an LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Níl aon earraí ar fáil"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Níor aimsíodh breiseán IMDb/TMDB"

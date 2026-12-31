@@ -16,6 +16,21 @@ msgstr ""
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SearchPath-0: plugin.py\n"
 
+msgid "  - Add missing fields to all entries"
+msgstr "  - Tüm girişlere eksik alanları ekleyin"
+
+msgid "  - Clean up the cache file"
+msgstr "  - Önbellek dosyasını temizleyin"
+
+msgid "  - Remove duplicate entries"
+msgstr "  - Yinelenen girişleri kaldırın"
+
+msgid "  - {} duplicate entries removed"
+msgstr "  - {} yinelenen girişler kaldırıldı"
+
+msgid "  - {} entries updated"
+msgstr "  - {} giriş güncellendi"
+
 msgid "(%d channels)?"
 msgstr "(%d kanal)?"
 
@@ -31,9 +46,6 @@ msgstr "(jetonun süresi doluyor)"
 msgid "(you have v{})"
 msgstr "(v{}'niz var)"
 
-msgid "- Add missing fields to all entries"
-msgstr "- Tüm girişlere eksik alanları ekle"
-
 msgid "- Auto token refresh every 9 minutes"
 msgstr "- Her 9 dakikada bir otomatik token yenileme"
 
@@ -45,12 +57,6 @@ msgstr "- Otomatik buket oluşturma"
 
 msgid "- Category bouquets"
 msgstr "- Kategori buketleri"
-
-msgid "- Clean up the cache file"
-msgstr "- Önbellek dosyasını temizle"
-
-msgid "- Commercial use is strictly prohibited"
-msgstr "- Ticari kullanım kesinlikle yasaktır"
 
 msgid "- Community: Linuxsat-support.com, Corvoboys.org Forum"
 msgstr "- Topluluk: Linuxsat-support.com, Corvoboys.org Forum"
@@ -76,11 +82,8 @@ msgstr "- Entegre proxy sistemi"
 msgid "- No direct server hosting"
 msgstr "- Doğrudan sunucu barındırma yok"
 
-msgid "- Redistribution must maintain attribution"
-msgstr "- Yeniden dağıtımda atıf korunmalıdır"
-
-msgid "- Remove duplicate entries"
-msgstr "- Yinelenen girişleri kaldır"
+msgid "- Please keep the credit header when redistributing or modifying"
+msgstr "- Yeniden dağıtırken veya değiştirirken lütfen kredi başlığını saklayın"
 
 msgid "- Service references: 4097, 5001, 5002"
 msgstr "- Servis referansları: 4097, 5001, 5002"
@@ -94,14 +97,24 @@ msgstr "- TS/M3U8 formatları"
 msgid "- Technical support: Qu4k3, @KiddaC, @giorbak"
 msgstr "- Teknik destek: Qu4k3, @KiddaC, @giorbak"
 
-msgid "- {} duplicate entries removed"
-msgstr "- {} yinelenen giriş kaldırıldı"
-
-msgid "- {} entries updated"
-msgstr "- {} giriş güncellendi"
-
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
 msgstr "0-9: PIN · ◄ sil · ÇIKIŞ iptal"
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows, and keep it as a bookmark (or add it to the home screen).\n"
+"3. Tap a channel: it plays on the TV.\n"
+"\n"
+"Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
+msgstr "1. Telefonun kamerasını açın ve koda doğrultun.\n2. Gösterdiği adresi açın ve yer imi olarak saklayın (veya ana ekrana ekleyin).\n3. Bir kanala dokunun: TV'de oynatılır.\n\nFavoriler, ülkeler, arama, Şimdi açık, kayıtlar ve uyarılar. Telefon, kutuyla aynı ev ağında olmalıdır."
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows.\n"
+"3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
+"\n"
+"The phone must be on the same home network as the box."
+msgstr "1. Telefonun kamerasını açın ve koda doğrultun.\n2. Gösterdiği adresi açın.\n3. Sayfa Vavoo Stream'i açar: favorilerini ve klasörlerini buraya gönderir.\n\nTelefon, kutuyla aynı ev ağında olmalıdır."
 
 msgid "10 seconds back / on"
 msgstr "10 saniye geri/açık"
@@ -130,43 +143,68 @@ msgstr "Yetişkin kanalları, seçilen ülkeler ve (isteğe bağlı olarak) ayar
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
 msgstr "Kanalları kategorilere ayrılan (Spor, Haberler...) bir ülke ilk önce bunları listeler: Tüm kanallar, kategoriler, Genel."
 
-msgid "A programme to come: remind / record / watch"
-msgstr "Gelecek bir program: hatırlat / kaydet / izle"
+msgid "A new alert: a word, every programme with it reminded or recorded"
+msgstr "Yeni bir uyarı: bir kelime, onunla birlikte her program hatırlatılır veya kaydedilir"
 
-#, fuzzy
+msgid "A page on the phone (same home network): your favourites, the countries, a search, On now and the recordings - a tap plays the channel on the TV. Nothing that needs the PIN is shown."
+msgstr "Telefonda bir sayfa (aynı ev ağı): favorileriniz, ülkeler, bir arama, Şimdi açık ve kayıtlar - bir dokunuşla kanal TV'de oynatılır. PIN gerektiren hiçbir şey gösterilmiyor."
+
+msgid "A programme to come: remind / record / record every episode / watch"
+msgstr "Gelecek bir program: her bölümü hatırlat / kaydet / kaydet / izle"
+
 msgid "A space"
-msgstr "Boşluk"
+msgstr "Bir boşluk"
 
 msgid "About"
 msgstr "Hakkında"
 
-#, fuzzy
 msgid "Add / remove favourite"
-msgstr "Favorilere eklendi: {}"
+msgstr "Favori ekle / kaldır"
 
 msgid "Add Fav"
 msgstr "Favori Ekle"
 
-#, fuzzy
-msgid "Add to favourites"
-msgstr "Favorilere eklendi: {}"
+msgid "Add favourites (or watch some channels) to see what is on in their countries."
+msgstr "Ülkelerinde neler olduğunu görmek için favorilere ekleyin (veya bazı kanalları izleyin)."
 
-#, fuzzy
+msgid "Add to favourites"
+msgstr "Favorilere ekle"
+
 msgid "Added to favourites"
-msgstr "Favorilere eklendi: {}"
+msgstr "Favorilere eklendi"
 
 msgid "Added to favourites: {}"
 msgstr "Favorilere eklendi: {}"
 
-#, fuzzy
+msgid "Alert \"{}\": {} programmes found"
+msgstr "\"{}\" uyarısı: {} program bulundu"
+
+msgid "Alert for \"{}\""
+msgstr "\"{}\" için uyarı"
+
+msgid "Alert for a word"
+msgstr "Bir kelime için uyarı"
+
+msgid "Alert set: {}"
+msgstr "Uyarı ayarlandı: {}"
+
+msgid "Alert: {}"
+msgstr "Uyarı: {}"
+
+msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
+msgstr "Kılavuzda ayarlanan uyarılar, hatırlatıcılar ve kayıtlar (●) ile diskteki kayıtlar. TAMAM: oynat (veya iptal et) - YEŞİL: sil - SARI: yeni bir uyarı."
+
+msgid "All"
+msgstr "Hepsi"
+
 msgid "All channels"
-msgstr "Kanallar"
+msgstr "Tüm kanallar"
 
 msgid "All countries (%d)"
 msgstr "Tüm ülkeler (%d)"
 
-msgid "All settings ({} more)"
-msgstr "Tüm ayarlar ({} tane daha)"
+msgid "An alert for the text: every programme with it"
+msgstr "Metin için bir uyarı: onunla birlikte her program"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "Başka bir ülke için dışa aktarma zaten devam ediyor. Lütfen bekleyin."
@@ -192,8 +230,8 @@ msgstr "Ses parçası"
 msgid "Audio track / subtitles"
 msgstr "Ses parçası / altyazılar"
 
-msgid "Author:"
-msgstr "Yazar:"
+msgid "Author: "
+msgstr "Yazar: "
 
 msgid "Auto"
 msgstr "Otomatik"
@@ -213,15 +251,14 @@ msgstr "Geri (duraklatıldı: önce yaşamak için)"
 msgid "Back (without saving)"
 msgstr "Geri (kaydetmeden)"
 
-msgid "Back to the settings most people change."
-msgstr "Çoğu kişinin değiştirdiği ayarlara geri dönelim."
-
-#, fuzzy
 msgid "Background"
-msgstr "Arkaplan Seç"
+msgstr "Arkaplan"
 
 msgid "Backspace"
 msgstr "Silme tuşu"
+
+msgid "Backup & help"
+msgstr "Yedekleme ve yardım"
 
 msgid "Backup Settings & Favourites"
 msgstr "Yedekleme Ayarları ve Sık Kullanılanlar"
@@ -238,15 +275,20 @@ msgstr "Buket oluşturma hatası: {}"
 msgid "Bouquet ready with {} channels"
 msgstr "Buket {} kanalla hazır"
 
+msgid "Bouquets & EPG"
+msgstr "Buketler ve EPG"
+
 msgid "Bouquets reload scheduled."
 msgstr "Buketlerin yeniden yüklenmesi planlandı."
 
 msgid "Bouquets reorganized successfully!"
 msgstr "Buketler başarıyla yeniden düzenlendi!"
 
-#, fuzzy
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
-msgstr "Yıldızlı kanallarınıza göz atın ve oynatın. Tarama sırasında INFO tuşunu kullanarak bir kanala yıldız ekleyin/yıldızı kaldırın."
+msgstr "Yıldızlı kanallarınıza göz atın ve oynatın. Gezinirken YEŞİL tuşla kanal ekleyin veya kaldırın."
+
+msgid "CH+ / CH-"
+msgstr ""
 
 msgid "Cache format fix completed:"
 msgstr "Önbellek formatı düzeltmesi tamamlandı:"
@@ -266,24 +308,20 @@ msgstr "İptal"
 msgid "Cancel execution?"
 msgstr "Çalıştırma iptal edilsin mi?"
 
-#, fuzzy
 msgid "Cancel recording"
-msgstr "Çalıştırma iptal edilsin mi?"
+msgstr "Kaydı iptal et"
 
-#, fuzzy
 msgid "Cancel reminder"
-msgstr "Çalıştırma iptal edilsin mi?"
+msgstr "Hatırlatıcıyı iptal et"
 
-#, fuzzy
 msgid "Cancelled"
-msgstr "İptal"
+msgstr "İptal edildi"
 
 msgid "Catalog/Stream Source"
 msgstr "Katalog/Akış Kaynağı"
 
-#, fuzzy
 msgid "Change it"
-msgstr "Kanallar"
+msgstr "Değiştir onu"
 
 msgid "Change the PIN"
 msgstr "PIN'i değiştirin"
@@ -291,9 +329,8 @@ msgstr "PIN'i değiştirin"
 msgid "Change the setting / lock the country"
 msgstr "Ayarı değiştirin / ülkeyi kilitleyin"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Kanallar"
+msgstr "Değişiklik günlüğü:"
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Değişiklik günlüğü: ({}/{}, yukarı/aşağı kullanın)"
@@ -301,22 +338,29 @@ msgstr "Değişiklik günlüğü: ({}/{}, yukarı/aşağı kullanın)"
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
 msgstr "Değişiklikler kaydedilmedi: YEŞİL kaydedilir, kaydetmeden çıkmak için tekrar basın"
 
-#, fuzzy
 msgid "Channel"
-msgstr "Kanallar"
+msgstr "Kanal"
 
-#, fuzzy
 msgid "Channel Logos"
-msgstr "Kanallar"
+msgstr "Kanal Logoları"
 
 msgid "Channel list updated: {} channels"
 msgstr "Kanal listesi güncellendi: {} kanal"
 
+msgid "Channel lists"
+msgstr "Kanal listeleri"
+
 msgid "Channels: %d"
 msgstr "Kanallar: %d"
 
+msgid "Check for update"
+msgstr "Güncellemeyi kontrol et"
+
 msgid "Check it"
 msgstr "Kontrol et"
+
+msgid "Checking for updates..."
+msgstr "Güncellemeler kontrol ediliyor..."
 
 msgid "Checking proxy..."
 msgstr "Proxy kontrol ediliyor..."
@@ -324,9 +368,14 @@ msgstr "Proxy kontrol ediliyor..."
 msgid "Choose a backup: its settings and favourites replace the ones here."
 msgstr "Bir yedek seçin: ayarları ve favorileri buradakilerin yerini alır."
 
-#, fuzzy
 msgid "Choose countries"
-msgstr "Ülkeler"
+msgstr "Ülke seçin"
+
+msgid "Choose the country"
+msgstr "Ülkeyi seçin"
+
+msgid "Choose the theme"
+msgstr "Temayı seçin"
 
 msgid "Classic"
 msgstr "Klasik"
@@ -337,16 +386,14 @@ msgstr "Klasik - orijinal görünüm"
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
 msgstr "Classic'in arka planı (Oktus veya Kiddac). Eklenti tekrar açıldığında etkili olur."
 
-#, fuzzy
 msgid "Clear"
-msgstr "Tümünü Temizle"
+msgstr "Temizle"
 
 msgid "Clear All"
 msgstr "Tümünü Temizle"
 
-#, fuzzy
 msgid "Clear Favourites"
-msgstr "Favoriler"
+msgstr "Favorileri Temizle"
 
 msgid "Clear recently watched"
 msgstr "Yakın zamanda izlenenleri temizle"
@@ -372,11 +419,17 @@ msgstr "Sabit bir zamanda yapılandır"
 msgid "Configure service Reference Iptv-Gstreamer-Exteplayer3"
 msgstr "Servis Referansı Iptv-Gstreamer-Exteplayer3'ü yapılandır"
 
+msgid "Connection"
+msgstr "Bağlantı"
+
 msgid "Console"
 msgstr "Konsol"
 
 msgid "Continuing, proxy still syncing..."
 msgstr "Devam ediyor, proxy hâlâ senkronize ediliyor..."
+
+msgid "Could not check for updates"
+msgstr "Güncellemeler kontrol edilemedi"
 
 msgid "Could not load channels - proxy not responding"
 msgstr "Kanallar yüklenemedi - proxy yanıt vermiyor"
@@ -393,12 +446,14 @@ msgstr "Favoriler güncellenemedi"
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "Ülkeler: %(generated)d/%(total)d"
 
+msgid "Country"
+msgstr "Ülke"
+
 msgid "Country: %s"
 msgstr "Ülke: %s"
 
-#, fuzzy
 msgid "Create the EPG source for EPGImport with Vavoo program data and enable it there after each export."
-msgstr "Vavoo program verileriyle EPGImport için EPG kaynağı oluştur"
+msgstr "Vavoo program verileriyle EPGImport için EPG kaynağını oluşturun ve her dışa aktarımdan sonra onu burada etkinleştirin."
 
 msgid "Credits:"
 msgstr "Katkıda bulunanlar:"
@@ -418,6 +473,9 @@ msgstr "Bir rakamı sil"
 msgid "Delete a letter"
 msgstr "Bir mektubu silme"
 
+msgid "Delete the alert"
+msgstr "Uyarıyı sil"
+
 msgid "Deleted"
 msgstr "Silindi"
 
@@ -427,12 +485,17 @@ msgstr "Bu buketi dışa aktarmak istiyor musunuz?"
 msgid "Do you want to fix the cache format?"
 msgstr "Önbellek formatını düzeltmek istiyor musunuz?"
 
+msgid "Documentaries"
+msgstr "Belgeseller"
+
 msgid "Done"
 msgstr "Tamamlamak"
 
-#, fuzzy
+msgid "Download the channel list again: the proxy restarts. A channel playing now stops for a moment."
+msgstr "Kanal listesini tekrar indirin: proxy yeniden başlatılır. Şu anda oynatılan bir kanal bir anlığına durur."
+
 msgid "EPG import already running"
-msgstr "Vavoo zaten çalışıyor."
+msgstr "EPG içe aktarma zaten çalışıyor"
 
 msgid "EPG import started"
 msgstr "EPG içe aktarımı başladı"
@@ -446,9 +509,8 @@ msgstr "EPG işleme tamamlandı (eşleşme yok)"
 msgid "EPG processing completed for {} channels"
 msgstr "{} kanal için EPG işleme tamamlandı"
 
-#, fuzzy
 msgid "EPG/Bouquet update interval (minutes):"
-msgstr "Güncelleme aralığı (dakika):"
+msgstr "EPG/Buket güncelleme aralığı (dakika):"
 
 msgid "EPGImport plugin not found: {}"
 msgstr "EPGImport eklentisi bulunamadı: {}"
@@ -458,6 +520,9 @@ msgstr "ÇIKIŞ"
 
 msgid "EXIT / BACK"
 msgstr "ÇIKIŞ / GERİ"
+
+msgid "EXIT: close"
+msgstr "ÇIKIŞ: kapat"
 
 msgid "Earlier"
 msgstr "Daha önce"
@@ -470,6 +535,9 @@ msgstr "Aranacak metni girin..."
 
 msgid "Enter the PIN"
 msgstr "PIN'i girin"
+
+msgid "Episodes no longer recorded: {}"
+msgstr "Artık kaydedilmeyen bölümler: {}"
 
 msgid "Error"
 msgstr "Hata"
@@ -486,8 +554,13 @@ msgstr "Kanal başlatma hatası"
 msgid "Error: %s"
 msgstr "Hata: %s"
 
-msgid "Execution progress"
-msgstr "Yürütme ilerlemesi"
+msgid "Every episode recorded: {}"
+msgstr "Kaydedilen her bölüm: {}"
+
+msgid ""
+"Execution progress\n"
+"\n"
+msgstr "Yürütme ilerlemesi\n\n"
 
 msgid "Exit"
 msgstr "Çıkış"
@@ -495,23 +568,20 @@ msgstr "Çıkış"
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "Yeni arka planı görmek için eklentiden çıkın ve yeniden açın."
 
-#, fuzzy
 msgid "Exit and reopen the plugin to see the new look."
-msgstr "Yeni arka planı görmek için eklentiden çıkın ve yeniden açın."
+msgstr "Yeni görünümü görmek için eklentiden çıkın ve yeniden açın."
 
 msgid "Export failed: {}"
 msgstr "Dışa aktarma başarısız: {}"
 
-#, fuzzy
 msgid "Export favourites as a bouquet"
-msgstr "- Ülke buketleri"
+msgstr "Favorileri buket olarak dışa aktar"
 
 msgid "Export started. Bouquet will be available shortly."
 msgstr "Dışa aktarma başladı. Buket kısa sürede hazır olacak."
 
-#, fuzzy
 msgid "Export this country as a bouquet"
-msgstr "- Ülke buketleri"
+msgstr "Bu ülkeyi buket olarak ihraç et"
 
 msgid "Factory reset"
 msgstr "Fabrika ayarlarına sıfırlama"
@@ -529,13 +599,16 @@ msgid ""
 "Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
 "\n"
 "Your recordings and backups stay."
-msgstr "Fabrika ayarlarına sıfırlama: favorileri, son izlenenleri, zamanlayıcıları, Ebeveyn Kontrolü'nü ve PIN'ini, tüm ayarları, Vavoo buketlerini, EPG dosyalarını ve önbellekleri silin ve karşılamadan yeniden başlayın.\n\nKayıtlarınız ve yedeklemeleriniz kalır."
+msgstr ""
+"Fabrika ayarlarına sıfırlama: favorileri, son izlenenleri, zamanlayıcıları, Ebeveyn Kontrolü'nü ve PIN'ini, tüm ayarları, Vavoo buketlerini, EPG dosyalarını ve önbellekleri silin ve karşılamadan yeniden başlayın.\n"
+"\n"
+"Kayıtlarınız ve yedeklemeleriniz kalır."
 
 msgid "Failed to refresh proxy token"
 msgstr "Proxy token yenilenemedi"
 
-msgid "Failed to refresh proxy:"
-msgstr "Proxy yenilenemedi:"
+msgid "Failed to refresh proxy: "
+msgstr "Proxy yenilenemedi: "
 
 msgid "Failed: %(failed)d"
 msgstr "Başarısız: %(failed)d"
@@ -546,28 +619,23 @@ msgstr "Favori"
 msgid "Favourites"
 msgstr "Favoriler"
 
-#, fuzzy
 msgid "Favourites bouquet removed"
-msgstr "Favoriler"
+msgstr "Favoriler buketi kaldırıldı"
 
-#, fuzzy
 msgid "Favourites bouquet: {} channels"
-msgstr "Bulunan: {} kanal"
+msgstr "Favoriler buketi: {} kanal"
 
-#, fuzzy
 msgid "Favourites by country"
-msgstr "Favoriler"
+msgstr "Ülkeye göre favoriler"
 
-#, fuzzy
 msgid "Favourites cleared"
-msgstr "Favoriler"
+msgstr "Favoriler temizlendi"
 
-msgid "Fewer settings"
-msgstr "Daha az ayar"
+msgid "Favourites from the phone"
+msgstr "Telefondaki favoriler"
 
-#, fuzzy
 msgid "Fix EPG cache"
-msgstr "Önbelleği Düzelt"
+msgstr "EPG önbelleğini düzeltin"
 
 msgid "Fixing cache format..."
 msgstr "Önbellek formatı düzeltiliyor..."
@@ -590,6 +658,9 @@ msgstr "{} klasörü kaldırıldı - kanalları favorilerde kalıyor"
 msgid "Force proxy refresh?"
 msgstr "Proxy yenileme zorlansın mı?"
 
+msgid "Free software under the GNU General Public License version 2 or later."
+msgstr "GNU Genel Kamu Lisansı sürüm 2 veya üzeri kapsamındaki özgür yazılım."
+
 msgid "Full Screen"
 msgstr "Tam ekran"
 
@@ -607,6 +678,9 @@ msgstr "YEŞİL / OYNA"
 
 msgid "GREEN / TEXT"
 msgstr "YEŞİL / METİN"
+
+msgid "GREEN: {}"
+msgstr "YEŞİL: {}"
 
 msgid "Geil only"
 msgstr "Yalnızca Geil"
@@ -629,9 +703,8 @@ msgstr ".m3u dosyaları oluşturulup %s cihazına kaydedilsin mi?"
 msgid "Generate .m3u files for ALL %d countries?"
 msgstr "TÜM %d ülke için .m3u dosyaları oluşturulsun mu?"
 
-#, fuzzy
 msgid "Go to that channel"
-msgstr "Kanal başlatma hatası"
+msgstr "O kanala git"
 
 msgid "Go to that row"
 msgstr "O satıra git"
@@ -678,6 +751,9 @@ msgstr "Klavye"
 msgid "Keys"
 msgstr "Anahtarlar"
 
+msgid "Kids"
+msgstr "Çocuklar"
+
 msgid "LEFT"
 msgstr "SOL"
 
@@ -705,15 +781,11 @@ msgstr "Son kanal güncellemesi: %s"
 msgid "Later"
 msgstr "Daha sonra"
 
-#, fuzzy
 msgid "Licences"
-msgstr "Lisans:"
+msgstr "Lisanslar"
 
-msgid "License:"
-msgstr "Lisans:"
-
-msgid "License: CC BY-NC-SA 4.0"
-msgstr "Lisans: CC BY-NC-SA 4.0"
+msgid "License: "
+msgstr "Lisans: "
 
 msgid "Link in Main Menu"
 msgstr "Ana Menüde Bağlantı"
@@ -724,20 +796,20 @@ msgstr "Liste"
 msgid "Live"
 msgstr "Canlı"
 
-#, fuzzy
 msgid "Loading EPG..."
-msgstr "EPG güncelleniyor..."
+msgstr "EPG yükleniyor..."
 
-#, fuzzy
 msgid "Loading channels..."
-msgstr "EPG güncelleniyor..."
+msgstr "Kanallar yükleniyor..."
 
 msgid "Loading programme guide..."
 msgstr "Program kılavuzu yükleniyor..."
 
-#, fuzzy
+msgid "Loading the guides..."
+msgstr "Kılavuzlar yükleniyor..."
+
 msgid "Loading..."
-msgstr "EPG güncelleniyor..."
+msgstr "Yükleniyor..."
 
 msgid "Loading…"
 msgstr "Yükleniyor…"
@@ -745,20 +817,24 @@ msgstr "Yükleniyor…"
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "Yalnızca yerel (127.0.0.1) - yalnızca bu cihaz"
 
-#, fuzzy
 msgid "Lock adult channels"
-msgstr "(%d kanal)?"
+msgstr "Yetişkin kanallarını kilitle"
 
 msgid ""
 "Lock the adult channels with a PIN?\n"
 "(Settings → Parental Control can change it later.)"
-msgstr "Yetişkin kanallarını bir PIN ile kilitlemek mi istiyorsunuz?\n(Ayarlar → Ebeveyn Kontrolü bunu daha sonra değiştirebilir.)"
+msgstr ""
+"Yetişkin kanallarını bir PIN ile kilitlemek mi istiyorsunuz?\n"
+"(Ayarlar → Ebeveyn Kontrolü bunu daha sonra değiştirebilir.)"
 
 msgid "Lock the settings"
 msgstr "Ayarları kilitle"
 
 msgid "Locked"
 msgstr "Kilitli"
+
+msgid "Looks for a newer version of the plugin and offers to install it."
+msgstr "Eklentinin daha yeni bir sürümünü arar ve yüklemeyi teklif eder."
 
 msgid "M3U file generated successfully!"
 msgstr "M3U dosyası başarıyla oluşturuldu!"
@@ -778,23 +854,23 @@ msgstr "Taşınmak"
 msgid "Move it to that place"
 msgstr "Onu o yere taşı"
 
-#, fuzzy
 msgid "Move the channel"
-msgstr "Lütfen başka bir kanal deneyin."
+msgstr "Kanalı taşı"
 
-#, fuzzy
 msgid "Move the country"
-msgstr "Lütfen başka bir kanal deneyin."
+msgstr "Ülkeyi taşı"
 
-#, fuzzy
 msgid "Move this country"
-msgstr "- Ülke buketleri"
+msgstr "Bu ülkeyi taşı"
 
 msgid "Movie Services Reference"
 msgstr "Film Servis Referansı"
 
 msgid "Movie folder ({})"
 msgstr "Film klasörü ({})"
+
+msgid "Movies"
+msgstr "Filmler"
 
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
 msgstr "{} taşıma: ▲▼, ◄ ► bir sayfa, bir sayı; bitirmek için tamam"
@@ -808,18 +884,35 @@ msgstr "Ağ (%s) - LAN üzerindeki diğer cihazlar"
 msgid "New PIN (4 digits)"
 msgstr "Yeni PIN (4 haneli)"
 
+msgid "New address"
+msgstr "Yeni adres"
+
+msgid "New address (the old one stops working)"
+msgstr "Yeni adres (eskisi artık çalışmıyor)"
+
+msgid "New alert"
+msgstr "Yeni uyarı"
+
 msgid "New folder…"
 msgstr "Yeni klasör…"
 
-#, fuzzy
+msgid "New key"
+msgstr "Yeni anahtar"
+
 msgid "New version available: v{}"
-msgstr "Öğe mevcut değil"
+msgstr "Yeni sürüm mevcut: v{}"
+
+msgid "News"
+msgstr "Haberler"
 
 msgid "Next"
 msgstr "Sonraki"
 
 msgid "Next / previous channel"
 msgstr "Sonraki / önceki kanal"
+
+msgid "Next / previous section"
+msgstr "Sonraki / önceki bölüm"
 
 msgid "No"
 msgstr "HAYIR"
@@ -833,21 +926,17 @@ msgstr "İnternet bağlantısı algılanamadı. Lütfen ağınızı kontrol edin
 msgid "No PIN yet: nothing is locked until one is set."
 msgstr "Henüz PIN yok: Bir PIN ayarlanana kadar hiçbir şey kilitli değildir."
 
-#, fuzzy
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
-msgstr "Vavoo EPG kaynağı EPGImport'ta etkin değil. Lütfen EPGImport ayarlarından etkinleştirin."
+msgstr "EPGImport'ta etkin EPG kaynak bulunamadı. Lütfen EPGImport ayarlarında Vavoo kaynağını etkinleştirin."
 
-#, fuzzy
 msgid "No backup found"
-msgstr "Kanal bulunamadı"
+msgstr "Yedek bulunamadı"
 
-#, fuzzy
 msgid "No changelog provided."
-msgstr "Kanal bulunamadı"
+msgstr "Hiçbir değişiklik günlüğü sağlanmadı."
 
-#, fuzzy
 msgid "No channels"
-msgstr "Bulunan: {} kanal"
+msgstr "Kanal yok"
 
 msgid "No channels found"
 msgstr "Kanal bulunamadı"
@@ -855,17 +944,14 @@ msgstr "Kanal bulunamadı"
 msgid "No channels found for: %s"
 msgstr "%s için kanal bulunamadı"
 
-#, fuzzy
 msgid "No channels watched yet"
-msgstr "Kanal bulunamadı"
+msgstr "Henüz izlenen kanal yok"
 
-#, fuzzy
 msgid "No channels: {}"
-msgstr "Kanal bulunamadı"
+msgstr "Kanal yok: {}"
 
-#, fuzzy
 msgid "No favourites"
-msgstr "Henüz favori yok"
+msgstr "Favori yok"
 
 msgid "No favourites yet"
 msgstr "Henüz favori yok"
@@ -882,9 +968,8 @@ msgstr "Öğe mevcut değil"
 msgid "No programme info available"
 msgstr "Program bilgisi mevcut değil"
 
-#, fuzzy
 msgid "No programme information"
-msgstr "Program bilgisi mevcut değil"
+msgstr "Program bilgisi yok"
 
 msgid "No programme to record here"
 msgstr "Buraya kaydedilecek program yok"
@@ -895,11 +980,8 @@ msgstr "Seçim yok"
 msgid "No valid channels for: %s"
 msgstr "%s için geçerli kanal yok"
 
-msgid "Non-commercial use only, with attribution; changes shared under the same licence."
-msgstr "Atıf yapılarak yalnızca ticari olmayan kullanım; aynı lisans altında paylaşılan değişiklikler."
-
 msgid "Normal"
-msgstr ""
+msgstr "normal"
 
 msgid "Not available on this receiver"
 msgstr "Bu alıcıda mevcut değil"
@@ -907,12 +989,14 @@ msgstr "Bu alıcıda mevcut değil"
 msgid "Not now: a recording is running"
 msgstr "Şimdi değil: bir kayıt yürütülüyor"
 
+msgid "Nothing found"
+msgstr "Hiçbir şey bulunamadı"
+
 msgid "Nothing is playing in the window"
 msgstr "Pencerede hiçbir şey oynatılmıyor"
 
-#, fuzzy
 msgid "Nothing to remove"
-msgstr "Şunun için kaldırılacak bir şey yok: {}"
+msgstr "Kaldırılacak bir şey yok"
 
 msgid "Nothing to remove for: {}"
 msgstr "Şunun için kaldırılacak bir şey yok: {}"
@@ -920,19 +1004,17 @@ msgstr "Şunun için kaldırılacak bir şey yok: {}"
 msgid "Nothing watched yet"
 msgstr "Henüz hiçbir şey izlenmedi"
 
-msgid "Nothing yet: record from the player's options, or set a recording in the guide."
-msgstr "Henüz bir şey yok: Oynatıcının seçeneklerinden kaydedin veya kılavuzda bir kayıt ayarlayın."
+msgid "Nothing yet: record from the player's options, set a recording in the guide, or YELLOW: an alert."
+msgstr "Henüz bir şey yok: oynatıcının seçeneklerinden kaydedin, kılavuzda bir kayıt ayarlayın veya SARI: bir uyarı."
 
-#, fuzzy
 msgid "Now"
-msgstr "Şimdi %s"
+msgstr "Şimdi"
 
 msgid "Now, the programme's actions"
 msgstr "Şimdi programın eylemleri"
 
-#, fuzzy
 msgid "Now/Next in channel list"
-msgstr "Kanal listesine geri dönülüyor."
+msgstr "Kanal listesinde Şimdi/Sonraki"
 
 msgid "OK"
 msgstr "TAMAM"
@@ -955,19 +1037,17 @@ msgstr "OK çubuğu · CH± zap · YEŞİL favori · SARI kaynak · MAVİ liste 
 msgid "OK plays the channel in the small window beside the list; OK again on it opens full screen (BLUE goes straight to full screen). Off: OK opens full screen at once."
 msgstr "Tamam, listenin yanındaki küçük pencerede kanalı oynatır; Tekrar Tamam, tam ekran açılır (MAVİ doğrudan tam ekrana gider). Kapalı: Tamam aynı anda tam ekranı açar."
 
-#, fuzzy
 msgid "OK: Reload List"
-msgstr "Buketi Yeniden Yükle"
+msgstr "Tamam: Listeyi Yeniden Yükle"
 
-#, fuzzy
 msgid "OK: Settings (Catalog/Stream Source: Auto)"
-msgstr "Katalog/Akış Kaynağı"
+msgstr "Tamam: Ayarlar (Katalog/Akış Kaynağı: Otomatik)"
 
 msgid "Off"
 msgstr "Kapalı"
 
-msgid "On the last row: all settings / fewer"
-msgstr "Son satırda: tüm ayarlar / daha az"
+msgid "On now"
+msgstr "şu anda"
 
 msgid "On {} - watch it?"
 msgstr "{} tarihinde - izlediniz mi?"
@@ -980,6 +1060,9 @@ msgstr "Yalnızca belirli bir ülke"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "Aç (bir listeyi açan veya bir şey yapan satır)"
+
+msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
+msgstr "Telefonun kamerasıyla açın; sayfayı yer imi olarak tutun. YEŞİL: yeni bir adres (eskisi çalışmayı durdurur)."
 
 msgid "Open the category"
 msgstr "Kategoriyi aç"
@@ -1020,9 +1103,11 @@ msgstr "PVR / DOSYA"
 msgid "Page up / down"
 msgstr "Sayfa yukarı/aşağı"
 
-#, fuzzy
 msgid "Parental Control"
-msgstr "Ebeveyn Kontrolü PIN'i"
+msgstr "Ebeveyn Kontrolü"
+
+msgid "Parental control & recordings"
+msgstr "Ebeveyn kontrolü ve kayıtları"
 
 msgid "Pause"
 msgstr "Duraklat"
@@ -1051,15 +1136,17 @@ msgstr "Oynamak"
 msgid "Play in the window (again: full screen)"
 msgstr "Pencerede oynat (tekrar: tam ekran)"
 
-#, fuzzy
 msgid "Play the channel"
-msgstr "Lütfen başka bir kanal deneyin."
+msgstr "Kanalı oynat"
 
 msgid "Play the recording"
 msgstr "Kaydı oynat"
 
-msgid "Play the recording / cancel the timer"
-msgstr "Kaydı oynatın / zamanlayıcıyı iptal edin"
+msgid "Play the recording / cancel the timer / delete the alert"
+msgstr "Kaydı oynatın / zamanlayıcıyı iptal edin / uyarıyı silin"
+
+msgid "Player"
+msgstr "Oynatıcı"
 
 msgid "Playlist Access Key (optional)"
 msgstr "Çalma Listesi Erişim Anahtarı (isteğe bağlı)"
@@ -1067,9 +1154,8 @@ msgstr "Çalma Listesi Erişim Anahtarı (isteğe bağlı)"
 msgid "Position of Vavoo bouquets in the main list"
 msgstr "Ana listede Vavoo buketlerinin konumu"
 
-#, fuzzy
 msgid "Press GREEN to type, YELLOW to delete"
-msgstr "Yazmak için TEXT tuşuna, silmek için BACKSPACE tuşuna basın"
+msgstr "Yazmak için YEŞİL'e, silmek için SARI'ya basın"
 
 msgid "Press again to confirm"
 msgstr "Onaylamak için tekrar basın"
@@ -1079,6 +1165,9 @@ msgstr "Silmek için tekrar basın"
 
 msgid "Preview Window"
 msgstr "Önizleme Penceresi"
+
+msgid "Previous / next theme"
+msgstr "Önceki / sonraki tema"
 
 msgid "Prism - Vavoo's violet"
 msgstr "Prizma - Vavoo'nun menekşesi"
@@ -1092,9 +1181,8 @@ msgstr "programı"
 msgid "Programme guide"
 msgstr "Program kılavuzu"
 
-#, fuzzy
 msgid "Programme guide of the favourites"
-msgstr "Favoriler güncellenemedi"
+msgstr "Favorilerin program rehberi"
 
 msgid "Proxy is not running. Please start the proxy first."
 msgstr "Proxy çalışmıyor. Lütfen önce proxy'yi başlatın."
@@ -1126,6 +1214,9 @@ msgstr "KIRMIZI / KAYIT"
 msgid "RED / STOP / EXIT / BACK"
 msgstr "KIRMIZI / DUR / ÇIKIŞ / GERİ"
 
+msgid "Ready: the page works while this setting is on."
+msgstr "Hazır: Bu ayar açıkken sayfa çalışır."
+
 msgid "Really close without saving settings?"
 msgstr "Ayarları kaydetmeden gerçekten kapatılsın mı?"
 
@@ -1137,6 +1228,12 @@ msgstr "Kayıt"
 
 msgid "Record (again: stop)"
 msgstr "Kaydet (tekrar: durdur)"
+
+msgid "Record every episode"
+msgstr "Her bölümü kaydedin"
+
+msgid "Record every programme with it"
+msgstr "Her programı onunla kaydedin"
 
 msgid "Record the highlighted channel (again: stop)"
 msgstr "Vurgulanan kanalı kaydedin (tekrar: durdurun)"
@@ -1180,79 +1277,68 @@ msgstr "Kayıtlar klasörü: {}"
 msgid "Refresh token"
 msgstr "Jetonu yenile"
 
-#, fuzzy
 msgid "Reload List"
-msgstr "Buketi Yeniden Yükle"
+msgstr "Listeyi Yeniden Yükle"
 
-#, fuzzy
 msgid "Reload bouquets"
-msgstr "Buketi Yeniden Yükle"
+msgstr "Buketleri yeniden yükle"
 
 msgid "Reload bouquets and service list?"
 msgstr "Buketler ve servis listesi yeniden yüklensin mi?"
 
-#, fuzzy
 msgid "Reload failed: {}"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Yeniden yükleme başarısız oldu: {}"
 
-#, fuzzy
 msgid "Reload the channel list?"
-msgstr "Kanal listesine geri dönülüyor."
+msgstr "Kanal listesi yeniden yüklensin mi?"
 
-#, fuzzy
 msgid "Reloading channel list..."
-msgstr "Kanal listesine geri dönülüyor."
+msgstr "Kanal listesi yeniden yükleniyor..."
 
 msgid "Remind me"
 msgstr "Bana hatırlat"
 
-#, fuzzy
-msgid "Reminder set: {}"
-msgstr "Dışa aktarma başarısız: {}"
+msgid "Remind me of every programme with it"
+msgstr "Bana onunla her programı hatırlat"
 
-msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr "Kılavuzda ayarlanan hatırlatıcılar ve kayıtlar (●) ile diskteki kayıtlar. OK: oynat (veya zamanlayıcıyı iptal et) - YEŞİL: sil."
+msgid "Reminder set: {}"
+msgstr "Hatırlatıcı ayarlandı: {}"
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
 msgstr "Kılavuzda yer alan hatırlatmalar ve kayıtlar ile diskteki kayıtlar. OK: oynat (veya zamanlayıcıyı iptal et) - YEŞİL: sil."
 
+msgid "Remote in the browser"
+msgstr "Tarayıcıda uzaktan"
+
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "TÜM Vavoo buketleri kaldırılsın mı?"
 
-#, fuzzy
 msgid "Remove Fav"
-msgstr "Kaldır"
+msgstr "Favoriyi Kaldır"
 
-#, fuzzy
 msgid "Remove all Vavoo bouquets"
-msgstr "TÜM Vavoo buketleri kaldırılsın mı?"
+msgstr "Tüm Vavoo buketlerini çıkarın"
 
 msgid "Remove all favourite channels (asks to confirm)."
 msgstr "Tüm favori kanalları kaldırın (onaylamanız istenir)."
 
-#, fuzzy
 msgid "Remove all favourite channels?"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Tüm favori kanallar kaldırılsın mı?"
 
-#, fuzzy
 msgid "Remove failed: {}"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Kaldırma başarısız oldu: {}"
 
-#, fuzzy
 msgid "Remove favourite"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Favoriyi kaldır"
 
-#, fuzzy
 msgid "Remove folder"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Klasörü kaldır"
 
-#, fuzzy
 msgid "Remove from favourites"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Favorilerden kaldır"
 
-#, fuzzy
 msgid "Remove from the list"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Listeden kaldır"
 
 msgid "Remove the PIN (unlock everything)"
 msgstr "PIN'i kaldırın (her şeyin kilidini açın)"
@@ -1260,28 +1346,23 @@ msgstr "PIN'i kaldırın (her şeyin kilidini açın)"
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "Bu ülke/kategori için dışa aktarılan buket kaldırılsın mı?"
 
-#, fuzzy
 msgid "Remove the favourites bouquet"
-msgstr "- Ülke buketleri"
+msgstr "Favori buketini kaldır"
 
-#, fuzzy
 msgid "Remove the favourites bouquet from the channel list?"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Favori buketi kanal listesinden kaldırılsın mı?"
 
-#, fuzzy
 msgid "Remove this country's bouquet"
-msgstr "- Ülke buketleri"
+msgstr "Bu ülkenin buketini kaldır"
 
 msgid "Removed exported bouquet: {}"
 msgstr "Dışa aktarılan buket kaldırıldı: {}"
 
-#, fuzzy
 msgid "Removed from favourites"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Favorilerden kaldırıldı"
 
-#, fuzzy
 msgid "Removed from favourites: {}"
-msgstr "Dışa aktarma başarısız: {}"
+msgstr "Favorilerden kaldırıldı: {}"
 
 msgid "Rename / delete the folder"
 msgstr "Klasörü yeniden adlandırın / silin"
@@ -1313,9 +1394,8 @@ msgstr "Kaydedildi: %(path)s"
 msgid "Saved in: %s"
 msgstr "Kaydedildi: %s"
 
-#, fuzzy
 msgid "Saved: {}"
-msgstr "Durum: {}"
+msgstr "Kaydedildi: {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
 msgstr "Ayarları, favorileri (klasörler ve sırayla), son izlenenleri, seçilen kaynakları ve ülkeleri /media/hdd, /media/usb veya /media/mmc (aksi takdirde %s) içine kaydeder - ebeveyn kontrolü değil."
@@ -1323,9 +1403,8 @@ msgstr "Ayarları, favorileri (klasörler ve sırayla), son izlenenleri, seçile
 msgid "Schedule type:"
 msgstr "Zamanlama türü:"
 
-#, fuzzy
 msgid "Scheduled EPG/Bouquet Update:"
-msgstr "Zamanlama türü:"
+msgstr "Planlanan EPG/Buket Güncellemesi:"
 
 msgid "Scheduled recording not started: {}"
 msgstr "Planlanan kayıt başlatılmadı: {}"
@@ -1339,13 +1418,11 @@ msgstr "Ara"
 msgid "Search Channels:"
 msgstr "Kanalları Ara:"
 
-#, fuzzy
 msgid "Search all channels"
-msgstr "Kanalları Ara:"
+msgstr "Tüm kanalları ara"
 
-#, fuzzy
 msgid "Search {}"
-msgstr "Ara"
+msgstr "{} ara"
 
 msgid "Search..."
 msgstr "Ara..."
@@ -1362,12 +1439,17 @@ msgstr "M3U bağlantılarında kullanılacak IP adresini seçin:"
 msgid "Send Anonymous Statistics"
 msgstr "Anonim İstatistikleri Gönder"
 
+msgid "Series"
+msgstr "Serisi"
+
+msgid "Series: {}"
+msgstr "Seri: {}"
+
 msgid "Set a PIN"
 msgstr "Bir PIN belirleyin"
 
-#, fuzzy
 msgid "Setting"
-msgstr "Yeniden başlatılıyor..."
+msgstr "Ayar"
 
 msgid "Settings"
 msgstr "Ayarlar"
@@ -1393,9 +1475,6 @@ msgstr "Günlüğü Göster (Görüntülemek için Tamam)"
 msgid "Show all"
 msgstr "Tümünü göster"
 
-msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr "Her ayarı göster: kanal kaynakları, proxy, EPG içe aktarımı, buketler, çalma listeleri, günlük..."
-
 msgid "Show how many channels each country has, and how many favourites, in the main list."
 msgstr "Ana listede her ülkenin kaç kanalı olduğunu ve kaç tane favori olduğunu gösterin."
 
@@ -1405,8 +1484,14 @@ msgstr "Kanalların logolarını listelerde ve oynatıcıda gösterin. Kapalı: 
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
 msgstr "Kanal listesinin yanında mevcut ve sonraki programı gösterin. Bir ülkeyi açtığınızda o ülkenin program rehberi indirilir."
 
+msgid "Show the remote's QR code"
+msgstr "Uzaktan kumandanın QR kodunu göster"
+
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "Vavoo.log'da ayrıntılı DEBUG düzeyindeki mesajları gösterin (UI yaşam döngüsü, istek başına ayrıntı). Hemen etkili olur; sorun giderme sürece bırakın."
+
+msgid "Shows a QR code: open it with the phone's camera and Vavoo Stream (the Android app) sends its favourites and their folders to the box, over the home network."
+msgstr "Bir QR kodu gösterir: Telefonun kamerasıyla açın ve Vavoo Stream (Android uygulaması), favorilerini ve klasörlerini ev ağı üzerinden kutuya gönderir."
 
 msgid "Sleep timer"
 msgstr "Uyku zamanlayıcısı"
@@ -1423,32 +1508,35 @@ msgstr "Uyku zamanlayıcısı: {} dk."
 msgid "Source"
 msgstr "Kaynak"
 
-#, fuzzy
 msgid "Source: {}"
-msgstr "Hata: {}"
+msgstr "Kaynak: {}"
 
 msgid "Space"
 msgstr "Boşluk"
 
+msgid "Sport"
+msgstr "Spor"
+
 msgid "Start EPG update now?"
 msgstr "EPG güncellemesi şimdi başlatılsın mı?"
 
-#, fuzzy
 msgid "Start with last channel"
-msgstr "Buket {} kanalla hazır"
+msgstr "Son kanalla başla"
 
 msgid "Starting now: {}"
 msgstr "Şimdi başlıyor: {}"
 
-#, fuzzy
 msgid "Starting the proxy..."
-msgstr "Proxy bekleniyor..."
+msgstr "Proxy başlatılıyor..."
 
 msgid "Stop a recording that is running"
 msgstr "Çalışan bir kaydı durdurma"
 
 msgid "Stop recording"
 msgstr "Kaydı durdur"
+
+msgid "Stop recording every episode"
+msgstr "Her bölümü kaydetmeyi durdur"
 
 msgid "Stop the window"
 msgstr "Pencereyi durdur"
@@ -1480,22 +1568,24 @@ msgstr "PIN"
 msgid "The backup could not be saved"
 msgstr "Yedekleme kaydedilemedi"
 
-#, fuzzy
-msgid "The channel before"
-msgstr "Kanal bulunamadı"
+msgid "The box is on no local network: the phone cannot reach it."
+msgstr "Kutu hiçbir yerel ağda değil: telefon ona ulaşamıyor."
 
-#, fuzzy
+msgid "The channel before"
+msgstr "Daha önce kanal"
+
 msgid "The channel list"
-msgstr "Kanal listesine geri dönülüyor."
+msgstr "Kanal listesi"
 
 msgid "The channel list is still loading..."
 msgstr "Kanal listesi hala yükleniyor..."
 
-#, fuzzy
 msgid "The channel watched last"
-msgstr "Bu kanal oynatılamıyor"
+msgstr "En son izlenen kanal"
 
-#, fuzzy
+msgid "The countries of your favourites and of the channels you watch are shown here."
+msgstr "Favorilerinizin ve izlediğiniz kanalların ülkeleri burada gösterilir."
+
 msgid "The favourites"
 msgstr "Favoriler"
 
@@ -1505,7 +1595,6 @@ msgstr "Favori buketi yazılamadı"
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
 msgstr "Favoriler buketinde olduğu gibi, ülkeye göre bir başlık altında favoriler. Kapalı: siparişinizde bir liste."
 
-#, fuzzy
 msgid "The keyboard"
 msgstr "Klavye"
 
@@ -1514,6 +1603,9 @@ msgstr "Eklentinin lisansı ve yazı tipleri (SIL OFL)."
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
 msgstr "Proxy yeniden başlatılır ve listeyi yeniden indirir. Şu anda oynatılan bir kanal bir anlığına durur."
+
+msgid "The remote is off (Settings -> Connection)."
+msgstr "Uzaktan kumanda kapalı (Ayarlar -> Bağlantı)."
 
 msgid "The same PIN again"
 msgstr "Yine aynı PIN"
@@ -1545,9 +1637,8 @@ msgstr "Bu şunları kaldıracak:"
 msgid "This will:"
 msgstr "Bu şunları yapacak:"
 
-#, fuzzy
 msgid "Time to start EPG/bouquet update:"
-msgstr "Güncelleme başlangıç zamanı:"
+msgstr "EPG/buket güncellemesine başlama zamanı:"
 
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "Çok fazla yanlış PIN - {} saniye sonra tekrar deneyin"
@@ -1561,27 +1652,26 @@ msgstr "Toplam kanal: %(total_channels)d"
 msgid "Type (as on a phone)"
 msgstr "Yazın (telefonda olduğu gibi)"
 
+msgid "Type a word (3 letters or more) for an alert"
+msgstr "Uyarı için bir kelime yazın (3 harf veya daha fazla)"
+
 msgid "UP / DOWN"
 msgstr "YUKARI / AŞAĞI"
 
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "YUKARI / AŞAĞI, CH+ / CH-"
 
-#, fuzzy
 msgid "Update Available"
-msgstr "Öğe mevcut değil"
+msgstr "Güncelleme Mevcut"
 
-#, fuzzy
 msgid "Update now?"
-msgstr "EPG güncellemesi şimdi başlatılsın mı?"
+msgstr "Şimdi güncellensin mi?"
 
-#, fuzzy
 msgid "Update the favourites bouquet"
-msgstr "Favorilere eklendi: {}"
+msgstr "Favori buketini güncelle"
 
-#, fuzzy
 msgid "Updating Vavoo Stream Live..."
-msgstr "Vavoo Canlı Yayın"
+msgstr "Vavoo Stream Live güncelleniyor..."
 
 msgid "Vavoo EPG source is not enabled in EPGImport. Please enable it in EPGImport settings."
 msgstr "Vavoo EPG kaynağı EPGImport'ta etkin değil. Lütfen EPGImport ayarlarından etkinleştirin."
@@ -1595,8 +1685,8 @@ msgstr "Vavoo Günlüğü"
 msgid "Vavoo Stream Live"
 msgstr "Vavoo Canlı Yayın"
 
-msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr "Vavoo Stream Live %s by Lululla & Qu4k3 - Lisans CC BY-NC-SA 4.0."
+msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License GNU GPL v2 or later."
+msgstr "Vavoo Stream Live %s by Lululla & Qu4k3 - GNU GPL v2 veya üzeri lisans."
 
 msgid "Vavoo Stream Live - Information"
 msgstr "Vavoo Canlı Yayın - Bilgi"
@@ -1613,12 +1703,11 @@ msgstr "Vavoo zaten çalışıyor."
 msgid "Vavoo/Kool only"
 msgstr "Yalnızca Vavoo/Kool"
 
-#, fuzzy
 msgid "Version and channels"
-msgstr "Bulunan: {} kanal"
+msgstr "Sürüm ve kanallar"
 
-msgid "Version:"
-msgstr "Sürüm:"
+msgid "Version: "
+msgstr "Sürüm: "
 
 msgid "View Favourites (Ok to open)"
 msgstr "Favorileri Görüntüle (Açmak için Tamam)"
@@ -1626,12 +1715,17 @@ msgstr "Favorileri Görüntüle (Açmak için Tamam)"
 msgid "View the last 200 lines of %s."
 msgstr "%s'in son 200 satırını görüntüleyin."
 
+msgid "Waiting for the phone..."
+msgstr "Telefonu bekliyorum..."
+
+msgid "Waiting for the proxy..."
+msgstr "Proxy'yi bekliyorum..."
+
 msgid "Watch"
 msgstr "Kol saati"
 
-#, fuzzy
 msgid "Watch the channel"
-msgstr "Lütfen başka bir kanal deneyin."
+msgstr "Kanalı izle"
 
 msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "EPG destekli Vavoo Proxy'ye hoş geldiniz"
@@ -1642,12 +1736,14 @@ msgstr "Hoş geldin! Bir görünüm seçin"
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
 msgstr "Hoş geldin! Ana liste için ülkeleri seçin (Tamam, birini gösterir veya gizler), ardından YEŞİL kaydeder. Ayarlar → Ülke seç seçeneği daha sonra bunu değiştirir."
 
+msgid "What your countries' channels show now."
+msgstr "Ülkelerinizin kanallarında şu anda neler gösteriliyor?"
+
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
 msgstr "Kayıtların gittiği yer: Enigma2'nin film klasörü veya başka bir disk. Ayrıca kutunun kendi film listesinde de gösterilirler."
 
-#, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
-msgstr "Kanalların ve akışların hangi hizmetten yükleneceğini. Auto önce Geil'i dener ve eğer mevcut değilse Vavoo'ya geri döner; diğer iki seçenek onu tam olarak tek bir kaynağa bağlar. Kaydedildiğinde etkili olur (çalışıyorsa proxy'yi yeniden başlatır)."
+msgstr "Kanalların ve akışların hangi hizmetten yükleneceğini. Auto önce Geil'i dener ve eğer mevcut değilse Vavoo'ya geri döner; diğer iki seçenek onu tam olarak tek bir kaynağa sabitler; herhangi bir liste vermezken, kayıtlı olan (veya diğer hizmetinki) bu arada kullanılır. Kaydedildiğinde etkili olur (çalışıyorsa proxy'yi yeniden başlatır)."
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
 msgstr "Bir kanal duraklatıldığında diske kaydedilir: oynatma duraklattığınız yerden devam eder, SOL / SAĞ ileri geri hareket eder, ÇIKIŞ canlı yayına geri döner (2 saate kadar)."
@@ -1670,16 +1766,17 @@ msgstr "SARI / METİN"
 msgid "Yes"
 msgstr "Evet"
 
-#, fuzzy
 msgid "Yes, update now"
-msgstr "EPG güncellemesi şimdi başlatılsın mı?"
+msgstr "Evet, şimdi güncelle"
 
 msgid "You can start it from the menu or by pressing the TEXT button."
 msgstr "Menüden veya TEXT tuşuna basarak başlatabilirsiniz."
 
-#, fuzzy
+msgid "You have the latest version (v{})"
+msgstr "En son sürüme sahipsiniz (v{})"
+
 msgid "all channels"
-msgstr "Kanallar"
+msgstr "tüm kanallar"
 
 msgid "fixed time"
 msgstr "sabit zaman"
@@ -1708,13 +1805,20 @@ msgstr "kayıt - devam etmek için oynat tuşuna basın"
 msgid "v{} -> v{}"
 msgstr ""
 
-#, fuzzy
-msgid "{} channels"
-msgstr "Bulunan: {} kanal"
+msgid "{}  ·  {} programmes in {}"
+msgstr "{} · {} konumunda {} program"
 
-#, fuzzy
+msgid "{} alerts"
+msgstr "{} uyarılar"
+
+msgid "{} channels"
+msgstr "{} kanal"
+
 msgid "{} countries"
-msgstr "Tüm ülkeler (%d)"
+msgstr "{} ülke"
+
+msgid "{} favourites received ({} new) - send again from another phone, or EXIT"
+msgstr "{} sık kullanılanlar alındı ({} yeni) - başka bir telefondan tekrar gönderin veya ÇIKIŞ"
 
 msgid "{} found"
 msgstr "{} kurmak"
@@ -1722,9 +1826,8 @@ msgstr "{} kurmak"
 msgid "{} free"
 msgstr "{} özgür"
 
-#, fuzzy
 msgid "{} left out (Parental Control)"
-msgstr "Ebeveyn Kontrolü PIN'i"
+msgstr "{} dışarıda bırakıldı (Ebeveyn Kontrolü)"
 
 msgid "{} min"
 msgstr "{} dk."
@@ -1747,16 +1850,14 @@ msgstr "{} kaynak"
 msgid "● REC · {} min"
 msgstr "● KAYIT · {} dk."
 
-#, fuzzy
 msgid "★ Favourites"
-msgstr "Favoriler"
+msgstr "★ Favoriler"
 
 msgid "✗ Error"
 msgstr "✗ Hata"
 
-#, fuzzy
 msgid "✗ No channels"
-msgstr "Bulunan: {} kanal"
+msgstr "✗ Kanal yok"
 
 msgid "✗ Proxy Error"
 msgstr "✗ Proxy Hatası"
@@ -1769,6 +1870,33 @@ msgstr "✗ Proxy çevrimdışı"
 
 msgid "✗ Restart Failed"
 msgstr "✗ Yeniden başlatma başarısız"
+
+#~ msgid "- Commercial use is strictly prohibited"
+#~ msgstr "- Ticari kullanım kesinlikle yasaktır"
+
+#~ msgid "- Redistribution must maintain attribution"
+#~ msgstr "- Yeniden dağıtımda atıf korunmalıdır"
+
+#~ msgid "All settings ({} more)"
+#~ msgstr "Tüm ayarlar ({} tane daha)"
+
+#~ msgid "Back to the settings most people change."
+#~ msgstr "Çoğu kişinin değiştirdiği ayarlara geri dönelim."
+
+#~ msgid "Fewer settings"
+#~ msgstr "Daha az ayar"
+
+#~ msgid "License: CC BY-NC-SA 4.0"
+#~ msgstr "Lisans: CC BY-NC-SA 4.0"
+
+#~ msgid "Non-commercial use only, with attribution; changes shared under the same licence."
+#~ msgstr "Atıf yapılarak yalnızca ticari olmayan kullanım; aynı lisans altında paylaşılan değişiklikler."
+
+#~ msgid "On the last row: all settings / fewer"
+#~ msgstr "Son satırda: tüm ayarlar / daha az"
+
+#~ msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
+#~ msgstr "Her ayarı göster: kanal kaynakları, proxy, EPG içe aktarımı, buketler, çalma listeleri, günlük..."
 
 #~ msgid "Case: {}"
 #~ msgstr "Durum: {}"
@@ -1807,9 +1935,6 @@ msgstr "✗ Yeniden başlatma başarısız"
 
 #~ msgid "Enter parental control PIN"
 #~ msgstr "Ebeveyn kontrolü PIN'ini girin"
-
-#~ msgid "Export"
-#~ msgstr "Dışa Aktar"
 
 #~ msgid "Incorrect PIN"
 #~ msgstr "Yanlış PIN"

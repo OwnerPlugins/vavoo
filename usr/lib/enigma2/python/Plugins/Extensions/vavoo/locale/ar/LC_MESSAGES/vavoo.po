@@ -11,6 +11,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Generator: Poedit 3.9\n"
 
+msgid "  - Add missing fields to all entries"
+msgstr "  - إضافة الحقول المفقودة لجميع الإدخالات"
+
+msgid "  - Clean up the cache file"
+msgstr "  - تنظيف ملف ذاكرة التخزين المؤقت"
+
+msgid "  - Remove duplicate entries"
+msgstr "  - إزالة الإدخالات المكررة"
+
+msgid "  - {} duplicate entries removed"
+msgstr "  - تمت إزالة {} الإدخالات المكررة"
+
+msgid "  - {} entries updated"
+msgstr "  - تم تحديث {} من الإدخالات"
+
 msgid "(%d channels)?"
 msgstr "(%d قناة)؟"
 
@@ -26,9 +41,6 @@ msgstr "(انتهاء صلاحية الرمز المميز)"
 msgid "(you have v{})"
 msgstr "(لديك الخامس {})"
 
-msgid "- Add missing fields to all entries"
-msgstr "- إضافة الحقول المفقودة لجميع الإدخالات"
-
 msgid "- Auto token refresh every 9 minutes"
 msgstr "- تحديث تلقائي للرمز كل 9 دقائق"
 
@@ -40,12 +52,6 @@ msgstr "- إنشاء باقات تلقائي"
 
 msgid "- Category bouquets"
 msgstr "- باقات الفئات"
-
-msgid "- Clean up the cache file"
-msgstr "- تنظيف ملف ذاكرة التخزين المؤقت"
-
-msgid "- Commercial use is strictly prohibited"
-msgstr "- الاستخدام التجاري ممنوع منعا باتا"
 
 msgid "- Community: Linuxsat-support.com, Corvoboys.org Forum"
 msgstr "- المجتمع: Linuxsat-support.com, منتدى Corvoboys.org"
@@ -71,11 +77,8 @@ msgstr "- نظام وكيل مدمج"
 msgid "- No direct server hosting"
 msgstr "- لا استضافة مباشرة للخادم"
 
-msgid "- Redistribution must maintain attribution"
-msgstr "- يجب أن تحتفظ إعادة التوزيع بالإسناد"
-
-msgid "- Remove duplicate entries"
-msgstr "- إزالة الإدخالات المكررة"
+msgid "- Please keep the credit header when redistributing or modifying"
+msgstr "- يرجى الاحتفاظ برأس الائتمان عند إعادة التوزيع أو التعديل"
 
 msgid "- Service references: 4097, 5001, 5002"
 msgstr "- مراجع الخدمة: 4097, 5001, 5002"
@@ -89,14 +92,24 @@ msgstr "- صيغ TS/M3U8"
 msgid "- Technical support: Qu4k3, @KiddaC, @giorbak"
 msgstr "- الدعم الفني: Qu4k3, @KiddaC, @giorbak"
 
-msgid "- {} duplicate entries removed"
-msgstr "- تمت إزالة {} إدخالات مكررة"
-
-msgid "- {} entries updated"
-msgstr "- تم تحديث {} الإدخالات"
-
 msgid "0-9: the PIN  ·  ◄ delete  ·  EXIT cancel"
 msgstr "0-9: رقم التعريف الشخصي · ◄ حذف · إلغاء الخروج"
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows, and keep it as a bookmark (or add it to the home screen).\n"
+"3. Tap a channel: it plays on the TV.\n"
+"\n"
+"Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
+msgstr "1. افتح الكاميرا الموجودة على الهاتف ووجهها نحو الرمز.\n2. افتح العنوان الذي يظهر، واحتفظ به كإشارة مرجعية (أو أضفه إلى الشاشة الرئيسية).\n3. اضغط على قناة: يتم تشغيلها على التلفزيون.\n\nالمفضلة، البلدان، البحث، في الوقت الحالي، التسجيلات والتنبيهات. يجب أن يكون الهاتف على نفس الشبكة المنزلية التي يوجد بها الصندوق."
+
+msgid ""
+"1. Open the camera on the phone and point it at the code.\n"
+"2. Open the address it shows.\n"
+"3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
+"\n"
+"The phone must be on the same home network as the box."
+msgstr "1. افتح الكاميرا الموجودة على الهاتف ووجهها نحو الرمز.\n2. افتح العنوان الذي يظهر.\n3. تفتح الصفحة Vavoo Stream: وترسل مفضلاتها ومجلداتها هنا.\n\nيجب أن يكون الهاتف على نفس الشبكة المنزلية التي يوجد بها الصندوق."
 
 msgid "10 seconds back / on"
 msgstr "10 ثواني للخلف/التشغيل"
@@ -125,43 +138,68 @@ msgstr "رقم تعريف شخصي مكون من 4 أرقام لقنوات ال�
 msgid "A country whose channels come in categories (Sport, News...) lists them first: All channels, the categories, General."
 msgstr "الدولة التي تأتي قنواتها في فئات (رياضة، أخبار...) تدرجها أولاً: جميع القنوات، الفئات، عام."
 
-msgid "A programme to come: remind / record / watch"
-msgstr "برنامج قادم: تذكير / تسجيل / مشاهدة"
+msgid "A new alert: a word, every programme with it reminded or recorded"
+msgstr "تنبيه جديد: كلمة، كل برنامج معها يتم تذكيره أو تسجيله"
 
-#, fuzzy
+msgid "A page on the phone (same home network): your favourites, the countries, a search, On now and the recordings - a tap plays the channel on the TV. Nothing that needs the PIN is shown."
+msgstr "صفحة على الهاتف (نفس الشبكة المنزلية): المفضلة لديك، والبلدان، والبحث، والتشغيل الآن، والتسجيلات - بنقرة واحدة يتم تشغيل القناة على التلفزيون. لا يتم عرض أي شيء يحتاج إلى رقم التعريف الشخصي."
+
+msgid "A programme to come: remind / record / record every episode / watch"
+msgstr "برنامج قادم: تذكير/تسجيل/تسجيل كل حلقة/مشاهدة"
+
 msgid "A space"
-msgstr "مسافة"
+msgstr "مساحة"
 
 msgid "About"
 msgstr "عن"
 
-#, fuzzy
 msgid "Add / remove favourite"
-msgstr "تمت الإضافة إلى المفضلة: {}"
+msgstr "إضافة / إزالة المفضلة"
 
 msgid "Add Fav"
 msgstr "أضف مفضل"
 
-#, fuzzy
-msgid "Add to favourites"
-msgstr "تمت الإضافة إلى المفضلة: {}"
+msgid "Add favourites (or watch some channels) to see what is on in their countries."
+msgstr "أضف المفضلة (أو شاهد بعض القنوات) لمعرفة ما يُعرض في بلدانهم."
 
-#, fuzzy
+msgid "Add to favourites"
+msgstr "أضف إلى المفضلة"
+
 msgid "Added to favourites"
-msgstr "تمت الإضافة إلى المفضلة: {}"
+msgstr "تمت إضافتها إلى المفضلة"
 
 msgid "Added to favourites: {}"
 msgstr "تمت الإضافة إلى المفضلة: {}"
 
-#, fuzzy
+msgid "Alert \"{}\": {} programmes found"
+msgstr "التنبيه \"{}\": تم العثور على برامج {}"
+
+msgid "Alert for \"{}\""
+msgstr "تنبيه بشأن \"{}\""
+
+msgid "Alert for a word"
+msgstr "تنبيه لكلمة"
+
+msgid "Alert set: {}"
+msgstr "مجموعة التنبيه: {}"
+
+msgid "Alert: {}"
+msgstr "تنبيه: {}"
+
+msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
+msgstr "التنبيهات والتذكيرات والتسجيلات (●) الموجودة في الدليل، والتسجيلات الموجودة على القرص. موافق: تشغيل (أو إلغاء) - أخضر: حذف - أصفر: تنبيه جديد."
+
+msgid "All"
+msgstr "الكل"
+
 msgid "All channels"
-msgstr "القنوات"
+msgstr "جميع القنوات"
 
 msgid "All countries (%d)"
 msgstr "جميع الدول (%d)"
 
-msgid "All settings ({} more)"
-msgstr "جميع الإعدادات ({} المزيد)"
+msgid "An alert for the text: every programme with it"
+msgstr "تنبيه للنص: كل برنامج معه"
 
 msgid "An export for another country is already in progress. Please wait."
 msgstr "تصدير لدولة أخرى قيد التنفيذ بالفعل. الرجاء الانتظار."
@@ -187,8 +225,8 @@ msgstr "المسار الصوتي"
 msgid "Audio track / subtitles"
 msgstr "المسار الصوتي / الترجمة"
 
-msgid "Author:"
-msgstr "المؤلف:"
+msgid "Author: "
+msgstr "المؤلف: "
 
 msgid "Auto"
 msgstr "آلي"
@@ -208,15 +246,14 @@ msgstr "العودة (متوقف مؤقتًا: العيش أولاً)"
 msgid "Back (without saving)"
 msgstr "العودة (بدون حفظ)"
 
-msgid "Back to the settings most people change."
-msgstr "العودة إلى الإعدادات التي يغيرها معظم الأشخاص."
-
-#, fuzzy
 msgid "Background"
-msgstr "اختر الخلفية"
+msgstr "الخلفية"
 
 msgid "Backspace"
 msgstr "مسح للخلف"
+
+msgid "Backup & help"
+msgstr "النسخ الاحتياطي والمساعدة"
 
 msgid "Backup Settings & Favourites"
 msgstr "إعدادات النسخ الاحتياطي والمفضلة"
@@ -233,15 +270,20 @@ msgstr "خطأ في إنشاء الباقة: {}"
 msgid "Bouquet ready with {} channels"
 msgstr "الباقة جاهزة مع {} قناة"
 
+msgid "Bouquets & EPG"
+msgstr "باقات و EPG"
+
 msgid "Bouquets reload scheduled."
 msgstr "إعادة تحميل الباقات المجدولة."
 
 msgid "Bouquets reorganized successfully!"
 msgstr "تم إعادة تنظيم الباقات بنجاح!"
 
-#, fuzzy
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
-msgstr "تصفح وتشغيل القنوات المميزة بنجمة. قم بتمييز/إلغاء تمييز القناة باستخدام مفتاح INFO أثناء التصفح."
+msgstr "تصفح وتشغيل القنوات المميزة بنجمة. إضافة أو إزالة قناة باستخدام المفتاح الأخضر أثناء التصفح."
+
+msgid "CH+ / CH-"
+msgstr ""
 
 msgid "Cache format fix completed:"
 msgstr "اكتمل إصلاح تنسيق ذاكرة التخزين المؤقت:"
@@ -261,24 +303,20 @@ msgstr "إلغاء"
 msgid "Cancel execution?"
 msgstr "إلغاء التنفيذ؟"
 
-#, fuzzy
 msgid "Cancel recording"
-msgstr "إلغاء التنفيذ؟"
+msgstr "إلغاء التسجيل"
 
-#, fuzzy
 msgid "Cancel reminder"
-msgstr "إلغاء التنفيذ؟"
+msgstr "إلغاء التذكير"
 
-#, fuzzy
 msgid "Cancelled"
-msgstr "إلغاء"
+msgstr "تم الإلغاء"
 
 msgid "Catalog/Stream Source"
 msgstr "الكتالوج/مصدر الدفق"
 
-#, fuzzy
 msgid "Change it"
-msgstr "القنوات"
+msgstr "تغييره"
 
 msgid "Change the PIN"
 msgstr "قم بتغيير رقم التعريف الشخصي"
@@ -286,9 +324,8 @@ msgstr "قم بتغيير رقم التعريف الشخصي"
 msgid "Change the setting / lock the country"
 msgstr "تغيير الإعداد / قفل البلد"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "القنوات"
+msgstr "سجل التغيير:"
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "سجل التغيير: ({}/{}، استخدم لأعلى/لأسفل)"
@@ -296,22 +333,29 @@ msgstr "سجل التغيير: ({}/{}، استخدم لأعلى/لأسفل)"
 msgid "Changes not saved: GREEN saves, press again to leave without saving"
 msgstr "لم يتم حفظ التغييرات: يحفظ اللون الأخضر، اضغط مرة أخرى للمغادرة بدون حفظ"
 
-#, fuzzy
 msgid "Channel"
-msgstr "القنوات"
+msgstr "قناة"
 
-#, fuzzy
 msgid "Channel Logos"
-msgstr "القنوات"
+msgstr "شعارات القناة"
 
 msgid "Channel list updated: {} channels"
 msgstr "تم تحديث قائمة القنوات: {} قناة"
 
+msgid "Channel lists"
+msgstr "قوائم القنوات"
+
 msgid "Channels: %d"
 msgstr "القنوات: %d"
 
+msgid "Check for update"
+msgstr "تحقق من التحديث"
+
 msgid "Check it"
 msgstr "التحقق من ذلك"
+
+msgid "Checking for updates..."
+msgstr "جارٍ التحقق من وجود تحديثات..."
 
 msgid "Checking proxy..."
 msgstr "جاري فحص الوكيل..."
@@ -319,9 +363,14 @@ msgstr "جاري فحص الوكيل..."
 msgid "Choose a backup: its settings and favourites replace the ones here."
 msgstr "اختر نسخة احتياطية: تحل إعداداتها ومفضلاتها محل الإعدادات الموجودة هنا."
 
-#, fuzzy
 msgid "Choose countries"
-msgstr "الدول"
+msgstr "اختر البلدان"
+
+msgid "Choose the country"
+msgstr "اختر البلد"
+
+msgid "Choose the theme"
+msgstr "اختر الموضوع"
 
 msgid "Classic"
 msgstr "كلاسيكي"
@@ -332,16 +381,14 @@ msgstr "الكلاسيكية - المظهر الأصلي"
 msgid "Classic's background (Oktus or Kiddac). Takes effect when the plugin is opened again."
 msgstr "الخلفية الكلاسيكية (Oktus أو Kiddac). يسري مفعوله عند فتح البرنامج المساعد مرة أخرى."
 
-#, fuzzy
 msgid "Clear"
-msgstr "مسح الكل"
+msgstr "واضح"
 
 msgid "Clear All"
 msgstr "مسح الكل"
 
-#, fuzzy
 msgid "Clear Favourites"
-msgstr "المفضلة"
+msgstr "مسح المفضلة"
 
 msgid "Clear recently watched"
 msgstr "مسح ما شاهدته مؤخرا"
@@ -367,11 +414,17 @@ msgstr "تكوين في وقت محدد"
 msgid "Configure service Reference Iptv-Gstreamer-Exteplayer3"
 msgstr "تكوين مرجع الخدمة Iptv-Gstreamer-Exteplayer3"
 
+msgid "Connection"
+msgstr "اتصال"
+
 msgid "Console"
 msgstr "وحدة التحكم"
 
 msgid "Continuing, proxy still syncing..."
 msgstr "جارٍ المتابعة، لا تزال مزامنة الوكيل جارية..."
+
+msgid "Could not check for updates"
+msgstr "لا يمكن التحقق من وجود تحديثات"
 
 msgid "Could not load channels - proxy not responding"
 msgstr "تعذر تحميل القنوات - الوكيل لا يستجيب"
@@ -388,12 +441,14 @@ msgstr "لا يمكن تحديث المفضلة"
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "الدول: %(generated)d/%(total)d"
 
+msgid "Country"
+msgstr "البلد"
+
 msgid "Country: %s"
 msgstr "الدولة: %s"
 
-#, fuzzy
 msgid "Create the EPG source for EPGImport with Vavoo program data and enable it there after each export."
-msgstr "إنشاء مصدر EPG لـ EPGImport مع بيانات برنامج Vavoo"
+msgstr "قم بإنشاء مصدر EPG لـ EPGImport باستخدام بيانات برنامج Vavoo وقم بتمكينه هناك بعد كل عملية تصدير."
 
 msgid "Credits:"
 msgstr "الإبداع:"
@@ -413,6 +468,9 @@ msgstr "حذف رقم"
 msgid "Delete a letter"
 msgstr "حذف حرف"
 
+msgid "Delete the alert"
+msgstr "حذف التنبيه"
+
 msgid "Deleted"
 msgstr "تم الحذف"
 
@@ -422,12 +480,17 @@ msgstr "هل تريد تصدير هذه الباقة؟"
 msgid "Do you want to fix the cache format?"
 msgstr "هل تريد إصلاح تنسيق ذاكرة التخزين المؤقت؟"
 
+msgid "Documentaries"
+msgstr "أفلام وثائقية"
+
 msgid "Done"
 msgstr "منتهي"
 
-#, fuzzy
+msgid "Download the channel list again: the proxy restarts. A channel playing now stops for a moment."
+msgstr "قم بتنزيل قائمة القنوات مرة أخرى: تتم إعادة تشغيل الوكيل. تتوقف القناة التي يتم تشغيلها الآن للحظة."
+
 msgid "EPG import already running"
-msgstr "Vavoo قيد التشغيل بالفعل."
+msgstr "EPG الاستيراد قيد التشغيل بالفعل"
 
 msgid "EPG import started"
 msgstr "بدأ استيراد EPG"
@@ -441,9 +504,8 @@ msgstr "اكتملت معالجة دليل البرامج الإلكتروني (
 msgid "EPG processing completed for {} channels"
 msgstr "اكتملت معالجة دليل البرامج الإلكتروني لـ {} قناة"
 
-#, fuzzy
 msgid "EPG/Bouquet update interval (minutes):"
-msgstr "فاصل التحديث (بالدقائق):"
+msgstr "EPG/الفاصل الزمني لتحديث الباقة (بالدقائق):"
 
 msgid "EPGImport plugin not found: {}"
 msgstr "لم يتم العثور على البرنامج المساعد EPGImport: {}"
@@ -453,6 +515,9 @@ msgstr "مخرج"
 
 msgid "EXIT / BACK"
 msgstr "خروج / عودة"
+
+msgid "EXIT: close"
+msgstr "الخروج: قريب"
 
 msgid "Earlier"
 msgstr "سابقًا"
@@ -465,6 +530,9 @@ msgstr "أدخل نصا للبحث..."
 
 msgid "Enter the PIN"
 msgstr "أدخل رقم التعريف الشخصي"
+
+msgid "Episodes no longer recorded: {}"
+msgstr "لم تعد الحلقات مسجلة: {}"
 
 msgid "Error"
 msgstr "خطأ"
@@ -481,8 +549,13 @@ msgstr "خطأ في بدء تشغيل القناة"
 msgid "Error: %s"
 msgstr "خطأ: %s"
 
-msgid "Execution progress"
-msgstr "تقدم التنفيذ"
+msgid "Every episode recorded: {}"
+msgstr "كل حلقة تم تسجيلها: {}"
+
+msgid ""
+"Execution progress\n"
+"\n"
+msgstr "تقدم التنفيذ\n\n"
 
 msgid "Exit"
 msgstr "مخرج"
@@ -490,23 +563,20 @@ msgstr "مخرج"
 msgid "Exit and reopen the plugin to see the new background."
 msgstr "اخرج من المكوّن الإضافي وأعد فتحه لرؤية الخلفية الجديدة."
 
-#, fuzzy
 msgid "Exit and reopen the plugin to see the new look."
-msgstr "اخرج من المكوّن الإضافي وأعد فتحه لرؤية الخلفية الجديدة."
+msgstr "اخرج من المكوّن الإضافي وأعد فتحه لرؤية المظهر الجديد."
 
 msgid "Export failed: {}"
 msgstr "فشل التصدير: {}"
 
-#, fuzzy
 msgid "Export favourites as a bouquet"
-msgstr "- باقات الدول"
+msgstr "تصدير المفضلة كباقة"
 
 msgid "Export started. Bouquet will be available shortly."
 msgstr "بدأ التصدير. ستكون الباقة متاحة قريبا."
 
-#, fuzzy
 msgid "Export this country as a bouquet"
-msgstr "- باقات الدول"
+msgstr "تصدير هذا البلد كباقة"
 
 msgid "Factory reset"
 msgstr "إعادة ضبط المصنع"
@@ -524,13 +594,16 @@ msgid ""
 "Factory reset: delete the favourites, recently watched, timers, Parental Control and its PIN, every setting, the Vavoo bouquets, the EPG files and the caches, and start again from the welcome?\n"
 "\n"
 "Your recordings and backups stay."
-msgstr "إعادة ضبط المصنع: حذف المفضلة، التي تمت مشاهدتها مؤخرًا، والمؤقتات، والرقابة الأبوية ورمز PIN الخاص بها، وكل إعداد، وباقات Vavoo، وملفات EPG وذاكرة التخزين المؤقت، والبدء من جديد من الترحيب؟\n\nتبقى التسجيلات والنسخ الاحتياطية الخاصة بك."
+msgstr ""
+"إعادة ضبط المصنع: حذف المفضلة، التي تمت مشاهدتها مؤخرًا، والمؤقتات، والرقابة الأبوية ورمز PIN الخاص بها، وكل إعداد، وباقات Vavoo، وملفات EPG وذاكرة التخزين المؤقت، والبدء من جديد من الترحيب؟\n"
+"\n"
+"تبقى التسجيلات والنسخ الاحتياطية الخاصة بك."
 
 msgid "Failed to refresh proxy token"
 msgstr "فشل تحديث رمز الوكيل"
 
-msgid "Failed to refresh proxy:"
-msgstr "فشل تحديث الوكيل:"
+msgid "Failed to refresh proxy: "
+msgstr "فشل تحديث الوكيل: "
 
 msgid "Failed: %(failed)d"
 msgstr "فشل: %(failed)d"
@@ -541,28 +614,23 @@ msgstr "مفضل"
 msgid "Favourites"
 msgstr "المفضلة"
 
-#, fuzzy
 msgid "Favourites bouquet removed"
-msgstr "المفضلة"
+msgstr "تمت إزالة باقة المفضلة"
 
-#, fuzzy
 msgid "Favourites bouquet: {} channels"
-msgstr "تم العثور: {} قناة"
+msgstr "باقة المفضلة: {} القنوات"
 
-#, fuzzy
 msgid "Favourites by country"
-msgstr "المفضلة"
+msgstr "المفضلة حسب البلد"
 
-#, fuzzy
 msgid "Favourites cleared"
-msgstr "المفضلة"
+msgstr "تم مسح المفضلة"
 
-msgid "Fewer settings"
-msgstr "إعدادات أقل"
+msgid "Favourites from the phone"
+msgstr "المفضلة من الهاتف"
 
-#, fuzzy
 msgid "Fix EPG cache"
-msgstr "إصلاح ذاكرة التخزين المؤقت"
+msgstr "إصلاح EPG ذاكرة التخزين المؤقت"
 
 msgid "Fixing cache format..."
 msgstr "إصلاح تنسيق ذاكرة التخزين المؤقت..."
@@ -585,6 +653,9 @@ msgstr "تمت إزالة المجلد {} - وتبقى قنواته في الم�
 msgid "Force proxy refresh?"
 msgstr "فرض تحديث الوكيل؟"
 
+msgid "Free software under the GNU General Public License version 2 or later."
+msgstr "برنامج مجاني بموجب رخصة جنو العامة الإصدار 2 أو الأحدث."
+
 msgid "Full Screen"
 msgstr "شاشة كاملة"
 
@@ -602,6 +673,9 @@ msgstr "أخضر / لعب"
 
 msgid "GREEN / TEXT"
 msgstr "أخضر / نص"
+
+msgid "GREEN: {}"
+msgstr "الأخضر: {}"
 
 msgid "Geil only"
 msgstr "جيل فقط"
@@ -624,9 +698,8 @@ msgstr "إنشاء ملفات .m3u وحفظها على الجهاز %s؟"
 msgid "Generate .m3u files for ALL %d countries?"
 msgstr "إنشاء ملفات .m3u لجميع %d دولة؟"
 
-#, fuzzy
 msgid "Go to that channel"
-msgstr "خطأ في بدء تشغيل القناة"
+msgstr "اذهب إلى تلك القناة"
 
 msgid "Go to that row"
 msgstr "اذهب إلى هذا الصف"
@@ -673,6 +746,9 @@ msgstr "لوحة المفاتيح"
 msgid "Keys"
 msgstr "مفاتيح"
 
+msgid "Kids"
+msgstr "أطفال"
+
 msgid "LEFT"
 msgstr "غادر"
 
@@ -700,15 +776,11 @@ msgstr "آخر تحديث للقناة: %s"
 msgid "Later"
 msgstr "لاحقاً"
 
-#, fuzzy
 msgid "Licences"
-msgstr "الترخيص:"
+msgstr "التراخيص"
 
-msgid "License:"
-msgstr "الترخيص:"
-
-msgid "License: CC BY-NC-SA 4.0"
-msgstr "الترخيص: CC BY-NC-SA 4.0"
+msgid "License: "
+msgstr "الترخيص: "
 
 msgid "Link in Main Menu"
 msgstr "رابط في القائمة الرئيسية"
@@ -719,20 +791,20 @@ msgstr "قائمة"
 msgid "Live"
 msgstr "يعيش"
 
-#, fuzzy
 msgid "Loading EPG..."
-msgstr "جاري تحديث EPG..."
+msgstr "جارٍ التحميل EPG..."
 
-#, fuzzy
 msgid "Loading channels..."
-msgstr "جاري تحديث EPG..."
+msgstr "جاري تحميل القنوات..."
 
 msgid "Loading programme guide..."
 msgstr "جارٍ تحميل دليل البرامج..."
 
-#, fuzzy
+msgid "Loading the guides..."
+msgstr "جارٍ تحميل الأدلة..."
+
 msgid "Loading..."
-msgstr "جاري تحديث EPG..."
+msgstr "جار التحميل..."
 
 msgid "Loading…"
 msgstr "تحميل…"
@@ -740,20 +812,24 @@ msgstr "تحميل…"
 msgid "Local only (127.0.0.1) - this device only"
 msgstr "محلي فقط (127.0.0.1) - هذا الجهاز فقط"
 
-#, fuzzy
 msgid "Lock adult channels"
-msgstr "(%d قناة)؟"
+msgstr "قفل قنوات الكبار"
 
 msgid ""
 "Lock the adult channels with a PIN?\n"
 "(Settings → Parental Control can change it later.)"
-msgstr "قفل قنوات الكبار بالرقم السري؟\n(الإعدادات → يمكن تغيير الرقابة الأبوية لاحقًا.)"
+msgstr ""
+"قفل قنوات الكبار بالرقم السري؟\n"
+"(الإعدادات → يمكن تغيير الرقابة الأبوية لاحقًا.)"
 
 msgid "Lock the settings"
 msgstr "قفل الإعدادات"
 
 msgid "Locked"
 msgstr "مغلق"
+
+msgid "Looks for a newer version of the plugin and offers to install it."
+msgstr "يبحث عن إصدار أحدث من البرنامج المساعد ويعرض تثبيته."
 
 msgid "M3U file generated successfully!"
 msgstr "تم إنشاء ملف M3U بنجاح!"
@@ -773,17 +849,14 @@ msgstr "يتحرك"
 msgid "Move it to that place"
 msgstr "نقله إلى ذلك المكان"
 
-#, fuzzy
 msgid "Move the channel"
-msgstr "الرجاء تجربة قناة أخرى."
+msgstr "حرك القناة"
 
-#, fuzzy
 msgid "Move the country"
-msgstr "إظهار/إخفاء البلد"
+msgstr "تحرك البلاد"
 
-#, fuzzy
 msgid "Move this country"
-msgstr "- باقات الدول"
+msgstr "تحرك هذا البلد"
 
 msgid "Movie Services Reference"
 msgstr "مرجع خدمات الأفلام"
@@ -791,12 +864,14 @@ msgstr "مرجع خدمات الأفلام"
 msgid "Movie folder ({})"
 msgstr "مجلد الفيلم ({})"
 
+msgid "Movies"
+msgstr "أفلام"
+
 msgid "Moving {}: ▲▼, ◄► a page, a number; OK to finish"
 msgstr "متحرك {}: ▲▼، ◄► صفحة، رقم؛ موافق على الانتهاء"
 
-#, fuzzy
 msgid "Moving {}: ▲▼; OK to finish"
-msgstr "متحرك {}: ▲▼، ◄► صفحة، رقم؛ موافق على الانتهاء"
+msgstr "نقل {}: ▲▼; موافق على الانتهاء"
 
 msgid "Network (%s) - other devices on the LAN"
 msgstr "الشبكة (%s) - أجهزة أخرى على الشبكة المحلية (LAN)."
@@ -804,18 +879,35 @@ msgstr "الشبكة (%s) - أجهزة أخرى على الشبكة المحلي
 msgid "New PIN (4 digits)"
 msgstr "رقم التعريف الشخصي الجديد (4 أرقام)"
 
+msgid "New address"
+msgstr "عنوان جديد"
+
+msgid "New address (the old one stops working)"
+msgstr "العنوان الجديد (القديم يتوقف عن العمل)"
+
+msgid "New alert"
+msgstr "تنبيه جديد"
+
 msgid "New folder…"
 msgstr "مجلد جديد..."
 
-#, fuzzy
+msgid "New key"
+msgstr "مفتاح جديد"
+
 msgid "New version available: v{}"
-msgstr "لا توجد عناصر متاحة"
+msgstr "الإصدار الجديد متاح: v{}"
+
+msgid "News"
+msgstr "أخبار"
 
 msgid "Next"
 msgstr "التالي"
 
 msgid "Next / previous channel"
 msgstr "القناة التالية / السابقة"
+
+msgid "Next / previous section"
+msgstr "القسم التالي / السابق"
 
 msgid "No"
 msgstr "لا"
@@ -829,21 +921,17 @@ msgstr "لم يتم اكتشاف اتصال بالإنترنت. الرجاء ف�
 msgid "No PIN yet: nothing is locked until one is set."
 msgstr "لا يوجد رقم تعريف شخصي حتى الآن: لا شيء مقفل حتى يتم تعيين واحد."
 
-#, fuzzy
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
-msgstr "مصدر EPG فافو غير مفعل في EPGImport. الرجاء تفعيله في إعدادات EPGImport."
+msgstr "لم يتم العثور على مصادر EPG نشطة في EPGImport. الرجاء تمكين مصدر Vavoo في إعدادات EPGImport."
 
-#, fuzzy
 msgid "No backup found"
-msgstr "لم يتم العثور على قنوات"
+msgstr "لم يتم العثور على نسخة احتياطية"
 
-#, fuzzy
 msgid "No changelog provided."
-msgstr "لم يتم العثور على قنوات"
+msgstr "لم يتم توفير سجل التغيير."
 
-#, fuzzy
 msgid "No channels"
-msgstr "تم العثور: {} قناة"
+msgstr "لا توجد قنوات"
 
 msgid "No channels found"
 msgstr "لم يتم العثور على قنوات"
@@ -851,17 +939,14 @@ msgstr "لم يتم العثور على قنوات"
 msgid "No channels found for: %s"
 msgstr "لم يتم العثور على قنوات لـ: %s"
 
-#, fuzzy
 msgid "No channels watched yet"
-msgstr "لم يتم العثور على قنوات"
+msgstr "لم تتم مشاهدة أي قنوات حتى الآن"
 
-#, fuzzy
 msgid "No channels: {}"
-msgstr "لم يتم العثور على قنوات"
+msgstr "لا توجد قنوات: {}"
 
-#, fuzzy
 msgid "No favourites"
-msgstr "لا يوجد مفضلة بعد"
+msgstr "ليست هناك مفضلات"
 
 msgid "No favourites yet"
 msgstr "لا يوجد مفضلة بعد"
@@ -878,9 +963,8 @@ msgstr "لا توجد عناصر متاحة"
 msgid "No programme info available"
 msgstr "لا توجد معلومات البرنامج المتاحة"
 
-#, fuzzy
 msgid "No programme information"
-msgstr "لا توجد معلومات البرنامج المتاحة"
+msgstr "لا توجد معلومات البرنامج"
 
 msgid "No programme to record here"
 msgstr "لا يوجد برنامج للتسجيل هنا"
@@ -891,9 +975,6 @@ msgstr "لا يوجد اختيار"
 msgid "No valid channels for: %s"
 msgstr "لا توجد قنوات صالحة لـ: %s"
 
-msgid "Non-commercial use only, with attribution; changes shared under the same licence."
-msgstr "الاستخدام غير التجاري فقط، مع الإسناد؛ التغييرات المشتركة تحت نفس الترخيص."
-
 msgid "Normal"
 msgstr "طبيعي"
 
@@ -903,12 +984,14 @@ msgstr "غير متوفر على هذا المتلقي"
 msgid "Not now: a recording is running"
 msgstr "ليس الآن: التسجيل قيد التشغيل"
 
+msgid "Nothing found"
+msgstr "لم يتم العثور على شيء"
+
 msgid "Nothing is playing in the window"
 msgstr "لا يوجد شيء يلعب في النافذة"
 
-#, fuzzy
 msgid "Nothing to remove"
-msgstr "لا يوجد شيء يمكن إزالته من أجل: {}"
+msgstr "لا شيء لإزالة"
 
 msgid "Nothing to remove for: {}"
 msgstr "لا يوجد شيء يمكن إزالته من أجل: {}"
@@ -916,19 +999,17 @@ msgstr "لا يوجد شيء يمكن إزالته من أجل: {}"
 msgid "Nothing watched yet"
 msgstr "لم يشاهد أي شيء حتى الآن"
 
-msgid "Nothing yet: record from the player's options, or set a recording in the guide."
-msgstr "لا شيء حتى الآن: سجل من خيارات المشغل، أو قم بتعيين تسجيل في الدليل."
+msgid "Nothing yet: record from the player's options, set a recording in the guide, or YELLOW: an alert."
+msgstr "لا شيء بعد: قم بالتسجيل من خيارات المشغل، أو قم بتعيين تسجيل في الدليل، أو الأصفر: تنبيه."
 
-#, fuzzy
 msgid "Now"
-msgstr "الآن %s"
+msgstr "الآن"
 
 msgid "Now, the programme's actions"
 msgstr "والآن إجراءات البرنامج"
 
-#, fuzzy
 msgid "Now/Next in channel list"
-msgstr "العودة إلى قائمة القنوات."
+msgstr "الآن/التالي في قائمة القنوات"
 
 msgid "OK"
 msgstr "نعم"
@@ -951,19 +1032,17 @@ msgstr "شريط OK · CH± zap · GREEN fav · المصدر الأصفر · ا�
 msgid "OK plays the channel in the small window beside the list; OK again on it opens full screen (BLUE goes straight to full screen). Off: OK opens full screen at once."
 msgstr "OK يقوم بتشغيل القناة في النافذة الصغيرة بجانب القائمة؛ حسنًا مرة أخرى، يتم فتحه بملء الشاشة (ينتقل اللون الأزرق مباشرة إلى ملء الشاشة). إيقاف: OK يفتح ملء الشاشة مرة واحدة."
 
-#, fuzzy
 msgid "OK: Reload List"
-msgstr "إعادة تحميل الباقة"
+msgstr "موافق: إعادة تحميل القائمة"
 
-#, fuzzy
 msgid "OK: Settings (Catalog/Stream Source: Auto)"
-msgstr "الكتالوج/مصدر الدفق"
+msgstr "موافق: الإعدادات (الكتالوج/مصدر الدفق: تلقائي)"
 
 msgid "Off"
 msgstr "عن"
 
-msgid "On the last row: all settings / fewer"
-msgstr "في الصف الأخير: كافة الإعدادات / أقل"
+msgid "On now"
+msgstr "الآن"
 
 msgid "On {} - watch it?"
 msgstr "في {} - مشاهدته؟"
@@ -976,6 +1055,9 @@ msgstr "دولة محددة واحدة فقط"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "فتح (صف يفتح قائمة أو يقوم بشيء ما)"
+
+msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
+msgstr "فتحه بكاميرا الهاتف؛ احتفظ بالصفحة كإشارة مرجعية. الأخضر هناك: عنوان جديد (القديم يتوقف عن العمل)."
 
 msgid "Open the category"
 msgstr "افتح الفئة"
@@ -1016,9 +1098,11 @@ msgstr "PVR / ملف"
 msgid "Page up / down"
 msgstr "الصفحة لأعلى / لأسفل"
 
-#, fuzzy
 msgid "Parental Control"
-msgstr "رقم التعريف الشخصي للرقابة الأبوية"
+msgstr "الرقابة الأبوية"
+
+msgid "Parental control & recordings"
+msgstr "الرقابة الأبوية والتسجيلات"
 
 msgid "Pause"
 msgstr "يوقف"
@@ -1047,15 +1131,17 @@ msgstr "يلعب"
 msgid "Play in the window (again: full screen)"
 msgstr "اللعب في النافذة (مرة أخرى: ملء الشاشة)"
 
-#, fuzzy
 msgid "Play the channel"
-msgstr "الرجاء تجربة قناة أخرى."
+msgstr "تشغيل القناة"
 
 msgid "Play the recording"
 msgstr "قم بتشغيل التسجيل"
 
-msgid "Play the recording / cancel the timer"
-msgstr "تشغيل التسجيل / إلغاء الموقت"
+msgid "Play the recording / cancel the timer / delete the alert"
+msgstr "تشغيل التسجيل / إلغاء المؤقت / حذف التنبيه"
+
+msgid "Player"
+msgstr "لاعب"
 
 msgid "Playlist Access Key (optional)"
 msgstr "مفتاح الوصول إلى قائمة التشغيل (اختياري)"
@@ -1063,9 +1149,8 @@ msgstr "مفتاح الوصول إلى قائمة التشغيل (اختياري
 msgid "Position of Vavoo bouquets in the main list"
 msgstr "موضع باقات Vavoo في القائمة الرئيسية"
 
-#, fuzzy
 msgid "Press GREEN to type, YELLOW to delete"
-msgstr "اضغط زر TEXT للكتابة، BACKSPACE للحذف"
+msgstr "اضغط على اللون الأخضر للكتابة، وعلى اللون الأصفر للحذف"
 
 msgid "Press again to confirm"
 msgstr "اضغط مرة أخرى للتأكيد"
@@ -1075,6 +1160,9 @@ msgstr "اضغط مرة أخرى للحذف"
 
 msgid "Preview Window"
 msgstr "نافذة المعاينة"
+
+msgid "Previous / next theme"
+msgstr "الموضوع السابق / التالي"
 
 msgid "Prism - Vavoo's violet"
 msgstr "المنشور - البنفسجي فافو"
@@ -1088,9 +1176,8 @@ msgstr "برنامج"
 msgid "Programme guide"
 msgstr "دليل البرنامج"
 
-#, fuzzy
 msgid "Programme guide of the favourites"
-msgstr "لا يمكن تحديث المفضلة"
+msgstr "دليل البرامج المفضلة"
 
 msgid "Proxy is not running. Please start the proxy first."
 msgstr "الوكيل لا يعمل. الرجاء تشغيل الوكيل أولا."
@@ -1122,6 +1209,9 @@ msgstr "أحمر / تسجيل"
 msgid "RED / STOP / EXIT / BACK"
 msgstr "أحمر / توقف / خروج / رجوع"
 
+msgid "Ready: the page works while this setting is on."
+msgstr "جاهز: تعمل الصفحة أثناء تشغيل هذا الإعداد."
+
 msgid "Really close without saving settings?"
 msgstr "هل تريد الإغلاق دون حفظ الإعدادات؟"
 
@@ -1133,6 +1223,12 @@ msgstr "سِجِلّ"
 
 msgid "Record (again: stop)"
 msgstr "سجل (مرة أخرى: توقف)"
+
+msgid "Record every episode"
+msgstr "سجل كل حلقة"
+
+msgid "Record every programme with it"
+msgstr "سجل كل برنامج معه"
 
 msgid "Record the highlighted channel (again: stop)"
 msgstr "سجل القناة المميزة (مرة أخرى: توقف)"
@@ -1176,79 +1272,68 @@ msgstr "مجلد التسجيلات: {}"
 msgid "Refresh token"
 msgstr "تحديث الرمز المميز"
 
-#, fuzzy
 msgid "Reload List"
-msgstr "إعادة تحميل الباقة"
+msgstr "إعادة تحميل القائمة"
 
-#, fuzzy
 msgid "Reload bouquets"
-msgstr "إعادة تحميل الباقة"
+msgstr "إعادة تحميل باقات"
 
 msgid "Reload bouquets and service list?"
 msgstr "تحديث الباقات وقائمة الخدمات؟"
 
-#, fuzzy
 msgid "Reload failed: {}"
-msgstr "فشل التصدير: {}"
+msgstr "فشلت عملية إعادة التحميل: {}"
 
-#, fuzzy
 msgid "Reload the channel list?"
-msgstr "العودة إلى قائمة القنوات."
+msgstr "هل تريد إعادة تحميل قائمة القنوات؟"
 
-#, fuzzy
 msgid "Reloading channel list..."
-msgstr "العودة إلى قائمة القنوات."
+msgstr "جارٍ إعادة تحميل قائمة القنوات..."
 
 msgid "Remind me"
 msgstr "ذكرني"
 
-#, fuzzy
-msgid "Reminder set: {}"
-msgstr "فشل التصدير: {}"
+msgid "Remind me of every programme with it"
+msgstr "ذكرني بكل برنامج به"
 
-msgid "Reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
-msgstr "التذكيرات والتسجيلات (●) الموجودة في الدليل، والتسجيلات الموجودة على القرص. موافق: تشغيل (أو إلغاء مؤقت) - أخضر: حذف."
+msgid "Reminder set: {}"
+msgstr "مجموعة التذكير: {}"
 
 msgid "Reminders and recordings set in the guide, and the recordings on the disk. OK: play (or cancel a timer) - GREEN: delete."
 msgstr "التذكيرات والتسجيلات المحددة في الدليل، والتسجيلات الموجودة على القرص. موافق: تشغيل (أو إلغاء مؤقت) - أخضر: حذف."
 
+msgid "Remote in the browser"
+msgstr "البعيد في المتصفح"
+
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "إزالة جميع باقات Vavoo؟"
 
-#, fuzzy
 msgid "Remove Fav"
-msgstr "يزيل"
+msgstr "إزالة المفضلة"
 
-#, fuzzy
 msgid "Remove all Vavoo bouquets"
-msgstr "إزالة جميع باقات Vavoo؟"
+msgstr "قم بإزالة جميع باقات Vavoo"
 
 msgid "Remove all favourite channels (asks to confirm)."
 msgstr "قم بإزالة جميع القنوات المفضلة (يطلب التأكيد)."
 
-#, fuzzy
 msgid "Remove all favourite channels?"
-msgstr "فشل التصدير: {}"
+msgstr "هل ترغب في إزالة جميع القنوات المفضلة؟"
 
-#, fuzzy
 msgid "Remove failed: {}"
-msgstr "فشل التصدير: {}"
+msgstr "فشلت الإزالة: {}"
 
-#, fuzzy
 msgid "Remove favourite"
-msgstr "فشل التصدير: {}"
+msgstr "إزالة المفضلة"
 
-#, fuzzy
 msgid "Remove folder"
-msgstr "فشل التصدير: {}"
+msgstr "إزالة المجلد"
 
-#, fuzzy
 msgid "Remove from favourites"
-msgstr "فشل التصدير: {}"
+msgstr "إزالة من المفضلة"
 
-#, fuzzy
 msgid "Remove from the list"
-msgstr "فشل التصدير: {}"
+msgstr "إزالة من القائمة"
 
 msgid "Remove the PIN (unlock everything)"
 msgstr "إزالة رقم التعريف الشخصي (فتح كل شيء)"
@@ -1256,28 +1341,23 @@ msgstr "إزالة رقم التعريف الشخصي (فتح كل شيء)"
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "هل تريد إزالة الباقة المصدرة لهذه الدولة/الفئة؟"
 
-#, fuzzy
 msgid "Remove the favourites bouquet"
-msgstr "- باقات الدول"
+msgstr "إزالة باقة المفضلة"
 
-#, fuzzy
 msgid "Remove the favourites bouquet from the channel list?"
-msgstr "فشل التصدير: {}"
+msgstr "إزالة باقة المفضلة من قائمة القنوات؟"
 
-#, fuzzy
 msgid "Remove this country's bouquet"
-msgstr "- باقات الدول"
+msgstr "إزالة باقة هذا البلد"
 
 msgid "Removed exported bouquet: {}"
 msgstr "تمت إزالة الباقة المصدرة: {}"
 
-#, fuzzy
 msgid "Removed from favourites"
-msgstr "فشل التصدير: {}"
+msgstr "تمت الإزالة من المفضلة"
 
-#, fuzzy
 msgid "Removed from favourites: {}"
-msgstr "فشل التصدير: {}"
+msgstr "تمت الإزالة من المفضلة: {}"
 
 msgid "Rename / delete the folder"
 msgstr "إعادة تسمية / حذف المجلد"
@@ -1309,9 +1389,8 @@ msgstr "تم الحفظ في: %(path)s"
 msgid "Saved in: %s"
 msgstr "تم الحفظ في: %s"
 
-#, fuzzy
 msgid "Saved: {}"
-msgstr "حالة الأحرف: {}"
+msgstr "تم الحفظ: {}"
 
 msgid "Saves the settings, the favourites (with folders and order), recently watched, the chosen sources and countries in /media/hdd, /media/usb or /media/mmc (else %s) - not parental control."
 msgstr "يحفظ الإعدادات والمفضلات (مع المجلدات والترتيب) والمصادر والبلدان المختارة التي تمت مشاهدتها مؤخرًا في /media/hdd أو /media/usb أو /media/mmc (أي %s) - وليس التحكم الأبوي."
@@ -1319,9 +1398,8 @@ msgstr "يحفظ الإعدادات والمفضلات (مع المجلدات و
 msgid "Schedule type:"
 msgstr "نوع الجدولة:"
 
-#, fuzzy
 msgid "Scheduled EPG/Bouquet Update:"
-msgstr "نوع الجدولة:"
+msgstr "تحديث مجدول EPG/الباقة:"
 
 msgid "Scheduled recording not started: {}"
 msgstr "لم يبدأ التسجيل المجدول: {}"
@@ -1335,13 +1413,11 @@ msgstr "بحث"
 msgid "Search Channels:"
 msgstr "بحث في القنوات:"
 
-#, fuzzy
 msgid "Search all channels"
-msgstr "بحث في القنوات:"
+msgstr "البحث في جميع القنوات"
 
-#, fuzzy
 msgid "Search {}"
-msgstr "بحث"
+msgstr "بحث {}"
 
 msgid "Search..."
 msgstr "بحث..."
@@ -1358,12 +1434,17 @@ msgstr "حدد عنوان IP الذي تريد استخدامه في روابط 
 msgid "Send Anonymous Statistics"
 msgstr "إرسال إحصائيات مجهولة"
 
+msgid "Series"
+msgstr "سلسلة"
+
+msgid "Series: {}"
+msgstr "السلسلة: {}"
+
 msgid "Set a PIN"
 msgstr "قم بتعيين رقم التعريف الشخصي"
 
-#, fuzzy
 msgid "Setting"
-msgstr "جارٍ إعادة التشغيل..."
+msgstr "الإعداد"
 
 msgid "Settings"
 msgstr "إعدادات"
@@ -1389,9 +1470,6 @@ msgstr "إظهار السجل (موافق للعرض)"
 msgid "Show all"
 msgstr "عرض الكل"
 
-msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
-msgstr "إظهار كل الإعدادات: مصادر القناة، والوكيل، واستيراد EPG، والباقات، وقوائم التشغيل، والسجل..."
-
 msgid "Show how many channels each country has, and how many favourites, in the main list."
 msgstr "أظهر عدد القنوات التي تمتلكها كل دولة وعدد القنوات المفضلة في القائمة الرئيسية."
 
@@ -1401,8 +1479,14 @@ msgstr "إظهار شعارات القنوات في القوائم والمشغ�
 msgid "Show the current and the next programme beside the channel list. The country's programme guide is downloaded when you open a country."
 msgstr "إظهار البرنامج الحالي والتالي بجانب قائمة القنوات. يتم تنزيل دليل البرامج الخاص بالبلد عند فتح بلد ما."
 
+msgid "Show the remote's QR code"
+msgstr "إظهار رمز الاستجابة السريعة لجهاز التحكم عن بعد"
+
 msgid "Show verbose DEBUG-level messages in vavoo.log (UI lifecycle, per-request detail). Takes effect immediately - leave off unless troubleshooting."
 msgstr "عرض رسائل مطولة على مستوى DEBUG في vavoo.log (دورة حياة واجهة المستخدم، تفاصيل لكل طلب). يسري مفعوله على الفور - اتركه ما لم يتم استكشاف الأخطاء وإصلاحها."
+
+msgid "Shows a QR code: open it with the phone's camera and Vavoo Stream (the Android app) sends its favourites and their folders to the box, over the home network."
+msgstr "يعرض رمز الاستجابة السريعة: افتحه باستخدام كاميرا الهاتف وسيرسل Vavoo Stream (تطبيق Android) مفضلاته ومجلداته إلى الصندوق عبر الشبكة المنزلية."
 
 msgid "Sleep timer"
 msgstr "توقيت النوم"
@@ -1419,32 +1503,35 @@ msgstr "مؤقت النوم: {} دقيقة"
 msgid "Source"
 msgstr "مصدر"
 
-#, fuzzy
 msgid "Source: {}"
-msgstr "خطأ: {}"
+msgstr "المصدر: {}"
 
 msgid "Space"
 msgstr "مسافة"
 
+msgid "Sport"
+msgstr "رياضة"
+
 msgid "Start EPG update now?"
 msgstr "بدء تحديث EPG الآن؟"
 
-#, fuzzy
 msgid "Start with last channel"
-msgstr "الباقة جاهزة مع {} قناة"
+msgstr "ابدأ بالقناة الأخيرة"
 
 msgid "Starting now: {}"
 msgstr "نبدأ الآن: {}"
 
-#, fuzzy
 msgid "Starting the proxy..."
-msgstr "جاري انتظار الوكيل..."
+msgstr "بدء الوكيل..."
 
 msgid "Stop a recording that is running"
 msgstr "إيقاف التسجيل قيد التشغيل"
 
 msgid "Stop recording"
 msgstr "توقف عن التسجيل"
+
+msgid "Stop recording every episode"
+msgstr "التوقف عن تسجيل كل حلقة"
 
 msgid "Stop the window"
 msgstr "أوقف النافذة"
@@ -1476,22 +1563,24 @@ msgstr "رقم التعريف الشخصي"
 msgid "The backup could not be saved"
 msgstr "لا يمكن حفظ النسخة الاحتياطية"
 
-#, fuzzy
-msgid "The channel before"
-msgstr "لم يتم العثور على قنوات"
+msgid "The box is on no local network: the phone cannot reach it."
+msgstr "الصندوق غير متصل بشبكة محلية: لا يمكن للهاتف الوصول إليه."
 
-#, fuzzy
+msgid "The channel before"
+msgstr "القناة من قبل"
+
 msgid "The channel list"
-msgstr "العودة إلى قائمة القنوات."
+msgstr "قائمة القنوات"
 
 msgid "The channel list is still loading..."
 msgstr "جاري تحميل قائمة القنوات..."
 
-#, fuzzy
 msgid "The channel watched last"
-msgstr "لا يمكن تشغيل هذه القناة"
+msgstr "شاهدت القناة اخيرا"
 
-#, fuzzy
+msgid "The countries of your favourites and of the channels you watch are shown here."
+msgstr "تظهر هنا البلدان المفضلة لديك والقنوات التي تشاهدها."
+
 msgid "The favourites"
 msgstr "المفضلة"
 
@@ -1501,7 +1590,6 @@ msgstr "لا يمكن كتابة باقة المفضلة"
 msgid "The favourites under a title per country, as in the favourites bouquet. Off: one list in your order."
 msgstr "المفضلة تحت عنوان لكل بلد، كما في باقة المفضلة. إيقاف: قائمة واحدة في طلبك."
 
-#, fuzzy
 msgid "The keyboard"
 msgstr "لوحة المفاتيح"
 
@@ -1510,6 +1598,9 @@ msgstr "ترخيص البرنامج المساعد والخطوط (SIL OFL)."
 
 msgid "The proxy restarts and downloads the list again. A channel playing now stops for a moment."
 msgstr "يقوم الوكيل بإعادة التشغيل وتنزيل القائمة مرة أخرى. تتوقف القناة التي يتم تشغيلها الآن للحظة."
+
+msgid "The remote is off (Settings -> Connection)."
+msgstr "جهاز التحكم عن بعد متوقف عن التشغيل (الإعدادات -> الاتصال)."
 
 msgid "The same PIN again"
 msgstr "نفس رقم التعريف الشخصي مرة أخرى"
@@ -1541,9 +1632,8 @@ msgstr "سيؤدي هذا إلى إزالة:"
 msgid "This will:"
 msgstr "هذا سوف:"
 
-#, fuzzy
 msgid "Time to start EPG/bouquet update:"
-msgstr "وقت بدء التحديث:"
+msgstr "وقت البدء EPG/تحديث الباقة:"
 
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "يوجد عدد كبير جدًا من أرقام التعريف الشخصية الخاطئة - حاول مرة أخرى خلال {} ثانية"
@@ -1557,27 +1647,26 @@ msgstr "إجمالي القنوات: %(total_channels)d"
 msgid "Type (as on a phone)"
 msgstr "اكتب (كما في الهاتف)"
 
+msgid "Type a word (3 letters or more) for an alert"
+msgstr "اكتب كلمة (3 أحرف أو أكثر) للتنبيه"
+
 msgid "UP / DOWN"
 msgstr "أعلى / أسفل"
 
 msgid "UP / DOWN, CH+ / CH-"
 msgstr "أعلى / أسفل، CH+ / CH-"
 
-#, fuzzy
 msgid "Update Available"
-msgstr "لا توجد عناصر متاحة"
+msgstr "التحديث متاح"
 
-#, fuzzy
 msgid "Update now?"
-msgstr "بدء تحديث EPG الآن؟"
+msgstr "التحديث الآن؟"
 
-#, fuzzy
 msgid "Update the favourites bouquet"
-msgstr "تمت الإضافة إلى المفضلة: {}"
+msgstr "تحديث باقة المفضلة"
 
-#, fuzzy
 msgid "Updating Vavoo Stream Live..."
-msgstr "بث مباشر فافو"
+msgstr "جارٍ تحديث Vavoo Stream المباشر..."
 
 msgid "Vavoo EPG source is not enabled in EPGImport. Please enable it in EPGImport settings."
 msgstr "مصدر EPG فافو غير مفعل في EPGImport. الرجاء تفعيله في إعدادات EPGImport."
@@ -1591,8 +1680,8 @@ msgstr "سجل فافو"
 msgid "Vavoo Stream Live"
 msgstr "بث مباشر فافو"
 
-msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License CC BY-NC-SA 4.0."
-msgstr "Vavoo Stream Live %s بواسطة Lululla & Qu4k3 - ترخيص CC BY-NC-SA 4.0."
+msgid "Vavoo Stream Live %s by Lululla & Qu4k3 - License GNU GPL v2 or later."
+msgstr "Vavoo Stream Live %s بواسطة Lululla & Qu4k3 - ترخيص GNU GPL v2 أو الأحدث."
 
 msgid "Vavoo Stream Live - Information"
 msgstr "بث مباشر فافو - معلومات"
@@ -1609,12 +1698,11 @@ msgstr "Vavoo قيد التشغيل بالفعل."
 msgid "Vavoo/Kool only"
 msgstr "فافو/كول فقط"
 
-#, fuzzy
 msgid "Version and channels"
-msgstr "تم العثور: {} قناة"
+msgstr "النسخة والقنوات"
 
-msgid "Version:"
-msgstr "الإصدار:"
+msgid "Version: "
+msgstr "الإصدار: "
 
 msgid "View Favourites (Ok to open)"
 msgstr "عرض المفضلة (موافق للفتح)"
@@ -1622,12 +1710,17 @@ msgstr "عرض المفضلة (موافق للفتح)"
 msgid "View the last 200 lines of %s."
 msgstr "عرض آخر 200 سطر من %s."
 
+msgid "Waiting for the phone..."
+msgstr "في انتظار الهاتف..."
+
+msgid "Waiting for the proxy..."
+msgstr "في انتظار الوكيل..."
+
 msgid "Watch"
 msgstr "يشاهد"
 
-#, fuzzy
 msgid "Watch the channel"
-msgstr "الرجاء تجربة قناة أخرى."
+msgstr "شاهد القناة"
 
 msgid "Welcome to Vavoo Proxy with EPG support"
 msgstr "مرحبًا بك في Vavoo Proxy الذي يدعم EPG"
@@ -1638,12 +1731,14 @@ msgstr "مرحباً! اختر نظرة"
 msgid "Welcome! Choose the countries for the main list (OK shows or hides one), then GREEN saves. Settings → Choose countries changes it later."
 msgstr "مرحباً! اختر البلدان للقائمة الرئيسية (موافق لإظهار أو إخفاء واحدة)، ثم يحفظ اللون الأخضر. الإعدادات → اختر البلدان وقم بتغييرها لاحقًا."
 
+msgid "What your countries' channels show now."
+msgstr "ما تعرضه قنوات بلدانكم الآن."
+
 msgid "Where recordings go: Enigma2's movie folder, or another disk. They also show in the box's own movie list."
 msgstr "أين تذهب التسجيلات: مجلد الفيلم الخاص بـ Enigma2، أو قرص آخر. تظهر أيضًا في قائمة الأفلام الخاصة بالمربع."
 
-#, fuzzy
 msgid "Which service to load channels and streams from. Auto tries Geil first and falls back to Vavoo if it's unavailable; the other two options pin it to exactly that one source - while it gives no list, the saved one (or the other service's) is used meanwhile. Takes effect on save (restarts the proxy if it's running)."
-msgstr "الخدمة التي يتم تحميل القنوات والبث منها. يقوم Auto بتجربة Geil أولاً ويعود إلى Vavoo إذا لم يكن متاحًا؛ الخياران الآخران يعلقانه على هذا المصدر بالضبط. يسري مفعوله عند الحفظ (إعادة تشغيل الوكيل إذا كان قيد التشغيل)."
+msgstr "الخدمة التي يتم تحميل القنوات والبث منها. يقوم Auto بتجربة Geil أولاً ويعود إلى Vavoo إذا لم يكن متاحًا؛ الخياران الآخران يعلقانه على هذا المصدر بالضبط - على الرغم من أنه لا يقدم قائمة، يتم استخدام المصدر المحفوظ (أو الخدمة الأخرى) في هذه الأثناء. يسري مفعوله عند الحفظ (إعادة تشغيل الوكيل إذا كان قيد التشغيل)."
 
 msgid "While a channel is paused it is recorded on the disk: play goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)."
 msgstr "أثناء إيقاف القناة مؤقتًا، يتم تسجيلها على القرص: يستمر التشغيل من حيث توقفت مؤقتًا، ويتحرك لليسار / لليمين ذهابًا وإيابًا، ويعود EXIT إلى البث المباشر (حتى ساعتين)."
@@ -1666,16 +1761,17 @@ msgstr "أصفر / نص"
 msgid "Yes"
 msgstr "نعم"
 
-#, fuzzy
 msgid "Yes, update now"
-msgstr "بدء تحديث EPG الآن؟"
+msgstr "نعم، قم بالتحديث الآن"
 
 msgid "You can start it from the menu or by pressing the TEXT button."
 msgstr "يمكنك تشغيله من القائمة أو بالضغط على زر TEXT."
 
-#, fuzzy
+msgid "You have the latest version (v{})"
+msgstr "لديك الإصدار الأحدث (v{})"
+
 msgid "all channels"
-msgstr "القنوات"
+msgstr "جميع القنوات"
 
 msgid "fixed time"
 msgstr "وقت محدد"
@@ -1704,13 +1800,20 @@ msgstr "التسجيل - اضغط على تشغيل للمتابعة"
 msgid "v{} -> v{}"
 msgstr "ت{} -> ت{}"
 
-#, fuzzy
-msgid "{} channels"
-msgstr "تم العثور: {} قناة"
+msgid "{}  ·  {} programmes in {}"
+msgstr "{} · {} البرامج في {}"
 
-#, fuzzy
+msgid "{} alerts"
+msgstr "{} التنبيهات"
+
+msgid "{} channels"
+msgstr "{} القنوات"
+
 msgid "{} countries"
-msgstr "جميع الدول (%d)"
+msgstr "{} البلدان"
+
+msgid "{} favourites received ({} new) - send again from another phone, or EXIT"
+msgstr "{} المفضلة التي تم استلامها ({} جديدة) - أرسل مرة أخرى من هاتف آخر، أو قم بالخروج"
 
 msgid "{} found"
 msgstr "{} وجد"
@@ -1718,9 +1821,8 @@ msgstr "{} وجد"
 msgid "{} free"
 msgstr "{} حر"
 
-#, fuzzy
 msgid "{} left out (Parental Control)"
-msgstr "رقم التعريف الشخصي للرقابة الأبوية"
+msgstr "{} تم استبعاده (الرقابة الأبوية)"
 
 msgid "{} min"
 msgstr "{} دقيقة"
@@ -1743,16 +1845,14 @@ msgstr "{} مصادر"
 msgid "● REC · {} min"
 msgstr "● التسجيل · {} دقيقة"
 
-#, fuzzy
 msgid "★ Favourites"
-msgstr "المفضلة"
+msgstr "★ المفضلة"
 
 msgid "✗ Error"
 msgstr "✗ خطأ"
 
-#, fuzzy
 msgid "✗ No channels"
-msgstr "تم العثور: {} قناة"
+msgstr "✗ لا توجد قنوات"
 
 msgid "✗ Proxy Error"
 msgstr "✗ خطأ في الوكيل"
@@ -1765,6 +1865,33 @@ msgstr "✗ الوكيل غير متصل"
 
 msgid "✗ Restart Failed"
 msgstr "✗ فشلت عملية إعادة التشغيل"
+
+#~ msgid "- Commercial use is strictly prohibited"
+#~ msgstr "- الاستخدام التجاري ممنوع منعا باتا"
+
+#~ msgid "- Redistribution must maintain attribution"
+#~ msgstr "- يجب أن تحتفظ إعادة التوزيع بالإسناد"
+
+#~ msgid "All settings ({} more)"
+#~ msgstr "جميع الإعدادات ({} المزيد)"
+
+#~ msgid "Back to the settings most people change."
+#~ msgstr "العودة إلى الإعدادات التي يغيرها معظم الأشخاص."
+
+#~ msgid "Fewer settings"
+#~ msgstr "إعدادات أقل"
+
+#~ msgid "License: CC BY-NC-SA 4.0"
+#~ msgstr "الترخيص: CC BY-NC-SA 4.0"
+
+#~ msgid "Non-commercial use only, with attribution; changes shared under the same licence."
+#~ msgstr "الاستخدام غير التجاري فقط، مع الإسناد؛ التغييرات المشتركة تحت نفس الترخيص."
+
+#~ msgid "On the last row: all settings / fewer"
+#~ msgstr "في الصف الأخير: كافة الإعدادات / أقل"
+
+#~ msgid "Show every setting: the channel sources, the proxy, EPG import, bouquets, playlists, the log..."
+#~ msgstr "إظهار كل الإعدادات: مصادر القناة، والوكيل، واستيراد EPG، والباقات، وقوائم التشغيل، والسجل..."
 
 #~ msgid "Case: {}"
 #~ msgstr "حالة الأحرف: {}"
@@ -1803,9 +1930,6 @@ msgstr "✗ فشلت عملية إعادة التشغيل"
 
 #~ msgid "Enter parental control PIN"
 #~ msgstr "أدخل رقم التعريف الشخصي (PIN) الخاص بالرقابة الأبوية"
-
-#~ msgid "Export"
-#~ msgstr "تصدير"
 
 #~ msgid "Incorrect PIN"
 #~ msgstr "رقم التعريف الشخصي غير صحيح"

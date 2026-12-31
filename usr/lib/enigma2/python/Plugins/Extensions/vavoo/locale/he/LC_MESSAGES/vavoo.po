@@ -385,9 +385,8 @@ msgstr "הפניה לשירותי סרטים"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "רשת (%s) - התקנים אחרים ברשת ה-LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "אין פריטים זמינים"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "לא נמצא תוסף IMDb/TMDB"

@@ -384,9 +384,8 @@ msgstr "Referenza għas-Servizzi tal-films"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Netwerk (%s) - tagħmir ieħor fuq il-LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Ebda oġġetti disponibbli"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Ma nstab l-ebda plugin IMDb/TMDB"

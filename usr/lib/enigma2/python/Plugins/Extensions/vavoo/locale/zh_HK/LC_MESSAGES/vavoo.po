@@ -128,9 +128,8 @@ msgstr "底部"
 msgid "Bouquet Position in List"
 msgstr "节目列表在列表中的位置"
 
-#, fuzzy
 msgid "Bouquet creation error: {}"
-msgstr "节目列表创建错误: %s"
+msgstr ""
 
 #, fuzzy
 msgid "Bouquet ready with {} channels"
@@ -161,16 +160,14 @@ msgstr "取消执行？"
 msgid "Case: {}"
 msgstr "大小写: {}"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "频道: %d"
+msgstr ""
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "變更日誌：（{}/{}，使用向上/向下）"
 
-#, fuzzy
 msgid "Channels"
-msgstr "频道: %d"
+msgstr ""
 
 msgid "Channels: %d"
 msgstr "频道: %d"
@@ -246,13 +243,11 @@ msgstr "EPG導入開始"
 msgid "EPG is disabled. Please enable it in Vavoo settings first."
 msgstr "EPG 已禁用。请先在 Vavoo 设置中启用它。"
 
-#, fuzzy
 msgid "EPG processing completed (no matches)"
-msgstr "已完成 %d 个频道的 EPG 处理"
+msgstr ""
 
-#, fuzzy
 msgid "EPG processing completed for {} channels"
-msgstr "已完成 %d 个频道的 EPG 处理"
+msgstr ""
 
 #, fuzzy
 msgid "EPG/Bouquet update interval (minutes):"
@@ -270,9 +265,8 @@ msgstr "启用或禁用代理。"
 msgid "Enter text to search..."
 msgstr "输入要搜索的文本..."
 
-#, fuzzy
 msgid "Error"
-msgstr "错误: %s"
+msgstr ""
 
 #, fuzzy
 msgid "Error fixing cache: {}"
@@ -300,9 +294,8 @@ msgstr "退出並重新開啟插件即可看到新的背景。"
 msgid "Export"
 msgstr "导出"
 
-#, fuzzy
 msgid "Export failed: {}"
-msgstr "导出失败: %s"
+msgstr ""
 
 msgid "Export started. Bouquet will be available shortly."
 msgstr "导出已开始。节目列表将很快可用。"
@@ -395,9 +388,8 @@ msgstr "电影服务参考"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "網路 (%s) - LAN 上的其他設備"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "沒有可用的項目"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "找不到 IMDb/TMDB 插件"
@@ -504,9 +496,8 @@ msgstr "移除"
 msgid "Remove ALL Vavoo bouquets?"
 msgstr "移除所有 Vavoo 节目列表？"
 
-#, fuzzy
 msgid "Remove failed: {}"
-msgstr "导出失败: %s"
+msgstr ""
 
 msgid "Remove the exported bouquet for this country/category?"
 msgstr "刪除該國家/類別的導出花束？"

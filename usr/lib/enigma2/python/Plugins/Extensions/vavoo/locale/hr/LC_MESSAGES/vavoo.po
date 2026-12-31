@@ -385,9 +385,8 @@ msgstr "Referenca filmskih usluga"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Mreža (%s) - drugi uređaji na LAN-u"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Nema dostupnih stavki"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Nije pronađen dodatak za IMDb/TMDB"

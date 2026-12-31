@@ -385,9 +385,8 @@ msgstr "Filmiteenuste viide"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Võrk (%s) – muud kohtvõrgus olevad seadmed"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Ükski üksus pole saadaval"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB pistikprogrammi ei leitud"

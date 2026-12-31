@@ -384,9 +384,8 @@ msgstr "Elokuvapalveluiden viite"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Verkko (%s) - muut lähiverkon laitteet"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Ei kohteita saatavilla"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB-laajennusta ei löytynyt"

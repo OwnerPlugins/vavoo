@@ -385,9 +385,8 @@ msgstr "Справочник за филмови услуги"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Мрежа (%s) - други устройства в LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Няма налични артикули"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Не е намерен плъгин за IMDb/TMDB"

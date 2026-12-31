@@ -384,9 +384,8 @@ msgstr "Кино үйлчилгээний лавлагаа"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Сүлжээ (%s) - LAN дээрх бусад төхөөрөмжүүд"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Байгаа зүйл алга"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB залгаас олдсонгүй"

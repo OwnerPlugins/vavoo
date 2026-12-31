@@ -384,9 +384,8 @@ msgstr "كىنو مۇلازىمىتى پايدىلىنىش ماتېرىيالى"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "تور (%s) - LAN دىكى باشقا ئۈسكۈنىلەر"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "ھېچقانداق تۈر يوق"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb / TMDB قىستۇرمىسى تېپىلمىدى"

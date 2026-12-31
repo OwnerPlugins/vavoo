@@ -384,9 +384,8 @@ msgstr "ფილმის სერვისების მითითებ�
 msgid "Network (%s) - other devices on the LAN"
 msgstr "ქსელი (%s) - სხვა მოწყობილობები LAN-ზე"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "არ არის ხელმისაწვდომი ნივთები"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB დანამატი ვერ მოიძებნა"

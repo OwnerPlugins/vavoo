@@ -384,9 +384,8 @@ msgstr "פֿילם באַדינונגס רעפערענץ"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "נעץ (%s) - אנדערע דעוויסעס אויף די לאַן"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "קיין ייטאַמז בנימצא"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "קיין IMDb / TMDB פּלוגין געפֿונען"

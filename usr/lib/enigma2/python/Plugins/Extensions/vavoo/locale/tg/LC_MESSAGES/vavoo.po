@@ -384,9 +384,8 @@ msgstr "Маълумотнома дар бораи хидматҳои филм"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Шабака (%s) - дигар дастгоҳҳо дар LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Ягон ашё дастрас нест"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Ягон плагини IMDb/TMDB ёфт нашуд"

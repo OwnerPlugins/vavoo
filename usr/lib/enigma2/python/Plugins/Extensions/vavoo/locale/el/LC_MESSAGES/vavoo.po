@@ -385,9 +385,8 @@ msgstr "Αναφορά υπηρεσιών ταινιών"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Δίκτυο (%s) - άλλες συσκευές στο LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Δεν υπάρχουν διαθέσιμα στοιχεία"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Δεν βρέθηκε πρόσθετο IMDb/TMDB"

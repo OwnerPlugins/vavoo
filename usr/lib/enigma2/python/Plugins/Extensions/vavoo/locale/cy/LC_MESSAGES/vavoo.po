@@ -384,9 +384,8 @@ msgstr "Cyfeirnod Gwasanaethau Ffilm"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Rhwydwaith (%s) - dyfeisiau eraill ar y LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Dim eitemau ar gael"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Ni chanfuwyd ategyn IMDb/TMDB"

@@ -384,9 +384,8 @@ msgstr "ឯកសារយោងសេវាកម្មភាពយន្ត"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "បណ្តាញ (%s) - ឧបករណ៍ផ្សេងទៀតនៅលើបណ្តាញមូលដ្ឋាន"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "មិនមានធាតុដែលអាចប្រើបានទេ។"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "រកមិនឃើញកម្មវិធីជំនួយ IMDb/TMDB ទេ។"

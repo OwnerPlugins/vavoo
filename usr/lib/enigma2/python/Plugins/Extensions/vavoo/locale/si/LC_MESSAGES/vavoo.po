@@ -384,9 +384,8 @@ msgstr "චිත්‍රපට සේවා යොමුව"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "ජාලය (%s) - LAN මත අනෙකුත් උපාංග"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "අයිතම නොමැත"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb/TMDB ප්ලගිනයක් හමු නොවීය"

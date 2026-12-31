@@ -384,9 +384,8 @@ msgstr "Kino hyzmatlaryna salgylanma"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Tor (%s) - LAN-daky beýleki enjamlar"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Hiç zat ýok"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "IMDb / TMDB plugin tapylmady"

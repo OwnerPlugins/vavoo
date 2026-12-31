@@ -131,9 +131,8 @@ msgstr "Dole"
 msgid "Bouquet Position in List"
 msgstr "Pozícia kytice v zozname"
 
-#, fuzzy
 msgid "Bouquet creation error: {}"
-msgstr "Chyba pri vytváraní kytice: %s"
+msgstr ""
 
 #, fuzzy
 msgid "Bouquet ready with {} channels"
@@ -164,16 +163,14 @@ msgstr "Zrušiť exekúciu?"
 msgid "Case: {}"
 msgstr "Prípad: {}"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Kanály: %d"
+msgstr ""
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Denník zmien: ({}/{}, použite hore/dole)"
 
-#, fuzzy
 msgid "Channels"
-msgstr "Kanály: %d"
+msgstr ""
 
 msgid "Channels: %d"
 msgstr "Kanály: %d"
@@ -271,21 +268,18 @@ msgstr "Povoliť alebo zakázať server proxy."
 msgid "Enter text to search..."
 msgstr "Zadajte text na vyhľadávanie..."
 
-#, fuzzy
 msgid "Error"
-msgstr "Chyba: %s"
+msgstr ""
 
-#, fuzzy
 msgid "Error fixing cache: {}"
-msgstr "Chyba pri spustení kanála"
+msgstr ""
 
 #, fuzzy
 msgid "Error parsing data"
 msgstr "Chyba pri spustení kanála"
 
-#, fuzzy
 msgid "Error starting EPG update: {}"
-msgstr "Chyba pri spustení kanála"
+msgstr ""
 
 msgid "Error starting channel"
 msgstr "Chyba pri spustení kanála"
@@ -396,9 +390,8 @@ msgstr "Odkaz na filmové služby"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Sieť (%s) – ostatné zariadenia v sieti LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Nová verzia {version} je k dispozícii."
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Nebol nájdený žiadny doplnok IMDb/TMDB"
@@ -410,9 +403,8 @@ msgstr "Nebolo zistené žiadne internetové pripojenie. Skontrolujte svoju sie�
 msgid "No active EPG sources found in EPGImport. Please enable the Vavoo source in EPGImport settings."
 msgstr "Vavoo EPG zdroj nie je povolený v EPGImport. Povoľte ho v nastaveniach EPGImport."
 
-#, fuzzy
 msgid "No changelog provided."
-msgstr "Nenašli sa žiadne kanály: {}"
+msgstr ""
 
 msgid "No channels found"
 msgstr ""
@@ -478,11 +470,8 @@ msgstr "Proxy online – {} kanálov ✓"
 msgid "Proxy startup timeout (seconds)"
 msgstr "Časový limit spustenia servera proxy (v sekundách)"
 
-#, fuzzy
 msgid "Proxy token refreshed successfully"
-msgstr "Proxy token bol úspešne obnovený"
-"Proxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýProxy token bol úspešne obnovenýKytice Vavoo boli úspešne odstránené!\n"
-"(Odstránených súborov: %s)"
+msgstr ""
 
 msgid "Really close without saving settings?"
 msgstr "Naozaj zavrieť bez uloženia nastavení?"

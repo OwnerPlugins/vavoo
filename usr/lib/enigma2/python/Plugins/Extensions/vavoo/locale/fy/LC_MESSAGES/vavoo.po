@@ -158,9 +158,8 @@ msgstr "Eksekúsje annulearje?"
 msgid "Case: {}"
 msgstr "Geval: {}"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Kanalen: %d"
+msgstr ""
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr "Feroaringslog: ({}/{}, brûk omheech/ûnder)"
@@ -384,9 +383,8 @@ msgstr ""
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Netwurk (%s) - oare apparaten op it LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Gjin items beskikber"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Gjin IMDb/TMDB-plugin fûn"

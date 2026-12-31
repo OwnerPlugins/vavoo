@@ -131,9 +131,8 @@ msgstr "Bottom"
 msgid "Bouquet Position in List"
 msgstr "Bouquet Position in List"
 
-#, fuzzy
 msgid "Bouquet creation error: {}"
-msgstr "Bouquet creation error: %s"
+msgstr ""
 
 #, fuzzy
 msgid "Bouquet ready with {} channels"
@@ -164,16 +163,14 @@ msgstr "Cancel execution?"
 msgid "Case: {}"
 msgstr "Case: {}"
 
-#, fuzzy
 msgid "Changelog:"
-msgstr "Channels: %d"
+msgstr ""
 
 msgid "Changelog: ({}/{}, use up/down)"
 msgstr ""
 
-#, fuzzy
 msgid "Channels"
-msgstr "Channels: %d"
+msgstr ""
 
 msgid "Channels: %d"
 msgstr "Channels: %d"
@@ -270,21 +267,18 @@ msgstr ""
 msgid "Enter text to search..."
 msgstr "Enter text to search..."
 
-#, fuzzy
 msgid "Error"
-msgstr "Error: %s"
+msgstr ""
 
-#, fuzzy
 msgid "Error fixing cache: {}"
-msgstr "Error starting channel"
+msgstr ""
 
 #, fuzzy
 msgid "Error parsing data"
 msgstr "Error starting channel"
 
-#, fuzzy
 msgid "Error starting EPG update: {}"
-msgstr "Error starting channel"
+msgstr ""
 
 msgid "Error starting channel"
 msgstr "Error starting channel"
@@ -394,9 +388,8 @@ msgstr "Movie Services Reference"
 msgid "Network (%s) - other devices on the LAN"
 msgstr ""
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "New version {version} is available."
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr ""

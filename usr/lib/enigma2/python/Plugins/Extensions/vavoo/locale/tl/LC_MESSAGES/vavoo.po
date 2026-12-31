@@ -384,9 +384,8 @@ msgstr "Sanggunian sa Mga Serbisyo ng Pelikula"
 msgid "Network (%s) - other devices on the LAN"
 msgstr "Network (%s) - ibang mga device sa LAN"
 
-#, fuzzy
 msgid "New version available: v{}"
-msgstr "Walang available na item"
+msgstr ""
 
 msgid "No IMDb/TMDB plugin found"
 msgstr "Walang nakitang IMDb/TMDB plugin"
