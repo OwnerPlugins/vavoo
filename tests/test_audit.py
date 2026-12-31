@@ -523,5 +523,27 @@ check(
     "the tools it skips are never imported by the plugin (%s)" %
     imported)
 
+print("== every _() holds its text (what update_translations.py finds)")
+# The tool takes only _("...") literals: a text passed in a variable is
+# never translated (2.00's phone pages: no language had them).
+not_literal = []
+for name in sorted(os.listdir(PLUGIN)):
+    if not name.endswith(".py") or name in tools:
+        continue
+    with open(os.path.join(PLUGIN, name), "rb") as f:
+        tree = ast.parse(f.read(), name)
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not node.args or \
+                getattr(node.func, "id", None) != "_":
+            continue
+        first = node.args[0]
+        text = getattr(first, "s", None) if type(first).__name__ == "Str" \
+            else getattr(first, "value", None)
+        if type(first).__name__ not in ("Str", "Constant") or \
+                not isinstance(text, (type(u""), type(""))):
+            not_literal.append("%s:%d" % (name, node.lineno))
+check(not not_literal, "_() is given a literal text everywhere (%s)"
+      % not_literal)
+
 shutil.rmtree(TMP, ignore_errors=True)
 finish()

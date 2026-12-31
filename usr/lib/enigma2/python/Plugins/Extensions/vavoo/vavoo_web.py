@@ -222,20 +222,21 @@ def intent_link(host, port, key):
 
 
 def _texts():
-    """The page's words, in the box's language (the plugin's gettext)."""
+    """The page's words, in the box's language (the plugin's gettext).
+    Each a literal _("..."): update_translations.py finds only those."""
     try:
         from . import _
     except Exception:
         def _(text):
             return text
-    return dict((key, to_text(_(value))) for key, value in (
-        ("title", "Vavoo Stream: favourites to the box"),
-        ("text", "Open Vavoo Stream on this phone: it sends its "
-                 "favourites and their folders to the box."),
-        ("button", "Open Vavoo Stream"),
-        ("other", "The button does nothing? Try this link"),
-        ("install", "Vavoo Stream is the Android app: install it on the "
-                    "phone first."),
+    return dict((key, to_text(value)) for key, value in (
+        ("title", _("Vavoo Stream: favourites to the box")),
+        ("text", _("Open Vavoo Stream on this phone: it sends its "
+                   "favourites and their folders to the box.")),
+        ("button", _("Open Vavoo Stream")),
+        ("other", _("The button does nothing? Try this link")),
+        ("install", _("Vavoo Stream is the Android app: install it on "
+                      "the phone first.")),
     ))
 
 
@@ -671,41 +672,45 @@ def _channel_from(proxy, data):
 
 
 def _remote_texts():
+    """The remote's words, in the box's language. Each a literal
+    _("..."): update_translations.py finds only those (2.00 passed them
+    as variables, and no language had them)."""
     try:
         from . import _
     except Exception:
         def _(text):
             return text
     words = (
-        ("title", "Vavoo remote"),
-        ("favourites", "Favourites"), ("countries", "Countries"),
-        ("search", "Search"), ("onnow", "On now"),
-        ("recordings", "Recordings"),
-        ("play", "Play on the TV"), ("stop", "Stop"),
-        ("prev", "CH -"), ("next", "CH +"),
-        ("playing", "On the TV"), ("nothing", "Nothing plays in the plugin"),
-        ("search_hint", "Channel name (2 letters or more)"),
-        ("none", "Nothing here"), ("loading", "Loading..."),
-        ("error", "The box did not answer"),
-        ("added", "Added to the favourites"),
-        ("removed", "Removed from the favourites"),
-        ("sent", "Sent to the TV"),
-        ("standby", "The box is in standby"),
-        ("all", "All"), ("sport", "Sport"), ("movies", "Movies"),
-        ("series", "Series"), ("news", "News"), ("kids", "Kids"),
-        ("docs", "Documentaries"),
-        ("missing", "No guide in memory yet for: {}"),
-        ("alert", "New alert"),
-        ("alert_hint", "A word: a team, a series, a name"),
-        ("remind", "Remind me"), ("record", "Record"),
-        ("alert_set", "Alert set: {}"),
-        ("rules", "Alerts"), ("timers", "Timers"),
-        ("recs", "Recordings"), ("delete", "Delete"),
-        ("confirm", "Delete \"{}\"?"), ("deleted", "Deleted"),
-        ("rec_now", "Recording"), ("min", "{} min"),
-        ("back", "Back"), ("left", "{} min left"),
+        ("title", _("Vavoo remote")),
+        ("favourites", _("Favourites")), ("countries", _("Countries")),
+        ("search", _("Search")), ("onnow", _("On now")),
+        ("recordings", _("Recordings")),
+        ("play", _("Play on the TV")), ("stop", _("Stop")),
+        ("prev", _("CH -")), ("next", _("CH +")),
+        ("playing", _("On the TV")),
+        ("nothing", _("Nothing plays in the plugin")),
+        ("search_hint", _("Channel name (2 letters or more)")),
+        ("none", _("Nothing here")), ("loading", _("Loading...")),
+        ("error", _("The box did not answer")),
+        ("added", _("Added to the favourites")),
+        ("removed", _("Removed from the favourites")),
+        ("sent", _("Sent to the TV")),
+        ("standby", _("The box is in standby")),
+        ("all", _("All")), ("sport", _("Sport")), ("movies", _("Movies")),
+        ("series", _("Series")), ("news", _("News")), ("kids", _("Kids")),
+        ("docs", _("Documentaries")),
+        ("missing", _("No guide in memory yet for: {}")),
+        ("alert", _("New alert")),
+        ("alert_hint", _("A word: a team, a series, a name")),
+        ("remind", _("Remind me")), ("record", _("Record")),
+        ("alert_set", _("Alert set: {}")),
+        ("rules", _("Alerts")), ("timers", _("Timers")),
+        ("recs", _("Recordings")), ("delete", _("Delete")),
+        ("confirm", _("Delete \"{}\"?")), ("deleted", _("Deleted")),
+        ("rec_now", _("Recording")), ("min", _("{} min")),
+        ("back", _("Back")), ("left", _("{} min left")),
     )
-    return dict((key, to_text(_(value))) for key, value in words)
+    return dict((key, to_text(value)) for key, value in words)
 
 
 def _web_dir():

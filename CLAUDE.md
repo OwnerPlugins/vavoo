@@ -1176,7 +1176,10 @@ screen crash or a lookup fail there, never on Python 3):
   look on a real box, real streams, the image's own behaviour).
 - Translatable strings use gettext `_()`, domain `PluginLanguageDomain =
   "vavoo"`, path `Extensions/vavoo/locale`. New user-facing strings should
-  be wrapped in `_()`.
+  be wrapped in `_()`, each a literal `_("...")` where it is written:
+  `update_translations.py` finds only those, so a text handed to `_()`
+  in a variable is never translated (2.00's phone pages; `test_audit.py`
+  checks every `_()` call).
 - Config options are declared via `Components.config` (`ConfigSelection`,
   `ConfigYesNo`, `ConfigSubsection`, etc.) — follow the existing pattern in
   `ui_base.py` (`cfg`) / `vavoo_config` rather than inventing a separate config
