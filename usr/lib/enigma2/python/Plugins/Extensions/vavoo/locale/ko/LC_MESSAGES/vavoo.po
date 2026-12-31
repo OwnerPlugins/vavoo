@@ -102,7 +102,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. 휴대폰의 카메라를 열고 코드를 가리킵니다.\n2. 표시된 주소를 열고 북마크로 보관(또는 홈 화면에 추가)하세요.\n3. 채널을 탭하세요. TV에서 재생됩니다.\n\n즐겨찾기, 국가, 검색, On Now, 녹음 및 알림. 전화기는 상자와 동일한 홈 네트워크에 있어야 합니다."
+msgstr ""
+"1. 휴대폰의 카메라를 열고 코드를 가리킵니다.\n"
+"2. 표시된 주소를 열고 북마크로 보관(또는 홈 화면에 추가)하세요.\n"
+"3. 채널을 탭하세요. TV에서 재생됩니다.\n"
+"\n"
+"즐겨찾기, 국가, 검색, On Now, 녹음 및 알림. 전화기는 상자와 동일한 홈 네트워크에 있어야 합니다."
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -110,7 +115,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. 휴대폰의 카메라를 열고 코드를 가리킵니다.\n2. 표시된 주소를 엽니다.\n3. 페이지에서 Vavoo Stream이 열립니다. 즐겨찾기와 폴더가 여기에 전송됩니다.\n\n전화기는 상자와 동일한 홈 네트워크에 있어야 합니다."
+msgstr ""
+"1. 휴대폰의 카메라를 열고 코드를 가리킵니다.\n"
+"2. 표시된 주소를 엽니다.\n"
+"3. 페이지에서 Vavoo Stream이 열립니다. 즐겨찾기와 폴더가 여기에 전송됩니다.\n"
+"\n"
+"전화기는 상자와 동일한 홈 네트워크에 있어야 합니다."
 
 msgid "10 seconds back / on"
 msgstr "10초 뒤로/켜기"
@@ -151,6 +161,9 @@ msgstr "향후 프로그램: 알림/녹화/모든 에피소드 녹화/시청"
 msgid "A space"
 msgstr "공간"
 
+msgid "A word: a team, a series, a name"
+msgstr "단어: 팀, 시리즈, 이름"
+
 msgid "About"
 msgstr "에 대한"
 
@@ -172,6 +185,9 @@ msgstr "즐겨찾기에 추가됨"
 msgid "Added to favourites: {}"
 msgstr "즐겨찾기에 추가됨: {}"
 
+msgid "Added to the favourites"
+msgstr "즐겨찾기에 추가되었습니다"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "경고 \"{}\": {} 프로그램이 발견되었습니다"
 
@@ -186,6 +202,9 @@ msgstr "알림 설정: {}"
 
 msgid "Alert: {}"
 msgstr "알림: {}"
+
+msgid "Alerts"
+msgstr "경고"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "가이드에 설정된 경고, 미리 알림 및 녹음(●)과 디스크의 녹음입니다. 확인: 재생(또는 취소) - 녹색: 삭제 - 노란색: 새 경고."
@@ -283,6 +302,12 @@ msgstr "꽃다발이 성공적으로 개편되었습니다!"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "별표 표시된 채널을 탐색하고 재생하세요. 탐색하는 동안 녹색 키를 사용하여 채널을 추가하거나 제거하세요."
 
+msgid "CH +"
+msgstr "채널 +"
+
+msgid "CH -"
+msgstr ""
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -345,6 +370,9 @@ msgstr "업데이트된 채널 목록: {}개 채널"
 
 msgid "Channel lists"
 msgstr "채널 목록"
+
+msgid "Channel name (2 letters or more)"
+msgstr "채널 이름(2글자 이상)"
 
 msgid "Channels: %d"
 msgstr "채널: %d"
@@ -439,6 +467,9 @@ msgstr "설치 프로그램 스크립트를 저장할 수 없습니다."
 msgid "Could not update favourites"
 msgstr "즐겨찾기를 업데이트할 수 없습니다."
 
+msgid "Countries"
+msgstr "국가"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "국가: %(generated)d/%(total)d"
 
@@ -459,6 +490,9 @@ msgstr "디버그 로깅"
 
 msgid "Delete"
 msgstr "삭제"
+
+msgid "Delete \"{}\"?"
+msgstr "'{}'을 삭제하시겠습니까?"
 
 msgid "Delete (press twice)"
 msgstr "삭제(두번누르기)"
@@ -556,7 +590,9 @@ msgstr "녹화된 모든 에피소드: {}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "실행 진행\n\n"
+msgstr ""
+"실행 진행\n"
+"\n"
 
 msgid "Exit"
 msgstr "출구"
@@ -958,6 +994,9 @@ msgstr "아직 즐겨찾기가 없습니다. 국가를 열고 채널에서 녹�
 msgid "No folder"
 msgstr "폴더 없음"
 
+msgid "No guide in memory yet for: {}"
+msgstr "{}에 대한 가이드가 아직 메모리에 없습니다."
+
 msgid "No items available"
 msgstr "사용 가능한 항목이 없습니다."
 
@@ -988,8 +1027,14 @@ msgstr "지금은 아님: 녹화가 실행 중입니다."
 msgid "Nothing found"
 msgstr "아무것도 발견되지 않았습니다"
 
+msgid "Nothing here"
+msgstr "여기에는 아무것도 없습니다"
+
 msgid "Nothing is playing in the window"
 msgstr "창에는 아무것도 재생되지 않습니다"
+
+msgid "Nothing plays in the plugin"
+msgstr "플러그인에서는 아무것도 재생되지 않습니다"
 
 msgid "Nothing to remove"
 msgstr "제거할 항목 없음"
@@ -1045,6 +1090,9 @@ msgstr "끄다"
 msgid "On now"
 msgstr "지금 켜짐"
 
+msgid "On the TV"
+msgstr "TV에서"
+
 msgid "On {} - watch it?"
 msgstr "{}에서 - 시청하시겠습니까?"
 
@@ -1056,6 +1104,12 @@ msgstr "특정 국가 하나만"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "열기(목록을 열거나 어떤 작업을 수행하는 행)"
+
+msgid "Open Vavoo Stream"
+msgstr "Vavoo 스트림 열기"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "이 전화기에서 Vavoo Stream을 엽니다. 즐겨찾기와 폴더를 상자로 보냅니다."
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "휴대폰 카메라로 열어보세요. 페이지를 북마크로 유지하세요. 녹색: 새 주소(이전 주소는 작동하지 않습니다)."
@@ -1131,6 +1185,9 @@ msgstr "놀다"
 
 msgid "Play in the window (again: full screen)"
 msgstr "창에서 플레이(다시: 전체 화면)"
+
+msgid "Play on the TV"
+msgstr "TV에서 재생"
 
 msgid "Play the channel"
 msgstr "채널 재생"
@@ -1236,6 +1293,9 @@ msgstr "강조 표시된 채널을 녹음합니다(다시: 중지)."
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "프로그램 녹화(다시: 취소/중지)"
+
+msgid "Recording"
+msgstr "녹음"
 
 msgid "Recording needs ffmpeg"
 msgstr "녹음에는 ffmpeg가 필요합니다."
@@ -1360,6 +1420,9 @@ msgstr "즐겨찾기에서 삭제됨"
 msgid "Removed from favourites: {}"
 msgstr "즐겨찾기에서 삭제됨: {}"
 
+msgid "Removed from the favourites"
+msgstr "즐겨찾기에서 삭제됨"
+
 msgid "Rename / delete the folder"
 msgstr "폴더 이름 바꾸기/삭제"
 
@@ -1434,6 +1497,9 @@ msgstr "M3U 링크에 사용할 IP 주소를 선택하세요."
 
 msgid "Send Anonymous Statistics"
 msgstr "익명 통계 보내기"
+
+msgid "Sent to the TV"
+msgstr "TV로 보냈습니다"
 
 msgid "Series"
 msgstr "시리즈"
@@ -1525,6 +1591,9 @@ msgstr "지금 시작 중: {}"
 msgid "Starting the proxy..."
 msgstr "프록시 시작 중..."
 
+msgid "Stop"
+msgstr "중지"
+
 msgid "Stop a recording that is running"
 msgstr "실행 중인 녹화 중지"
 
@@ -1564,8 +1633,17 @@ msgstr "PIN"
 msgid "The backup could not be saved"
 msgstr "백업을 저장할 수 없습니다."
 
+msgid "The box did not answer"
+msgstr "상자가 대답하지 않았습니다"
+
+msgid "The box is in standby"
+msgstr "상자가 대기 중입니다."
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "상자가 로컬 네트워크에 연결되어 있지 않아 휴대전화가 상자에 연결할 수 없습니다."
+
+msgid "The button does nothing? Try this link"
+msgstr "버튼은 아무 것도 안되나요? 이 링크를 사용해 보세요"
 
 msgid "The channel before"
 msgstr "이전에 채널"
@@ -1636,6 +1714,9 @@ msgstr "이는 다음을 수행합니다."
 msgid "Time to start EPG/bouquet update:"
 msgstr "EPG/꽃다발 업데이트 시작 시간:"
 
+msgid "Timers"
+msgstr "타이머"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "잘못된 PIN이 너무 많습니다. {}초 후에 다시 시도하세요."
 
@@ -1690,11 +1771,20 @@ msgstr "Vavoo Stream Live - 정보"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Vavoo 스트림 라이브 플러그인"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream은 Android 앱입니다. 먼저 휴대폰에 설치하세요."
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Stream: 가장 좋아하는 제품"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "Vavoo 꽃다발이 성공적으로 제거되었습니다!"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo가 이미 실행 중입니다."
+
+msgid "Vavoo remote"
+msgstr "Vavo 리모콘"
 
 msgid "Vavoo/Kool only"
 msgstr "Vavoo/Kool 전용"

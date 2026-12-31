@@ -101,7 +101,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. फ़ोन का कैमरा खोलें और उसे कोड की ओर इंगित करें।\n2. इसमें दिखाए गए पते को खोलें, और इसे बुकमार्क के रूप में रखें (या इसे होम स्क्रीन पर जोड़ें)।\n3. किसी चैनल पर टैप करें: यह टीवी पर चलता है।\n\nपसंदीदा, देश, खोज, अभी चालू, रिकॉर्डिंग और अलर्ट। फ़ोन बॉक्स के समान होम नेटवर्क पर होना चाहिए।"
+msgstr ""
+"1. फ़ोन का कैमरा खोलें और उसे कोड की ओर इंगित करें।\n"
+"2. इसमें दिखाए गए पते को खोलें, और इसे बुकमार्क के रूप में रखें (या इसे होम स्क्रीन पर जोड़ें)।\n"
+"3. किसी चैनल पर टैप करें: यह टीवी पर चलता है।\n"
+"\n"
+"पसंदीदा, देश, खोज, अभी चालू, रिकॉर्डिंग और अलर्ट। फ़ोन बॉक्स के समान होम नेटवर्क पर होना चाहिए।"
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -109,7 +114,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. फ़ोन का कैमरा खोलें और उसे कोड की ओर इंगित करें।\n2. जो पता दिख रहा है उसे खोलें।\n3. वावू स्ट्रीम पेज खुलता है: यह अपने पसंदीदा और उनके फ़ोल्डर यहां भेजता है।\n\nफ़ोन बॉक्स के समान होम नेटवर्क पर होना चाहिए।"
+msgstr ""
+"1. फ़ोन का कैमरा खोलें और उसे कोड की ओर इंगित करें।\n"
+"2. जो पता दिख रहा है उसे खोलें।\n"
+"3. वावू स्ट्रीम पेज खुलता है: यह अपने पसंदीदा और उनके फ़ोल्डर यहां भेजता है।\n"
+"\n"
+"फ़ोन बॉक्स के समान होम नेटवर्क पर होना चाहिए।"
 
 msgid "10 seconds back / on"
 msgstr "10 सेकंड पीछे/चालू"
@@ -150,6 +160,9 @@ msgstr "आने वाला एक कार्यक्रम: हर एप
 msgid "A space"
 msgstr "एक जगह"
 
+msgid "A word: a team, a series, a name"
+msgstr "एक शब्द: एक टीम, एक श्रृंखला, एक नाम"
+
 msgid "About"
 msgstr "के बारे में"
 
@@ -171,6 +184,9 @@ msgstr "पसंदीदा में जोड़ा गया"
 msgid "Added to favourites: {}"
 msgstr "पसंदीदा में जोड़ा गया: {}"
 
+msgid "Added to the favourites"
+msgstr "पसंदीदा में जोड़ा गया"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "चेतावनी \"{}\": {} प्रोग्राम मिले"
 
@@ -185,6 +201,9 @@ msgstr "चेतावनी सेट: {}"
 
 msgid "Alert: {}"
 msgstr "चेतावनी: {}"
+
+msgid "Alerts"
+msgstr "अलर्ट"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "गाइड में सेट अलर्ट, रिमाइंडर और रिकॉर्डिंग (●), और डिस्क पर रिकॉर्डिंग। ठीक है: चलाएं (या रद्द करें) - हरा: हटाएं - पीला: एक नया अलर्ट।"
@@ -282,6 +301,12 @@ msgstr "गुलदस्ते सफलतापूर्वक पुनर�
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "अपने तारांकित चैनल ब्राउज़ करें और चलाएं। ब्राउज़ करते समय हरी कुंजी से चैनल जोड़ें या हटाएं।"
 
+msgid "CH +"
+msgstr "सीएच+"
+
+msgid "CH -"
+msgstr "सीएच -"
+
 msgid "CH+ / CH-"
 msgstr "सीएच+ / सीएच-"
 
@@ -344,6 +369,9 @@ msgstr "चैनल सूची अपडेट की गई: {} चैनल
 
 msgid "Channel lists"
 msgstr "चैनल सूचियाँ"
+
+msgid "Channel name (2 letters or more)"
+msgstr "चैनल का नाम (2 अक्षर या अधिक)"
 
 msgid "Channels: %d"
 msgstr "चैनल: %d"
@@ -438,6 +466,9 @@ msgstr "इंस्टॉलर स्क्रिप्ट को सहेज
 msgid "Could not update favourites"
 msgstr "पसंदीदा अपडेट नहीं किया जा सका"
 
+msgid "Countries"
+msgstr "देश"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "देश: %(generated)d/%(total)d"
 
@@ -458,6 +489,9 @@ msgstr "लॉगिंग डीबग करें"
 
 msgid "Delete"
 msgstr "मिटाना"
+
+msgid "Delete \"{}\"?"
+msgstr "\"{}\" हटाएं?"
 
 msgid "Delete (press twice)"
 msgstr "हटाएँ (दो बार दबाएँ)"
@@ -555,7 +589,9 @@ msgstr "रिकॉर्ड किया गया प्रत्येक �
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "निष्पादन की प्रगति\n\n"
+msgstr ""
+"निष्पादन की प्रगति\n"
+"\n"
 
 msgid "Exit"
 msgstr "बाहर निकलना"
@@ -957,6 +993,9 @@ msgstr "अभी तक कोई पसंदीदा नहीं. एक �
 msgid "No folder"
 msgstr "कोई फ़ोल्डर नहीं"
 
+msgid "No guide in memory yet for: {}"
+msgstr "स्मृति में अभी तक कोई मार्गदर्शिका नहीं है: {}"
+
 msgid "No items available"
 msgstr "कोई आइटम उपलब्ध नहीं है"
 
@@ -987,8 +1026,14 @@ msgstr "अभी नहीं: एक रिकॉर्डिंग चल र
 msgid "Nothing found"
 msgstr "कुछ नहीं मिला"
 
+msgid "Nothing here"
+msgstr "यहाँ कुछ भी नहीं"
+
 msgid "Nothing is playing in the window"
 msgstr "विंडो में कुछ भी नहीं चल रहा है"
+
+msgid "Nothing plays in the plugin"
+msgstr "प्लगइन में कुछ भी नहीं चलता"
 
 msgid "Nothing to remove"
 msgstr "हटाने के लिए कुछ भी नहीं"
@@ -1044,6 +1089,9 @@ msgstr "बंद"
 msgid "On now"
 msgstr "अभी पर"
 
+msgid "On the TV"
+msgstr "टीवी पर"
+
 msgid "On {} - watch it?"
 msgstr "{} पर - इसे देखें?"
 
@@ -1055,6 +1103,12 @@ msgstr "केवल एक विशिष्ट देश"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "खोलें (एक पंक्ति जो किसी सूची को खोलती है या कुछ करती है)"
+
+msgid "Open Vavoo Stream"
+msgstr "वावू स्ट्रीम खोलें"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "इस फोन पर वावू स्ट्रीम खोलें: यह अपने पसंदीदा और उनके फ़ोल्डर्स को बॉक्स में भेजता है।"
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "इसे फ़ोन के कैमरे से खोलें; पृष्ठ को बुकमार्क के रूप में रखें. वहां हरा: एक नया पता (पुराना काम करना बंद कर देता है)।"
@@ -1130,6 +1184,9 @@ msgstr "खेल"
 
 msgid "Play in the window (again: full screen)"
 msgstr "विंडो में चलाएं (फिर से: पूर्ण स्क्रीन)"
+
+msgid "Play on the TV"
+msgstr "टीवी पर चलाओ"
 
 msgid "Play the channel"
 msgstr "चैनल चलाओ"
@@ -1235,6 +1292,9 @@ msgstr "हाइलाइट किए गए चैनल को रिकॉ�
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "प्रोग्राम रिकॉर्ड करें (फिर से: रद्द करें / रोकें)"
+
+msgid "Recording"
+msgstr "रिकॉर्डिंग"
 
 msgid "Recording needs ffmpeg"
 msgstr "रिकॉर्डिंग के लिए ffmpeg की आवश्यकता है"
@@ -1359,6 +1419,9 @@ msgstr "पसंदीदा से हटाया गया"
 msgid "Removed from favourites: {}"
 msgstr "पसंदीदा से हटाया गया: {}"
 
+msgid "Removed from the favourites"
+msgstr "पसंदीदा से हटा दिया गया"
+
 msgid "Rename / delete the folder"
 msgstr "फ़ोल्डर का नाम बदलें/हटाएं"
 
@@ -1433,6 +1496,9 @@ msgstr "M3U लिंक में उपयोग करने के लिए
 
 msgid "Send Anonymous Statistics"
 msgstr "अनाम सांख्यिकी भेजें"
+
+msgid "Sent to the TV"
+msgstr "टीवी पर भेजा गया"
 
 msgid "Series"
 msgstr "शृंखला"
@@ -1524,6 +1590,9 @@ msgstr "अभी शुरू हो रहा है: {}"
 msgid "Starting the proxy..."
 msgstr "प्रॉक्सी प्रारंभ कर रहा है..."
 
+msgid "Stop"
+msgstr "रुकें"
+
 msgid "Stop a recording that is running"
 msgstr "चल रही रिकॉर्डिंग बंद करें"
 
@@ -1563,8 +1632,17 @@ msgstr "पिन"
 msgid "The backup could not be saved"
 msgstr "बैकअप सहेजा नहीं जा सका"
 
+msgid "The box did not answer"
+msgstr "बॉक्स ने उत्तर नहीं दिया"
+
+msgid "The box is in standby"
+msgstr "बॉक्स स्टैंडबाय में है"
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "बॉक्स किसी स्थानीय नेटवर्क पर नहीं है: फ़ोन उस तक नहीं पहुंच सकता।"
+
+msgid "The button does nothing? Try this link"
+msgstr "बटन कुछ नहीं करता? इस लिंक को आज़माएँ"
 
 msgid "The channel before"
 msgstr "चैनल पहले"
@@ -1635,6 +1713,9 @@ msgstr "यह करेगा:"
 msgid "Time to start EPG/bouquet update:"
 msgstr "EPG/गुलदस्ता अपडेट शुरू करने का समय:"
 
+msgid "Timers"
+msgstr "टाइमर"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "बहुत सारे ग़लत पिन - {} सेकंड में पुनः प्रयास करें"
 
@@ -1689,11 +1770,20 @@ msgstr "वावू स्ट्रीम लाइव - सूचना"
 msgid "Vavoo Stream Live Plugin"
 msgstr "वावू स्ट्रीम लाइव प्लगइन"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "वावू स्ट्रीम एंड्रॉइड ऐप है: इसे पहले फोन पर इंस्टॉल करें।"
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "वावू स्ट्रीम: बॉक्स में पसंदीदा"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "वावू गुलदस्ते सफलतापूर्वक हटा दिए गए!"
 
 msgid "Vavoo is already running."
 msgstr "वावू पहले से ही चल रहा है।"
+
+msgid "Vavoo remote"
+msgstr "वावू रिमोट"
 
 msgid "Vavoo/Kool only"
 msgstr "केवल वावू/कूल"

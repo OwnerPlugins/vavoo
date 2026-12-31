@@ -102,7 +102,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. 電話機のカメラを開き、コードにカメラを向けます。\n2. 表示されたアドレスを開き、ブックマークとして保存します (またはホーム画面に追加します)。\n3. チャンネルをタップすると、テレビで再生されます。\n\nお気に入り、国、検索、現在、録音、アラート。電話機はボックスと同じホーム ネットワーク上にある必要があります。"
+msgstr ""
+"1. 電話機のカメラを開き、コードにカメラを向けます。\n"
+"2. 表示されたアドレスを開き、ブックマークとして保存します (またはホーム画面に追加します)。\n"
+"3. チャンネルをタップすると、テレビで再生されます。\n"
+"\n"
+"お気に入り、国、検索、現在、録音、アラート。電話機はボックスと同じホーム ネットワーク上にある必要があります。"
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -110,7 +115,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. 電話機のカメラを開き、コードにカメラを向けます。\n2. 表示されているアドレスを開きます。\n3. ページで Vavoo Stream が開きます。お気に入りとそのフォルダーがここに送信されます。\n\n電話機はボックスと同じホーム ネットワーク上にある必要があります。"
+msgstr ""
+"1. 電話機のカメラを開き、コードにカメラを向けます。\n"
+"2. 表示されているアドレスを開きます。\n"
+"3. ページで Vavoo Stream が開きます。お気に入りとそのフォルダーがここに送信されます。\n"
+"\n"
+"電話機はボックスと同じホーム ネットワーク上にある必要があります。"
 
 msgid "10 seconds back / on"
 msgstr "10秒戻る/オン"
@@ -151,6 +161,9 @@ msgstr "今後の番組: リマインド / 録画 / すべてのエピソード�
 msgid "A space"
 msgstr "スペース"
 
+msgid "A word: a team, a series, a name"
+msgstr "単語: チーム、シリーズ、名前"
+
 msgid "About"
 msgstr "について"
 
@@ -172,6 +185,9 @@ msgstr "お気に入りに追加されました"
 msgid "Added to favourites: {}"
 msgstr "お気に入りに追加されました: {}"
 
+msgid "Added to the favourites"
+msgstr "お気に入りに追加されました"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "アラート「{}」: {} プログラムが見つかりました"
 
@@ -186,6 +202,9 @@ msgstr "アラートセット: {}"
 
 msgid "Alert: {}"
 msgstr "警告: {}"
+
+msgid "Alerts"
+msgstr "アラート"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "ガイドに設定されているアラート、リマインダー、録画（●）とディスク上の録画。 OK: 再生 (またはキャンセル) - 緑色: 削除 - 黄色: 新しいアラート。"
@@ -283,6 +302,12 @@ msgstr "ブーケの再編成が成功しました！"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "スター付きチャンネルを参照して再生します。ブラウジング中に緑色のキーを使用してチャンネルを追加または削除します。"
 
+msgid "CH +"
+msgstr "CH+"
+
+msgid "CH -"
+msgstr ""
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -345,6 +370,9 @@ msgstr "チャンネル リストが更新されました: {} チャンネル"
 
 msgid "Channel lists"
 msgstr "チャンネルリスト"
+
+msgid "Channel name (2 letters or more)"
+msgstr "チャンネル名(2文字以上)"
 
 msgid "Channels: %d"
 msgstr "チャンネル: %d"
@@ -439,6 +467,9 @@ msgstr "インストーラー スクリプトを保存できませんでした�
 msgid "Could not update favourites"
 msgstr "お気に入りを更新できませんでした"
 
+msgid "Countries"
+msgstr "国"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "国: %(generated)d/%(total)d"
 
@@ -459,6 +490,9 @@ msgstr "デバッグログ"
 
 msgid "Delete"
 msgstr "消去"
+
+msgid "Delete \"{}\"?"
+msgstr "「{}」を削除しますか?"
 
 msgid "Delete (press twice)"
 msgstr "削除（2回押す）"
@@ -556,7 +590,9 @@ msgstr "録画されたすべてのエピソード: {}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "実行の進行状況\n\n"
+msgstr ""
+"実行の進行状況\n"
+"\n"
 
 msgid "Exit"
 msgstr "出口"
@@ -958,6 +994,9 @@ msgstr "No favourites yet.国を開き、チャンネルで緑を押します。
 msgid "No folder"
 msgstr "フォルダがありません"
 
+msgid "No guide in memory yet for: {}"
+msgstr "メモリ内にまだガイドがありません: {}"
+
 msgid "No items available"
 msgstr "利用可能なアイテムはありません"
 
@@ -988,8 +1027,14 @@ msgstr "今ではありません: 録音が実行中です"
 msgid "Nothing found"
 msgstr "何も見つかりませんでした"
 
+msgid "Nothing here"
+msgstr "ここには何もありません"
+
 msgid "Nothing is playing in the window"
 msgstr "ウィンドウでは何も再生されていません"
+
+msgid "Nothing plays in the plugin"
+msgstr "プラグインでは何も再生されません"
 
 msgid "Nothing to remove"
 msgstr "削除するものは何もありません"
@@ -1045,6 +1090,9 @@ msgstr "オフ"
 msgid "On now"
 msgstr "ただいま開催中"
 
+msgid "On the TV"
+msgstr "テレビで"
+
 msgid "On {} - watch it?"
 msgstr "{} で - 見てください?"
 
@@ -1056,6 +1104,12 @@ msgstr "特定の国は 1 つだけ"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "Open (リストを開くか何かを行う行)"
+
+msgid "Open Vavoo Stream"
+msgstr "Vavoo ストリームを開く"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "この電話で Vavoo Stream を開きます。お気に入りとそのフォルダーがボックスに送信されます。"
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "携帯電話のカメラで開きます。ページをブックマークとして保存します。緑色: 新しいアドレス (古いアドレスは機能を停止します)。"
@@ -1131,6 +1185,9 @@ msgstr "遊ぶ"
 
 msgid "Play in the window (again: full screen)"
 msgstr "ウィンドウで再生します (こちらも全画面表示)"
+
+msgid "Play on the TV"
+msgstr "テレビで遊ぶ"
 
 msgid "Play the channel"
 msgstr "チャンネルを再生する"
@@ -1236,6 +1293,9 @@ msgstr "ハイライトされたチャンネルを録画します (再度: 停�
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "番組を録画する（再度：キャンセル/停止）"
+
+msgid "Recording"
+msgstr "録音"
 
 msgid "Recording needs ffmpeg"
 msgstr "録音にはffmpegが必要です"
@@ -1360,6 +1420,9 @@ msgstr "お気に入りから削除されました"
 msgid "Removed from favourites: {}"
 msgstr "お気に入りから削除されました: {}"
 
+msgid "Removed from the favourites"
+msgstr "お気に入りから削除されました"
+
 msgid "Rename / delete the folder"
 msgstr "フォルダーの名前を変更/削除する"
 
@@ -1434,6 +1497,9 @@ msgstr "M3U リンクで使用する IP アドレスを選択します。"
 
 msgid "Send Anonymous Statistics"
 msgstr "匿名の統計情報を送信する"
+
+msgid "Sent to the TV"
+msgstr "テレビに送られました"
 
 msgid "Series"
 msgstr "シリーズ"
@@ -1525,6 +1591,9 @@ msgstr "今すぐ始める: {}"
 msgid "Starting the proxy..."
 msgstr "プロキシを開始しています..."
 
+msgid "Stop"
+msgstr "停止"
+
 msgid "Stop a recording that is running"
 msgstr "実行中の録音を停止する"
 
@@ -1564,8 +1633,17 @@ msgstr "PIN"
 msgid "The backup could not be saved"
 msgstr "バックアップを保存できませんでした"
 
+msgid "The box did not answer"
+msgstr "ボックスは応答しませんでした"
+
+msgid "The box is in standby"
+msgstr "ボックスは待機中です"
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "ボックスはローカル ネットワーク上にありません。電話はボックスに到達できません。"
+
+msgid "The button does nothing? Try this link"
+msgstr "ボタンは何もしませんか?このリンクを試してください"
 
 msgid "The channel before"
 msgstr "前のチャンネル"
@@ -1636,6 +1714,9 @@ msgstr "これにより、次のことが行われます。"
 msgid "Time to start EPG/bouquet update:"
 msgstr "EPG/花束の更新を開始する時間:"
 
+msgid "Timers"
+msgstr "タイマー"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "間違った PIN が多すぎます - {} 秒後にもう一度お試しください"
 
@@ -1690,11 +1771,20 @@ msgstr "Vavoo ストリーム ライブ - 情報"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Vavoo ストリーム ライブ プラグイン"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream は Android アプリです。まず電話にインストールしてください。"
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Stream: お気に入りをすぐに追加"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "Vavoo の花束が正常に削除されました。"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo はすでに実行されています。"
+
+msgid "Vavoo remote"
+msgstr "Vavoo リモート"
 
 msgid "Vavoo/Kool only"
 msgstr "Vavoo/Kool のみ"

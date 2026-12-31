@@ -110,7 +110,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. Abra la cámara del teléfono y apunte al código.\n2. Abra la dirección que muestra y guárdela como marcador (o agréguela a la pantalla de inicio).\n3. Toca un canal: se reproduce en el televisor.\n\nFavoritos, países, búsqueda, En marcha, grabaciones y alertas. El teléfono debe estar en la misma red doméstica que la caja."
+msgstr ""
+"1. Abra la cámara del teléfono y apunte al código.\n"
+"2. Abra la dirección que muestra y guárdela como marcador (o agréguela a la pantalla de inicio).\n"
+"3. Toca un canal: se reproduce en el televisor.\n"
+"\n"
+"Favoritos, países, búsqueda, En marcha, grabaciones y alertas. El teléfono debe estar en la misma red doméstica que la caja."
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -118,7 +123,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. Abra la cámara del teléfono y apunte al código.\n2. Abra la dirección que muestra.\n3. La página abre Vavoo Stream: envía aquí sus favoritos y sus carpetas.\n\nEl teléfono debe estar en la misma red doméstica que la caja."
+msgstr ""
+"1. Abra la cámara del teléfono y apunte al código.\n"
+"2. Abra la dirección que muestra.\n"
+"3. La página abre Vavoo Stream: envía aquí sus favoritos y sus carpetas.\n"
+"\n"
+"El teléfono debe estar en la misma red doméstica que la caja."
 
 msgid "10 seconds back / on"
 msgstr "10 segundos atrás/encendido"
@@ -159,6 +169,9 @@ msgstr "Un programa por venir: recordar / grabar / grabar cada episodio / mirar"
 msgid "A space"
 msgstr "un espacio"
 
+msgid "A word: a team, a series, a name"
+msgstr "Una palabra: un equipo, una serie, un nombre"
+
 msgid "About"
 msgstr "Acerca de"
 
@@ -180,6 +193,9 @@ msgstr "Añadido a favoritos"
 msgid "Added to favourites: {}"
 msgstr "Añadido a favoritos: {}"
 
+msgid "Added to the favourites"
+msgstr "Añadido a los favoritos"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "Alerta \"{}\": {} programas encontrados"
 
@@ -194,6 +210,9 @@ msgstr "Conjunto de alerta: {}"
 
 msgid "Alert: {}"
 msgstr "Alerta: {}"
+
+msgid "Alerts"
+msgstr "Alertas"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "Alertas, recordatorios y grabaciones (●) configuradas en la guía y las grabaciones en el disco. OK: reproducir (o cancelar) - VERDE: eliminar - AMARILLO: una nueva alerta."
@@ -291,6 +310,12 @@ msgstr "¡Bouquets reorganizados con éxito!"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "Explora y reproduce tus canales destacados. Añade o elimina un canal con la tecla VERDE mientras navegas."
 
+msgid "CH +"
+msgstr ""
+
+msgid "CH -"
+msgstr ""
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -353,6 +378,9 @@ msgstr "Lista de canales actualizada: {} canales"
 
 msgid "Channel lists"
 msgstr "Listas de canales"
+
+msgid "Channel name (2 letters or more)"
+msgstr "Nombre del canal (2 letras o más)"
 
 msgid "Channels: %d"
 msgstr "Canales: %d"
@@ -447,6 +475,9 @@ msgstr "No se pudo guardar el script del instalador."
 msgid "Could not update favourites"
 msgstr "No se pudieron actualizar favoritos"
 
+msgid "Countries"
+msgstr "Países"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "Países: %(generated)d/%(total)d"
 
@@ -467,6 +498,9 @@ msgstr "Registro de depuración"
 
 msgid "Delete"
 msgstr "Borrar"
+
+msgid "Delete \"{}\"?"
+msgstr "¿Eliminar \"{}\"?"
 
 msgid "Delete (press twice)"
 msgstr "Eliminar (presione dos veces)"
@@ -564,7 +598,9 @@ msgstr "Cada episodio grabado: {}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "Progreso de ejecución\n\n"
+msgstr ""
+"Progreso de ejecución\n"
+"\n"
 
 msgid "Exit"
 msgstr "Salir"
@@ -966,6 +1002,9 @@ msgstr "Aún no hay favoritos. Abra un país y presione VERDE en un canal."
 msgid "No folder"
 msgstr "Sin carpeta"
 
+msgid "No guide in memory yet for: {}"
+msgstr "Aún no hay guía en la memoria para: {}"
+
 msgid "No items available"
 msgstr "No hay artículos disponibles"
 
@@ -996,8 +1035,14 @@ msgstr "Ahora no: se está ejecutando una grabación"
 msgid "Nothing found"
 msgstr "No se encontró nada"
 
+msgid "Nothing here"
+msgstr "Nada aquí"
+
 msgid "Nothing is playing in the window"
 msgstr "No hay nada jugando en la ventana."
+
+msgid "Nothing plays in the plugin"
+msgstr "No se reproduce nada en el complemento."
 
 msgid "Nothing to remove"
 msgstr "Nada que quitar"
@@ -1053,6 +1098,9 @@ msgstr "Apagado"
 msgid "On now"
 msgstr "En este momento"
 
+msgid "On the TV"
+msgstr "en la televisión"
+
 msgid "On {} - watch it?"
 msgstr "El {} - ¿mirarlo?"
 
@@ -1064,6 +1112,12 @@ msgstr "Solo un país específico"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "Abrir (una fila que abre una lista o hace algo)"
+
+msgid "Open Vavoo Stream"
+msgstr "Corriente abierta de Vavoo"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "Abra Vavoo Stream en este teléfono: envía sus favoritos y sus carpetas al buzón."
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "Ábrelo con la cámara del teléfono; mantenga la página como marcador. VERDE allí: una nueva dirección (la anterior deja de funcionar)."
@@ -1139,6 +1193,9 @@ msgstr "Reproducir"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Juega en la ventana (nuevamente: pantalla completa)"
+
+msgid "Play on the TV"
+msgstr "Juega en la televisión"
 
 msgid "Play the channel"
 msgstr "reproducir el canal"
@@ -1244,6 +1301,9 @@ msgstr "Graba el canal resaltado (nuevamente: detener)"
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "Grabar el programa (nuevamente: cancelar / detener)"
+
+msgid "Recording"
+msgstr "Grabación"
 
 msgid "Recording needs ffmpeg"
 msgstr "La grabación necesita ffmpeg"
@@ -1368,6 +1428,9 @@ msgstr "Eliminado de favoritos"
 msgid "Removed from favourites: {}"
 msgstr "Eliminado de favoritos: {}"
 
+msgid "Removed from the favourites"
+msgstr "Eliminado de favoritos"
+
 msgid "Rename / delete the folder"
 msgstr "Cambiar nombre/eliminar la carpeta"
 
@@ -1442,6 +1505,9 @@ msgstr "Seleccione la dirección IP a usar en los enlaces M3U:"
 
 msgid "Send Anonymous Statistics"
 msgstr "Enviar estadísticas anónimas"
+
+msgid "Sent to the TV"
+msgstr "Enviado a la televisión"
 
 msgid "Series"
 msgstr "Serie"
@@ -1533,6 +1599,9 @@ msgstr "A partir de ahora: {}"
 msgid "Starting the proxy..."
 msgstr "Iniciando el proxy..."
 
+msgid "Stop"
+msgstr "Detener"
+
 msgid "Stop a recording that is running"
 msgstr "Detener una grabación que se está ejecutando"
 
@@ -1572,8 +1641,17 @@ msgstr "El PIN"
 msgid "The backup could not be saved"
 msgstr "No se pudo guardar la copia de seguridad"
 
+msgid "The box did not answer"
+msgstr "La caja no respondió."
+
+msgid "The box is in standby"
+msgstr "La caja está en espera."
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "La caja no está en ninguna red local: el teléfono no puede alcanzarla."
+
+msgid "The button does nothing? Try this link"
+msgstr "¿El botón no hace nada? Prueba este enlace"
 
 msgid "The channel before"
 msgstr "El canal antes"
@@ -1644,6 +1722,9 @@ msgstr "Esto:"
 msgid "Time to start EPG/bouquet update:"
 msgstr "Hora de iniciar EPG/actualización del ramo:"
 
+msgid "Timers"
+msgstr "Temporizadores"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "Demasiados PIN incorrectos: inténtelo de nuevo en {} s"
 
@@ -1698,11 +1779,20 @@ msgstr "Vavoo Streaming en Directo - Información"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Complemento Vavoo Stream Live"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream es la aplicación de Android: instálela primero en el teléfono."
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Stream: favoritos al cuadro"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "¡Bouquets de Vavoo eliminados con éxito!"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo ya está en ejecución."
+
+msgid "Vavoo remote"
+msgstr "control remoto Vavoo"
 
 msgid "Vavoo/Kool only"
 msgstr "Solo Vavoo/Kool"

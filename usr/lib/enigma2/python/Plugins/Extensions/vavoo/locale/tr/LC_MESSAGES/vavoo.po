@@ -106,7 +106,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. Telefonun kamerasını açın ve koda doğrultun.\n2. Gösterdiği adresi açın ve yer imi olarak saklayın (veya ana ekrana ekleyin).\n3. Bir kanala dokunun: TV'de oynatılır.\n\nFavoriler, ülkeler, arama, Şimdi açık, kayıtlar ve uyarılar. Telefon, kutuyla aynı ev ağında olmalıdır."
+msgstr ""
+"1. Telefonun kamerasını açın ve koda doğrultun.\n"
+"2. Gösterdiği adresi açın ve yer imi olarak saklayın (veya ana ekrana ekleyin).\n"
+"3. Bir kanala dokunun: TV'de oynatılır.\n"
+"\n"
+"Favoriler, ülkeler, arama, Şimdi açık, kayıtlar ve uyarılar. Telefon, kutuyla aynı ev ağında olmalıdır."
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -114,7 +119,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. Telefonun kamerasını açın ve koda doğrultun.\n2. Gösterdiği adresi açın.\n3. Sayfa Vavoo Stream'i açar: favorilerini ve klasörlerini buraya gönderir.\n\nTelefon, kutuyla aynı ev ağında olmalıdır."
+msgstr ""
+"1. Telefonun kamerasını açın ve koda doğrultun.\n"
+"2. Gösterdiği adresi açın.\n"
+"3. Sayfa Vavoo Stream'i açar: favorilerini ve klasörlerini buraya gönderir.\n"
+"\n"
+"Telefon, kutuyla aynı ev ağında olmalıdır."
 
 msgid "10 seconds back / on"
 msgstr "10 saniye geri/açık"
@@ -155,6 +165,9 @@ msgstr "Gelecek bir program: her bölümü hatırlat / kaydet / kaydet / izle"
 msgid "A space"
 msgstr "Bir boşluk"
 
+msgid "A word: a team, a series, a name"
+msgstr "Bir kelime: bir takım, bir seri, bir isim"
+
 msgid "About"
 msgstr "Hakkında"
 
@@ -176,6 +189,9 @@ msgstr "Favorilere eklendi"
 msgid "Added to favourites: {}"
 msgstr "Favorilere eklendi: {}"
 
+msgid "Added to the favourites"
+msgstr "Favorilere eklendi"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "\"{}\" uyarısı: {} program bulundu"
 
@@ -190,6 +206,9 @@ msgstr "Uyarı ayarlandı: {}"
 
 msgid "Alert: {}"
 msgstr "Uyarı: {}"
+
+msgid "Alerts"
+msgstr "Uyarılar"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "Kılavuzda ayarlanan uyarılar, hatırlatıcılar ve kayıtlar (●) ile diskteki kayıtlar. TAMAM: oynat (veya iptal et) - YEŞİL: sil - SARI: yeni bir uyarı."
@@ -287,6 +306,12 @@ msgstr "Buketler başarıyla yeniden düzenlendi!"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "Yıldızlı kanallarınıza göz atın ve oynatın. Gezinirken YEŞİL tuşla kanal ekleyin veya kaldırın."
 
+msgid "CH +"
+msgstr ""
+
+msgid "CH -"
+msgstr "CH-"
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -349,6 +374,9 @@ msgstr "Kanal listesi güncellendi: {} kanal"
 
 msgid "Channel lists"
 msgstr "Kanal listeleri"
+
+msgid "Channel name (2 letters or more)"
+msgstr "Kanal adı (2 harf veya daha fazla)"
 
 msgid "Channels: %d"
 msgstr "Kanallar: %d"
@@ -443,6 +471,9 @@ msgstr "Yükleyici komut dosyası kaydedilemedi."
 msgid "Could not update favourites"
 msgstr "Favoriler güncellenemedi"
 
+msgid "Countries"
+msgstr "Ülkeler"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "Ülkeler: %(generated)d/%(total)d"
 
@@ -463,6 +494,9 @@ msgstr "Hata ayıklama günlüğü"
 
 msgid "Delete"
 msgstr "Silmek"
+
+msgid "Delete \"{}\"?"
+msgstr "\"{}\" silinsin mi?"
 
 msgid "Delete (press twice)"
 msgstr "Sil (iki kez basın)"
@@ -560,7 +594,9 @@ msgstr "Kaydedilen her bölüm: {}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "Yürütme ilerlemesi\n\n"
+msgstr ""
+"Yürütme ilerlemesi\n"
+"\n"
 
 msgid "Exit"
 msgstr "Çıkış"
@@ -962,6 +998,9 @@ msgstr "Henüz favori yok. Bir ülke açın ve kanalda YEŞİL tuşuna basın."
 msgid "No folder"
 msgstr "Klasör yok"
 
+msgid "No guide in memory yet for: {}"
+msgstr "Şunun için hafızada henüz bir rehber yok: {}"
+
 msgid "No items available"
 msgstr "Öğe mevcut değil"
 
@@ -992,8 +1031,14 @@ msgstr "Şimdi değil: bir kayıt yürütülüyor"
 msgid "Nothing found"
 msgstr "Hiçbir şey bulunamadı"
 
+msgid "Nothing here"
+msgstr "Burada hiçbir şey yok"
+
 msgid "Nothing is playing in the window"
 msgstr "Pencerede hiçbir şey oynatılmıyor"
+
+msgid "Nothing plays in the plugin"
+msgstr "Eklentide hiçbir şey oynatılmıyor"
 
 msgid "Nothing to remove"
 msgstr "Kaldırılacak bir şey yok"
@@ -1049,6 +1094,9 @@ msgstr "Kapalı"
 msgid "On now"
 msgstr "şu anda"
 
+msgid "On the TV"
+msgstr "televizyonda"
+
 msgid "On {} - watch it?"
 msgstr "{} tarihinde - izlediniz mi?"
 
@@ -1060,6 +1108,12 @@ msgstr "Yalnızca belirli bir ülke"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "Aç (bir listeyi açan veya bir şey yapan satır)"
+
+msgid "Open Vavoo Stream"
+msgstr "Vavoo Stream'i açın"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "Bu telefonda Vavoo Stream'i açın: favorilerini ve klasörlerini kutuya gönderir."
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "Telefonun kamerasıyla açın; sayfayı yer imi olarak tutun. YEŞİL: yeni bir adres (eskisi çalışmayı durdurur)."
@@ -1135,6 +1189,9 @@ msgstr "Oynamak"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Pencerede oynat (tekrar: tam ekran)"
+
+msgid "Play on the TV"
+msgstr "TV'de oyna"
 
 msgid "Play the channel"
 msgstr "Kanalı oynat"
@@ -1240,6 +1297,9 @@ msgstr "Vurgulanan kanalı kaydedin (tekrar: durdurun)"
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "Programı kaydedin (tekrar: iptal et / durdur)"
+
+msgid "Recording"
+msgstr "Kayıt"
 
 msgid "Recording needs ffmpeg"
 msgstr "Kayıt için ffmpeg gerekiyor"
@@ -1364,6 +1424,9 @@ msgstr "Favorilerden kaldırıldı"
 msgid "Removed from favourites: {}"
 msgstr "Favorilerden kaldırıldı: {}"
 
+msgid "Removed from the favourites"
+msgstr "Favorilerden kaldırıldı"
+
 msgid "Rename / delete the folder"
 msgstr "Klasörü yeniden adlandırın / silin"
 
@@ -1438,6 +1501,9 @@ msgstr "M3U bağlantılarında kullanılacak IP adresini seçin:"
 
 msgid "Send Anonymous Statistics"
 msgstr "Anonim İstatistikleri Gönder"
+
+msgid "Sent to the TV"
+msgstr "Televizyona gönderildi"
 
 msgid "Series"
 msgstr "Serisi"
@@ -1529,6 +1595,9 @@ msgstr "Şimdi başlıyor: {}"
 msgid "Starting the proxy..."
 msgstr "Proxy başlatılıyor..."
 
+msgid "Stop"
+msgstr "Durdur"
+
 msgid "Stop a recording that is running"
 msgstr "Çalışan bir kaydı durdurma"
 
@@ -1568,8 +1637,17 @@ msgstr "PIN"
 msgid "The backup could not be saved"
 msgstr "Yedekleme kaydedilemedi"
 
+msgid "The box did not answer"
+msgstr "Kutu cevap vermedi"
+
+msgid "The box is in standby"
+msgstr "Kutu beklemede"
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "Kutu hiçbir yerel ağda değil: telefon ona ulaşamıyor."
+
+msgid "The button does nothing? Try this link"
+msgstr "Düğme hiçbir şey yapmıyor mu? Bu bağlantıyı deneyin"
 
 msgid "The channel before"
 msgstr "Daha önce kanal"
@@ -1640,6 +1718,9 @@ msgstr "Bu şunları yapacak:"
 msgid "Time to start EPG/bouquet update:"
 msgstr "EPG/buket güncellemesine başlama zamanı:"
 
+msgid "Timers"
+msgstr "Zamanlayıcılar"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "Çok fazla yanlış PIN - {} saniye sonra tekrar deneyin"
 
@@ -1694,11 +1775,20 @@ msgstr "Vavoo Canlı Yayın - Bilgi"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Vavoo Canlı Yayın Eklentisi"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream Android uygulamasıdır: önce telefona yükleyin."
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Akışı: kutunun favorileri"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "Vavoo buketleri başarıyla kaldırıldı!"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo zaten çalışıyor."
+
+msgid "Vavoo remote"
+msgstr "Vavoo uzaktan kumanda"
 
 msgid "Vavoo/Kool only"
 msgstr "Yalnızca Vavoo/Kool"

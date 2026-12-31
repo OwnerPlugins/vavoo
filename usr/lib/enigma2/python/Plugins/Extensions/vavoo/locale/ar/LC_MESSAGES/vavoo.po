@@ -101,7 +101,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. افتح الكاميرا الموجودة على الهاتف ووجهها نحو الرمز.\n2. افتح العنوان الذي يظهر، واحتفظ به كإشارة مرجعية (أو أضفه إلى الشاشة الرئيسية).\n3. اضغط على قناة: يتم تشغيلها على التلفزيون.\n\nالمفضلة، البلدان، البحث، في الوقت الحالي، التسجيلات والتنبيهات. يجب أن يكون الهاتف على نفس الشبكة المنزلية التي يوجد بها الصندوق."
+msgstr ""
+"1. افتح الكاميرا الموجودة على الهاتف ووجهها نحو الرمز.\n"
+"2. افتح العنوان الذي يظهر، واحتفظ به كإشارة مرجعية (أو أضفه إلى الشاشة الرئيسية).\n"
+"3. اضغط على قناة: يتم تشغيلها على التلفزيون.\n"
+"\n"
+"المفضلة، البلدان، البحث، في الوقت الحالي، التسجيلات والتنبيهات. يجب أن يكون الهاتف على نفس الشبكة المنزلية التي يوجد بها الصندوق."
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -109,7 +114,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. افتح الكاميرا الموجودة على الهاتف ووجهها نحو الرمز.\n2. افتح العنوان الذي يظهر.\n3. تفتح الصفحة Vavoo Stream: وترسل مفضلاتها ومجلداتها هنا.\n\nيجب أن يكون الهاتف على نفس الشبكة المنزلية التي يوجد بها الصندوق."
+msgstr ""
+"1. افتح الكاميرا الموجودة على الهاتف ووجهها نحو الرمز.\n"
+"2. افتح العنوان الذي يظهر.\n"
+"3. تفتح الصفحة Vavoo Stream: وترسل مفضلاتها ومجلداتها هنا.\n"
+"\n"
+"يجب أن يكون الهاتف على نفس الشبكة المنزلية التي يوجد بها الصندوق."
 
 msgid "10 seconds back / on"
 msgstr "10 ثواني للخلف/التشغيل"
@@ -150,6 +160,9 @@ msgstr "برنامج قادم: تذكير/تسجيل/تسجيل كل حلقة/م
 msgid "A space"
 msgstr "مساحة"
 
+msgid "A word: a team, a series, a name"
+msgstr "كلمة: فريق، سلسلة، اسم"
+
 msgid "About"
 msgstr "عن"
 
@@ -171,6 +184,9 @@ msgstr "تمت إضافتها إلى المفضلة"
 msgid "Added to favourites: {}"
 msgstr "تمت الإضافة إلى المفضلة: {}"
 
+msgid "Added to the favourites"
+msgstr "تمت إضافتها إلى المفضلة"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "التنبيه \"{}\": تم العثور على برامج {}"
 
@@ -185,6 +201,9 @@ msgstr "مجموعة التنبيه: {}"
 
 msgid "Alert: {}"
 msgstr "تنبيه: {}"
+
+msgid "Alerts"
+msgstr "التنبيهات"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "التنبيهات والتذكيرات والتسجيلات (●) الموجودة في الدليل، والتسجيلات الموجودة على القرص. موافق: تشغيل (أو إلغاء) - أخضر: حذف - أصفر: تنبيه جديد."
@@ -282,6 +301,12 @@ msgstr "تم إعادة تنظيم الباقات بنجاح!"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "تصفح وتشغيل القنوات المميزة بنجمة. إضافة أو إزالة قناة باستخدام المفتاح الأخضر أثناء التصفح."
 
+msgid "CH +"
+msgstr ""
+
+msgid "CH -"
+msgstr ""
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -344,6 +369,9 @@ msgstr "تم تحديث قائمة القنوات: {} قناة"
 
 msgid "Channel lists"
 msgstr "قوائم القنوات"
+
+msgid "Channel name (2 letters or more)"
+msgstr "اسم القناة (حرفين أو أكثر)"
 
 msgid "Channels: %d"
 msgstr "القنوات: %d"
@@ -438,6 +466,9 @@ msgstr "تعذر حفظ البرنامج النصي للمثبت."
 msgid "Could not update favourites"
 msgstr "لا يمكن تحديث المفضلة"
 
+msgid "Countries"
+msgstr "البلدان"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "الدول: %(generated)d/%(total)d"
 
@@ -458,6 +489,9 @@ msgstr "تسجيل التصحيح"
 
 msgid "Delete"
 msgstr "يمسح"
+
+msgid "Delete \"{}\"?"
+msgstr "هل تريد حذف \"{}\"؟"
 
 msgid "Delete (press twice)"
 msgstr "حذف (اضغط مرتين)"
@@ -555,7 +589,9 @@ msgstr "كل حلقة تم تسجيلها: {}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "تقدم التنفيذ\n\n"
+msgstr ""
+"تقدم التنفيذ\n"
+"\n"
 
 msgid "Exit"
 msgstr "مخرج"
@@ -957,6 +993,9 @@ msgstr "لا يوجد مفضلة بعد. افتح بلدًا واضغط على �
 msgid "No folder"
 msgstr "لا يوجد مجلد"
 
+msgid "No guide in memory yet for: {}"
+msgstr "لا يوجد دليل في الذاكرة حتى الآن لـ: {}"
+
 msgid "No items available"
 msgstr "لا توجد عناصر متاحة"
 
@@ -987,8 +1026,14 @@ msgstr "ليس الآن: التسجيل قيد التشغيل"
 msgid "Nothing found"
 msgstr "لم يتم العثور على شيء"
 
+msgid "Nothing here"
+msgstr "لا شيء هنا"
+
 msgid "Nothing is playing in the window"
 msgstr "لا يوجد شيء يلعب في النافذة"
+
+msgid "Nothing plays in the plugin"
+msgstr "لا شيء يلعب في البرنامج المساعد"
 
 msgid "Nothing to remove"
 msgstr "لا شيء لإزالة"
@@ -1044,6 +1089,9 @@ msgstr "عن"
 msgid "On now"
 msgstr "الآن"
 
+msgid "On the TV"
+msgstr "على التلفاز"
+
 msgid "On {} - watch it?"
 msgstr "في {} - مشاهدته؟"
 
@@ -1055,6 +1103,12 @@ msgstr "دولة محددة واحدة فقط"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "فتح (صف يفتح قائمة أو يقوم بشيء ما)"
+
+msgid "Open Vavoo Stream"
+msgstr "افتح فافو ستريم"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "افتح Vavoo Stream على هذا الهاتف: فهو يرسل مفضلاته ومجلداته إلى الصندوق."
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "فتحه بكاميرا الهاتف؛ احتفظ بالصفحة كإشارة مرجعية. الأخضر هناك: عنوان جديد (القديم يتوقف عن العمل)."
@@ -1130,6 +1184,9 @@ msgstr "يلعب"
 
 msgid "Play in the window (again: full screen)"
 msgstr "اللعب في النافذة (مرة أخرى: ملء الشاشة)"
+
+msgid "Play on the TV"
+msgstr "العب على التلفاز"
 
 msgid "Play the channel"
 msgstr "تشغيل القناة"
@@ -1235,6 +1292,9 @@ msgstr "سجل القناة المميزة (مرة أخرى: توقف)"
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "سجل البرنامج (مرة أخرى: إلغاء / إيقاف)"
+
+msgid "Recording"
+msgstr "التسجيل"
 
 msgid "Recording needs ffmpeg"
 msgstr "يحتاج التسجيل إلى ffmpeg"
@@ -1359,6 +1419,9 @@ msgstr "تمت الإزالة من المفضلة"
 msgid "Removed from favourites: {}"
 msgstr "تمت الإزالة من المفضلة: {}"
 
+msgid "Removed from the favourites"
+msgstr "تمت الإزالة من المفضلة"
+
 msgid "Rename / delete the folder"
 msgstr "إعادة تسمية / حذف المجلد"
 
@@ -1433,6 +1496,9 @@ msgstr "حدد عنوان IP الذي تريد استخدامه في روابط 
 
 msgid "Send Anonymous Statistics"
 msgstr "إرسال إحصائيات مجهولة"
+
+msgid "Sent to the TV"
+msgstr "أرسلت إلى التلفزيون"
 
 msgid "Series"
 msgstr "سلسلة"
@@ -1524,6 +1590,9 @@ msgstr "نبدأ الآن: {}"
 msgid "Starting the proxy..."
 msgstr "بدء الوكيل..."
 
+msgid "Stop"
+msgstr "توقف"
+
 msgid "Stop a recording that is running"
 msgstr "إيقاف التسجيل قيد التشغيل"
 
@@ -1563,8 +1632,17 @@ msgstr "رقم التعريف الشخصي"
 msgid "The backup could not be saved"
 msgstr "لا يمكن حفظ النسخة الاحتياطية"
 
+msgid "The box did not answer"
+msgstr "الصندوق لم يجيب"
+
+msgid "The box is in standby"
+msgstr "الصندوق في وضع الاستعداد"
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "الصندوق غير متصل بشبكة محلية: لا يمكن للهاتف الوصول إليه."
+
+msgid "The button does nothing? Try this link"
+msgstr "الزر لا يفعل شيئا؟ جرب هذا الرابط"
 
 msgid "The channel before"
 msgstr "القناة من قبل"
@@ -1635,6 +1713,9 @@ msgstr "هذا سوف:"
 msgid "Time to start EPG/bouquet update:"
 msgstr "وقت البدء EPG/تحديث الباقة:"
 
+msgid "Timers"
+msgstr "الموقتات"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "يوجد عدد كبير جدًا من أرقام التعريف الشخصية الخاطئة - حاول مرة أخرى خلال {} ثانية"
 
@@ -1689,11 +1770,20 @@ msgstr "بث مباشر فافو - معلومات"
 msgid "Vavoo Stream Live Plugin"
 msgstr "إضافة بث مباشر فافو"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream هو تطبيق Android: قم بتثبيته على الهاتف أولاً."
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Stream: المفضلة في الصندوق"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "تمت إزالة باقات Vavoo بنجاح!"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo قيد التشغيل بالفعل."
+
+msgid "Vavoo remote"
+msgstr "فافو عن بعد"
 
 msgid "Vavoo/Kool only"
 msgstr "فافو/كول فقط"

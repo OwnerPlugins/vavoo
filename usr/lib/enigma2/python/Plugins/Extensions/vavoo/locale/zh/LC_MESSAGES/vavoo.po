@@ -105,7 +105,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. 打开手机摄像头并将其对准代码。\n2. 打开它显示的地址，并将其保留为书签（或将其添加到主屏幕）。\n3. 点击一个频道：该频道在电视上播放。\n\n收藏夹、国家/地区、搜索、现在、录音和提醒。手机必须与盒子位于同一家庭网络上。"
+msgstr ""
+"1. 打开手机摄像头并将其对准代码。\n"
+"2. 打开它显示的地址，并将其保留为书签（或将其添加到主屏幕）。\n"
+"3. 点击一个频道：该频道在电视上播放。\n"
+"\n"
+"收藏夹、国家/地区、搜索、现在、录音和提醒。手机必须与盒子位于同一家庭网络上。"
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -113,7 +118,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. 打开手机摄像头并将其对准代码。\n2. 打开显示的地址。\n3. 该页面打开 Vavoo Stream：它将其收藏夹及其文件夹发送到此处。\n\n手机必须与盒子位于同一家庭网络上。"
+msgstr ""
+"1. 打开手机摄像头并将其对准代码。\n"
+"2. 打开显示的地址。\n"
+"3. 该页面打开 Vavoo Stream：它将其收藏夹及其文件夹发送到此处。\n"
+"\n"
+"手机必须与盒子位于同一家庭网络上。"
 
 msgid "10 seconds back / on"
 msgstr "后退/开启 10 秒"
@@ -154,6 +164,9 @@ msgstr "即将播出的节目：提醒/录制/录制每集/观看"
 msgid "A space"
 msgstr "一个空间"
 
+msgid "A word: a team, a series, a name"
+msgstr "一个词：一个团队、一个系列、一个名字"
+
 msgid "About"
 msgstr "关于"
 
@@ -175,6 +188,9 @@ msgstr "已添加至收藏夹"
 msgid "Added to favourites: {}"
 msgstr "添加到收藏夹：{}"
 
+msgid "Added to the favourites"
+msgstr "添加到收藏夹"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "警报“{}”：找到 {} 程序"
 
@@ -189,6 +205,9 @@ msgstr "警报设置：{}"
 
 msgid "Alert: {}"
 msgstr "警报：{}"
+
+msgid "Alerts"
+msgstr "警报"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "指南中设置的警报、提醒和录音(●)，以及磁盘上的录音。确定：播放（或取消） - 绿色：删除 - 黄色：新警报。"
@@ -286,6 +305,12 @@ msgstr "花束重组成功！"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "浏览并播放您已加星标的频道。浏览时使用绿色键添加或删除频道。"
 
+msgid "CH +"
+msgstr "CH+"
+
+msgid "CH -"
+msgstr "CH-"
+
 msgid "CH+ / CH-"
 msgstr "CH+/CH-"
 
@@ -348,6 +373,9 @@ msgstr "频道列表已更新：{} 个频道"
 
 msgid "Channel lists"
 msgstr "频道列表"
+
+msgid "Channel name (2 letters or more)"
+msgstr "频道名称（2个字母或以上）"
 
 msgid "Channels: %d"
 msgstr "频道：%d"
@@ -442,6 +470,9 @@ msgstr "无法保存安装程序脚本。"
 msgid "Could not update favourites"
 msgstr "无法更新收藏夹"
 
+msgid "Countries"
+msgstr "国家"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "国家：%(generated)d/%(total)d"
 
@@ -462,6 +493,9 @@ msgstr "调试日志记录"
 
 msgid "Delete"
 msgstr "删除"
+
+msgid "Delete \"{}\"?"
+msgstr "删除“{}”？"
 
 msgid "Delete (press twice)"
 msgstr "删除（按两次）"
@@ -559,7 +593,9 @@ msgstr "录制的每集：{}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "执行进度\n\n"
+msgstr ""
+"执行进度\n"
+"\n"
 
 msgid "Exit"
 msgstr "退出"
@@ -961,6 +997,9 @@ msgstr "还没有收藏夹。打开一个国家并在频道上按绿色。"
 msgid "No folder"
 msgstr "无文件夹"
 
+msgid "No guide in memory yet for: {}"
+msgstr "内存中尚无指南：{}"
+
 msgid "No items available"
 msgstr "没有可用的项目"
 
@@ -991,8 +1030,14 @@ msgstr "现在不行：录音正在运行"
 msgid "Nothing found"
 msgstr "没有找到任何内容"
 
+msgid "Nothing here"
+msgstr "这里什么都没有"
+
 msgid "Nothing is playing in the window"
 msgstr "窗口中没有播放任何内容"
+
+msgid "Nothing plays in the plugin"
+msgstr "插件中没有任何内容播放"
 
 msgid "Nothing to remove"
 msgstr "没有什么可删除的"
@@ -1048,6 +1093,9 @@ msgstr "离开"
 msgid "On now"
 msgstr "现在开启"
 
+msgid "On the TV"
+msgstr "在电视上"
+
 msgid "On {} - watch it?"
 msgstr "在 {} 上 - 观看吗？"
 
@@ -1059,6 +1107,12 @@ msgstr "只有一个特定国家"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "打开（打开列表或执行某些操作的行）"
+
+msgid "Open Vavoo Stream"
+msgstr "打开 Vavoo 流"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "在此手机上打开 Vavoo Stream：它将其收藏夹及其文件夹发送到盒子中。"
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "用手机摄像头打开；将页面保留为书签。那里呈绿色：新地址（旧地址停止工作）。"
@@ -1134,6 +1188,9 @@ msgstr "玩"
 
 msgid "Play in the window (again: full screen)"
 msgstr "在窗口中播放（同样：全屏）"
+
+msgid "Play on the TV"
+msgstr "在电视上播放"
 
 msgid "Play the channel"
 msgstr "播放频道"
@@ -1239,6 +1296,9 @@ msgstr "录制突出显示的频道（再次：停止）"
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "录制节目（再次：取消/停止）"
+
+msgid "Recording"
+msgstr "录音"
 
 msgid "Recording needs ffmpeg"
 msgstr "录音需要ffmpeg"
@@ -1363,6 +1423,9 @@ msgstr "已从收藏夹中删除"
 msgid "Removed from favourites: {}"
 msgstr "从收藏夹中删除：{}"
 
+msgid "Removed from the favourites"
+msgstr "从收藏夹中删除"
+
 msgid "Rename / delete the folder"
 msgstr "重命名/删除文件夹"
 
@@ -1437,6 +1500,9 @@ msgstr "选择要在 M3U 链接中使用的 IP 地址："
 
 msgid "Send Anonymous Statistics"
 msgstr "发送匿名统计数据"
+
+msgid "Sent to the TV"
+msgstr "发送到电视"
 
 msgid "Series"
 msgstr "系列"
@@ -1528,6 +1594,9 @@ msgstr "现在开始：{}"
 msgid "Starting the proxy..."
 msgstr "启动代理..."
 
+msgid "Stop"
+msgstr "停止"
+
 msgid "Stop a recording that is running"
 msgstr "停止正在运行的录音"
 
@@ -1567,8 +1636,17 @@ msgstr "密码"
 msgid "The backup could not be saved"
 msgstr "无法保存备份"
 
+msgid "The box did not answer"
+msgstr "盒子没有回答"
+
+msgid "The box is in standby"
+msgstr "盒子处于待机状态"
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "该盒子不在本地网络上：电话无法访问它。"
+
+msgid "The button does nothing? Try this link"
+msgstr "按钮没有任何作用？试试这个链接"
 
 msgid "The channel before"
 msgstr "之前的频道"
@@ -1639,6 +1717,9 @@ msgstr "这将："
 msgid "Time to start EPG/bouquet update:"
 msgstr "开始EPG/花束更新的时间："
 
+msgid "Timers"
+msgstr "定时器"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "PIN 错误次数过多 - 请在 {} 秒内重试"
 
@@ -1693,11 +1774,20 @@ msgstr "Vavoo 直播 - 信息"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Vavoo 直播插件"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream 是 Android 应用程序：首先将其安装在手机上。"
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Stream：盒子里的最爱"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "Vavoo花束移除成功！"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo 已经在运行。"
+
+msgid "Vavoo remote"
+msgstr "瓦沃遥控器"
 
 msgid "Vavoo/Kool only"
 msgstr "仅限 Vavoo/Kool"

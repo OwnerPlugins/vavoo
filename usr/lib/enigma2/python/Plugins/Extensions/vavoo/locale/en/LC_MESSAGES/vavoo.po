@@ -151,6 +151,9 @@ msgstr ""
 msgid "A space"
 msgstr ""
 
+msgid "A word: a team, a series, a name"
+msgstr ""
+
 msgid "About"
 msgstr ""
 
@@ -172,6 +175,9 @@ msgstr ""
 msgid "Added to favourites: {}"
 msgstr ""
 
+msgid "Added to the favourites"
+msgstr ""
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr ""
 
@@ -185,6 +191,9 @@ msgid "Alert set: {}"
 msgstr ""
 
 msgid "Alert: {}"
+msgstr ""
+
+msgid "Alerts"
 msgstr ""
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
@@ -283,6 +292,12 @@ msgstr "Bouquets reorganized successfully!"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr ""
 
+msgid "CH +"
+msgstr ""
+
+msgid "CH -"
+msgstr ""
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -344,6 +359,9 @@ msgid "Channel list updated: {} channels"
 msgstr ""
 
 msgid "Channel lists"
+msgstr ""
+
+msgid "Channel name (2 letters or more)"
 msgstr ""
 
 msgid "Channels: %d"
@@ -439,6 +457,9 @@ msgstr ""
 msgid "Could not update favourites"
 msgstr ""
 
+msgid "Countries"
+msgstr ""
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "Countries: %(generated)d/%(total)d"
 
@@ -458,6 +479,9 @@ msgid "Debug logging"
 msgstr ""
 
 msgid "Delete"
+msgstr ""
+
+msgid "Delete \"{}\"?"
 msgstr ""
 
 msgid "Delete (press twice)"
@@ -953,6 +977,9 @@ msgstr ""
 msgid "No folder"
 msgstr ""
 
+msgid "No guide in memory yet for: {}"
+msgstr ""
+
 msgid "No items available"
 msgstr ""
 
@@ -983,7 +1010,13 @@ msgstr ""
 msgid "Nothing found"
 msgstr ""
 
+msgid "Nothing here"
+msgstr ""
+
 msgid "Nothing is playing in the window"
+msgstr ""
+
+msgid "Nothing plays in the plugin"
 msgstr ""
 
 msgid "Nothing to remove"
@@ -1040,6 +1073,9 @@ msgstr ""
 msgid "On now"
 msgstr ""
 
+msgid "On the TV"
+msgstr ""
+
 msgid "On {} - watch it?"
 msgstr ""
 
@@ -1050,6 +1086,12 @@ msgid "Only one specific country"
 msgstr "Only one specific country"
 
 msgid "Open (a row that opens a list or does something)"
+msgstr ""
+
+msgid "Open Vavoo Stream"
+msgstr ""
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
 msgstr ""
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
@@ -1125,6 +1167,9 @@ msgid "Play"
 msgstr ""
 
 msgid "Play in the window (again: full screen)"
+msgstr ""
+
+msgid "Play on the TV"
 msgstr ""
 
 msgid "Play the channel"
@@ -1230,6 +1275,9 @@ msgid "Record the highlighted channel (again: stop)"
 msgstr ""
 
 msgid "Record the programme (again: cancel / stop)"
+msgstr ""
+
+msgid "Recording"
 msgstr ""
 
 msgid "Recording needs ffmpeg"
@@ -1355,6 +1403,9 @@ msgstr ""
 msgid "Removed from favourites: {}"
 msgstr ""
 
+msgid "Removed from the favourites"
+msgstr ""
+
 msgid "Rename / delete the folder"
 msgstr ""
 
@@ -1428,6 +1479,9 @@ msgid "Select the IP address to use in the M3U links:"
 msgstr ""
 
 msgid "Send Anonymous Statistics"
+msgstr ""
+
+msgid "Sent to the TV"
 msgstr ""
 
 msgid "Series"
@@ -1520,6 +1574,9 @@ msgstr ""
 msgid "Starting the proxy..."
 msgstr ""
 
+msgid "Stop"
+msgstr ""
+
 msgid "Stop a recording that is running"
 msgstr ""
 
@@ -1559,7 +1616,16 @@ msgstr ""
 msgid "The backup could not be saved"
 msgstr ""
 
+msgid "The box did not answer"
+msgstr ""
+
+msgid "The box is in standby"
+msgstr ""
+
 msgid "The box is on no local network: the phone cannot reach it."
+msgstr ""
+
+msgid "The button does nothing? Try this link"
 msgstr ""
 
 msgid "The channel before"
@@ -1631,6 +1697,9 @@ msgstr ""
 msgid "Time to start EPG/bouquet update:"
 msgstr ""
 
+msgid "Timers"
+msgstr ""
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr ""
 
@@ -1685,10 +1754,19 @@ msgstr "Vavoo Stream Live - Information"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Vavoo Stream Live Plugin"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr ""
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr ""
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "Vavoo bouquets removed successfully!"
 
 msgid "Vavoo is already running."
+msgstr ""
+
+msgid "Vavoo remote"
 msgstr ""
 
 msgid "Vavoo/Kool only"

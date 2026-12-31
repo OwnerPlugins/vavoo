@@ -102,7 +102,12 @@ msgid ""
 "3. Tap a channel: it plays on the TV.\n"
 "\n"
 "Favourites, countries, search, On now, recordings and alerts. The phone must be on the same home network as the box."
-msgstr "1. Відкрийте камеру на телефоні та наведіть її на код.\n2. Відкрийте вказану адресу та збережіть її як закладку (або додайте на головний екран).\n3. Торкніться каналу: він відтворюється на телевізорі.\n\nВибране, країни, пошук, зараз, записи та сповіщення. Телефон має бути в тій же домашній мережі, що й коробка."
+msgstr ""
+"1. Відкрийте камеру на телефоні та наведіть її на код.\n"
+"2. Відкрийте вказану адресу та збережіть її як закладку (або додайте на головний екран).\n"
+"3. Торкніться каналу: він відтворюється на телевізорі.\n"
+"\n"
+"Вибране, країни, пошук, зараз, записи та сповіщення. Телефон має бути в тій же домашній мережі, що й коробка."
 
 msgid ""
 "1. Open the camera on the phone and point it at the code.\n"
@@ -110,7 +115,12 @@ msgid ""
 "3. The page opens Vavoo Stream: it sends its favourites and their folders here.\n"
 "\n"
 "The phone must be on the same home network as the box."
-msgstr "1. Відкрийте камеру на телефоні та наведіть її на код.\n2. Відкрийте вказану адресу.\n3. Сторінка відкриває Vavoo Stream: він надсилає сюди свої вибрані та їхні папки.\n\nТелефон має бути в тій же домашній мережі, що й коробка."
+msgstr ""
+"1. Відкрийте камеру на телефоні та наведіть її на код.\n"
+"2. Відкрийте вказану адресу.\n"
+"3. Сторінка відкриває Vavoo Stream: він надсилає сюди свої вибрані та їхні папки.\n"
+"\n"
+"Телефон має бути в тій же домашній мережі, що й коробка."
 
 msgid "10 seconds back / on"
 msgstr "10 секунд назад / увімк"
@@ -151,6 +161,9 @@ msgstr "Буде програма: нагадувати / записувати /
 msgid "A space"
 msgstr "Пробіл"
 
+msgid "A word: a team, a series, a name"
+msgstr "Слово: команда, серія, назва"
+
 msgid "About"
 msgstr "про"
 
@@ -172,6 +185,9 @@ msgstr "Додано до обраних"
 msgid "Added to favourites: {}"
 msgstr "Додано до вибраного: {}"
 
+msgid "Added to the favourites"
+msgstr "Додано до обраних"
+
 msgid "Alert \"{}\": {} programmes found"
 msgstr "Сповіщення \"{}\": знайдено {} програм"
 
@@ -186,6 +202,9 @@ msgstr "Налаштовано сповіщення: {}"
 
 msgid "Alert: {}"
 msgstr "Сповіщення: {}"
+
+msgid "Alerts"
+msgstr "Оповіщення"
 
 msgid "Alerts, reminders and recordings (●) set in the guide, and the recordings on the disk. OK: play (or cancel) - GREEN: delete - YELLOW: a new alert."
 msgstr "Оповіщення, нагадування та записи (●) встановлені в довіднику та записи на диску. OK: відтворити (або скасувати) - ЗЕЛЕНИЙ: видалити - ЖОВТИЙ: нове сповіщення."
@@ -283,6 +302,12 @@ msgstr "Букети успішно реорганізовані!"
 msgid "Browse and play your starred channels. Add or remove a channel with the GREEN key while browsing."
 msgstr "Переглядайте та відтворюйте канали, позначені зірочкою. Додайте або видаліть канал за допомогою ЗЕЛЕНОЇ клавіші під час перегляду."
 
+msgid "CH +"
+msgstr ""
+
+msgid "CH -"
+msgstr ""
+
 msgid "CH+ / CH-"
 msgstr ""
 
@@ -345,6 +370,9 @@ msgstr "Список каналів оновлено: {} каналів"
 
 msgid "Channel lists"
 msgstr "Списки каналів"
+
+msgid "Channel name (2 letters or more)"
+msgstr "Назва каналу (2 літери або більше)"
 
 msgid "Channels: %d"
 msgstr "Канали: %d"
@@ -439,6 +467,9 @@ msgstr "Не вдалося зберегти сценарій інсталято
 msgid "Could not update favourites"
 msgstr "Не вдалося оновити вибране"
 
+msgid "Countries"
+msgstr "Країни"
+
 msgid "Countries: %(generated)d/%(total)d"
 msgstr "Країни: %(generated)d/%(total)d"
 
@@ -459,6 +490,9 @@ msgstr "Журналування налагодження"
 
 msgid "Delete"
 msgstr "Видалити"
+
+msgid "Delete \"{}\"?"
+msgstr "Видалити \"{}\"?"
 
 msgid "Delete (press twice)"
 msgstr "Видалити (натисніть двічі)"
@@ -556,7 +590,9 @@ msgstr "Кожен записаний епізод: {}"
 msgid ""
 "Execution progress\n"
 "\n"
-msgstr "Хід виконання\n\n"
+msgstr ""
+"Хід виконання\n"
+"\n"
 
 msgid "Exit"
 msgstr "Вихід"
@@ -958,6 +994,9 @@ msgstr "Вибраних ще немає. Відкрийте країну та �
 msgid "No folder"
 msgstr "Немає папки"
 
+msgid "No guide in memory yet for: {}"
+msgstr "Ще немає посібника для: {}"
+
 msgid "No items available"
 msgstr "Немає доступних товарів"
 
@@ -988,8 +1027,14 @@ msgstr "Не зараз: йде запис"
 msgid "Nothing found"
 msgstr "Нічого не знайдено"
 
+msgid "Nothing here"
+msgstr "Тут нічого немає"
+
 msgid "Nothing is playing in the window"
 msgstr "У вікні нічого не грає"
+
+msgid "Nothing plays in the plugin"
+msgstr "У плагіні нічого не відтворюється"
 
 msgid "Nothing to remove"
 msgstr "Нічого видалити"
@@ -1045,6 +1090,9 @@ msgstr "Вимкнено"
 msgid "On now"
 msgstr "Зараз"
 
+msgid "On the TV"
+msgstr "По телевізору"
+
 msgid "On {} - watch it?"
 msgstr "На {} - подивитися?"
 
@@ -1056,6 +1104,12 @@ msgstr "Тільки одна конкретна країна"
 
 msgid "Open (a row that opens a list or does something)"
 msgstr "Відкрити (рядок, який відкриває список або робить щось)"
+
+msgid "Open Vavoo Stream"
+msgstr "Відкрийте Vavoo Stream"
+
+msgid "Open Vavoo Stream on this phone: it sends its favourites and their folders to the box."
+msgstr "Відкрийте Vavoo Stream на цьому телефоні: він надсилає свої вибрані файли та їхні папки в ящик."
 
 msgid "Open it with the phone's camera; keep the page as a bookmark. GREEN there: a new address (the old one stops working)."
 msgstr "Відкрийте його за допомогою камери телефону; зберегти сторінку як закладку. Там ЗЕЛЕНИЙ: нова адреса (стара перестає працювати)."
@@ -1131,6 +1185,9 @@ msgstr "грати"
 
 msgid "Play in the window (again: full screen)"
 msgstr "Грати у вікні (знову: на весь екран)"
+
+msgid "Play on the TV"
+msgstr "Грати на телевізорі"
 
 msgid "Play the channel"
 msgstr "Відтворити канал"
@@ -1236,6 +1293,9 @@ msgstr "Запишіть виділений канал (ще раз: зупин�
 
 msgid "Record the programme (again: cancel / stop)"
 msgstr "Записати програму (ще раз: скасувати / зупинити)"
+
+msgid "Recording"
+msgstr "Запис"
 
 msgid "Recording needs ffmpeg"
 msgstr "Для запису потрібен ffmpeg"
@@ -1360,6 +1420,9 @@ msgstr "Видалено з вибраного"
 msgid "Removed from favourites: {}"
 msgstr "Видалено з вибраного: {}"
 
+msgid "Removed from the favourites"
+msgstr "Видалено з вибраного"
+
 msgid "Rename / delete the folder"
 msgstr "Перейменувати / видалити папку"
 
@@ -1434,6 +1497,9 @@ msgstr "Виберіть IP-адресу для використання в по
 
 msgid "Send Anonymous Statistics"
 msgstr "Надсилати анонімну статистику"
+
+msgid "Sent to the TV"
+msgstr "Відправили до телевізора"
 
 msgid "Series"
 msgstr "Серія"
@@ -1525,6 +1591,9 @@ msgstr "Починаючи зараз: {}"
 msgid "Starting the proxy..."
 msgstr "Запуск проксі..."
 
+msgid "Stop"
+msgstr "Стоп"
+
 msgid "Stop a recording that is running"
 msgstr "Зупиніть запис, який виконується"
 
@@ -1564,8 +1633,17 @@ msgstr "PIN-код"
 msgid "The backup could not be saved"
 msgstr "Не вдалося зберегти резервну копію"
 
+msgid "The box did not answer"
+msgstr "Скринька не відповідала"
+
+msgid "The box is in standby"
+msgstr "Ящик в режимі очікування"
+
 msgid "The box is on no local network: the phone cannot reach it."
 msgstr "Скринька не в локальній мережі: телефон не може до неї додзвонитися."
+
+msgid "The button does nothing? Try this link"
+msgstr "Кнопка нічого не робить? Спробуйте це посилання"
 
 msgid "The channel before"
 msgstr "Канал раніше"
@@ -1636,6 +1714,9 @@ msgstr "Це:"
 msgid "Time to start EPG/bouquet update:"
 msgstr "Час почати оновлення EPG/букета:"
 
+msgid "Timers"
+msgstr "Таймери"
+
 msgid "Too many wrong PINs - try again in {} s"
 msgstr "Забагато неправильних PIN-кодів. Повторіть спробу через {} с"
 
@@ -1690,11 +1771,20 @@ msgstr "Vavoo Stream Live - Інформація"
 msgid "Vavoo Stream Live Plugin"
 msgstr "Плагін Vavoo Stream Live"
 
+msgid "Vavoo Stream is the Android app: install it on the phone first."
+msgstr "Vavoo Stream — це програма для Android: спочатку встановіть її на телефон."
+
+msgid "Vavoo Stream: favourites to the box"
+msgstr "Vavoo Stream: фаворити до коробки"
+
 msgid "Vavoo bouquets removed successfully!"
 msgstr "Букети Vavoo видалені успішно!"
 
 msgid "Vavoo is already running."
 msgstr "Vavoo вже працює."
+
+msgid "Vavoo remote"
+msgstr "Пульт Vavoo"
 
 msgid "Vavoo/Kool only"
 msgstr "Тільки Vavoo/Kool"
