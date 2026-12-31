@@ -600,7 +600,7 @@ def register_web_remote():
         standby=_in_standby, playing=web_playing, play=web_play,
         stop=web_stop, zap=web_zap, on_now=web_on_now,
         recordings=web_recordings, delete_recording=web_delete_recording,
-        alert=web_alert)
+        alert=web_alert, theme=current_theme)
 
 
 def on_now_rows(name, code, stopped=None, batch=40, loaded_only=False):

@@ -27,6 +27,8 @@ import sys
 import threading
 import time
 
+from . import vavoo_theme
+
 try:
     from .vUtils import make_print
     print = make_print("WEB")
@@ -238,19 +240,28 @@ def _texts():
 
 
 def transfer_page(host, port, key):
+    """The page the phone's camera opens: a button into the app. In the
+    colours of the box's theme (no font nor picture: it is seen for a
+    moment, and /remote/ may be off)."""
     t = _texts()
+    look = vavoo_theme.web_look(_theme())
     return u"""<!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="{bg}">
 <title>{title}</title><style>
-body{{background:#0e0a1f;color:#fff;font-family:sans-serif;margin:0;
-padding:32px 24px;text-align:center}}
-h2{{font-weight:600}}p{{font-size:17px;line-height:1.5;color:#d8d0f0}}
-a{{color:#b9a0ff}}.b{{display:inline-block;margin:18px 0;padding:16px 28px;
-border-radius:14px;background:#7c4dff;color:#fff;text-decoration:none;
-font-size:19px;font-weight:600}}</style></head><body>
+body{{background:{bg};color:{title_color};font-family:system-ui,sans-serif;
+margin:0;padding:32px 24px;text-align:center}}
+h2{{font-weight:600}}p{{font-size:17px;line-height:1.5;color:{text_color}}}
+a{{color:{accent}}}.b{{display:inline-block;margin:18px 0;padding:16px 28px;
+border-radius:{radius};background:linear-gradient(90deg,{sel},{sel2});
+color:white;text-decoration:none;font-size:19px;font-weight:600}}
+</style></head><body>
 <h2>{title}</h2><p>{text}</p>
 <a class="b" href="{intent}">{button}</a>
 <p><a href="{app}">{other}</a></p><p>{install}</p></body></html>""".format(
+        bg=look["bg"], title_color=look["title"], text_color=look["text"],
+        accent=look["accent"], radius=look["r-btn"], sel=look["sel"],
+        sel2=look["sel2"],
         title=html_escape(t["title"]), text=html_escape(t["text"]),
         button=html_escape(t["button"]), other=html_escape(t["other"]),
         install=html_escape(t["install"]),
@@ -350,7 +361,7 @@ def set_actions(**hooks):
     """What the screens give the remote (ui_guide.register_web_remote()):
     enabled(), grouped(), play(channel), stop(), zap(step), playing(),
     on_now(theme), recordings(), delete_recording(id), alert(text, record),
-    standby()."""
+    standby(), theme() (Settings -> Theme: the pages' look)."""
     _hooks.update(hooks)
 
 
@@ -359,6 +370,15 @@ def _hook(name, *args):
     if fn is None:
         raise LookupError(name)
     return fn(*args)
+
+
+def _theme():
+    """The box's theme (Settings -> Theme) for the pages; Prism when the
+    screens have not said."""
+    try:
+        return vavoo_theme.normalize_theme(_hook("theme"))
+    except Exception:
+        return vavoo_theme.DEFAULT_THEME
 
 
 def remote_enabled():
@@ -693,7 +713,8 @@ def _web_dir():
 
 
 def remote_page():
-    """web/remote.html with the texts in the box's language."""
+    """web/remote.html with the texts in the box's language and the look
+    of its theme."""
     with open(os.path.join(_web_dir(), "remote.html"), "rb") as f:
         page = f.read().decode("utf-8")
     texts = json.dumps(_remote_texts(), ensure_ascii=False)
@@ -703,8 +724,35 @@ def remote_page():
         from . import __version__
     except Exception:
         __version__ = u""
+    theme = _theme()
+    look = to_text(vavoo_theme.web_css(
+        theme, "/remote/%s/" % remote_key(), __version__))
+    page = page.replace(u"/*LOOK*/", look).replace(
+        u"{{THEME_COLOR}}", to_text(vavoo_theme.web_look(theme)["bg"]))
     return page.replace(u"/*TEXTS*/{}", texts).replace(
         u"{{VERSION}}", html_escape(__version__))
+
+
+LOOK_TYPES = {"regular": "font/ttf", "bold": "font/ttf", "bg": "image/jpeg"}
+
+
+def look_file(theme, part):
+    """GET /remote/<key>/look/<theme>/<part>: a theme's font or plain
+    background (vavoo_theme.web_files(): names from its tables, never a
+    path from the request)."""
+    if theme not in vavoo_theme.MODERN_THEMES or part not in LOOK_TYPES:
+        return Response(404, "Not found")
+    path = vavoo_theme.web_files(theme).get(part)
+    if not path:
+        return Response(404, "Not found")
+    try:
+        with open(path, "rb") as f:
+            body = f.read()
+    except (IOError, OSError) as e:
+        print("[Remote] no %s/%s: %r" % (theme, part, e))
+        return Response(404, "Not found")
+    return Response(200, body, LOOK_TYPES[part],
+                    {"Cache-Control": "private, max-age=604800"})
 
 
 def _remote_get(name, request, proxy):
@@ -819,6 +867,8 @@ def _remote(request, parts, proxy, port):
         except Exception as e:
             print("[Remote] no page: %r" % (e,))
             return Response(500, "No page")
+    if len(parts) == 4 and parts[1] == "look" and request.method == "GET":
+        return look_file(parts[2], parts[3])
     if len(parts) != 3 or parts[1] != "api":
         return Response(404, "Not found")
     try:

@@ -21,6 +21,7 @@ plugin = harness.plugin
 store = harness.store
 vp = plugin.vavoo_proxy
 web = plugin.vavoo_web
+vt = web.vavoo_theme
 vu = plugin.vUtils
 for key in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY"):
     os.environ.pop(key, None)
@@ -419,6 +420,119 @@ page = web.remote_page()
 check("</script><script>alert(1)" not in page,
       "a text cannot end the script block")
 web._remote_texts = real_texts
+
+print("== the page in the box's theme")
+check(not re.search(r"#[0-9a-fA-F]{3,8}\b|rgba\(", source),
+      "the page writes no colour of its own (all from the theme)")
+prism = vt.web_look("prism")
+check([prism[k] for k in ("bg", "sel", "sel2", "card", "title", "star",
+                          "r-row", "r-tile", "r-btn", "r-pill")] ==
+      ["#1a0c2c", "#8b3fd9", "#c2449c", "rgba(38,20,61,0.9)", "#f0e0ff",
+       "#ffc94f", "14px", "10px", "12px", "20px"],
+      "Prism: the page's colours and corners of before")
+value_re = re.compile(r"^(#[0-9a-f]{6}|rgba\(\d{1,3},\d{1,3},\d{1,3},"
+                      r"0?\.\d+\)|\d+px)$")
+bad = [(theme, name, value) for theme in vt.THEMES
+       for name, value in sorted(vt.web_look(theme).items())
+       if not value_re.match(value)]
+check(not bad and sorted(vt.web_look("halo")) == sorted(prism),
+      "every theme: the same variables, colours and sizes only: %r" % bad)
+css = [vt.web_css(theme, "/remote/%s/" % key, "2.00")
+       for theme in vt.THEMES]
+check(all("<" not in c and c.count("{") == c.count("}") and
+          all(ord(ch) < 128 for ch in c) for c in css),
+      "web_css(): no tag, whole blocks, ASCII")
+pages = {}
+for theme in vt.THEMES:
+    plugin.cfg.theme = V(theme)
+    pages[theme] = ask("GET", "/remote/" + key)[1]
+for theme in vt.THEMES:
+    look, page = vt.web_look(theme), pages[theme]
+    base = "/remote/%s/look/%s/" % (key, theme)
+    modern = theme != "classic"
+    if not ("--bg:%s;" % look["bg"] in page and "--sel:%s;" % look["sel"]
+            in page and '"theme-color" content="%s"' % look["bg"] in page
+            and "/*LOOK*/" not in page and "{{" not in page):
+        check(False, "%s: its colours in the page" % theme)
+    elif modern != (base + "regular?v=" in page and base + "bold?v=" in page
+                    and "--bgimg:url(\"%sbg?v=" % base in page):
+        check(False, "%s: its fonts and background %s" % (
+            theme, "asked for" if modern else "left out"))
+    elif not modern and ("@font-face" in page or "/look/" in page):
+        check(False, "Classic asks for no font nor picture")
+else:
+    check(True, "each theme's page: its colours, Prism / Halo / Orbit their "
+          "fonts and background, Classic the phone's font and no picture")
+plugin.cfg.theme = V("pink")
+check(u"--bg:#1a0c2c;" in web.remote_page(), "an unknown theme: Prism")
+web.set_actions(theme=lambda: 1 / 0)
+check(u"--bg:#1a0c2c;" in web.remote_page() and
+      u"background:#1a0c2c;" in web.transfer_page("192.168.1.2", 4323,
+                                                  "a" * 16),
+      "the theme not known (the hook fails): Prism")
+plugin.register_web_remote()
+plugin.cfg.theme = V("halo")
+transfer = web.transfer_page("192.168.1.2", 4323, "a" * 16)
+check("#0b1226" in transfer and "#1f9ab8" in transfer and
+      "#7c4dff" not in transfer,
+      "favourites from the phone: the page in the theme's colours")
+
+
+def ask_raw(path):
+    """(status, Content-Type, body bytes)."""
+    s = socket.create_connection(("127.0.0.1", PORT), timeout=20)
+    try:
+        s.sendall(("GET %s HTTP/1.0\r\nHost: box\r\n\r\n" % path)
+                  .encode("ascii"))
+        answer = b""
+        while True:
+            chunk = s.recv(65536)
+            if not chunk:
+                break
+            answer += chunk
+    finally:
+        s.close()
+    head, _sep, rest = answer.partition(b"\r\n\r\n")
+    status = int(head.split(b" ", 2)[1])
+    kind = re.search(br"(?im)^content-type:\s*(\S+)", head)
+    return status, kind.group(1).decode("ascii") if kind else "", rest
+
+
+look_base = "/remote/%s/look/" % key
+for theme in vt.MODERN_THEMES:
+    files = vt.web_files(theme)
+    for part, kind in (("regular", "font/ttf"), ("bold", "font/ttf"),
+                       ("bg", "image/jpeg")):
+        with open(files[part], "rb") as f:
+            want = f.read()
+        if ask_raw(look_base + theme + "/" + part + "?v=2.00") != (
+                200, kind, want):
+            check(False, "look/%s/%s: the file" % (theme, part))
+            break
+    else:
+        continue
+    break
+else:
+    check(True, "look/<theme>/<part>: each theme's two fonts and "
+          "background, as they are")
+answer = web.handle(web.Request("GET", look_base + "halo/bg", {},
+                                "192.168.1.5"), p, 4323)
+check(answer.headers.get("Cache-Control") == "private, max-age=604800",
+      "kept by the phone for a week (the page asks with ?v=<version>)")
+refused = [path for path in (
+    look_base + "classic/regular", look_base + "../regular",
+    look_base + "halo/x", look_base + "halo/regular/x", look_base + "halo",
+    look_base + "HALO/bold", "/remote/%s/look/halo/bg" % ("0" * 16))
+    if ask_raw(path)[0] != 404]
+check(not refused, "anything else under look/: 404 (%r)" % refused)
+answer = web.handle(web.Request("GET", look_base + "halo/bg", {},
+                                "8.8.8.8"), p, 4323)
+check(answer is not None and answer.status == 403,
+      "look/ from the internet: 403")
+plugin.cfg.web_remote = V(False)
+check(ask_raw(look_base + "halo/bg")[0] == 404, "look/ with the remote off: 404")
+plugin.cfg.web_remote = V(True)
+plugin.cfg.theme = V("prism")
 
 print("== a new key; Settings")
 old = key

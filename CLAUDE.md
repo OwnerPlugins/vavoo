@@ -98,8 +98,8 @@ screen/                    # README screenshots: <theme>_<screen>.jpg = the Full
                           #   with sample data (README links them as /screen/..., so the plugin
                           #   folder's identical readme.md works too); screen1-9 = old (1.61);
                           #   <theme>_settings.jpg comes from tests/draw_settings.py;
-                          #   remote_phone.jpg = the remote's page (Chromium at a phone's
-                          #   size, against a fake box with sample data)
+                          #   remote_phone.jpg = the remote's page in Prism, Halo and Orbit
+                          #   (Chromium at a phone's size, a fake box with sample data)
 ```
 
 There is exactly one plugin in this repo (`vavoo`); `update_all_plugins.py`
@@ -874,6 +874,16 @@ Rules.kt:
   player, all on the GUI thread (`reactor.callFromThread()`); On now
   from the guides in memory only (`loaded_only`: never a download from
   the phone).
+- The pages wear the box's theme (`theme` hook = `current_theme()`,
+  read at each page; Prism when unknown): `vavoo_theme.web_look(theme)`
+  (the Look as CSS variables via `css_color()`, Classic's from
+  `_CLASSIC_WEB`; Halo's rows are its glass `panel`, `WEB_GLASS`, no
+  blur) and `web_css()` (put at `/*LOOK*/`: the variables, `--bgimg`,
+  the fonts as "vv"). `web/remote.html` writes no colour of its own
+  (`test_web_remote.py` checks); the transfer page takes the colours.
+  `/remote/<key>/look/<theme>/<part>` serves `web_files(theme)` only:
+  a modern theme, part regular / bold / bg - names from the tables,
+  never a path.
 - Rules for a new route: the key on every path (`same_key()`), only
   from `is_private_address()` (403), every change a POST with the
   `X-Vavoo-Remote: 1` header (a page elsewhere cannot send it without
