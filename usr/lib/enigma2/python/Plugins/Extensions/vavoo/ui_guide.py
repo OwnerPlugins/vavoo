@@ -10,10 +10,28 @@ from .ui_record import (
 from .ui_pick import (
     VavooPickScreen, ask_pin)
 from .ui_base import (
-    ACTIVE, NOW_PLAYING, THEME_WIDTH, _epg_channel_id, _in_standby, build_theme_skin,
-    cfg, clock_text, current_theme, floor_half_hour, info_page_keys,
-    large_text, list_keys, named, open_action_menu, programme_time,
-    row_number, scaled_icon, show_keys, show_list, to_string, to_text)
+    ACTIVE,
+    NOW_PLAYING,
+    THEME_WIDTH,
+    _epg_channel_id,
+    _in_standby,
+    build_theme_skin,
+    cfg,
+    clock_text,
+    current_theme,
+    floor_half_hour,
+    info_page_keys,
+    large_text,
+    list_keys,
+    named,
+    open_action_menu,
+    programme_time,
+    row_number,
+    scaled_icon,
+    show_keys,
+    show_list,
+    to_string,
+    to_text)
 
 import os
 import time
@@ -1528,7 +1546,7 @@ class VavooGuide(Screen):
         if self._closed or key is None:
             return
         if key in ("remind", "record", "series") and (channel is None or
-                                            programme is None):
+                                                      programme is None):
             return
         if key == "watch":
             self.watch()

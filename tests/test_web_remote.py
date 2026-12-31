@@ -228,11 +228,11 @@ check(status == 200 and [(c["name"], c["folder"], c["fav"])
       [(u"RTP 1", u"Tudo", True)],
       "the favourites, with folders, no locked one: %r" % data)
 check(ask("POST", api + "fav", {"url": web.proxy_channel_url(u"pt2"),
-                                 "on": True}, remote=False)[0] == 403,
+                                "on": True}, remote=False)[0] == 403,
       "a POST without the remote's header: 403 (a page elsewhere)")
 status, data = ask("POST", api + "fav", {"url": web.proxy_channel_url(u"pt2"),
-                                          "name": u"SIC Notícias",
-                                          "on": True})
+                                         "name": u"SIC Notícias",
+                                         "on": True})
 favs = store.load_favourites()
 check(status == 200 and data == {"ok": True, "fav": True} and
       favs[-1]["name"] == u"SIC Notícias" and
@@ -240,11 +240,11 @@ check(status == 200 and data == {"ok": True, "fav": True} and
       favs[-1]["country_code"] == u"pt",
       "★ adds it at the end, with its country: %r" % (data,))
 status, data = ask("POST", api + "fav", {"url": web.proxy_channel_url(u"pt2"),
-                                          "on": False})
-check(status == 200 and not data["fav"] and
-      not store.is_favourite(web.proxy_channel_url(u"pt2")), "★ again: removed")
+                                         "on": False})
+check(status == 200 and not data["fav"] and not store.is_favourite(
+    web.proxy_channel_url(u"pt2")), "★ again: removed")
 check(ask("POST", api + "fav", {"url": web.proxy_channel_url(u"pt9"),
-                                 "on": True})[0] == 403,
+                                "on": True})[0] == 403,
       "a locked channel cannot be added")
 check(ask("POST", api + "fav", {"url": u"http://evil/x", "on": True})[0]
       == 404, "an address that is no channel: 404")
@@ -254,7 +254,7 @@ played = []
 plugin.play_reminder = lambda session, timer: played.append(timer)
 plugin.REMINDERS.session = harness.Session()
 status, data = ask("POST", api + "play", {"url": web.proxy_channel_url(u"pt2"),
-                                           "name": u"SIC Notícias"})
+                                          "name": u"SIC Notícias"})
 check(status == 200 and data == {"ok": True} and not played and GUI,
       "play: answered at once, the work for the GUI thread (%r %r)"
       % (status, data))
@@ -267,7 +267,7 @@ check(played and played[0]["url"] ==
       "a reminder's watch-it with the channel: %r" % (played[:1],))
 del played[:]
 check(ask("POST", api + "play", {"url": web.proxy_channel_url(u"it1"),
-                                  "name": u"News"})[0] == 403 and
+                                 "name": u"News"})[0] == 403 and
       ask("POST", api + "play", {"url": web.proxy_channel_url(u"pt9")})[0]
       == 403, "a locked country's / adult channel: 403, whatever its name")
 check(ask("POST", api + "play", {"url": web.proxy_channel_url(u"zz")})[0]
@@ -325,7 +325,7 @@ alerts = []
 plugin.add_alert = lambda session, text, record=False, on_done=None: \
     alerts.append((text, record))
 status, data = ask("POST", api + "alert", {"text": u"  Benfica   Porto ",
-                                            "record": True})
+                                           "record": True})
 run_gui()
 check(status == 200 and data["text"] == u"Benfica Porto" and
       alerts == [(u"Benfica Porto", True)], "an alert: %r" % alerts)
@@ -530,7 +530,8 @@ answer = web.handle(web.Request("GET", look_base + "halo/bg", {},
 check(answer is not None and answer.status == 403,
       "look/ from the internet: 403")
 plugin.cfg.web_remote = V(False)
-check(ask_raw(look_base + "halo/bg")[0] == 404, "look/ with the remote off: 404")
+check(ask_raw(look_base + "halo/bg")[0] ==
+      404, "look/ with the remote off: 404")
 plugin.cfg.web_remote = V(True)
 plugin.cfg.theme = V("prism")
 

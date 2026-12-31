@@ -219,7 +219,11 @@ def _get_cached_translation(text, target_lang):
 
 def _drop_cached_translation(text, target_lang):
     global _cache_dirty
-    if _translation_cache.pop(_get_cache_key(text, target_lang), None) is not None:
+    if _translation_cache.pop(
+            _get_cache_key(
+                text,
+                target_lang),
+            None) is not None:
         _cache_dirty = True
 
 
@@ -890,9 +894,21 @@ def extract_python_strings():
 
     temp_pot = join(PLUGIN_DIR, "temp_python.pot")
     cmd = [
-        "xgettext", "--no-wrap", "-L", "Python", "--from-code=UTF-8",
-        "-k_", "-kN_", "-kngettext:1,2", "-kpgettext:1c,2", "--add-comments=TRANSLATORS:",
-        "-d", PLUGIN_NAME, "-s", "-o", temp_pot,
+        "xgettext",
+        "--no-wrap",
+        "-L",
+        "Python",
+        "--from-code=UTF-8",
+        "-k_",
+        "-kN_",
+        "-kngettext:1,2",
+        "-kpgettext:1c,2",
+        "--add-comments=TRANSLATORS:",
+        "-d",
+        PLUGIN_NAME,
+        "-s",
+        "-o",
+        temp_pot,
     ] + py_files
 
     try:
@@ -1114,8 +1130,8 @@ def _repair_line(line):
             r'(\\.)|"', lambda m: m.group(1) or '\\"',
             whole.group(2)) + whole.group(3)
     line = re.sub(r"(?<!\\)((?:\\\\)*)\\ +n\b", r"\1\\n", line)
-    return re.sub(r"\\(.)", lambda m: m.group(0) if m.group(1) in 'abfnrtv"\\x01234567'
-                  else "\\\\" + m.group(1), line)
+    return re.sub(r"\\(.)", lambda m: m.group(0) if m.group(
+        1) in 'abfnrtv"\\x01234567' else "\\\\" + m.group(1), line)
 
 
 def repair_po_file(po_file, lang_code=None):

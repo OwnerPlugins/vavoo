@@ -58,7 +58,10 @@ def backgrounds(text):
     for element in PIXMAP_RE.findall(text):
         attrs = dict(ATTR_RE.findall(element))
         pixmap = attrs.get("pixmap", "")
-        if os.path.basename(os.path.dirname(pixmap)) in ("images", "images_new"):
+        if os.path.basename(
+                os.path.dirname(pixmap)) in (
+                "images",
+                "images_new"):
             width, height = [int(n) for n in attrs["size"].split(",")]
             found.append((pixmap, width, height))
     return found
@@ -73,12 +76,22 @@ real = (plugin.BackPath, plugin.skin_path, plugin.cfg.back)
 
 print("== the choices")
 names = sorted(value for value, _label in plugin.BakP)
-check(names == ["kiddac", "oktus"], "Oktus and Kiddac, nothing else: %r" % names)
+check(
+    names == [
+        "kiddac",
+        "oktus"],
+    "Oktus and Kiddac, nothing else: %r" %
+    names)
 for folder in ("images", "images_new"):
     pngs = sorted(n for n in os.listdir(os.path.join(SKIN, folder))
                   if n.endswith(".png"))
-    check(pngs == ["kiddac.png", "oktus.png"],
-          "%s: only the choices are .png (BakP lists them): %r" % (folder, pngs))
+    check(
+        pngs == [
+            "kiddac.png",
+            "oktus.png"],
+        "%s: only the choices are .png (BakP lists them): %r" %
+        (folder,
+         pngs))
 
 print("== the skins as they are (Oktus, the default)")
 screens = 0
@@ -95,8 +108,10 @@ for res in ("hd", "fhd", "wqhd"):
             check(os.path.dirname(pixmap).endswith("/skin/" + FOLDER[res]),
                   "%s/%s: in %s" % (res, name, FOLDER[res]))
             info = os.path.isfile(path) and picture_info(path)
-            check(info == (width, height, True),
-                  "%s/%s: there, %dx%d, opaque: %r" % (res, name, width, height, info))
+            check(
+                info == (
+                    width, height, True), "%s/%s: there, %dx%d, opaque: %r" %
+                (res, name, width, height, info))
 check(screens == 18, "18 skins with a background (list, Settings, pick, "
       "their DreamOS twins, three resolutions): %d" % screens)
 
@@ -125,9 +140,15 @@ for res in ("hd", "fhd", "wqhd"):
                       "%s/%s %s: its own %dx%d, opaque: %s %r" % (
                           res, name, back, width, height, pixmap, info))
                 seen[back] = pixmap
-            raw_rest = PIXMAP_RE.sub("", raw if isinstance(raw, str) else raw.decode("utf-8"))
-            text_rest = PIXMAP_RE.sub("", text if isinstance(text, str) else text.decode("utf-8"))
-            check(raw_rest == text_rest, "%s/%s %s: nothing else changed" % (res, name, back))
+            raw_rest = PIXMAP_RE.sub(
+                "", raw if isinstance(
+                    raw, str) else raw.decode("utf-8"))
+            text_rest = PIXMAP_RE.sub(
+                "", text if isinstance(
+                    text, str) else text.decode("utf-8"))
+            check(
+                raw_rest == text_rest, "%s/%s %s: nothing else changed" %
+                (res, name, back))
         check(len(set(seen.values())) == len(names),
               "%s/%s: a file per choice (Enigma2 caches pictures by path)" % (res, name))
 
@@ -147,7 +168,12 @@ plugin.cfg.back = V("gone")
 raw = plugin.read_classic_skin("defaultListScreen.xml", background=False)
 check(plugin.read_classic_skin("defaultListScreen.xml") == raw,
       "no file for the choice: the skin as it is (its Oktus)")
-check(plugin.background_file("gone", 1920, 1080) is None, "background_file(): None")
+check(
+    plugin.background_file(
+        "gone",
+        1920,
+        1080) is None,
+    "background_file(): None")
 
 
 class Broken(object):
