@@ -4,7 +4,7 @@ from __future__ import absolute_import, print_function
 from .ui_player import (
     Playstream2)
 from .ui_guide import (
-    REMINDERS, VavooGuide)
+    REMINDERS, VavooGuide, VavooOnNow, ask_alert)
 from .ui_settings import (
     ask_factory_reset, open_settings, show_about)
 from .ui_record import (
@@ -22,7 +22,7 @@ from .ui_base import (
     MAIN_KEYS, NO_CHANNELS_ROW, NOW_PLAYING, NowNextPanel, PLUGIN_PATH,
     PLUGLOGO,
     PROXY_MONITOR_INTERVAL_MS, PROXY_WATCHDOG_INTERVAL_MS, PreviewWindow,
-    RECENT_ROW, REMINDERS_ROW, _no_answer, add_epg_panel_labels,
+    ONNOW_ROW, RECENT_ROW, REMINDERS_ROW, _no_answer, add_epg_panel_labels,
     add_key_hint_labels, cfg, clock_24, favourite_channels, info_page_keys,
     info_text, list_keys, list_page_rows, load_screen_skin, m2list, named,
     open_action_menu, open_dialog, open_log_viewer, row_number,
@@ -904,6 +904,10 @@ class MainVavoo(Screen, PreviewWindow):
         """PVR / the "Recordings (n)" row."""
         self.session.openWithCallback(self._on_child_closed, VavooRecordings)
 
+    def open_on_now(self):
+        """The "On now" row / MENU → On now (ui_guide's VavooOnNow)."""
+        self.session.openWithCallback(self._on_child_closed, VavooOnNow)
+
     def _window_channel(self):
         if NOW_PLAYING.owner == NOW_PLAYING.PREVIEW and NOW_PLAYING.channel:
             return NOW_PLAYING.channel
@@ -1381,6 +1385,7 @@ class MainVavoo(Screen, PreviewWindow):
                 # the timers and the recordings on the disk (this is a
                 # background thread: the disk may be slow to wake)
                 reminders = len(vavoo_store.load_timers()) + len(
+                    vavoo_store.load_rules()) + len(
                     vavoo_record.list_recordings(
                         recordings_folder(), RECORDINGS.active_paths()))
             except Exception:
@@ -1475,6 +1480,12 @@ class MainVavoo(Screen, PreviewWindow):
                         label, RECENT_ROW, is_category=True,
                         display="{} ({})".format(label, len(recent))
                         if show_counts else label,
+                        themed=self._themed))
+                if self.countries and cfg.list_epg.value:
+                    # The app's "On now" (with the guide on): what the
+                    # channels of your countries show now, by theme.
+                    self.cat_list.append(show_list(
+                        _("On now"), ONNOW_ROW, is_category=True,
                         themed=self._themed))
                 if reminders:
                     # The app's third row: Recordings (timers and
@@ -1577,6 +1588,9 @@ class MainVavoo(Screen, PreviewWindow):
                 return
             if current_item[0][1] == REMINDERS_ROW:
                 self.open_recordings()
+                return
+            if current_item[0][1] == ONNOW_ROW:
+                self.open_on_now()
                 return
             if current_item[0][1] == NO_CHANNELS_ROW:
                 self._no_channels_ok()
@@ -1761,6 +1775,7 @@ class MainVavoo(Screen, PreviewWindow):
         the colour keys."""
         entries = [
             (_("Settings"), "settings"),
+            (_("On now"), "on_now"),
             (_("Reload bouquets"), "reload_bouquets"),
             (_("Remove all Vavoo bouquets"), "remove_all"),
             (_("Import EPG now"), "epg_import"),
@@ -1772,6 +1787,7 @@ class MainVavoo(Screen, PreviewWindow):
         ]
         actions = {
             "settings": self.goConfig,
+            "on_now": self.open_on_now,
             "reload_bouquets": self.reload_bouquets_with_popup,
             "remove_all": self.msgdeleteBouquets,
             "epg_import": self.manual_epg_update,
@@ -4373,10 +4389,12 @@ class VavooSearch(Screen):
         self["key_yellow"] = Label(_("Backspace"))
         self["key_blue"] = Label(_("Space"))
         self["actions"] = ActionMap(
-            ["OkCancelActions", "DirectionActions", "ColorActions", "NumberActions"],
+            ["OkCancelActions", "DirectionActions", "ColorActions",
+             "NumberActions", "MenuActions"],
             {
                 "ok": self.onOk,
                 "cancel": self.onCancel,
+                "menu": self.open_menu,
                 "up": self.moveUp,
                 "down": self.moveDown,
                 "left": self.moveLeft,
@@ -4418,8 +4436,21 @@ class VavooSearch(Screen):
             (_("RED"), _("Clear")),
             ("OK", _("Play the channel")),
             (_("UP / DOWN"), _("Result")),
+            ("MENU", _("An alert for the text: every programme with it")),
             (_("EXIT"), _("Back")),
         ])
+
+    def open_menu(self):
+        """MENU: an alert for what is typed (the app's search menu) -
+        every programme whose title holds it gets a reminder or a
+        recording (ui_guide.ask_alert())."""
+        text = u" ".join(to_text(self.search_text).split())
+        if len(text) < 3:
+            if NOTIFICATION_AVAILABLE:
+                quick_notify(_("Type a word (3 letters or more) for an "
+                               "alert"), 3)
+            return
+        ask_alert(self.session, text)
 
     def keyNumber(self, number):
         key_chars = {

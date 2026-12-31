@@ -43,6 +43,7 @@ from . import (
 )
 
 from . import vavoo_record
+from . import vavoo_web
 from .vUtils import (
     _Breather,
     _starting_lock,
@@ -3761,7 +3762,7 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
                 t.setDaemon(True)  # Py2/3 compatible
                 t.start()
 
-            else:
+            elif not self._serve_web("GET", parsed_path.path, query_params):
                 self.send_error(404, "Not Found")
 
         except BrokenPipeError:
@@ -3776,6 +3777,66 @@ class VavooHTTPHandler(BaseHTTPRequestHandler):
                 self.send_error(500, "Internal Server Error")
             except (BrokenPipeError, ConnectionResetError):
                 print(" Client gone while sending error")
+                return
+
+    def _serve_web(self, method, path, query, body=None):
+        """What vavoo_web serves to a phone on the network (favourites
+        from the phone, the remote): False when the path is not one of
+        its own (the caller's 404)."""
+        try:
+            headers = {}
+            for name in (vavoo_web.REMOTE_HEADER, "content-type"):
+                value = self.headers.get(name) if self.headers else None
+                if value is not None:
+                    headers[name] = value
+            answer = vavoo_web.handle(vavoo_web.Request(
+                method, path, query, self.client_address[0], body,
+                headers), proxy, PORT)
+        except Exception as e:
+            print("[Web] %s %s: %r" % (method, path, e))
+            answer = vavoo_web.Response(500, "Internal error")
+        if answer is None:
+            return False
+        if not self.safe_send_response(answer.status):
+            return True
+        self.send_header('Content-Type', answer.content_type)
+        self.send_header('Content-Length', str(len(answer.body)))
+        for name, value in answer.headers.items():
+            self.send_header(name, value)
+        self.end_headers()
+        self.safe_write(answer.body)
+        return True
+
+    def do_POST(self):
+        """Only what vavoo_web takes (the phone's favourites, the
+        remote's actions); the body at most vavoo_web.MAX_BODY."""
+        try:
+            parsed_path = urlparse(self.path)
+            query_params = parse_qs(parsed_path.query)
+            if sys.version_info[0] == 2:
+                query_params = dict(
+                    (key, [value.decode("utf-8", "replace")
+                           if isinstance(value, bytes) else value
+                           for value in values])
+                    for key, values in query_params.items())
+            try:
+                length = int(self.headers.get('Content-Length') or 0)
+            except ValueError:
+                length = -1
+            if length < 0 or length > vavoo_web.MAX_BODY:
+                self.send_error(413, "Too large")
+                return
+            body = self.rfile.read(length) if length else b""
+            if not self._serve_web("POST", parsed_path.path, query_params,
+                                   body):
+                self.send_error(404, "Not Found")
+        except (BrokenPipeError, ConnectionResetError):
+            return
+        except Exception as e:
+            print("[Handler] POST error: %s" % str(e))
+            try:
+                self.send_error(500, "Internal Server Error")
+            except (BrokenPipeError, ConnectionResetError):
                 return
 
     def _serve_epg(self, p, country_code):

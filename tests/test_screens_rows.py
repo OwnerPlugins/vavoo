@@ -122,6 +122,18 @@ def search(s):
     return se
 
 
+def on_now(s):
+    scr = make(plugin.VavooOnNow, s)
+    run_layout(scr)
+    now = time.time()
+    scr._all = [(dict(c, country_name=u"Italia", country_code="it"),
+                 (now - 600, now + 1200, u"Programma é %d" % i, u"",
+                  u"Sport"), "sport") for i, c in enumerate(CHANNELS)]
+    scr._loading = False
+    scr.refresh(0)
+    return scr
+
+
 CASES = [
     ("channel list (categories)", channel_list),
     ("channel list (numbered rows)", lambda s: channel_list(s, False)),
@@ -131,6 +143,7 @@ CASES = [
     ("Recently watched", lambda s: favourites(s, "recent")),
     ("guide", lambda s: (lambda g: (run_layout(g), g)[1])(make(plugin.VavooGuide, s, GUIDE, 0, u"Italia"))),
     ("Recordings", lambda s: (lambda r: (run_layout(r), r)[1])(make(plugin.VavooRecordings, s))),
+    ("On now", on_now),
     ("player channel list", lambda s: (lambda r: (run_layout(r), r)[1])(make(
         plugin.VavooPlayerList, s, [(c["name"], c["url"]) for c in CHANNELS], 1, ["it"] * len(CHANNELS),
         [""] * len(CHANNELS), [u"Italia"] * len(CHANNELS)))),

@@ -111,8 +111,8 @@ future = g._selected_programme()
 check(future[0] > time.time(), "a programme to come: " + future[2])
 a["ok"]()
 title, entries, choose = MENUS[-1]
-check([k for _l, k in entries] == ["remind", "record",
-      "watch"], "OK: Remind me / Record / Watch")
+check([k for _l, k in entries] == ["remind", "record", "series",
+      "watch"], "OK: Remind me / Record / Record every episode / Watch")
 choose("record")
 timer = store.find_timer(URL1, future[0], store.KIND_RECORD)
 check(
@@ -150,8 +150,9 @@ check(
     keys == [
         "now",
         "record",
+        "series",
         "settings"],
-    "MENU on it: Now / Record / Settings %r" %
+    "MENU on it: Now / Record / Record every episode / Settings %r" %
     keys)
 MENUS[-1][2]("record")
 channel, title, stop_at, rec = recs[-1]

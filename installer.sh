@@ -4,14 +4,18 @@
 #  Log: /tmp/vavoo_install.log  (copia anche in /home/root/ a fine run)
 # =====================================================================
 
-version='1.99'
+version='2.00'
 # The notes the plugin's update popup shows (vUtils.
 # check_remote_installer_version() reads notes=). Never a line with
 # "changelog" and an equals sign: 1.95 / 1.96 read that, and on DreamOS
 # (Python 2) their popup took Enigma2 down with its text - with nothing
 # found they show "No changelog provided." and update. ASCII only: they
 # write this file with Python 2's ASCII codec.
-notes="- Fixed crash in some languages caused by broken translations"
+notes="- On now: what your countries show now, by theme (Sport, Movies, News...)
+- Alerts: a word, and every programme with it is reminded or recorded
+- Record every episode of a programme from the guide
+- Favourites from the phone: a QR code, the Android app sends them
+- Remote in the phone's browser: favourites, search, On now, recordings"
 
 LOGFILE=/tmp/vavoo_install.log
 

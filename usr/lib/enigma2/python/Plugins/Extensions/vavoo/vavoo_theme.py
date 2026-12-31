@@ -1219,6 +1219,204 @@ def player_list_classic(width):
 
 
 # ---------------------------------------------------------------------
+# A QR code for the phone (Favourites from the phone, the remote)
+# ---------------------------------------------------------------------
+# The QR code's box, Full HD: the picture is drawn to fit in it (its
+# side a whole number of pixels per module - vavoo_qr.png()).
+QR_BOX = 600
+
+
+def qr_metrics(width, modules):
+    """(pixels per module, side of the picture) for a QR code of
+    `modules` on a desktop `width` wide, 4 modules of quiet zone round
+    it."""
+    scale = max(2, scaled(QR_BOX, width) // (modules + 8))
+    return scale, (modules + 8) * scale
+
+
+def qr_screen(width, theme, picture, side):
+    """The QR screen: the code on the left (`picture`, `side` pixels -
+    no pixmap when picture is None), the title above, what to do, the
+    address and what happened on the right. The theme's colours and
+    fonts, or Classic's. Widgets: title, text, address, status, hint, qr
+    (a Pixmap)."""
+    def px(value):
+        return scaled(value, width)
+
+    look = LOOKS.get(normalize_theme(theme)) if is_modern(theme) else None
+    if look is not None:
+        bg = e2_color(look["bg"])
+        panel = e2_color(look["card"])
+        title_color = e2_color(look["title"])
+        text_color = e2_color(look["text"])
+        accent = e2_color(look["accent"])
+        dim = e2_color(look["text_dim"])
+        font, bold = look["font"][0], look["font_bold"][0]
+    else:
+        bg = "#0e0f1a"
+        panel = CLASSIC_COLORS["panel"]
+        title_color = text_color = "#ffffff"
+        accent = "#ffc94f"
+        dim = "#b0b0c0"
+        font = bold = CLASSIC_COLORS["font"]
+    height = int(round(width * BASE_HEIGHT / float(BASE_WIDTH)))
+    lines = [
+        '    <eLabel position="0,0" size="%d,%d" backgroundColor="%s" '
+        'zPosition="-2" />' % (width, height, bg),
+        '    <eLabel position="%d,%d" size="%d,%d" backgroundColor="%s" '
+        'zPosition="-1" />' % (px(100), px(170), px(1720), px(760), panel),
+    ]
+
+    def label(name, x, y, w, h, size, color, face, valign="top"):
+        lines.append(
+            '    <widget name="%s" position="%d,%d" size="%d,%d" '
+            'font="%s;%d" foregroundColor="%s" backgroundColor="%s" '
+            'transparent="1" halign="left" valign="%s" zPosition="1" />'
+            % (name, px(x), px(y), px(w), px(h), face, max(8, px(size)),
+               color, bg, valign))
+
+    label("title", 100, 70, 1720, 80, 46, title_color, bold, "center")
+    box_x, box_y = px(160), px(250)
+    box = px(QR_BOX)
+    lines.append(
+        '    <eLabel position="%d,%d" size="%d,%d" backgroundColor="#ffffff" '
+        'zPosition="0" />' % (box_x, box_y, box, box))
+    lines.append(
+        '    <widget name="qr" position="%d,%d" size="%d,%d" %szPosition="1" '
+        'alphatest="off" />' % (
+            box_x + (box - side) // 2, box_y + (box - side) // 2, side, side,
+            'pixmap="%s" ' % _esc(picture) if picture else ""))
+    label("text", 860, 230, 900, 400, 32, text_color, font)
+    label("address", 860, 650, 900, 60, 30, accent, bold)
+    label("status", 860, 730, 900, 170, 32, title_color, font)
+    label("hint", 100, 960, 1720, 50, 28, dim, font, "center")
+    return ('<screen name="VavooQr" position="0,0" size="%d,%d" '
+            'backgroundColor="%s" flags="wfNoBorder">\n%s\n</screen>\n'
+            % (width, height, bg, "\n".join(lines)))
+
+
+# ---------------------------------------------------------------------
+# The phone's pages (vavoo_web: the remote, favourites from the phone)
+# in the box's theme: the same Look, as CSS.
+# ---------------------------------------------------------------------
+# Classic for the web: its list skins' navy and wine red, the guide's
+# greys (CLASSIC_GRID) - no font of its own (Liberation Sans, 400 KB,
+# is the phone's own sans near enough) and no picture (Classic's have
+# the TV's panels drawn in).
+_CLASSIC_WEB = {
+    "bg": "#0e0f1a", "panel_stroke": "#c8b6e2",
+    "selected": CLASSIC_COLORS["selected"],
+    "selected2": CLASSIC_COLORS["selected"],
+    "grid_prog": "#23263d", "grid_now": "#33375a",
+    "title": "#ffffff", "text": "#e0d6ee", "text_sub": "#c8b6e2",
+    "text_dim": "#b0b0c0", "accent": "#ffc94f",
+    "key_colors": ("#ff4f6a", "#3fdc8e", "#ffc94f", "#5a8cff"),
+    "progress": ("#ff3b5c", "#ff3b5c"),
+    "sel_radius": 8, "frame_radius": 10, "key_radius": 12,
+}
+# Halo's panels are frosted glass: its rows on the page are the Look's
+# panel (white at 15 %) over the aurora, the other themes' solid. No
+# blur: the picture is soft already, and a phone gives each blurred row
+# a layer of its own (a country lists up to 3000).
+WEB_GLASS = ("halo",)
+# What /remote/<key>/look/<theme>/<part> may serve: names from the
+# theme's own tables, never a path from the request.
+WEB_PARTS = ("regular", "bold", "bg")
+
+
+def css_color(color, alpha=None):
+    """An Android colour as CSS: "#rrggbb" when opaque, else
+    "rgba(r,g,b,a)"; `alpha` (0-1) replaces its opacity. Only digits
+    come out of it."""
+    red, green, blue, opacity = parse_color(color)
+    opacity = opacity / 255.0 if alpha is None else float(alpha)
+    if opacity >= 0.995:
+        return "#%02x%02x%02x" % (red, green, blue)
+    return "rgba(%d,%d,%d,%s)" % (red, green, blue,
+                                  ("%.2f" % opacity).rstrip("0").rstrip("."))
+
+
+def web_files(theme):
+    """{part: file} a modern theme's page may load (its two fonts, its
+    plain background), only the files that are there; {} for Classic."""
+    theme = normalize_theme(theme)
+    if theme not in MODERN_THEMES:
+        return {}
+    look = LOOKS[theme]
+    files = {
+        "regular": join(PLUGIN_DIR, "fonts", look["font"][1]),
+        "bold": join(PLUGIN_DIR, "fonts", look["font_bold"][1]),
+        "bg": join(PLUGIN_DIR, "skin", "themes", theme, "bg_plain_fhd.jpg"),
+    }
+    from os.path import isfile
+    return dict((part, path) for part, path in files.items() if isfile(path))
+
+
+def web_look(theme):
+    """The page's CSS variables (name without "--" -> value) for a
+    theme, or Classic's. Prism's are the page's own from 2.00."""
+    theme = normalize_theme(theme)
+    look = LOOKS.get(theme) or _CLASSIC_WEB
+    stroke = look["panel_stroke"]
+    if theme in WEB_GLASS:
+        card = css_color(look["panel"])
+    else:
+        card = css_color(look["grid_prog"], 0.9)
+    return {
+        "bg": css_color(look["bg"]),
+        "head": css_color(look["bg"], 0.97),
+        "line": css_color(stroke, 0.25),
+        "stroke": css_color(stroke, 0.35),
+        "faint": css_color(stroke, 0.12),
+        "track": css_color(stroke, 0.2),
+        "sel": css_color(look["selected"]),
+        "sel2": css_color(look["selected2"]),
+        "selA": css_color(look["selected"], 0.35),
+        "selB": css_color(look["selected"], 0.45),
+        "selC": css_color(look["selected"], 0.2),
+        "card": card,
+        "tile": css_color(look["grid_now"]),
+        "field": css_color(look["grid_prog"]),
+        "title": css_color(look["title"]),
+        "text": css_color(look["text"]),
+        "sub": css_color(look["text_sub"]),
+        "dim": css_color(look["text_dim"]),
+        "accent": css_color(look["accent"]),
+        "star": css_color(look["key_colors"][2]),
+        "prog1": css_color(look["progress"][0]),
+        "prog2": css_color(look["progress"][1]),
+        "r-row": "%dpx" % look["sel_radius"],
+        "r-tile": "%dpx" % int(round(look["frame_radius"] * 0.6)),
+        "r-btn": "%dpx" % int(round(look["key_radius"] * 2 / 3.0)),
+        "r-pill": "%dpx" % int(round(look["key_radius"] * 1.1)),
+    }
+
+
+def web_css(theme, base, version=""):
+    """The CSS put at the top of the page's <style>: the variables
+    (--bgimg: the background picture), the theme's fonts as "vv" (400
+    and 600), from `base` + "look/<theme>/<part>" (base: "/remote/
+    <key>/", the key's 16 hex characters). ASCII."""
+    theme = normalize_theme(theme)
+    values = web_look(theme)
+    files = web_files(theme)
+    tag = "".join(c for c in str(version) if c.isalnum() or c == ".")
+
+    def url(part):
+        return 'url("%slook/%s/%s?v=%s")' % (base, theme, part, tag)
+    if "bg" in files:
+        values["bgimg"] = url("bg")
+    out = [":root{%s}" % ";".join(
+        "--%s:%s" % (name, values[name]) for name in sorted(values))]
+    for part, weight in (("regular", 400), ("bold", 600)):
+        if part in files:
+            out.append('@font-face{font-family:"vv";src:%s '
+                       'format("truetype");font-weight:%d;'
+                       'font-display:swap}' % (url(part), weight))
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------
 # The programme guide grid (the app's EpgGuideActivity / EpgGrid)
 # ---------------------------------------------------------------------
 # Classic's guide colours (the app's Classic Look).

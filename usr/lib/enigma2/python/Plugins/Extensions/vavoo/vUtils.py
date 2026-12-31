@@ -468,7 +468,11 @@ def _note_second_copy():
           "({3}) - loaded from:".format(
               __name__, __file__, first[0],
               getattr(other, "__file__", "?")))
-    for frame in traceback.extract_stack()[:-1][-20:]:
+    # (the import machinery's own frames left out: what loaded it is
+    # the rest, which they pushed out of the last 20)
+    frames = [frame for frame in traceback.extract_stack()[:-1]
+              if not str(frame[0]).startswith("<frozen")]
+    for frame in frames[-20:]:
         print("  {0}:{1} {2}".format(frame[0], frame[1], frame[2]))
     return True
 
@@ -3339,6 +3343,9 @@ _EPG_GUIDE_KEEP = 3
 # Descriptions are cut to this many characters; they are only ever
 # shown in the player overlay's few lines.
 _EPG_GUIDE_DESC_MAX = 400
+# A programme's categories ("Sport / Football"), joined, cut to this -
+# "On now" sorts by them (vavoo_rules.theme_of()).
+_EPG_GUIDE_CAT_MAX = 60
 # Per network read, not for the whole download.
 _EPG_GUIDE_TIMEOUT = 20
 # Widest UTC offset an XMLTV time can carry (real ones span -12h to
@@ -3443,6 +3450,14 @@ def epg_clock(timestamp):
     return strftime('%H:%M', localtime(timestamp))
 
 
+def programme_category(programme):
+    """A guide programme's categories ("Sport / Football"), "" when it
+    has none - also for a tuple of four (no category field)."""
+    if programme is not None and len(programme) > 4:
+        return programme[4] or ""
+    return ""
+
+
 def _guide_id(feed_id):
     """A feed channel id as text. On Python 2 an id arrives as UTF-8
     bytes from one place and as unicode from another
@@ -3453,8 +3468,8 @@ def _guide_id(feed_id):
 class EpgGuide(object):
     """One country's programme guide, reduced to the hours around now.
 
-    programmes: {feed channel id: [(start, stop, title, description),
-    ...]} sorted by start, times as Unix time, from _EPG_GUIDE_BEHIND
+    programmes: {feed channel id: [(start, stop, title, description,
+    category), ...]} sorted by start, times as Unix time, from _EPG_GUIDE_BEHIND
     before load time to _EPG_GUIDE_AHEAD after it. Only channels that
     have something in those hours are in it.
     feed_ids / name_index: the feed's own channel list, in the exact
@@ -3511,8 +3526,10 @@ class EpgGuide(object):
 
     def now_next(self, key, now=None):
         """(current, following) for one id in `programmes`; either
-        can be None. Each is a (start, stop, title, description)
-        tuple."""
+        can be None. Each is a (start, stop, title, description,
+        category) tuple (category: the programme's categories joined
+        by " / ", "" when it has none - read it as programme_category(),
+        older callers and tests build tuples of four)."""
         entries = self.programmes.get(key)
         if not entries:
             return None, None
@@ -3575,6 +3592,7 @@ def _parse_epg_guide(stream, country_code, now):
         '%Y%m%d%H%M%S', gmtime(keep_until + _XMLTV_MAX_OFFSET))
 
     programmes = guide.programmes
+    categories = {}
     # One programme's stop is normally the next one's start.
     parsed_times = {}
     kept = 0
@@ -3615,8 +3633,15 @@ def _parse_epg_guide(stream, country_code, now):
                         description = (
                             description[:_EPG_GUIDE_DESC_MAX].rstrip() +
                             '...')
+                    category = u" / ".join(
+                        _repair_guide_text(c.text or '').strip()
+                        for c in elem.findall('category')
+                        if c.text and c.text.strip())[:_EPG_GUIDE_CAT_MAX]
+                    # (a few dozen different texts in a whole guide:
+                    # one copy of each)
+                    category = categories.setdefault(category, category)
                     programmes.setdefault(_guide_id(channel), []).append(
-                        (start, stop, title, description))
+                        (start, stop, title, description, category))
                     kept += 1
             # Drop the element, and everything read so far, from the
             # tree iterparse() builds behind the scenes - without this
@@ -3918,7 +3943,8 @@ def lookup_now_next(channel_name, country_code, channel_id=None):
     """What is on this channel now, and what follows.
 
     Returns (status, current, following). current / following are
-    (start, stop, title, description) tuples with Unix times, or None.
+    (start, stop, title, description, category) tuples with Unix times,
+    or None.
     status says why they may be missing:
       "ok"           at least one of the two was found
       "no_country"   no country code to look under

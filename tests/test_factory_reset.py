@@ -193,8 +193,8 @@ check(
     "welcome_done / countries_asked back to False")
 check(settings["stats_enabled"].value is False,
       "the statistics choice kept (stays off)")
-check(harness.SKIN_BACKS and harness.SKIN_BACKS[-1] == "oktus.png",
-      "the default background put back (%s)" % harness.SKIN_BACKS[-1:])
+check(settings["back"].value == "oktus",
+      "the default background (%s)" % settings["back"].value)
 check(
     not store.has_pin() and not store.hidden_countries(),
     "no PIN, no hidden country")

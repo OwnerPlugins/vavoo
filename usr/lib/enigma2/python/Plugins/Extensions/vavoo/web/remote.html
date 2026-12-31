@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="{{THEME_COLOR}}">
+<meta name="referrer" content="no-referrer">
+<title>Vavoo</title>
+<!--
+  Vavoo Stream Live - the remote in the phone's browser (2.00), served by
+  the plugin's proxy (vavoo_web.py) at /remote/<key>. No libraries; every
+  text from the box goes in with textContent, never as HTML. Colours,
+  corners, fonts and the background are the box's theme: variables put in
+  at the top of <style> (vavoo_theme.web_css()), no colour written here.
+  License: GPL-2.0-or-later
+-->
+<style>
+/*LOOK*/
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+html,body{margin:0;color:var(--text);
+font-family:vv,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px}
+body:before{content:"";position:fixed;top:0;left:0;right:0;bottom:0;z-index:-1;
+background:var(--bg) var(--bgimg,none) center/cover no-repeat}
+header{position:sticky;top:0;z-index:5;background:var(--head);
+padding:12px 14px 8px;border-bottom:1px solid var(--line)}
+h1{margin:0 0 8px;font-size:19px;font-weight:600;color:var(--title)}
+#now{display:flex;align-items:center;gap:8px}
+#nowname{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+color:var(--accent);font-weight:600}
+#nowname.idle{color:var(--dim);font-weight:400}
+button{font:inherit;color:white;border:0;border-radius:var(--r-btn);padding:9px 13px;
+background:var(--selA);cursor:pointer}
+button:active{transform:scale(.96)}
+button.main{background:linear-gradient(90deg,var(--sel),var(--sel2))}
+button.small{padding:6px 10px;font-size:14px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 14px 0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;background:transparent;border:1px solid var(--stroke);
+color:var(--sub);border-radius:var(--r-pill);padding:7px 14px}
+nav button.on{background:linear-gradient(90deg,var(--sel),var(--sel2));color:white;border-color:transparent}
+main{padding:10px 10px 90px}
+.row{display:flex;align-items:center;gap:12px;padding:10px;margin:6px 0;border-radius:var(--r-row);
+background:var(--card);border:1px solid var(--faint)}
+.row:active{background:var(--selB)}
+.logo{flex:0 0 46px;height:46px;border-radius:var(--r-tile);background:var(--tile) center/contain no-repeat;
+display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:15px}
+.text{flex:1;min-width:0}
+.name{color:var(--title);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sub{color:var(--sub);font-size:14px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:3px;border-radius:2px;background:var(--track);margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--prog1),var(--prog2))}
+.star{flex:0 0 auto;background:transparent;font-size:22px;padding:6px 8px;color:var(--dim)}
+.star.on{color:var(--star)}
+.head{margin:16px 4px 4px;color:var(--dim);font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.note{color:var(--dim);padding:18px 8px;text-align:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.chips button{background:var(--selC);border-radius:var(--r-pill);padding:6px 12px;font-size:14px}
+.chips button.on{background:linear-gradient(90deg,var(--sel),var(--sel2))}
+input{width:100%;font:inherit;color:white;background:var(--field);border:1px solid var(--stroke);
+border-radius:var(--r-btn);padding:12px}
+input:focus{outline:none;border-color:var(--prog1)}
+.form{display:flex;gap:8px;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--sel);color:white;
+padding:10px 18px;border-radius:var(--r-pill);opacity:0;transition:opacity .25s;pointer-events:none;
+max-width:90%;text-align:center;z-index:9}
+#toast.show{opacity:1}
+footer{color:var(--dim);opacity:.65;font-size:12px;text-align:center;padding:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <div id="now">
+    <div id="nowname" class="idle"></div>
+    <button id="prev" class="small"></button>
+    <button id="stop" class="small"></button>
+    <button id="next" class="small"></button>
+  </div>
+</header>
+<nav id="tabs"></nav>
+<main id="main"></main>
+<footer>Vavoo Stream Live {{VERSION}}</footer>
+<div id="toast"></div>
+<script>
+(function () {
+  "use strict";
+  var T = /*TEXTS*/{};
+  var BASE = location.pathname.replace(/\/+$/, "");
+  var main = document.getElementById("main");
+  var tab = "favourites";
+  var token = 0;
+
+  function t(key) { return T[key] || key; }
+  function fmt(key, value) { return t(key).replace("{}", value); }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) { e.className = cls; }
+    if (text !== undefined && text !== null) { e.textContent = text; }
+    return e;
+  }
+
+  function request(method, name, query, body, done, fail) {
+    var x = new XMLHttpRequest();
+    x.open(method, BASE + "/api/" + name + (query || ""), true);
+    if (method === "POST") {
+      x.setRequestHeader("Content-Type", "application/json");
+      x.setRequestHeader("X-Vavoo-Remote", "1");
+    }
+    x.timeout = 60000;
+    x.onload = function () {
+      var data = null;
+      try { data = JSON.parse(x.responseText); } catch (e) { data = null; }
+      if (x.status >= 200 && x.status < 300 && data) { done(data); }
+      else if (fail) { fail(x.status, data); }
+    };
+    x.onerror = x.ontimeout = function () { if (fail) { fail(0, null); } };
+    x.send(body ? JSON.stringify(body) : null);
+  }
+  function get(name, query, done) {
+    request("GET", name, query, null, done, function () { note(t("error")); });
+  }
+  function post(name, body, done) {
+    request("POST", name, "", body, function (d) { if (done) { done(d); } },
+      function (status, data) {
+        toast(data && data.error === "standby" ? t("standby") : t("error"));
+      });
+  }
+
+  var toastTimer = null;
+  function toast(text) {
+    var box = document.getElementById("toast");
+    box.textContent = text;
+    box.className = "show";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.className = ""; }, 2200);
+  }
+  function clear() { main.textContent = ""; }
+  function note(text) { clear(); main.appendChild(el("div", "note", text)); }
+  function clock(seconds) {
+    var d = new Date(seconds * 1000);
+    return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2);
+  }
+  function day(seconds) {
+    var d = new Date(seconds * 1000);
+    return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2) +
+      " " + clock(seconds);
+  }
+  function initials(name) {
+    var words = String(name || "?").replace(/[^\w\s]/g, " ").split(/\s+/).filter(Boolean);
+    return ((words[0] || "?").charAt(0) + (words[1] || "").charAt(0)).toUpperCase();
+  }
+
+  function channelRow(c) {
+    var row = el("div", "row");
+    var logo = el("div", "logo");
+    if (c.logo && /^https?:\/\//.test(c.logo)) {
+      logo.style.backgroundImage = "url(\"" + c.logo.replace(/["\\()]/g, "") + "\")";
+    } else {
+      logo.textContent = initials(c.name);
+    }
+    row.appendChild(logo);
+    var text = el("div", "text");
+    text.appendChild(el("div", "name", c.name));
+    var now = c.now;
+    if (now && now.title) {
+      var left = Math.max(1, Math.round((now.stop * 1000 - Date.now()) / 60000));
+      text.appendChild(el("div", "sub", now.title + "  ·  " + fmt("left", left)));
+      var bar = el("div", "bar"), fill = el("i");
+      var part = (Date.now() / 1000 - now.start) / Math.max(1, now.stop - now.start);
+      fill.style.width = Math.max(2, Math.min(100, part * 100)) + "%";
+      bar.appendChild(fill);
+      text.appendChild(bar);
+    } else if (c.sub || c.country) {
+      text.appendChild(el("div", "sub", c.sub || c.country));
+    }
+    row.appendChild(text);
+    var star = el("button", "star" + (c.fav ? " on" : ""), c.fav ? "\u2605" : "\u2606");
+    star.onclick = function (ev) {
+      ev.stopPropagation();
+      post("fav", {url: c.url, name: c.name, logo: c.logo, on: !c.fav}, function (d) {
+        c.fav = !!d.fav;
+        star.className = "star" + (c.fav ? " on" : "");
+        star.textContent = c.fav ? "\u2605" : "\u2606";
+        toast(c.fav ? t("added") : t("removed"));
+        if (tab === "favourites" && !c.fav) { show("favourites"); }
+      });
+    };
+    row.appendChild(star);
+    row.onclick = function () {
+      post("play", {url: c.url, name: c.name, logo: c.logo}, function () {
+        toast(t("sent") + ": " + c.name);
+        setTimeout(state, 2500);
+      });
+    };
+    return row;
+  }
+
+  function channelList(channels, byFolder) {
+    clear();
+    if (!channels.length) { note(t("none")); return; }
+    var last = null;
+    channels.forEach(function (c) {
+      var group = byFolder ? (c.folder || "") : (c.category || "");
+      if (group !== last && (group || last !== null)) {
+        main.appendChild(el("div", "head", group || "\u2014"));
+      }
+      last = group;
+      main.appendChild(channelRow(c));
+    });
+  }
+
+  var views = {
+    favourites: function (my) {
+      get("favourites", "", function (d) {
+        if (my !== token) { return; }
+        var folders = d.channels.some(function (c) { return c.folder; });
+        channelList(d.channels, folders);
+      });
+    },
+    countries: function (my) {
+      get("countries", "", function (d) {
+        if (my !== token) { return; }
+        clear();
+        if (!d.countries.length) { note(t("none")); return; }
+        d.countries.forEach(function (c) {
+          var row = el("div", "row");
+          var logo = el("div", "logo", (c.code || "").toUpperCase());
+          row.appendChild(logo);
+          var text = el("div", "text");
+          text.appendChild(el("div", "name", c.name));
+          if (c.count) { text.appendChild(el("div", "sub", String(c.count))); }
+          row.appendChild(text);
+          row.onclick = function () { country(c.name); };
+          main.appendChild(row);
+        });
+      });
+    },
+    search: function (my) {
+      clear();
+      var input = el("input");
+      input.type = "search";
+      input.placeholder = t("search_hint");
+      input.value = searchText;
+      var results = el("div");
+      main.appendChild(input);
+      main.appendChild(results);
+      var timer = null;
+      function run() {
+        searchText = input.value;
+        if (searchText.replace(/\s/g, "").length < 2) { results.textContent = ""; return; }
+        var mine = ++token;
+        results.textContent = "";
+        results.appendChild(el("div", "note", t("loading")));
+        request("GET", "search", "?q=" + encodeURIComponent(searchText), null, function (d) {
+          if (mine !== token) { return; }
+          results.textContent = "";
+          if (!d.channels.length) { results.appendChild(el("div", "note", t("none"))); }
+          d.channels.forEach(function (c) { results.appendChild(channelRow(c)); });
+        });
+      }
+      input.oninput = function () { clearTimeout(timer); timer = setTimeout(run, 450); };
+      if (searchText) { run(); }
+      input.focus();
+    },
+    onnow: function (my) {
+      get("onnow", theme ? "?theme=" + encodeURIComponent(theme) : "", function (d) {
+        if (my !== token) { return; }
+        clear();
+        var chips = el("div", "chips");
+        ["", "sport", "movies", "series", "news", "kids", "docs"].forEach(function (key) {
+          var count = key ? (d.themes[key] || 0) : null;
+          if (key && !count && theme !== key) { return; }
+          var b = el("button", theme === key ? "on" : "",
+            t(key || "all") + (count ? " " + count : ""));
+          b.onclick = function () { theme = key; show("onnow"); };
+          chips.appendChild(b);
+        });
+        main.appendChild(chips);
+        if (d.missing && d.missing.length) {
+          main.appendChild(el("div", "note", fmt("missing", d.missing.join(", "))));
+        }
+        if (!d.channels.length) { main.appendChild(el("div", "note", t("none"))); }
+        d.channels.forEach(function (c) { main.appendChild(channelRow(c)); });
+      });
+    },
+    recordings: function (my) {
+      get("recordings", "", function (d) {
+        if (my !== token) { return; }
+        clear();
+        main.appendChild(el("div", "head", t("alert")));
+        var input = el("input");
+        input.placeholder = t("alert_hint");
+        main.appendChild(input);
+        var form = el("div", "form");
+        [["remind", false], ["record", true]].forEach(function (pair) {
+          var b = el("button", pair[1] ? "main" : "", t(pair[0]));
+          b.onclick = function () {
+            var text = input.value.replace(/\s+/g, " ").trim();
+            if (text.length < 2) { input.focus(); return; }
+            post("alert", {text: text, record: pair[1]}, function (r) {
+              toast(fmt("alert_set", r.text));
+              setTimeout(function () { show("recordings"); }, 1500);
+            });
+          };
+          form.appendChild(b);
+        });
+        main.appendChild(form);
+        function section(title, items, render) {
+          if (!items.length) { return; }
+          main.appendChild(el("div", "head", title));
+          items.forEach(function (item) { main.appendChild(render(item)); });
+        }
+        function line(name, sub, kind, id, deletable) {
+          var row = el("div", "row");
+          var text = el("div", "text");
+          text.appendChild(el("div", "name", name));
+          if (sub) { text.appendChild(el("div", "sub", sub)); }
+          row.appendChild(text);
+          if (deletable) {
+            var b = el("button", "small", t("delete"));
+            b.onclick = function () {
+              if (!window.confirm(fmt("confirm", name))) { return; }
+              post("delete", {kind: kind, id: id}, function () {
+                toast(t("deleted"));
+                show("recordings");
+              });
+            };
+            row.appendChild(b);
+          }
+          return row;
+        }
+        section(t("rules"), d.rules, function (r) {
+          return line(r.text, r.record ? t("record") : t("remind"), "rule", r.id, true);
+        });
+        section(t("timers"), d.timers, function (x) {
+          return line((x.record ? "\u25cf " : "") + x.title,
+            x.name + "  ·  " + day(x.start), "timer", x.id, true);
+        });
+        section(t("recs"), d.recordings, function (r) {
+          var title = r.title && r.title !== r.name ? r.title + "  ·  " + r.name : r.name;
+          var sub = r.running ? "\u25cf " + t("rec_now") + " · " + fmt("min", r.minutes)
+            : day(r.start) + " · " + fmt("min", r.minutes);
+          return line(title, sub, "recording", r.id, !r.running);
+        });
+        if (!d.rules.length && !d.timers.length && !d.recordings.length) {
+          main.appendChild(el("div", "note", t("none")));
+        }
+      });
+    }
+  };
+  var searchText = "";
+  var theme = "";
+
+  function country(name) {
+    var my = ++token;
+    note(t("loading"));
+    get("channels", "?country=" + encodeURIComponent(name), function (d) {
+      if (my !== token) { return; }
+      channelList(d.channels, false);
+      var back = el("button", "small", "\u2190 " + t("back"));
+      back.onclick = function () { show("countries"); };
+      main.insertBefore(el("div", "head", name), main.firstChild);
+      main.insertBefore(back, main.firstChild);
+      window.scrollTo(0, 0);
+    });
+  }
+
+  function show(name) {
+    tab = name;
+    var buttons = document.getElementById("tabs").childNodes;
+    for (var i = 0; i < buttons.length; i++) {
+      buttons[i].className = buttons[i].getAttribute("data-tab") === name ? "on" : "";
+    }
+    var my = ++token;
+    note(t("loading"));
+    views[name](my);
+  }
+
+  function state() {
+    request("GET", "state", "", null, function (d) {
+      var box = document.getElementById("nowname");
+      if (d.standby) { box.textContent = t("standby"); box.className = "idle"; }
+      else if (d.playing) { box.textContent = t("playing") + ": " + d.playing.name; box.className = ""; }
+      else { box.textContent = t("nothing"); box.className = "idle"; }
+    });
+  }
+
+  document.title = t("title");
+  document.getElementById("title").textContent = t("title");
+  document.getElementById("prev").textContent = t("prev");
+  document.getElementById("next").textContent = t("next");
+  document.getElementById("stop").textContent = "\u25a0 " + t("stop");
+  document.getElementById("prev").onclick = function () { post("zap", {step: -1}, function () { setTimeout(state, 1500); }); };
+  document.getElementById("next").onclick = function () { post("zap", {step: 1}, function () { setTimeout(state, 1500); }); };
+  document.getElementById("stop").onclick = function () { post("stop", {}, function () { setTimeout(state, 1500); }); };
+  ["favourites", "countries", "search", "onnow", "recordings"].forEach(function (name) {
+    var b = el("button", "", t(name));
+    b.setAttribute("data-tab", name);
+    b.onclick = function () { show(name); };
+    document.getElementById("tabs").appendChild(b);
+  });
+  show("favourites");
+  state();
+  setInterval(function () { if (!document.hidden) { state(); } }, 5000);
+}());
+</script>
+</body></html>

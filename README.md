@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Belfagor2005/vavoo">
-    <img src="https://img.shields.io/badge/Version-1.99-blue.svg" alt="Version">
+    <img src="https://img.shields.io/badge/Version-2.00-blue.svg" alt="Version">
   </a>
 
   <a href="https://www.enigma2.net">
@@ -53,7 +53,7 @@ The Full HD skins of this version, drawn with sample channels.
 | ![Programme guide, Prism theme](/screen/prism_guide.jpg)<br>**Programme guide** (Prism) – ● recording set, ⏰ reminder; RED records the highlighted programme | ![Recordings, Orbit theme](/screen/orbit_recordings.jpg)<br>**Recordings** (Orbit) – timers set in the guide, a recording in progress, the recordings on the disk |
 | ![Favourites in folders, Orbit theme](/screen/orbit_favourites.jpg)<br>**Favourites** (Orbit) – in your own folders and order | ![Search all channels, Prism theme](/screen/prism_search.jpg)<br>**Search all channels** (Prism) – each result with its country |
 | ![Settings, Halo theme](/screen/halo_settings.jpg)<br>**Settings** (Halo) – every option, by section, as in the Android app | ![Welcome, Prism theme](/screen/prism_welcome.jpg)<br>**Welcome** (Prism) – a new install's first opening: the look, then your countries and a PIN |
-| ![Classic theme](/screen/classic_main.jpg)<br>**Classic** – the plugin's original look | |
+| ![Classic theme](/screen/classic_main.jpg)<br>**Classic** – the plugin's original look | ![The remote in the phone's browser](/screen/remote_phone.jpg)<br>**Remote in the browser** (2.00) – in the box's theme (Prism, Halo, Orbit); your favourites with what is on now, a tap plays it on the TV |
 
 ## ✨ Key Features
 
@@ -73,6 +73,9 @@ The Full HD skins of this version, drawn with sample channels.
 - **Choose Your Source** – A channel available from several sources is shown as one row (setting "Group Sources"). Pick the source in the player (MENU → Source) by its own name (for example "SIC .b", "SIC HD .s"). The pick is remembered. Exported bouquets list every source as its own channel, under its own name
 - **Programme Guide** – As in the app: INFO (or EPG) in a channel list, Favourites or Recently watched, or MENU → "Programme guide" in the player, shows a grid of those channels with three hours across - a box per programme, the now line, what is on now in its own colour. Look back 3 hours or ahead to the end of the guide (about a day)
 - **Reminders** – OK on a programme still to come → "Remind me": at its start a window offers to watch it, also with the plugin closed
+- **On now** – As in the app: what every channel of your countries (your favourites' and recently watched ones, 3 at most) shows now, by theme - Sport, Movies, Series, News, Kids, Documentaries, from the guide's own categories in any language, else from the channel. The "On now" row in the main list (with "Now/Next in channel list" on) or MENU → On now
+- **Alerts** – As in the app: give a word (a team, a series, a name) and the plugin looks through your countries' guides every 6 hours, also with the plugin closed, and sets a reminder - or a recording - for every programme that has it in its title. Made in the search (MENU), in Recordings (YELLOW) or from the phone
+- **Record every episode** – OK on a programme in the guide → "Record every episode": each new one on that channel is recorded, without you setting it again
 - **Recordings** – As in the app: record the channel you watch (MENU → Record, or REC) until the programme's end, or set a recording in the guide. It goes on when you zap, close the plugin or put the box in standby, and the box wakes from deep standby for one set in the guide. Recordings go to Enigma2's movie folder (they show in the box's own movie list too) and play from the "Recordings" list
 - **Pause Live TV** – PAUSE in the player records the channel on the disk; PLAY goes on from where you paused, LEFT / RIGHT move back and forth, EXIT returns to live (up to 2 hours)
 - **Now / Next Beside the List** – While you browse a country (or your Favourites), the area by the preview window shows what is on the highlighted channel now and what comes next, on your box's clock (in the themes, as the app writes it: "▶ 20:00  Jornal da Noite" / "» 21:30  Linha Aberta"). No export or EPGImport needed. The guides of your favourites' countries are loaded in the background shortly after the plugin opens, so they show at once
@@ -82,6 +85,10 @@ The Full HD skins of this version, drawn with sample channels.
 - **Backup / Restore** – The settings, favourites (with folders and order), recently watched, sources and countries in one file on your disk
 - **Settings by section** – as in the Android app: General, Channel lists, Player, Parental control & recordings, Connection, Bouquets & EPG, Backup & help - every option in view, CH+ / CH- jump from section to section
 - **Welcome** – On a new install, the first opening asks for the look, your countries and (if you want) a PIN for adult channels
+
+### From your phone
+- **Favourites from the phone** – Settings → Backup & help → "Favourites from the phone" shows a QR code: open it with the phone's camera and Vavoo Stream (the Android app) sends its favourites and their folders to the box over your home network - the app's own "send favourites", no account, nothing leaves your network
+- **Remote in the browser** – Settings → Connection → "Remote in the browser", then "Show the remote's QR code": a page on the phone, no app needed - your favourites with what is on now, the countries and their channels, a search, On now by theme, the recordings and alerts. A tap plays the channel on the TV; CH- / Stop / CH+ on top, ★ adds or removes a favourite, and alerts are typed on the phone's keyboard. It wears the box's theme (Settings → Theme): Prism, Halo and Orbit with their colours, fonts, corners and background, Classic with its colours. Only from your home network, with a key of its own (GREEN on the QR screen: a new one, the old address stops working); nothing that needs the PIN is shown
 
 ### In your Enigma2 channel list
 - **Enigma2 Bouquet Export** – Export a country's channels straight into your channel list, at the top or the bottom, as "Vavoo ★ Portugal" (a category: "Vavoo ★ Italy ➾ Sport") - every source of a channel ("SIC .b", "SIC .c", "SIC .d") as its own channel
@@ -116,7 +123,7 @@ The remote's own keys go straight to their function, in every list and on every 
 | GREEN | Favourites |
 | YELLOW | Search all channels, in every country |
 | BLUE | Reload List: download the channel list again (asks first; the proxy restarts and waits for the new list, a channel playing stops for a moment) |
-| MENU | Settings, Reload bouquets, Remove all Vavoo bouquets, Import EPG now, Fix EPG cache, Refresh token, Show Log, Factory reset, About |
+| MENU | Settings, On now, Reload bouquets, Remove all Vavoo bouquets, Import EPG now, Fix EPG cache, Refresh token, Show Log, Factory reset, About |
 | INFO | Version, channels and countries (hold INFO: About) |
 | EPG | The programme guide of your favourites (the EPG import is in MENU → Import EPG now) |
 | FAV | Favourites |
@@ -128,7 +135,7 @@ The remote's own keys go straight to their function, in every list and on every 
 | CH+ / CH- | Page up / down |
 | RED / EXIT / BACK | Quit |
 
-The list starts with "★ Favourites (n)" once you have favourites, then "Recently watched (n)", and shows each country's channel count ("Portugal (174)", setting "Show Counts"). Countries hidden in Settings → Choose countries are left out; a country locked by Parental Control has a padlock. The line under the name shows the source and the channels, as in the app: "✓ Geil OK · 9818 ch". On a new install the welcome (the look, your countries, a PIN) comes before the list, once.
+The list starts with "★ Favourites (n)" once you have favourites, then "Recently watched (n)", "On now" (with "Now/Next in channel list" on) and "Recordings (n)" (timers, alerts and recordings, while there are any), and shows each country's channel count ("Portugal (174)", setting "Show Counts"). Countries hidden in Settings → Choose countries are left out; a country locked by Parental Control has a padlock. The line under the name shows the source and the channels, as in the app: "✓ Geil OK · 9818 ch". On a new install the welcome (the look, your countries, a PIN) comes before the list, once.
 
 ### Channel list
 | Key | Action |
@@ -202,6 +209,7 @@ Without a disk or `ffmpeg`, PAUSE only pauses and says so ("❚❚ Paused · not
 | RED | Clear all |
 | OK | Play the selected result - the results are the player's list (CH± goes along them) |
 | TEXT | On-screen keyboard |
+| MENU | An alert for the text typed (3 letters or more): Remind me / Record - see "Alerts" |
 | HELP | The keys of this screen |
 
 Every word typed has to be at the start of a word of the name, or (3 letters or more) anywhere in it; accents and case do not count, and a number must be a whole number ("1" finds "SPORT 1" and "SPORT1", not "SPORT 11"). Names starting with the first word come first. From 3 letters the channels whose programme on now has the text follow, marked "▶ title" (only countries whose guide is already loaded). Rows show "★" on favourites and, searching every country, the country.
@@ -249,13 +257,31 @@ The app's grid: the channels of the list it was opened from (numbered, in the sa
 | YELLOW / BLUE | An hour back / on (from 3 hours back to the end of the guide, about a day ahead) |
 | INFO / EPG / 0 | Back to now |
 | 1-9 | Go to that channel (typed within 1.5 s the digits add up) |
-| OK | A programme still to come: Remind me (or Cancel reminder) / Record (or Cancel recording) / Watch. Anything else: watch the channel |
+| OK | A programme still to come: Remind me (or Cancel reminder) / Record (or Cancel recording) / Record every episode (or Stop recording every episode) / Watch. Anything else: watch the channel |
 | GREEN / PLAY | Watch the channel (asks for the PIN where needed) |
 | RED / REC | Record the highlighted programme (to come: set; on now: at once) - again: cancel / stop. RED's caption says what it will do: "● Record", "Cancel recording" or "Stop recording" |
 | MENU | As in the app: Now, then (for a programme not over yet) Remind me / Record - one on now is recorded at once, "Stop recording" stops it - and Settings (not over the player) |
 | PVR | Recordings (not over the player) |
 | HELP | The keys of this screen |
 | EXIT / BACK | Close the guide |
+
+### On now
+What the channels of your countries show now, one row per channel: the programme and the minutes left; a channel that needs the PIN, and adult programmes, are left out. It fills country by country while the guides load ("Loading…").
+
+| Key | Action |
+|-----|--------|
+| OK / PLAY | Watch the channel (the list shown becomes the player's) |
+| LEFT / RIGHT | Previous / next theme: All, Sport, Movies, Series, News, Kids, Documentaries |
+| GREEN | Choose the theme (with how many there are of each) |
+| YELLOW | Choose the country |
+| INFO / EPG | The programme guide of the channels shown |
+| HELP | The keys of this screen |
+| RED / EXIT / BACK | Back |
+
+### Alerts and series
+- **An alert**: a word, and what to do - Remind me or Record. Every 6 hours (and at once when it is made) the plugin looks through the guides of your countries for the next 24 hours and sets a timer for every programme whose title has the word (at most 12 per look, never twice for one programme; one you cancel stays cancelled). From the search (MENU), Recordings (YELLOW, the on-screen keyboard) or the phone (the remote's Recordings)
+- **Every episode**: in the guide, OK on a programme → "Record every episode" records each new one of that title on that channel; again: "Stop recording every episode"
+- They show at the top of Recordings ("🔔 Alert: Benfica", "● Series: Telejornal · RTP 1"); OK or GREEN twice deletes one. Kept in `/etc/enigma2/vavoo_rules.json`, in backups too. The looks never run while a stream plays or with little memory free: they wait for the next turn
 
 ### Reminders
 - OK on a programme still to come in the guide → **Remind me** ("Reminder set: Title"); the box gets a clock mark. The same menu cancels it
@@ -267,13 +293,14 @@ The app's grid: the channels of the list it was opened from (numbered, in the sa
 - **Record from the guide**: OK on a programme still to come → **Record** ("Recording set: Title", "● " before its title). It starts 2 minutes before the programme and runs until 2 minutes after it, also with the plugin closed or the box in standby; from deep standby the box is woken 5 minutes before. One on now (MENU in the guide → Record) starts at once. A locked channel asks for the PIN. One that cannot start says "Scheduled recording not started: Title"
 - Each recording has a Vavoo token of its own (as in the app: Vavoo plays one stream per token), so you can watch another channel - or the same one - meanwhile. An address that runs out is resolved again and the recording goes on in the same file
 - **Where**: Enigma2's movie folder (usually `/media/hdd/movie/`) or another disk (Settings → "Recordings folder"), as `20261118 2000 - RAI 1 - Title.ts` with Enigma2's `.meta` (so the box's own movie list shows them too) and a `.vavoo.json` record. Only on a mounted disk (HDD, USB stick, network share) - never the box's internal flash nor its memory: with no disk, "Can't record: no disk (HDD / USB) found" (a `/media/hdd` with nothing mounted is a plain folder on the flash, and a stream written there saturates the box). A disk with less than 400 MB free records nothing ("Can't record (not enough free space?)"); a recording stops by itself below 200 MB. On a FAT32 disk (many USB sticks and disks), which cannot hold a file of 4 GB, a recording or the pause buffer stops a little before 4 GB and keeps what it recorded ("Recording stopped: the disk's 4 GB file limit (FAT32)"). Needs `ffmpeg` (recommended by the package; "Recording needs ffmpeg" when it is missing)
-- **The list**: the row **"Recordings (n)"** in the main list (while there is anything) and Settings → **Recordings**: first the timers (reminders; "● " recordings) with their day and time, then the recordings, newest first, with their start and length ("● REC · 12 min" while recording). Under it: "3 recordings · 2 timers · 41.2 GB free"
+- **The list**: the row **"Recordings (n)"** in the main list (while there is anything) and Settings → **Recordings**: first the alerts and series, then the timers (reminders; "● " recordings) with their day and time, then the recordings, newest first, with their start and length ("● REC · 12 min" while recording). Under it: "3 recordings · 2 timers · 41.2 GB free"
 
 | Key (Recordings) | Action |
 |-----|--------|
-| OK / PLAY | Play the recording (a locked channel's asks for the PIN) / OK on a timer: Cancel reminder or Cancel recording |
+| OK / PLAY | Play the recording (a locked channel's asks for the PIN) / OK on a timer: Cancel reminder or Cancel recording / OK on an alert: Delete the alert (a series: Stop recording every episode) |
 | STOP | Stop a recording that is running (it stays on the disk) |
 | GREEN | Delete (press twice; a recording still running stops first) |
+| YELLOW | New alert (the on-screen keyboard, then Remind me / Record) |
 | HELP | The keys of this screen |
 | RED / EXIT / BACK | Back |
 
@@ -288,6 +315,15 @@ The app's grid: the channels of the list it was opened from (numbered, in the sa
 | RED / STOP / EXIT / BACK | Close |
 
 A recording still being recorded can be watched too (from its start; each move opens it again at that place).
+
+### The phone's QR code
+Favourites from the phone and the remote's QR code: the code on the left, what to do and the address beside it, and what happened under it ("Waiting for the phone…", "12 favourites received (3 new)").
+
+| Key | Action |
+|-----|--------|
+| GREEN | The remote's: a new key - a new code, the old address stops working |
+| OK / EXIT / RED | Close (the favourites' address stops working) |
+| HELP | The keys of this screen |
 
 ### Settings
 | Key | Action |
@@ -354,7 +390,7 @@ Your favourites and settings are kept (they live in `/etc/enigma2`). Then restar
 
 ### Factory Reset
 - In the main menu press **MENU** → **"Factory reset"** to start again as a new install: the PIN first when one is set (the reset removes it), then a Yes / No (No by default). Not while a recording is running
-- Deleted: favourites and their folders, recently watched, reminders and recording timers, Parental Control and its PIN, hidden countries, the chosen sources, every setting (back to its default), the Vavoo bouquets and their EPG files, the EPG match caches, the saved channel list and the channel logos
+- Deleted: favourites and their folders, recently watched, reminders and recording timers, alerts and series, the remote's key, Parental Control and its PIN, hidden countries, the chosen sources, every setting (back to its default), the Vavoo bouquets and their EPG files, the EPG match caches, the saved channel list and the channel logos
 - Kept: your recordings on the disk, backup files (`VavooStream-backup-*.json` - Restore still works afterwards), exported M3U files, the logs and your anonymous statistics choice
 - The plugin then closes and opens again at the welcome (look, countries, PIN)
 
@@ -390,6 +426,8 @@ Press **MENU** → **Settings** in the main menu, the channel list or Favourites
 | **Catalog/Stream Source** | Where channels and streams come from: "Auto" (Geil first, Vavoo/Kool if Geil is unavailable), "Geil only" or "Vavoo/Kool only". Saving a change restarts the proxy | Auto |
 | **Proxy startup timeout (seconds)** | How long the start screen waits for the proxy. Raise it on a slow connection or VPN | 120 (15-300) |
 | **Playlist Access Key (optional)** | If set, the live playlist at `/playlist.m3u` requires `?key=<this value>` | empty (no key) |
+| **Remote in the browser** | A page on the phone, on your home network: favourites, countries, search, On now, recordings and alerts; a tap plays the channel on the TV. Nothing that needs the PIN is shown | No |
+| – **Show the remote's QR code** | Only when the remote is on: the code of its address (`http://<box>:4323/remote/<key>`) - keep it as a bookmark. GREEN there: a new key | – |
 | **Reload List** | Downloads the channel list again: the proxy restarts (asks first; a channel playing stops for a moment). The main list fills again when you leave the settings - the same as BLUE in the main list | – |
 | **— Bouquets & EPG —** | | |
 | **Enable Vavoo EPG** | Creates the EPG source for EPGImport with Vavoo programme data and enables it there after each export | Off |
@@ -403,6 +441,7 @@ Press **MENU** → **Settings** in the main menu, the channel list or Favourites
 | **— Backup & help —** | | |
 | **Backup Settings & Favourites** | Writes `VavooStream-backup-YYYYMMDD-HHMM.json` to `/media/hdd`, `/media/usb` or `/media/mmc` (the first that can be written; else `/etc/enigma2`): these settings, the favourites with folders and order, recently watched, the chosen sources and countries, the reminders and recording timers (not the recordings themselves) - not parental control. Asks for the PIN when one is set | – |
 | **Restore from Backup** | Lists the backups found there, newest first; the chosen one replaces all of the above (no merge) and the proxy restarts. The theme and text size change when the plugin is opened again. Not while a recording runs ("Not now: a recording is running") | – |
+| **Favourites from the phone** | Shows a QR code: open it with the phone's camera and Vavoo Stream (the Android app) sends its favourites and their folders; new ones go at the end, in the phone's order. Works while the screen is open | – |
 | **Check for update** | Looks for a newer version of the plugin: if there is one it shows what is new and offers to install it, else it says you have the latest | – |
 | **Show Log (Ok to view)** | View the last 200 lines of `/tmp/vavoo.log` | – |
 | **Debug logging** | Verbose messages in `vavoo.log`; takes effect immediately. Leave off unless troubleshooting | No |
@@ -609,6 +648,8 @@ The proxy provides these endpoints:
 - `/health` – Detailed health check with token age (token is only required/reported when `catalog_source` is "vavoo" - Geil needs none)
 - `/file?id=<id>&offset=<byte>[&follow=1]` – A recording or the pause buffer, for the box's player. Only ids the plugin registered (never a path); `offset` is rounded down to a TS packet, a `Range` header counts from there; `follow=1` sends a file still being recorded as it grows, until the recording ends
 - `/shutdown` – Gracefully stop proxy (only from the box itself: 403 from the network)
+- `/<key>` and `POST /<key>/favourites` – Favourites from the phone, the Android app's own protocol: the page that opens the app (`intent://send?h=&p=&k=…`, `vavoostream://send?…`), then its JSON (`{"format": "vavoo_favourites", "favourites": [{id, name, url, logo, group, country, epg}], "folders": {id: folder}}`, 4 MB at most), answered `{"added", "received"}`. Only while the QR screen is open, with its key (16 hex characters, new each time); 404 another key, 413 too large, 400 not favourites
+- `/remote/<key>` – The remote's page, and its JSON under `/remote/<key>/api/`: `state`, `countries`, `channels?country=`, `search?q=`, `favourites`, `onnow?theme=` (the guides already in memory), `recordings`; `POST` `play`, `stop`, `zap`, `fav`, `alert`, `delete` (with the header `X-Vavoo-Remote: 1`). The page's look under `/remote/<key>/look/<theme>/regular`, `bold` (the theme's fonts) and `bg` (its background picture). Only with the setting on and the key, only from the home network (403 otherwise); nothing that needs the PIN
 
 ## 🗂 File Management
 
@@ -694,13 +735,17 @@ The proxy provides these endpoints:
 
 - **Memory report**: `/etc/enigma2/vavoo_memory.log` – Written only when the box has less than 100 MB of memory left (at most once every 10 minutes): the time, the memory left, `/tmp`'s share (Shmem), the kernel's (Slab) and the 8 processes using the most. It survives a reboot and is kept to 64 KB (the oldest reports go first)
 
+- **Alerts and series**: `/etc/enigma2/vavoo_rules.json` – `{"format": "vavoo_rules", "version": 1, "rules": [{"id", "kind": "alert" or "series", "text", "action": "remind" or "record", "url", "name", "country", "country_code", "logo"}], "done": {"<rule's key>": until}}` (`done`: the programmes already given a timer, so a cancelled one is not set again). In backups too. Delete it to drop every alert
+
+- **Remote key**: `/etc/enigma2/vavoo_web.json` – `{"format": "vavoo_web", "remote_key": "<16 hex>"}`, the key in the remote's address; GREEN on its QR screen makes a new one. Delete it for a new key
+
 - **Hidden Countries**: `/etc/enigma2/vavoo_hidden_countries.json` – Settings → Choose countries (`["Albania", "Spain"]`). Delete it to show every country again
 
 - **Parental Control**: `/etc/enigma2/vavoo_parental.json` – The PIN (salted SHA-256, never in clear), the locked countries, the two lock options and the wrong-PIN pause. Not in backups. Delete it to remove the PIN
 
 - **Exported Bouquets List**: `/etc/enigma2/vavoo_bouquet_list.txt` – The countries "Scheduled EPG/Bouquet Update" re-exports (`name|url|flat or hierarchical|time` per line; `Favorite.txt` in the plugin folder before)
 
-- **Backups**: `VavooStream-backup-YYYYMMDD-HHMM.json` in `/media/hdd`, `/media/usb`, `/media/mmc` or `/etc/enigma2` – `{"format": "vavoo_e2_backup", "version", "saved", "settings", "favourites", "recent", "source_prefs", "hidden_countries", "timers"}`
+- **Backups**: `VavooStream-backup-YYYYMMDD-HHMM.json` in `/media/hdd`, `/media/usb`, `/media/mmc` or `/etc/enigma2` – `{"format": "vavoo_e2_backup", "version", "saved", "settings", "favourites", "recent", "source_prefs", "hidden_countries", "timers", "rules"}`
 
 - **Initials Tiles**: `/tmp/vavoo_tiles/` – The channel tiles and padlocks drawn by the plugin (one per colour and size), made again after a reboot
 
