@@ -297,7 +297,7 @@ main() {
     else
         log "Could not find plugin files in extracted archive"
         log "Available directories:"
-        find "$TMPPATH" -type d -name "*vavoo*" | head -10
+        find "$TMPPATH" -type d -name "*vavoo*" | head -n 10
         fail "Struttura archivio inattesa"
     fi
     [ "$COPY_OK" -ne 0 ] && fail "Failed to copy plugin files (cp exited with $COPY_OK) - controlla lo spazio libero qui sopra"
@@ -307,7 +307,7 @@ main() {
     section "VERIFICA"
     if [ -f "$PLUGINPATH/plugin.py" ] && [ -f "$PLUGINPATH/plugin.png" ]; then
         log "Plugin files verified: $PLUGINPATH"
-        ls -la "$PLUGINPATH/" | head -20
+        ls -la "$PLUGINPATH/" | head -n 20
         log "Numero file installati: $(find "$PLUGINPATH" -type f | wc -l)"
     else
         fail "Plugin installation failed - expected files not found in $PLUGINPATH!"
